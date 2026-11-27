@@ -1,0 +1,143 @@
+'use strict';
+/* Grammar section: Dutch word order (colour-coded sentence blocks) and a personal pronoun table. */
+const ROLES = { S: 'subject', V: 'verb', E: 'verb (end)', O: 'object', T: 'time', M: 'manner', P: 'place', C: 'connector', N: 'negation', X: 'other' };
+
+/* Example format: "word:ROLE|word:ROLE|..." */
+const ORDER = [
+  { t: 'Main clause: the verb is in second place', r: 'Subject, verb, then the rest. In a normal statement the conjugated verb is always the 2nd element.',
+    ex: [['Ik:S|drink:V|koffie:O', 'I drink coffee.'], ['Zij:S|woont:V|in Utrecht:P', 'She lives in Utrecht.'], ['De kinderen:S|spelen:V|buiten:P', 'The children play outside.']],
+    tip: 'Second place means second element, not second word: "De kinderen" counts as one element.' },
+  { t: 'Inversion: something else comes first', r: 'If you start with something other than the subject, the verb stays in second place and the subject moves behind it.',
+    ex: [['Morgen:T|drink:V|ik:S|koffie:O', 'Tomorrow I drink coffee.'], ['In Utrecht:P|woont:V|zij:S', 'In Utrecht she lives.'], ['Gisteren:T|ging:V|hij:S|naar huis:P', 'Yesterday he went home.'], ['Koffie:O|drink:V|ik:S|elke dag:T', 'Coffee I drink every day.']],
+    tip: 'English adds nothing here, but Dutch always flips: never say "Morgen ik drink".' },
+  { t: 'Time, manner, place', r: 'When a sentence has several adverbials, the default order is: time (when), manner (how), place (where).',
+    ex: [['Ik:S|ga:V|morgen:T|met de fiets:M|naar school:P', "I'm going to school by bike tomorrow."], ['Wij:S|werken:V|vandaag:T|hard:M|op kantoor:P', 'We are working hard at the office today.'], ['Hij:S|wandelt:V|elke dag:T|rustig:M|in het park:P', 'He walks calmly in the park every day.']],
+    tip: 'It is a default, not a law. You can move something to the front for emphasis (see inversion).' },
+  { t: 'Yes/no questions: the verb comes first', r: 'Put the conjugated verb first, then the subject.',
+    ex: [['Drink:V|je:S|koffie:O', 'Do you drink coffee?'], ['Woont:V|zij:S|in Utrecht:P', 'Does she live in Utrecht?'], ['Heb:V|je:S|honger:X', 'Are you hungry?']],
+    tip: 'Dutch has no "do/does" helper. The verb itself moves.' },
+  { t: 'Question words: question word, verb, subject', r: 'Start with the question word (wie, wat, waar, wanneer, waarom, hoe). The verb stays in second place.',
+    ex: [['Wat:C|drink:V|je:S', 'What are you drinking?'], ['Waar:C|woon:V|jij:S', 'Where do you live?'], ['Waarom:C|ben:V|je:S|zo moe:X', 'Why are you so tired?'], ['Hoe laat:C|begint:V|de film:S', 'What time does the film start?']],
+    tip: null },
+  { t: 'Commands: the verb comes first', r: 'For orders and requests, start with the verb. There is no subject for jij or u.',
+    ex: [['Kom:V|hier:P', 'Come here.'], ['Neem:V|een stoel:O', 'Take a chair.'], ['Doe:V|de deur:O|dicht:X', 'Close the door.'], ['Wees:V|voorzichtig:X', 'Be careful.']],
+    tip: 'Add "alsjeblieft" (please) to be polite: "Kom hier, alsjeblieft."' },
+  { t: 'Perfect tense: the participle goes to the end', r: 'The helper verb (hebben or zijn) is in second place. The past participle goes to the very end.',
+    ex: [['Ik:S|heb:V|gisteren:T|koffie:O|gedronken:E', 'I drank coffee yesterday.'], ['Zij:S|is:V|naar huis:P|gegaan:E', 'She went home.'], ['Wij:S|hebben:V|de film:O|gezien:E', 'We have seen the film.']],
+    tip: 'Everything else sits between the helper verb and the participle.' },
+  { t: 'Modal verbs and "gaan": the infinitive goes to the end', r: 'The modal verb (willen, moeten, kunnen, mogen, zullen) or gaan is in second place. The infinitive goes to the end.',
+    ex: [['Ik:S|wil:V|koffie:O|drinken:E', 'I want to drink coffee.'], ['Je:S|moet:V|morgen:T|naar de dokter:P|gaan:E', 'You have to go to the doctor tomorrow.'], ['Hij:S|kan:V|goed:M|zwemmen:E', 'He can swim well.'], ['Ik:S|ga:V|morgen:T|koffie:O|drinken:E', "I'm going to drink coffee tomorrow."]],
+    tip: 'The same pattern works for the future with gaan.' },
+  { t: 'Separable verbs: the prefix goes to the end', r: 'In a main clause the prefix (op, mee, aan, uit...) is split off and placed at the end.',
+    ex: [['Ik:S|sta:V|om zeven uur:T|op:E', 'I get up at seven.'], ['Hij:S|belt:V|zijn moeder:O|op:E', 'He calls his mother.'], ['Ik:S|neem:V|mijn laptop:O|mee:E', "I'm taking my laptop."]],
+    tip: 'In a subordinate clause the verb stays whole: "omdat ik om zeven uur opsta".' },
+  { t: 'Subordinate clauses: the verb goes to the end', r: 'After connectors like dat, omdat, als, toen, terwijl, hoewel and of, the conjugated verb goes to the end of the clause.',
+    ex: [['Ik:S|blijf:V|thuis:P|omdat:C|het:S|regent:E', "I'm staying home because it's raining."], ['Ik:S|weet:V|dat:C|hij:S|koffie:O|drinkt:E', 'I know that he drinks coffee.'], ['Ik:S|ben:V|moe:X|omdat:C|ik:S|om zeven uur:T|opsta:E', "I'm tired because I get up at seven."]],
+    tip: 'Inside the subordinate clause the subject comes straight after the connector.' },
+  { t: 'Subordinate clauses with two verbs', r: 'Both verbs go to the end. With a helper verb the conjugated verb comes first, then the participle or infinitive.',
+    ex: [['Ik:S|ben:V|moe:X|omdat:C|ik:S|slecht:M|heb:E|geslapen:E', "I'm tired because I slept badly."], ['Ik:S|weet:V|dat:C|hij:S|koffie:O|wil:E|drinken:E', 'I know that he wants to drink coffee.'], ['Zij:S|zegt:V|dat:C|ze:S|morgen:T|kan:E|komen:E', 'She says she can come tomorrow.']],
+    tip: null },
+  { t: 'Subordinate clause first', r: 'A subordinate clause at the start counts as the first element, so the main verb comes next, then the subject.',
+    ex: [['Als:C|het:S|regent:E|blijf:V|ik:S|thuis:P', 'If it rains, I stay home.'], ['Omdat:C|ik:S|moe:X|ben:E|ga:V|ik:S|naar bed:P', "Because I'm tired, I'm going to bed."], ['Toen:C|ik:S|thuiskwam:E|was:V|het:S|al:X|donker:X', 'When I came home it was already dark.']],
+    tip: 'Note the verb-verb meeting in the middle: "ben, ga".' },
+  { t: 'And, but, or, because, so: no change', r: 'The connectors en, maar, of, want and dus do not change the word order. Each part is a normal main clause.',
+    ex: [['Ik:S|ben:V|moe:X|, want:C|ik:S|heb:V|slecht:M|geslapen:E', "I'm tired, because I slept badly."], ['Het:S|regent:V|, maar:C|wij:S|gaan:V|toch:X|wandelen:E', "It's raining, but we're going for a walk anyway."], ['Hij:S|is:V|ziek:X|, dus:C|hij:S|blijft:V|thuis:P', "He's ill, so he's staying home."]],
+    tip: 'Compare "want" (no change) with "omdat" (verb to the end). Both mean "because".' },
+  { t: 'Negation: niet and geen', r: 'Geen replaces "een" or no article. Niet usually goes near the end, but before a place or a verb at the end.',
+    ex: [['Ik:S|heb:V|geen:N|tijd:O', "I don't have time."], ['Ik:S|werk:V|vandaag:T|niet:N', "I'm not working today."], ['Ik:S|ga:V|niet:N|naar school:P', "I'm not going to school."], ['Ik:S|begrijp:V|het:O|niet:N', "I don't understand it."]],
+    tip: 'A quick check: niet usually comes after the object but before the place.' },
+  { t: 'Relative clauses', r: 'Words like dat, die, wat and waar start a relative clause. The verb goes to the end. Use die for de-words and dat for het-words.',
+    ex: [['Dit:S|is:V|het boek:X|dat:C|ik:S|lees:E', 'This is the book that I am reading.'], ['De man:S|die:C|daar:P|woont:E|is:V|mijn buurman:X', 'The man who lives there is my neighbour.']],
+    tip: null },
+  { t: 'Indirect questions', r: 'When a question is embedded in a sentence, it becomes a subordinate clause: question word, subject, then the verb at the end.',
+    ex: [['Ik:S|weet:V|niet:N|wat:C|hij:S|wil:E', "I don't know what he wants."], ['Weet:V|je:S|waar:C|mijn sleutels:S|zijn:E', 'Do you know where my keys are?']],
+    tip: 'Compare the direct version: "Wat wil hij?" (verb second).' }
+];
+
+/* Personal pronouns: [person (English), subject, object, possessive, reflexive] */
+const PRON = [
+  ['I', 'ik', 'mij / me', 'mijn', 'me / mezelf'],
+  ['you (informal)', 'jij / je', 'jou / je', 'jouw / je', 'je / jezelf'],
+  ['you (formal)', 'u', 'u', 'uw', 'zich / uzelf'],
+  ['he', 'hij', 'hem', 'zijn', 'zich / zichzelf'],
+  ['she', 'zij / ze', 'haar', 'haar', 'zich / zichzelf'],
+  ['it', 'het', 'het', 'zijn', 'zich'],
+  ['we', 'wij / we', 'ons', 'ons / onze', 'ons / onszelf'],
+  ['you (plural)', 'jullie', 'jullie', 'jullie', 'je / jezelf'],
+  ['they', 'zij / ze', 'hen / hun / ze', 'hun', 'zich / zichzelf']
+];
+const PRON_NOTES = [
+  ['Full or short form', 'jij, mij, zij, wij are stressed forms for emphasis or contrast. je, me, ze, we are the normal spoken forms.', 'Jij wilt koffie, maar ik wil thee. · Je wilt koffie.'],
+  ['Formal u', 'Use u with strangers, older people and in formal situations. It takes the same verb form as jij or hij: "u heeft" or "u hebt". Its possessive is uw.', 'Heeft u een momentje? · Is dit uw tas?'],
+  ['Hij and het for things', 'Dutch refers to de-words as hij/hem/zijn and to het-words as het, even when they are objects.', 'De fiets is nieuw. Hij is rood. · Het huis is groot. Het is oud.'],
+  ['Hem, haar, hen and hun', 'Hem and haar are the object forms for he and she. For they, hen is the direct object and hun the indirect object; in speech many people just say ze.', 'Ik ken hem. · Ik zie hen. · Ik geef hun het boek.'],
+  ['Ons or onze', 'Our is ons with a het-word and onze with a de-word (singular). With plurals it is always onze.', 'ons huis · onze fiets · onze kinderen'],
+  ['Zich', 'Zich is the reflexive for hij, zij, het, u and zij (they). For ik, jij and wij the normal object pronouns are used.', 'Hij wast zich. · Ik was me. · Wij wassen ons.'],
+  ['Things with a preposition', 'For things you cannot say "met het". Use er plus the preposition instead.', 'Ik werk ermee. · Wat denk je ervan? · Ik ben er blij mee.']
+];
+
+function renderOrder() {
+  const box = $('#gOrder'); box.textContent = '';
+  const legend = document.createElement('div'); legend.className = 'glegend';
+  for (const k of Object.keys(ROLES)) { const s = document.createElement('span'); s.className = 'blk r' + k; s.textContent = ROLES[k]; legend.appendChild(s); }
+  box.appendChild(legend);
+  ORDER.forEach((sec, i) => {
+    const card = document.createElement('section'); card.className = 'gcard';
+    const h = document.createElement('h3'); h.textContent = (i + 1) + '. ' + sec.t; card.appendChild(h);
+    const r = document.createElement('p'); r.className = 'grule'; r.textContent = sec.r; card.appendChild(r);
+    for (const [dsl, en] of sec.ex) {
+      const ex = document.createElement('div'); ex.className = 'gex';
+      const row = document.createElement('div'); row.className = 'blocks';
+      for (const part of dsl.split('|')) {
+        const j = part.lastIndexOf(':'), word = part.slice(0, j), role = part.slice(j + 1);
+        const b = document.createElement('span'); b.className = 'blk r' + role;
+        const w = document.createElement('span'); w.className = 'w'; w.textContent = word;
+        const l = document.createElement('small'); l.textContent = ROLES[role];
+        b.append(w, l); row.appendChild(b);
+      }
+      const sp = document.createElement('button'); sp.className = 'phbtn'; sp.setAttribute('aria-label', 'Hear this sentence');
+      sp.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+      const plain = dsl.split('|').map(p => p.slice(0, p.lastIndexOf(':'))).join(' ').replace(/ ,/g, ',');
+      sp.onclick = () => speakNl(plain);
+      const top = document.createElement('div'); top.className = 'gtop'; top.append(row, sp);
+      const e = document.createElement('div'); e.className = 'gen'; e.textContent = en;
+      ex.append(top, e); card.appendChild(ex);
+    }
+    if (sec.tip) { const t = document.createElement('p'); t.className = 'gtip'; t.textContent = sec.tip; card.appendChild(t); }
+    box.appendChild(card);
+  });
+}
+
+function renderPron() {
+  const box = $('#gPron'); box.textContent = '';
+  const wrap = document.createElement('div'); wrap.className = 'gtable';
+  const tbl = document.createElement('table'); tbl.className = 'pt';
+  const cap = tbl.createCaption(); cap.textContent = 'Personal pronouns';
+  const head = tbl.createTHead().insertRow();
+  for (const h of ['English', 'Subject', 'Object', 'Possessive', 'Reflexive']) { const th = document.createElement('th'); th.scope = 'col'; th.textContent = h; head.appendChild(th); }
+  const body = tbl.createTBody();
+  for (const row of PRON) {
+    const tr = body.insertRow();
+    row.forEach((c, i) => { if (i === 0) { const th = document.createElement('th'); th.scope = 'row'; th.textContent = c; tr.appendChild(th); } else tr.insertCell().textContent = c; });
+  }
+  wrap.appendChild(tbl); box.appendChild(wrap);
+  const ex = document.createElement('section'); ex.className = 'gcard';
+  const h = document.createElement('h3'); h.textContent = 'How to use them'; ex.appendChild(h);
+  for (const [t, d, e] of PRON_NOTES) {
+    const p = document.createElement('div'); p.className = 'pnote';
+    const b = document.createElement('b'); b.textContent = t; const dd = document.createElement('p'); dd.textContent = d;
+    const em = document.createElement('p'); em.className = 'pex'; em.textContent = e;
+    p.append(b, dd, em); ex.appendChild(p);
+  }
+  box.appendChild(ex);
+}
+
+let gRendered = false;
+$('#btnGrammar').onclick = () => { show('grammar'); if (!gRendered) { renderOrder(); renderPron(); gRendered = true; } };
+$('#gBack').onclick = () => show('home');
+$('#gTabs').onclick = (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#gTabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('#gOrder').hidden = b.dataset.gt !== 'order'; $('#gPron').hidden = b.dataset.gt !== 'pron';
+  window.scrollTo(0, 0);
+};

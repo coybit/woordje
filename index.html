@@ -167,6 +167,43 @@ body.typing #vQuiz{gap:8px}
 .phbtn.know[aria-pressed=true] .icon{fill:#CFE8D8}
 .phdiv{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 2px 8px}
 .phbtn{width:40px}
+.tico.gram{background:#E6DBFF;flex:none}
+#gOrder,#gPron{margin-top:14px}
+.glegend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.glegend .blk{font-size:12px;font-weight:600;padding:3px 9px}
+.gcard{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px}
+.gcard h3{margin:0 0 4px;font-family:Newsreader,Georgia,serif;font-size:20px;line-height:1.25}
+.grule{margin:0 0 10px;font-size:14px;line-height:1.5;color:var(--muted)}
+.gex{padding:10px 0;border-top:1px solid #EFEADB}
+.gtop{display:flex;align-items:flex-start;gap:4px}
+.blocks{flex:1;display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+.blk{display:inline-flex;flex-direction:column;align-items:center;border-radius:8px;padding:4px 8px;border:1.5px solid transparent;line-height:1.2}
+.blk .w{font-size:15px;font-weight:600}
+.blk small{font-size:9.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+.rS{background:#DCE8FF;border-color:#1F5FD1}
+.rV{background:#FFD9A8;border-color:#D9730D}
+.rE{background:#FFF3E0;border:1.5px dashed #D9730D}
+.rO{background:#E4DFD0;border-color:#8C8570}
+.rT{background:#E6DBFF;border-color:#7048C6}
+.rM{background:#FFDCE8;border-color:#C23B73}
+.rP{background:#CDEFEA;border-color:#1F8A7A}
+.rC{background:#1D2330;color:#fff;border-color:#1D2330}
+.rN{background:#FBD5D1;border-color:#B3261E}
+.rX{background:#fff;border-color:#B9BDC8}
+.gen{font-size:13px;color:var(--muted);margin-top:4px}
+.gtip{margin:8px 0 0;font-size:13px;line-height:1.5;background:#F3F0E6;border-radius:10px;padding:8px 10px}
+.gtable{overflow-x:auto;background:var(--card);border-radius:18px;padding:6px 0 10px;margin-bottom:12px}
+.pt{width:100%;border-collapse:collapse;font-size:12.5px}
+.pt caption{text-align:left;font-family:Newsreader,Georgia,serif;font-size:20px;font-weight:600;padding:10px 10px 6px}
+.pt th,.pt td{padding:9px 5px;text-align:left;border-top:1px solid #EFEADB;vertical-align:top}
+.pt thead th{border-top:0;font-size:10px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+.pt tbody th{font-weight:600;color:var(--muted);font-size:11.5px;width:19%;padding-left:10px}
+.pt td{font-weight:600}
+.pt td:nth-child(2){background:#EEF3FF}
+.pnote{padding:10px 0;border-top:1px solid #EFEADB}
+.pnote b{font-size:14px}
+.pnote p{margin:3px 0 0;font-size:14px;line-height:1.5}
+.pnote .pex{font-family:Newsreader,Georgia,serif;font-size:16px;color:var(--ink);background:var(--bg);border-radius:8px;padding:6px 10px;margin-top:6px}
 #scrim{position:fixed;inset:0;background:rgba(29,35,48,.4);z-index:10}
 #sheet{position:fixed;left:0;right:0;bottom:0;z-index:11;max-width:520px;margin:0 auto;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.18);padding:12px 24px max(28px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px;max-height:88dvh;overflow:auto}
 .grab{align-self:center;width:40px;height:5px;border-radius:3px;background:#C9CCD4}
@@ -214,6 +251,11 @@ body.typing #vQuiz{gap:8px}
     <div class="tico phr"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></div>
     <div class="tw"><h2 id="tPhr">Everyday phrases</h2><p><span id="phCountHome">1,000+</span> phrases for daily life, sorted by situation.</p></div>
     <button class="btn primary sm" id="btnPhrases">Browse</button>
+  </section>
+  <section class="tile wide" aria-labelledby="tGram">
+    <div class="tico gram"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h6M4 12h10M4 18h6"/><path d="M14 6h6M18 18h2"/></svg></div>
+    <div class="tw"><h2 id="tGram">Grammar</h2><p>Word order in every sentence type, plus a pronoun table.</p></div>
+    <button class="btn primary sm" id="btnGrammar">Open</button>
   </section>
   <input type="file" id="inCamera" accept="image/*" capture="environment" hidden>
   <input type="file" id="inUpload" accept="image/*" hidden>
@@ -273,6 +315,19 @@ body.typing #vQuiz{gap:8px}
   <div class="chips-scroll" id="phChips"></div>
   <div class="phbar"><span id="phCount"></span><span class="phtools"><button class="chip" id="phHide" aria-pressed="false">Hide known</button><button class="chip" id="phTest" aria-pressed="false">Test myself</button></span></div>
   <div id="phList"></div>
+</main>
+
+<main class="view" id="grammar" hidden>
+  <div class="rtop" style="margin-bottom:12px">
+    <button class="iconbtn" id="gBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 style="font-size:30px">Grammar</h2>
+  </div>
+  <div class="seg" id="gTabs">
+    <button class="learning" data-gt="order" aria-pressed="true">Word order</button>
+    <button class="learning" data-gt="pron" aria-pressed="false">Pronouns</button>
+  </div>
+  <div id="gOrder"></div>
+  <div id="gPron" hidden></div>
 </main>
 
 <main class="view" id="privacy" hidden>
@@ -648,5 +703,6 @@ renderHome();
 <script src="phrases4.js"></script>
 <script src="phrases5.js"></script>
 <script src="phrases.js"></script>
+<script src="grammar.js"></script>
 </body>
 </html>
