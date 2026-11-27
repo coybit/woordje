@@ -140,6 +140,26 @@ body.typing #vQuiz{gap:8px}
 #vGram b,#vTip b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 #vTip p,#vGram p{margin:0 0 6px}
 #vTip p:last-child,#vGram p:last-child{margin:0}
+.tile.wide{flex-direction:row;align-items:center;gap:12px;margin-top:12px}
+.tile.wide .tw{flex:1;min-width:0}
+.tile.wide h2{font-size:20px}
+.tile.wide p{margin:2px 0 0;font-size:13px}
+.tile.wide .btn.sm{width:auto;min-width:88px}
+.tico.phr{background:#CFE8D8;flex:none}
+#phSearch{width:100%;min-height:48px;border-radius:12px;border:1.5px solid #B9BDC8;padding:0 14px;font:inherit;font-size:16px;background:#fff;margin:6px 0 10px}
+.chips-scroll{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips-scroll::-webkit-scrollbar{display:none}
+.chips-scroll .chip{flex:none;white-space:nowrap}
+.chip small{font-weight:500;opacity:.75}
+.phbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px;font-size:13px;font-weight:600;color:var(--muted)}
+.phcard{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:14px;padding:10px 6px 10px 14px;margin-bottom:8px}
+.phtx{flex:1;min-width:0}
+.phnl{font-family:Newsreader,Georgia,serif;font-size:20px;font-weight:600;line-height:1.25}
+.phen{font-size:14px;color:var(--muted);margin-top:2px}
+.phen.hide{filter:blur(6px);cursor:pointer;user-select:none}
+.phbtn{width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--ink);display:grid;place-items:center;flex:none}
+.phbtn.star[aria-pressed=true]{color:#D9730D}
+.phbtn.star[aria-pressed=true] .icon{fill:#FFD08A}
 #scrim{position:fixed;inset:0;background:rgba(29,35,48,.4);z-index:10}
 #sheet{position:fixed;left:0;right:0;bottom:0;z-index:11;max-width:520px;margin:0 auto;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.18);padding:12px 24px max(28px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px;max-height:88dvh;overflow:auto}
 .grab{align-self:center;width:40px;height:5px;border-radius:3px;background:#C9CCD4}
@@ -183,6 +203,11 @@ body.typing #vQuiz{gap:8px}
       <button class="linkbtn" id="btnBrowse">Browse the list</button>
     </section>
   </div>
+  <section class="tile wide" aria-labelledby="tPhr">
+    <div class="tico phr"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></div>
+    <div class="tw"><h2 id="tPhr">Everyday phrases</h2><p><span id="phCountHome">1,000+</span> phrases for daily life, sorted by situation.</p></div>
+    <button class="btn primary sm" id="btnPhrases">Browse</button>
+  </section>
   <input type="file" id="inCamera" accept="image/*" capture="environment" hidden>
   <input type="file" id="inUpload" accept="image/*" hidden>
   <div class="sect"><span>Recent scans</span><button class="linkbtn" id="toWords">My words</button></div>
@@ -230,6 +255,17 @@ body.typing #vQuiz{gap:8px}
     <input id="vSearch" type="search" placeholder="Search a verb or its meaning" aria-label="Search verbs" autocomplete="off">
     <div id="vList"></div>
   </div>
+</main>
+
+<main class="view" id="phrases" hidden>
+  <div class="rtop" style="margin-bottom:8px">
+    <button class="iconbtn" id="phBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 style="font-size:30px">Phrases</h2>
+  </div>
+  <input id="phSearch" type="search" placeholder="Search Dutch or English" aria-label="Search phrases" autocomplete="off">
+  <div class="chips-scroll" id="phChips"></div>
+  <div class="phbar"><span id="phCount"></span><button class="chip" id="phTest" aria-pressed="false">Test myself</button></div>
+  <div id="phList"></div>
 </main>
 
 <main class="view" id="privacy" hidden>
@@ -599,5 +635,11 @@ $('#sSpeak').onclick = async () => {
 renderHome();
 </script>
 <script src="verbs.js"></script>
+<script src="phrases1.js"></script>
+<script src="phrases2.js"></script>
+<script src="phrases3.js"></script>
+<script src="phrases4.js"></script>
+<script src="phrases5.js"></script>
+<script src="phrases.js"></script>
 </body>
 </html>

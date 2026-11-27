@@ -1,0 +1,76 @@
+'use strict';
+/* Phrases screen: browse by category, search, listen, save favourites, and test yourself. */
+const PHRASES = [];
+const PH_CATS = [];
+(() => {
+  let cat = '';
+  for (const part of (window.PHRASE_PARTS || [])) for (const line of part.split('\n')) {
+    if (line.startsWith('## ')) { cat = line.slice(3).trim(); PH_CATS.push({ name: cat, n: 0 }); continue; }
+    const f = line.split('|'); if (f.length !== 2 || !f[0].trim()) continue;
+    PHRASES.push({ nl: f[0].trim(), en: f[1].trim(), cat });
+    PH_CATS[PH_CATS.length - 1].n++;
+  }
+})();
+
+let phSaved = new Set(lsGet('woordje.phrases', []));
+const phState = { cat: PH_CATS.length ? PH_CATS[0].name : 'all', term: '', test: false };
+const PH_LIMIT = 300;
+
+function phSave() { lsSet('woordje.phrases', [...phSaved]); }
+async function speakNl(text) {
+  if (!('speechSynthesis' in window)) return toast('Speech is not supported in this browser.');
+  if (!speechSynthesis.getVoices().length) await new Promise(r => { speechSynthesis.onvoiceschanged = r; setTimeout(r, 1200); });
+  const voice = dutchVoice();
+  if (!voice) return toast('No Dutch voice on this device. Add one in your system text-to-speech settings.');
+  const u = new SpeechSynthesisUtterance(text); u.voice = voice; u.lang = voice.lang;
+  u.onerror = (e) => toast('Could not play audio (' + (e.error || 'unknown') + ').');
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+
+function phChips() {
+  const box = $('#phChips'); box.textContent = '';
+  const add = (id, label, n) => {
+    const b = document.createElement('button'); b.className = 'chip'; b.setAttribute('aria-pressed', phState.cat === id && !phState.term);
+    b.textContent = label + ' '; const s = document.createElement('small'); s.textContent = n; b.appendChild(s);
+    b.onclick = () => { phState.cat = id; phState.term = ''; $('#phSearch').value = ''; phChips(); phList(); };
+    box.appendChild(b);
+  };
+  add('saved', 'Saved', phSaved.size);
+  for (const c of PH_CATS) add(c.name, c.name, c.n);
+  add('all', 'All', PHRASES.length);
+  const on = box.querySelector('[aria-pressed=true]'); if (on) box.scrollLeft = Math.max(0, on.offsetLeft - 20);
+}
+
+function phList() {
+  const list = $('#phList'); list.textContent = '';
+  const t = normA(phState.term);
+  let items = PHRASES.filter(p => t ? (normA(p.nl).includes(t) || normA(p.en).includes(t)) : phState.cat === 'all' ? true : phState.cat === 'saved' ? phSaved.has(p.nl) : p.cat === phState.cat);
+  const total = items.length;
+  $('#phCount').textContent = t ? total + ' results' : (phState.cat === 'saved' ? 'Saved phrases' : phState.cat === 'all' ? 'All phrases' : phState.cat) + ' · ' + total;
+  if (!total) { list.innerHTML = '<div class="empty">' + (phState.cat === 'saved' && !t ? 'Tap the star on a phrase to save it here.' : 'No phrases match.') + '</div>'; return; }
+  items = items.slice(0, PH_LIMIT);
+  const frag = document.createDocumentFragment();
+  for (const p of items) {
+    const c = document.createElement('div'); c.className = 'phcard';
+    const tx = document.createElement('div'); tx.className = 'phtx';
+    const nl = document.createElement('div'); nl.className = 'phnl'; nl.textContent = p.nl;
+    const en = document.createElement('div'); en.className = 'phen' + (phState.test ? ' hide' : ''); en.textContent = p.en;
+    if (phState.test) { en.tabIndex = 0; en.setAttribute('role', 'button'); en.setAttribute('aria-label', 'Show translation'); const rev = () => en.classList.remove('hide'); en.onclick = rev; en.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); rev(); } }; }
+    tx.append(nl, en);
+    const sp = document.createElement('button'); sp.className = 'phbtn'; sp.setAttribute('aria-label', 'Hear ' + p.nl);
+    sp.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>'; sp.onclick = () => speakNl(p.nl);
+    const st = document.createElement('button'); st.className = 'phbtn star'; const on = phSaved.has(p.nl);
+    st.setAttribute('aria-pressed', on); st.setAttribute('aria-label', on ? 'Remove from saved' : 'Save phrase');
+    st.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8z"/></svg>';
+    st.onclick = () => { if (phSaved.has(p.nl)) phSaved.delete(p.nl); else phSaved.add(p.nl); phSave(); const now = phSaved.has(p.nl); st.setAttribute('aria-pressed', now); st.setAttribute('aria-label', now ? 'Remove from saved' : 'Save phrase'); if (phState.cat === 'saved' && !phState.term && !now) c.remove(); phChips(); };
+    c.append(tx, sp, st); frag.appendChild(c);
+  }
+  list.appendChild(frag);
+  if (total > PH_LIMIT) { const m = document.createElement('div'); m.className = 'empty'; m.textContent = 'Showing the first ' + PH_LIMIT + '. Search or pick a category to narrow down.'; list.appendChild(m); }
+}
+
+$('#phCountHome').textContent = PHRASES.length.toLocaleString('en');
+$('#btnPhrases').onclick = () => { show('phrases'); phChips(); phList(); };
+$('#phBack').onclick = () => show('home');
+$('#phSearch').oninput = (e) => { phState.term = e.target.value; phChips(); phList(); };
+$('#phTest').onclick = () => { phState.test = !phState.test; $('#phTest').setAttribute('aria-pressed', phState.test); phList(); };
