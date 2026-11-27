@@ -204,6 +204,40 @@ body.typing #vQuiz{gap:8px}
 .pnote b{font-size:14px}
 .pnote p{margin:3px 0 0;font-size:14px;line-height:1.5}
 .pnote .pex{font-family:Newsreader,Georgia,serif;font-size:16px;color:var(--ink);background:var(--bg);border-radius:8px;padding:6px 10px;margin-top:6px}
+.tile.wide2{grid-column:1/-1;margin-top:12px}
+.tile.wide2 .twrow{display:flex;align-items:center;gap:12px;width:100%}
+.tile.wide2 .tw{flex:1;min-width:0}
+.tile.wide2 h2{font-size:20px}
+.tile.wide2 p{margin:2px 0 0;font-size:13px}
+.tbtns{display:flex;gap:10px;width:100%;margin-top:4px}
+.tbtns .btn{flex:1}
+.dueb{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:#fff;color:var(--ink);font-size:12px;font-weight:700;padding:0 6px}
+.rvstats{display:flex;gap:8px}
+.rvstats div{flex:1;background:var(--bg);border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center}
+.rvstats b{font-family:Newsreader,Georgia,serif;font-size:28px;line-height:1.1}
+.rvstats span{font-size:12px;color:var(--muted)}
+.rvrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rvdet summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;font-weight:600}
+.rvcatbtns{display:flex;gap:12px}
+.rvcat{display:flex;align-items:center;gap:8px;min-height:40px;font-size:14px}
+.rvcat input{width:20px;height:20px}
+.rvcatl{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.rvpwrap{display:flex;align-items:flex-start;gap:6px}
+#rvPrompt,#rvAns{flex:1;font-family:Newsreader,Georgia,serif;font-size:26px;font-weight:600;line-height:1.25;min-height:60px;display:flex;align-items:center}
+#rvAns{min-height:0;color:var(--known)}
+#rvAnswerBox{border-top:1px solid #EFEADB;padding-top:10px}
+#rvResult{font-size:14px;font-weight:600}
+#rvResult.ok{color:var(--known)}
+#rvResult.bad{color:#B3261E}
+#rvInput{flex:1;min-width:0;min-height:52px;border-radius:12px;border:1.5px solid #B9BDC8;padding:0 14px;font:inherit;font-size:17px;background:#fff;color:var(--ink)}
+#rvInput.ok{border-color:var(--known);background:#EAF5EE}
+#rvInput.bad{border-color:#B3261E;background:#FCEDEB}
+#rvHintText b{font-family:ui-monospace,Menlo,monospace;letter-spacing:.12em;font-size:16px}
+.rvrate{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.rvrate button{min-height:60px;border:1.5px solid transparent;border-radius:12px;font-size:14px;font-weight:700;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.rvrate small{font-size:11px;font-weight:500;color:#3B4256}
+.r-again{background:#FBD5D1}.r-hard{background:#FFD9A8}.r-good{background:#CFE8D8}.r-easy{background:#DCE8FF}
+.rvrate button.sug{border-color:var(--ink)}
 #scrim{position:fixed;inset:0;background:rgba(29,35,48,.4);z-index:10}
 #sheet{position:fixed;left:0;right:0;bottom:0;z-index:11;max-width:520px;margin:0 auto;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.18);padding:12px 24px max(28px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px;max-height:88dvh;overflow:auto}
 .grab{align-self:center;width:40px;height:5px;border-radius:3px;background:#C9CCD4}
@@ -247,10 +281,15 @@ body.typing #vQuiz{gap:8px}
       <button class="linkbtn" id="btnBrowse">Browse the list</button>
     </section>
   </div>
-  <section class="tile wide" aria-labelledby="tPhr">
-    <div class="tico phr"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></div>
-    <div class="tw"><h2 id="tPhr">Everyday phrases</h2><p><span id="phCountHome">1,000+</span> phrases for daily life, sorted by situation.</p></div>
-    <button class="btn primary sm" id="btnPhrases">Browse</button>
+  <section class="tile wide2" aria-labelledby="tPhr">
+    <div class="twrow">
+      <div class="tico phr"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></div>
+      <div class="tw"><h2 id="tPhr">Everyday phrases</h2><p><span id="phCountHome">1,000+</span> phrases for daily life. Memorize them with spaced review.</p></div>
+    </div>
+    <div class="tbtns">
+      <button class="btn primary sm" id="btnReview">Review <span class="dueb" id="dueBadge" hidden></span></button>
+      <button class="btn sm" id="btnPhrases">Browse</button>
+    </div>
   </section>
   <section class="tile wide" aria-labelledby="tGram">
     <div class="tico gram"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h6M4 12h10M4 18h6"/><path d="M14 6h6M18 18h2"/></svg></div>
@@ -328,6 +367,64 @@ body.typing #vQuiz{gap:8px}
   </div>
   <div id="gOrder"></div>
   <div id="gPron" hidden></div>
+</main>
+
+<main class="view" id="review" hidden>
+  <div class="rtop" style="margin-bottom:12px">
+    <button class="iconbtn" id="rvBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 style="font-size:30px">Review</h2>
+  </div>
+
+  <div id="rvHome">
+    <div class="vcard">
+      <div class="rvstats">
+        <div><b id="rvDue">0</b><span>due</span></div>
+        <div><b id="rvNew">0</b><span>new today</span></div>
+        <div><b id="rvKnown">0</b><span>known</span></div>
+      </div>
+      <button class="btn primary" id="rvStart">Start review</button>
+      <p class="hint" id="rvNext" style="margin:0"></p>
+    </div>
+    <div class="vcard" style="margin-top:12px">
+      <div><div class="lbl">New phrases per day</div><div class="seg" id="rvPerDay"></div></div>
+      <div><div class="lbl">Direction</div><div class="seg" id="rvDir"></div></div>
+      <div class="rvrow"><div><div class="lbl" style="margin:0">Type the answer</div><div class="hint" style="margin:2px 0 0;text-align:left">Harder, and checks your spelling</div></div><button class="chip" id="rvTyping" aria-pressed="false">Off</button></div>
+      <details class="rvdet"><summary>Categories <small id="rvCatSum"></small></summary>
+        <div class="rvcatbtns"><button class="linkbtn" id="rvAll">All</button><button class="linkbtn" id="rvNone">None</button></div>
+        <div id="rvCats"></div>
+      </details>
+    </div>
+  </div>
+
+  <div id="rvSession" hidden>
+    <div class="vprog" style="margin-bottom:12px"><button class="linkbtn" id="rvExit" style="min-height:36px">End</button><div class="vbar" role="progressbar" aria-label="Review progress" aria-valuemin="0" aria-valuenow="0" id="rvBarWrap"><i id="rvBar"></i></div><span id="rvLeft">0 / 0</span></div>
+    <div class="vcard">
+      <div class="rvcatl" id="rvCat"></div>
+      <div class="rvpwrap"><div id="rvPrompt"></div><button class="phbtn" id="rvPSpeak" aria-label="Hear the phrase" hidden><svg class="icon" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></button></div>
+      <div class="vrow" id="rvTypeRow" hidden><input id="rvInput" type="text" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn primary" id="rvCheck">Check</button></div>
+      <div class="hintline rvhint"><button class="linkbtn" id="rvHint" type="button">Hint</button><span id="rvHintText" aria-live="polite" style="order:9;flex-basis:100%"></span></div>
+      <button class="btn primary" id="rvShow">Show answer</button>
+      <div id="rvAnswerBox" hidden>
+        <div class="rvpwrap"><div id="rvAns"></div><button class="phbtn" id="rvASpeak" aria-label="Hear the Dutch phrase"><svg class="icon" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></button></div>
+        <div id="rvResult" role="status"></div>
+      </div>
+      <div class="rvrate" id="rvRate" hidden>
+        <button data-r="again" class="r-again"><span>Again</span><small></small></button>
+        <button data-r="hard" class="r-hard"><span>Hard</span><small></small></button>
+        <button data-r="good" class="r-good"><span>Good</span><small></small></button>
+        <button data-r="easy" class="r-easy"><span>Easy</span><small></small></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="rvDone" hidden>
+    <div class="vcard">
+      <div class="lbl">Session complete</div>
+      <div id="rvDoneScore" style="font-family:Newsreader,Georgia,serif;font-size:30px;font-weight:600;line-height:1.15"></div>
+      <p id="rvDoneText" style="margin:0;font-size:14px;line-height:1.5;color:var(--muted)"></p>
+      <button class="btn primary" id="rvDoneBtn">Done</button>
+    </div>
+  </div>
 </main>
 
 <main class="view" id="privacy" hidden>
@@ -703,6 +800,7 @@ renderHome();
 <script src="phrases4.js"></script>
 <script src="phrases5.js"></script>
 <script src="phrases.js"></script>
+<script src="review.js"></script>
 <script src="grammar.js"></script>
 </body>
 </html>
