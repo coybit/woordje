@@ -160,6 +160,13 @@ body.typing #vQuiz{gap:8px}
 .phbtn{width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--ink);display:grid;place-items:center;flex:none}
 .phbtn.star[aria-pressed=true]{color:#D9730D}
 .phbtn.star[aria-pressed=true] .icon{fill:#FFD08A}
+.phtools{display:flex;gap:8px}
+.phcard.known{opacity:.6}
+.phcard.known .phnl{font-weight:500}
+.phbtn.know[aria-pressed=true]{color:var(--known)}
+.phbtn.know[aria-pressed=true] .icon{fill:#CFE8D8}
+.phdiv{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 2px 8px}
+.phbtn{width:40px}
 #scrim{position:fixed;inset:0;background:rgba(29,35,48,.4);z-index:10}
 #sheet{position:fixed;left:0;right:0;bottom:0;z-index:11;max-width:520px;margin:0 auto;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.18);padding:12px 24px max(28px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px;max-height:88dvh;overflow:auto}
 .grab{align-self:center;width:40px;height:5px;border-radius:3px;background:#C9CCD4}
@@ -264,7 +271,7 @@ body.typing #vQuiz{gap:8px}
   </div>
   <input id="phSearch" type="search" placeholder="Search Dutch or English" aria-label="Search phrases" autocomplete="off">
   <div class="chips-scroll" id="phChips"></div>
-  <div class="phbar"><span id="phCount"></span><button class="chip" id="phTest" aria-pressed="false">Test myself</button></div>
+  <div class="phbar"><span id="phCount"></span><span class="phtools"><button class="chip" id="phHide" aria-pressed="false">Hide known</button><button class="chip" id="phTest" aria-pressed="false">Test myself</button></span></div>
   <div id="phList"></div>
 </main>
 
