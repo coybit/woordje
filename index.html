@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#F6F3EC">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Woordje</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:wght@500;600&display=swap" rel="stylesheet">
@@ -238,6 +242,7 @@ body.typing #vQuiz{gap:8px}
 .rvrate small{font-size:11px;font-weight:500;color:#3B4256}
 .r-again{background:#FBD5D1}.r-hard{background:#FFD9A8}.r-good{background:#CFE8D8}.r-easy{background:#DCE8FF}
 .rvrate button.sug{border-color:var(--ink)}
+.offline{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;font-size:13px;color:var(--muted);text-align:center}
 #scrim{position:fixed;inset:0;background:rgba(29,35,48,.4);z-index:10}
 #sheet{position:fixed;left:0;right:0;bottom:0;z-index:11;max-width:520px;margin:0 auto;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.18);padding:12px 24px max(28px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px;max-height:88dvh;overflow:auto}
 .grab{align-self:center;width:40px;height:5px;border-radius:3px;background:#C9CCD4}
@@ -300,6 +305,7 @@ body.typing #vQuiz{gap:8px}
   <input type="file" id="inUpload" accept="image/*" hidden>
   <div class="sect"><span>Recent scans</span><button class="linkbtn" id="toWords">My words</button></div>
   <div class="stack" id="scanList"></div>
+  <div class="offline" id="offBox" hidden><span id="offStatus"></span><button class="linkbtn" id="offBtn" hidden>Download scanner</button></div>
   <div style="margin-top:auto;padding-top:24px;text-align:center"><button class="linkbtn" id="toPrivacy">Privacy</button></div>
 </main>
 
@@ -508,7 +514,7 @@ body.typing #vQuiz{gap:8px}
 <div id="loading" hidden><div><div id="loadMsg" style="font-weight:600">Reading your text…</div><div class="bar"><i id="loadBar"></i></div></div></div>
 <div id="toast" hidden></div>
 
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script src="vendor/tesseract/tesseract.min.js"></script>
 <script>
 'use strict';
 const $ = (s) => document.querySelector(s);
@@ -640,7 +646,9 @@ async function runScan(canvas) {
   if (typeof Tesseract === 'undefined') { toast('OCR engine could not load. Check your connection.'); return; }
   $('#loading').hidden = false; $('#loadBar').style.width = '0%'; $('#loadMsg').textContent = 'Preparing image…';
   try {
+    const base = new URL('vendor/tesseract/', location.href).href;
     const res = await Tesseract.recognize(canvas, 'nld', {
+      workerPath: base + 'worker.min.js', corePath: base, langPath: base + 'lang',
       logger: (m) => {
         if (m.status === 'recognizing text') { $('#loadMsg').textContent = 'Reading your text…'; $('#loadBar').style.width = Math.round(m.progress * 100) + '%'; }
         else if (/loading/.test(m.status)) $('#loadMsg').textContent = 'Loading Dutch language data…';
@@ -656,7 +664,7 @@ async function runScan(canvas) {
     const scan = { id: String(now.getTime()), title: now.toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) + ' · ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), date: now.getTime(), img: canvas.toDataURL('image/jpeg', 0.78), w: canvas.width, h: canvas.height, words };
     await db.put(scan);
     openReader(scan);
-  } catch (e) { console.error(e); toast('Something went wrong while scanning.'); }
+  } catch (e) { console.error(e); toast(navigator.onLine ? 'Something went wrong while scanning.' : "You're offline and the scanner isn't downloaded yet. Connect once to download it."); }
   finally { $('#loading').hidden = true; }
 }
 
@@ -802,5 +810,6 @@ renderHome();
 <script src="phrases.js"></script>
 <script src="review.js"></script>
 <script src="grammar.js"></script>
+<script src="offline.js"></script>
 </body>
 </html>
