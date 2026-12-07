@@ -3,7 +3,7 @@ const VERSION = 'v1';
 const SHELL = 'woordje-shell-' + VERSION;
 const OCR = 'woordje-ocr-v1';           // big, rarely changing files (kept across shell versions)
 const FONTS = 'woordje-fonts-v1';
-const SHELL_FILES = ['./', 'index.html', 'verbs.js', 'phrases1.js', 'phrases2.js', 'phrases3.js', 'phrases4.js', 'phrases5.js', 'phrases.js', 'review.js', 'grammar.js', 'offline.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png'];
+const SHELL_FILES = ['./', 'index.html', 'verbs.js', 'phrases1.js', 'phrases2.js', 'phrases3.js', 'phrases4.js', 'phrases5.js', 'phrases.js', 'review.js', 'grammar.js', 'mt.js', 'offline.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png'];
 const OCR_FILES = ['vendor/tesseract/tesseract.min.js', 'vendor/tesseract/worker.min.js', 'vendor/tesseract/tesseract-core-lstm.wasm.js', 'vendor/tesseract/tesseract-core-simd-lstm.wasm.js', 'vendor/tesseract/lang/nld.traineddata.gz'];
 
 self.addEventListener('install', (e) => {

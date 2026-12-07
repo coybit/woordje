@@ -206,6 +206,36 @@ body.typing #vQuiz{gap:8px}
 .pt td:nth-child(2){background:#EEF3FF}
 .ernl{flex:1;font-family:Newsreader,Georgia,serif;font-size:18px;line-height:1.4;padding:6px 0}
 .erhl{background:var(--new);color:var(--ink);border-radius:4px;padding:0 3px;box-shadow:inset 0 0 0 1px var(--new-b)}
+.tico.mt{background:#FFD6D0;flex:none}
+.mtbody{display:flex;flex-direction:column;gap:12px}
+.mtbody .sect{margin:8px 0 0}
+.mtrow{display:flex;align-items:center;gap:12px;background:var(--card);border:0;border-radius:16px;padding:12px 14px;text-align:left;color:var(--ink);width:100%;min-height:60px}
+.mtn{width:32px;height:32px;border-radius:50%;background:var(--seg);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.mtrow.done .mtn{background:var(--known);color:#fff}
+.mttx{flex:1;min-width:0;display:flex;flex-direction:column}
+.mttx b{font-size:16px}
+.mttx small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtsc{font-size:13px;color:var(--muted);flex:none}
+.mtpieces{display:flex;flex-direction:column}
+.mtpiece{display:flex;align-items:center;gap:6px;padding:6px 0;border-top:1px solid #EFEADB}
+.mtpiece:first-child{border-top:0}
+.mtpiece b{font-family:Newsreader,Georgia,serif;font-size:19px;font-weight:600}
+.mtsmall{margin:0;font-size:13px}
+.mten{font-family:Newsreader,Georgia,serif;font-size:28px;line-height:1.2;font-weight:600}
+.mtnl{flex:1;font-family:Newsreader,Georgia,serif;font-size:26px;line-height:1.25;color:var(--known);font-weight:600}
+.mtmiss{background:var(--new);color:var(--ink);border-radius:4px;padding:0 3px;box-shadow:inset 0 0 0 1px var(--new-b)}
+.mtmic{display:flex;flex-direction:column;align-items:center;gap:6px;align-self:center;border:0;background:none;color:var(--ink);font-weight:600;font-size:14px;padding:8px}
+.mtmic .icon{width:76px;height:76px;padding:20px;border-radius:50%;background:var(--ink);color:#fff;box-sizing:border-box}
+.mtmic.on .icon{background:#C8372D;animation:mtpulse 1.2s ease-in-out infinite}
+@keyframes mtpulse{0%,100%{box-shadow:0 0 0 0 rgba(200,55,45,.45)}50%{box-shadow:0 0 0 14px rgba(200,55,45,0)}}
+.mtheard{min-height:24px;text-align:center;font-style:italic;color:var(--muted);font-size:16px}
+.mtq{font-size:15px;color:var(--muted);font-weight:600}
+.mtextra{text-decoration:line-through;text-decoration-color:#C8372D;text-decoration-thickness:2px}
+.mtverdict{font-weight:700;font-size:15px}
+.mtverdict.ok{color:var(--known)}
+.mtverdict.close{color:var(--new-b)}
+.mtverdict.off{color:#C8372D}
+.mtbtns .btn{flex:1}
 .pnote{padding:10px 0;border-top:1px solid #EFEADB}
 .pnote b{font-size:14px}
 .pnote p{margin:3px 0 0;font-size:14px;line-height:1.5}
@@ -298,9 +328,14 @@ body.typing #vQuiz{gap:8px}
       <button class="btn sm" id="btnPhrases">Browse</button>
     </div>
   </section>
+  <section class="tile wide" aria-labelledby="tMt">
+    <div class="tico mt"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+    <div class="tw"><h2 id="tMt">Speak Dutch</h2><p>Build sentences out loud, one small piece at a time.</p></div>
+    <button class="btn primary sm" id="btnMt">Start</button>
+  </section>
   <section class="tile wide" aria-labelledby="tGram">
     <div class="tico gram"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h6M4 12h10M4 18h6"/><path d="M14 6h6M18 18h2"/></svg></div>
-    <div class="tw"><h2 id="tGram">Grammar</h2><p>Word order in every sentence type, plus a pronoun table.</p></div>
+    <div class="tw"><h2 id="tGram">Grammar</h2><p>Word order, pronouns and the many uses of er.</p></div>
     <button class="btn primary sm" id="btnGrammar">Open</button>
   </section>
   <input type="file" id="inCamera" accept="image/*" capture="environment" hidden>
@@ -362,6 +397,14 @@ body.typing #vQuiz{gap:8px}
   <div class="chips-scroll" id="phChips"></div>
   <div class="phbar"><span id="phCount"></span><span class="phtools"><button class="chip" id="phHide" aria-pressed="false">Hide known</button><button class="chip" id="phTest" aria-pressed="false">Test myself</button></span></div>
   <div id="phList"></div>
+</main>
+
+<main class="view" id="mt" hidden>
+  <div class="rtop" style="margin-bottom:12px">
+    <button class="iconbtn" id="mtBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 style="font-size:26px" id="mtTitle">Speak Dutch</h2>
+  </div>
+  <div id="mtBody" class="mtbody"></div>
 </main>
 
 <main class="view" id="grammar" hidden>
@@ -814,6 +857,7 @@ renderHome();
 <script src="phrases.js"></script>
 <script src="review.js"></script>
 <script src="grammar.js"></script>
+<script src="mt.js"></script>
 <script src="offline.js"></script>
 </body>
 </html>
