@@ -129,9 +129,40 @@ const MT = [
     ] }
 ];
 
+/* Anna, the classmate: she answers some sentences herself, sometimes wrongly. You judge her.
+   Per lesson: [after step index, English, Anna's wrong Dutch (null = she is right), correct Dutch, why] */
+const MATE = 'Anna';
+const MATES = [
+  [[2, "I don't want it.", 'Ik wil niet het.', 'Ik wil het niet.', 'Niet comes after het: Ik wil het niet.'],
+   [5, "I don't want coffee.", 'Ik wil niet koffie.', 'Ik wil geen koffie.', 'Koffie has no "the" or "a", so it takes geen, not niet.'],
+   [8, "I'd like tea.", null, 'Ik wil graag thee.', 'Anna is right: graag makes it polite.']],
+  [[2, 'Do you want it?', 'Wilt je het?', 'Wil je het?', 'When je comes after the verb, the -t drops: wil je.'],
+   [5, 'Would you like tea? (formal)', null, 'Wilt u thee? / Wilt u graag thee?', 'Anna is right: with u the -t stays.'],
+   [8, 'Why do you want coffee?', 'Waarom je wil koffie?', 'Waarom wil je koffie?', 'In a question the verb comes straight after the question word: waarom wil je.']],
+  [[2, 'I want to buy coffee.', 'Ik wil kopen koffie.', 'Ik wil koffie kopen.', 'The second verb goes to the very end: koffie kopen.'],
+   [6, 'What do you want to eat?', null, 'Wat wil je eten?', 'Anna is right: eten sits at the end.'],
+   [9, "I don't want to see it.", 'Ik wil niet het zien.', 'Ik wil het niet zien.', 'Het comes first, then niet, then the verb at the end.']],
+  [[2, 'Can you see it?', 'Kun je zien het?', 'Kun je het zien? / Kan je het zien?', 'Zien goes to the end, like every second verb.'],
+   [5, 'I have to eat today.', 'Ik moet eten vandaag.', 'Ik moet vandaag eten.', 'Time words go before the end verb: vandaag eten.'],
+   [8, 'May I have coffee?', null, 'Mag ik koffie hebben? / Mag ik koffie?', 'Anna is right.']],
+  [[1, 'Today I want coffee.', 'Vandaag ik wil koffie.', 'Vandaag wil ik koffie.', 'Verb second: after vandaag comes wil, then ik.'],
+   [4, 'Maybe I want to buy it.', null, 'Misschien wil ik het kopen.', 'Anna is right: verb second, kopen at the end.'],
+   [7, "That's why I have to eat now.", 'Daarom ik moet nu eten.', 'Daarom moet ik nu eten.', 'Daarom takes first place, so moet comes next.']],
+  [[2, 'Are you going to eat?', 'Gaat je eten?', 'Ga je eten?', 'The -t drops before je: ga je.'],
+   [5, "I'm going home later.", null, 'Ik ga later naar huis.', 'Anna is right: time comes before place.'],
+   [9, "Tomorrow we're going to work.", 'Morgen we gaan werken.', 'Morgen gaan we werken. / Morgen gaan wij werken.', 'Verb second: morgen gaan we.']],
+  [[2, 'I bought coffee.', 'Ik heb gekocht koffie.', 'Ik heb koffie gekocht.', 'The past form goes to the end: koffie gekocht.'],
+   [6, 'Have you already eaten?', null, 'Heb je al gegeten?', 'Anna is right.'],
+   [9, 'Yesterday I drank coffee.', 'Gisteren ik heb koffie gedronken.', 'Gisteren heb ik koffie gedronken.', 'Verb second: gisteren heb ik.']],
+  [[1, 'I went home yesterday.', 'Ik heb gisteren naar huis gegaan.', 'Ik ben gisteren naar huis gegaan.', 'Gaan is a moving verb, so it takes ben, not heb.'],
+   [6, "because I'm going home", 'omdat ik ga naar huis', 'omdat ik naar huis ga', 'After omdat the verb goes to the end: naar huis ga.'],
+   [8, "I'm not coming, because I want to sleep.", null, 'Ik kom niet, omdat ik wil slapen. / Ik kom niet omdat ik slapen wil.', 'Anna is right. Both end orders are fine.'],
+   [10, "because I didn't eat", 'omdat ik heb niet gegeten', 'omdat ik niet gegeten heb / omdat ik niet heb gegeten', 'After omdat, both verbs go to the end.']]
+];
+
 let mtProg = lsGet('woordje.mt', {});
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-const mtS = { li: 0, queue: [], pos: 0, first: 0, missed: new Set(), rec: null, listen: false };
+const mtS = { li: 0, queue: [], pos: 0, first: 0, missed: new Set(), rec: null, listen: false, mates: 0, judged: 0 };
 const SPK = '<svg class="icon" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
 const MIC = '<svg class="icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 
@@ -183,7 +214,9 @@ function mtOpen(i) {
 
 function mtStart() {
   const L = MT[mtS.li];
-  mtS.queue = L.steps.map((_, j) => j); mtS.pos = 0; mtS.first = 0; mtS.missed = new Set();
+  mtS.queue = []; mtS.pos = 0; mtS.first = 0; mtS.missed = new Set(); mtS.mates = 0; mtS.judged = 0;
+  const ms = MATES[mtS.li] || [];
+  L.steps.forEach((_, j) => { mtS.queue.push(j); ms.forEach((x, k) => { if (x[0] === j) mtS.queue.push({ m: k }); }); });
   mtStep();
 }
 
@@ -196,6 +229,7 @@ function mtBar(box) {
 function mtStep() {
   mtStopRec();
   if (mtS.pos >= mtS.queue.length) return mtDone();
+  if (typeof mtS.queue[mtS.pos] === 'object') return mtMate(MATES[mtS.li][mtS.queue[mtS.pos].m]);
   const L = MT[mtS.li], j = mtS.queue[mtS.pos], [en] = L.steps[j];
   const box = $('#mtBody'); box.textContent = ''; window.scrollTo(0, 0);
   mtBar(box);
@@ -214,7 +248,7 @@ function mtStep() {
   box.append(card);
 }
 
-function mtListenAnswer(mic, heard) {
+function mtListenAnswer(mic, heard, done = mtReveal) {
   if (mtS.rec) { mtS.rec.stop(); return; }
   if (!navigator.onLine) toast('Speech recognition may need internet. If nothing happens, just say it and tap Show answer.');
   const rec = new SR(); mtS.rec = rec;
@@ -232,7 +266,7 @@ function mtListenAnswer(mic, heard) {
   };
   rec.onend = () => {
     mtS.rec = null; mic.classList.remove('on'); mic.querySelector('span').textContent = 'Tap and speak';
-    if (finals && finals.length) mtReveal(finals);
+    if (finals && finals.length) done(finals);
   };
   try { rec.start(); } catch (err) { mtS.rec = null; mic.classList.remove('on'); toast('Could not start the microphone.'); }
 }
@@ -286,6 +320,88 @@ function mtReveal(spoken) {
   speakQuiet(main);
 }
 
+/* Mark the words of a that are not part of the longest common sequence with b. */
+function mtDiff(a, b) {
+  const A = a.map(w => mtWords(w)[0] || ''), B = b.map(w => mtWords(w)[0] || '');
+  const L = Array.from({ length: A.length + 1 }, () => new Array(B.length + 1).fill(0));
+  for (let i = A.length - 1; i >= 0; i--) for (let j = B.length - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const keep = new Array(A.length).fill(false); let i = 0, j = 0;
+  while (i < A.length && j < B.length) { if (A[i] === B[j]) { keep[i] = true; i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++; }
+  return keep;
+}
+function mtMarked(text, other, cls) {
+  const el = mtEl('div', null); const a = text.split(' '), keep = mtDiff(a, other.split(' '));
+  a.forEach((w, k) => el.append(mtEl('span', keep[k] ? null : cls, w), document.createTextNode(' ')));
+  return el;
+}
+function mtAnna(card, en, says) {
+  const head = mtEl('div', 'mtmate'); const av = mtEl('span', 'mtav', MATE[0]); av.setAttribute('aria-hidden', 'true');
+  const t = mtEl('div', 'mttx'); t.append(mtEl('b', null, MATE + "'s turn"), mtEl('small', null, 'Your classmate tries this one.'));
+  head.append(av, t); card.append(head, mtEl('div', 'mtq', en));
+  const row = mtEl('div', 'gtop'); const s = mtEl('div', 'mtanna', '“' + says + '”'); row.append(s, mtSpk(says, 'Hear what ' + MATE + ' said')); card.append(row);
+  return s;
+}
+function mtMate(x) {
+  mtStopRec();
+  const [, en, wrong, right] = x, says = wrong || mtAlts(right)[0];
+  const box = $('#mtBody'); box.textContent = ''; window.scrollTo(0, 0);
+  mtBar(box);
+  const card = mtEl('div', 'vcard mtcard mtcardm');
+  mtAnna(card, en, says);
+  card.append(mtEl('p', 'grule mtsmall', 'Is ' + MATE + ' right? Listen to the sentence in your head first.'));
+  const row = mtEl('div', 'vrow mtbtns');
+  const no = mtEl('button', 'btn', 'Wrong'), yes = mtEl('button', 'btn', 'Right');
+  no.onclick = () => mtJudge(x, false); yes.onclick = () => mtJudge(x, true);
+  row.append(no, yes); card.append(row); box.append(card);
+  setTimeout(() => speakQuiet(says), 250);
+}
+function mtJudge(x, saidRight) {
+  const wrong = x[2], good = saidRight === !wrong;
+  mtS.mates++; if (good) mtS.judged++;
+  if (wrong && good) return mtMateFix(x);
+  mtMateResult(x, good, null);
+}
+function mtMateFix(x) {
+  const [, en, wrong] = x;
+  const box = $('#mtBody'); box.textContent = '';
+  mtBar(box);
+  const card = mtEl('div', 'vcard mtcard mtcardm');
+  mtAnna(card, en, wrong);
+  card.append(mtEl('div', 'mtverdict ok', '✓ Well spotted. ' + MATE + ' made a mistake.'), mtEl('p', 'grule mtsmall', 'Now help her: say the sentence the right way.'));
+  const heard = mtEl('div', 'mtheard'); heard.setAttribute('aria-live', 'polite');
+  if (SR) { const mic = mtEl('button', 'mtmic'); mic.innerHTML = MIC + '<span>Tap and speak</span>'; mic.setAttribute('aria-label', 'Say the correct sentence'); mic.onclick = () => mtListenAnswer(mic, heard, (f) => mtMateResult(x, true, f)); card.append(mic); }
+  card.append(heard);
+  const show = mtEl('button', SR ? 'btn' : 'btn primary', 'Show answer'); show.onclick = () => mtMateResult(x, true, null);
+  card.append(show); box.append(card);
+}
+function mtMateResult(x, good, spoken) {
+  mtStopRec();
+  const [, en, wrong, right, why] = x;
+  const box = $('#mtBody'); box.textContent = '';
+  mtBar(box);
+  const card = mtEl('div', 'vcard mtcard mtcardm');
+  card.append(mtEl('div', 'mtq', en));
+  const g = spoken ? mtGrade(spoken, right) : null;
+  const main = g ? g.alt : mtAlts(right)[0];
+  if (!spoken) card.append(mtEl('div', 'mtverdict ' + (good ? 'ok' : 'off'), good ? (wrong ? '✓ Well spotted.' : '✓ Yes, ' + MATE + ' got it right.') : (wrong ? MATE + ' made a mistake here.' : 'Actually, ' + MATE + ' was right.')));
+  if (wrong) {
+    const a = mtEl('div', 'mtwas'); a.append(mtEl('small', null, MATE + ' said'), mtMarked(wrong, main, 'mtextra')); card.append(a);
+  }
+  const ansRow = mtEl('div', 'gtop'); const ans = mtEl('div', 'mtnl');
+  ans.append(wrong ? mtMarked(main, wrong, 'mtmiss') : document.createTextNode(main));
+  ansRow.append(ans, mtSpk(main)); card.append(ansRow);
+  const others = mtAlts(right).filter(a => a !== main);
+  if (others.length) card.append(mtEl('div', 'gen', 'Also right: ' + others.join(' · ')));
+  if (g) {
+    card.append(mtEl('div', 'mtverdict ' + g.level, g.level === 'ok' ? '✓ And you fixed it perfectly.' : g.level === 'close' ? 'Almost fixed.' : 'Not quite. Compare with the answer.'));
+    card.append(mtEl('div', 'gen', 'You said: "' + g.said + '"'));
+  }
+  card.append(mtEl('p', 'gtip', why));
+  const next = mtEl('button', 'btn primary', 'Continue'); next.onclick = () => { mtS.pos++; mtStep(); };
+  card.append(next); box.append(card);
+  speakQuiet(main);
+}
+
 function mtRate(ok) {
   const j = mtS.queue[mtS.pos];
   if (ok) { if (!mtS.missed.has(j)) mtS.first++; }
@@ -300,6 +416,7 @@ function mtDone() {
   const box = $('#mtBody'); box.textContent = '';
   const card = mtEl('div', 'vcard');
   card.append(mtEl('div', 'eyebrow', 'Lesson done'), mtEl('div', 'mten', mtS.first + ' of ' + n + ' right first time'));
+  if (mtS.mates) card.append(mtEl('p', 'mtverdict ' + (mtS.judged === mtS.mates ? 'ok' : 'close'), 'You judged ' + mtS.judged + ' of ' + mtS.mates + ' of ' + MATE + "'s answers correctly."));
   card.append(mtEl('p', 'grule', mtS.first === n ? 'Perfect. You built every sentence yourself.' : 'The ones you repeated will come back in later lessons. Doing a lesson twice is normal.'));
   if (mtS.li + 1 < MT.length) { const nx = mtEl('button', 'btn primary', 'Next: ' + MT[mtS.li + 1].t); nx.onclick = () => mtOpen(mtS.li + 1); card.append(nx); }
   const re = mtEl('button', 'btn', 'Do it again'); re.onclick = () => mtStart();
