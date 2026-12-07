@@ -76,6 +76,57 @@ const PRON_NOTES = [
   ['Things with a preposition', 'For things you cannot say "met het". Use er plus the preposition instead.', 'Ik werk ermee. · Wat denk je ervan? · Ik ben er blij mee.']
 ];
 
+/* Usages of "er": [title, rule, [[sentence with [er] marked, English], ...], optional tip] */
+const ER = [
+  ['1. There is / there are', 'Er introduces something new in the sentence: "there is" or "there are". The real subject comes after the verb. The verb agrees with it: singular or plural.', [
+    ['[Er] is een probleem.', 'There is a problem.'],
+    ['[Er] staan drie boeken op tafel.', 'There are three books on the table.'],
+    ['Is [er] een supermarkt in de buurt?', 'Is there a supermarket nearby?'],
+    ['[Er] was niemand thuis.', 'There was nobody home.']],
+    'Use staat/staan, ligt/liggen, zit/zitten for things standing, lying or sitting somewhere: Er ligt een tas op de stoel.'],
+  ['2. There (a place)', 'Unstressed er replaces a place that was already mentioned. It cannot start the sentence in this meaning, and it sits early in the sentence, after the verb and subject.', [
+    ['Ik woon [er] al tien jaar.', 'I have lived there for ten years.'],
+    ['Ga je naar het station? Ja, ik ga [er] nu naartoe.', 'Are you going to the station? Yes, I am going there now.'],
+    ['Ben je al in Amsterdam geweest? Ja, ik ben [er] twee keer geweest.', 'Have you been to Amsterdam? Yes, I have been there twice.']],
+    'With stress or contrast use daar (or hier): Ik woon daar, niet hier. And to start a sentence, use Daar: Daar woon ik.'],
+  ['3. A quantity (some, of them)', 'When a number or amount stands alone, er stands for the noun that was left out. English often says "of them" or leaves it out entirely.', [
+    ['Heb je broers? Ja, ik heb [er] twee.', 'Do you have brothers? Yes, I have two (of them).'],
+    ['Ik wil koekjes. Ik wil [er] drie.', 'I want cookies. I want three.'],
+    ['Er zijn appels. Wil je [er] een paar?', 'There are apples. Do you want a few?'],
+    ['Hoeveel kinderen heb je? Ik heb [er] geen.', 'How many children do you have? I have none.']],
+    'Without a quantity you use it or them instead: Ik heb een fiets. Ik heb hem al lang. (not: Ik heb er een)'],
+  ['4. Preposition + a thing (ermee, erover...)', 'You cannot say "met het" or "over het" for things. Instead er joins the preposition into one word: ermee, erover, eraan, erop, erin, ervan, ervoor, erna, eruit, erbij, ertegen.', [
+    ['Ik werk [ermee].', 'I work with it.'],
+    ['Wat denk je [ervan]?', 'What do you think of it?'],
+    ['Ik heb [erover] nagedacht.', 'I thought about it.'],
+    ['Heb je [eraan] gedacht?', 'Did you think of it?'],
+    ['Ik ben [er] blij [mee].', 'I am happy with it.']],
+    'For people use the preposition + pronoun: Ik praat met hem, not "ermee". Er can also be separated from the preposition: Ik ben er blij mee.'],
+  ['5. Impersonal passive (er wordt...)', 'To say that something is being done without saying by whom, Dutch uses er wordt (or er is) plus a past participle. English uses "people" or a passive.', [
+    ['[Er] wordt veel gedanst.', 'People dance a lot.'],
+    ['[Er] wordt gebeld.', 'Someone is ringing.'],
+    ['[Er] is hier niet gerookt.', 'There was no smoking here.'],
+    ['[Er] wordt gezegd dat het gaat regenen.', 'They say it is going to rain.']]],
+  ['6. Something happens: a new subject', 'With an indefinite subject (een, geen, iemand, niemand, veel, meer) Dutch likes to open with er, then the verb. It adds no meaning but sounds more natural than the subject first.', [
+    ['[Er] komt iemand aan.', 'Someone is coming.'],
+    ['[Er] is een kind gevallen.', 'A child has fallen.'],
+    ['[Er] zijn veel mensen op straat.', 'There are many people in the street.'],
+    ['[Er] gebeurt niets.', 'Nothing is happening.']],
+    'Not with definite subjects: say De bus komt, not "Er komt de bus".'],
+  ['7. Fixed expressions', 'Some verbs and phrases contain er as a fixed part.', [
+    ['Ik ga [ervan] uit dat je komt.', 'I assume you are coming.'],
+    ['Hoe gaat het [ermee]?', 'How is it going?'],
+    ['Ik heb [er] zin [in].', 'I feel like it.'],
+    ['Ik kan [er] niets aan doen.', 'I cannot help it.'],
+    ['Wat vind je [ervan]?', 'What do you think of it?']]],
+  ['8. Where does er go?', 'Er stands early in the middle of the sentence: after the verb and subject, before most other things (time, object, place). In a clause with an extra verb it goes before the end verb.', [
+    ['Ik zie [er] twee.', 'I see two of them.'],
+    ['Ik heb [er] gisteren drie gekocht.', 'I bought three yesterday.'],
+    ['Wil jij [er] morgen met mij over praten?', 'Do you want to talk about it with me tomorrow?'],
+    ['Ik weet dat [er] iemand komt.', 'I know someone is coming.']],
+    'Rule of thumb: pronouns first. Order is subject, verb, then (er) before time, then the rest.']
+];
+
 function renderOrder() {
   const box = $('#gOrder'); box.textContent = '';
   const legend = document.createElement('div'); legend.className = 'glegend';
@@ -132,12 +183,43 @@ function renderPron() {
   box.appendChild(ex);
 }
 
+function renderEr() {
+  const box = $('#gEr'); box.textContent = '';
+  const intro = document.createElement('p'); intro.className = 'grule'; intro.style.margin = '0 2px 12px';
+  intro.textContent = 'Er is the most flexible little word in Dutch. It has several jobs. The highlighted word shows where er is used.';
+  box.appendChild(intro);
+  for (const [title, rule, ex, tip] of ER) {
+    const card = document.createElement('section'); card.className = 'gcard';
+    const h = document.createElement('h3'); h.textContent = title; card.appendChild(h);
+    const r = document.createElement('p'); r.className = 'grule'; r.textContent = rule; card.appendChild(r);
+    for (const [src, en] of ex) {
+      const row = document.createElement('div'); row.className = 'gex';
+      const top = document.createElement('div'); top.className = 'gtop';
+      const s = document.createElement('div'); s.className = 'ernl';
+      for (const part of src.split(/(\[[^\]]+\])/)) {
+        if (!part) continue;
+        if (part[0] === '[') { const m = document.createElement('mark'); m.className = 'erhl'; m.textContent = part.slice(1, -1); s.appendChild(m); }
+        else s.appendChild(document.createTextNode(part));
+      }
+      const plain = src.replace(/[\[\]]/g, '');
+      const sp = document.createElement('button'); sp.className = 'phbtn'; sp.setAttribute('aria-label', 'Hear this sentence');
+      sp.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+      sp.onclick = () => speakNl(plain);
+      top.append(s, sp);
+      const e = document.createElement('div'); e.className = 'gen'; e.textContent = en;
+      row.append(top, e); card.appendChild(row);
+    }
+    if (tip) { const t = document.createElement('p'); t.className = 'gtip'; t.textContent = tip; card.appendChild(t); }
+    box.appendChild(card);
+  }
+}
+
 let gRendered = false;
-$('#btnGrammar').onclick = () => { show('grammar'); if (!gRendered) { renderOrder(); renderPron(); gRendered = true; } };
+$('#btnGrammar').onclick = () => { show('grammar'); if (!gRendered) { renderOrder(); renderPron(); renderEr(); gRendered = true; } };
 $('#gBack').onclick = () => show('home');
 $('#gTabs').onclick = (e) => {
   const b = e.target.closest('button'); if (!b) return;
   document.querySelectorAll('#gTabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  $('#gOrder').hidden = b.dataset.gt !== 'order'; $('#gPron').hidden = b.dataset.gt !== 'pron';
+  $('#gOrder').hidden = b.dataset.gt !== 'order'; $('#gPron').hidden = b.dataset.gt !== 'pron'; $('#gEr').hidden = b.dataset.gt !== 'er';
   window.scrollTo(0, 0);
 };
