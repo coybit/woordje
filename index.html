@@ -377,7 +377,7 @@ body.typing #vQuiz{gap:8px}
   <div class="sect"><span>Recent scans</span><button class="linkbtn" id="toWords">My words</button></div>
   <div class="stack" id="scanList"></div>
   <div class="offline" id="offBox" hidden><span id="offStatus"></span><button class="linkbtn" id="offBtn" hidden>Download scanner</button></div>
-  <div style="margin-top:auto;padding-top:24px;text-align:center"><button class="linkbtn" id="toPrivacy">Privacy</button></div>
+  <div style="margin-top:auto;padding-top:24px;text-align:center"><button class="linkbtn" id="toVoice">Voice &amp; speed</button> · <button class="linkbtn" id="toPrivacy">Privacy</button></div>
 </main>
 
 <main class="view" id="verbs" hidden>
@@ -530,6 +530,28 @@ body.typing #vQuiz{gap:8px}
   </div>
 </main>
 
+<main class="view" id="voice" hidden>
+  <div class="rtop" style="margin-bottom:12px">
+    <button class="iconbtn" id="vcBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 style="font-size:30px">Voice &amp; speed</h2>
+  </div>
+  <div style="font-size:15px;line-height:1.6;display:flex;flex-direction:column;gap:16px">
+    <label style="display:flex;flex-direction:column;gap:6px"><b>Dutch voice</b>
+      <select id="vcVoice" style="font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line, #ccc);background:var(--card, #fff);color:inherit"></select></label>
+    <label style="display:flex;flex-direction:column;gap:6px"><b>Speed <span id="vcRateV"></span></b>
+      <input type="range" id="vcRate" min="0.5" max="1.2" step="0.05"></label>
+    <button class="btn" id="vcTest">Play a test sentence</button>
+    <p id="vcNone" style="margin:0"><b>No Dutch voice found.</b> Your browser is using another language's voice, which is why it sounds wrong.</p>
+    <p style="margin:0"><b>Want a more natural voice?</b> Voices come from your device, so the best fix is to install a good Dutch one:</p>
+    <ul style="margin:0;padding-left:20px">
+      <li><b>iPhone/iPad:</b> Settings → Accessibility → Spoken Content → Voices → Dutch → download <i>Xander</i> or <i>Claire</i> (Enhanced or Premium).</li>
+      <li><b>Mac:</b> System Settings → Accessibility → Spoken Content → System voice → Manage Voices → Dutch.</li>
+      <li><b>Android:</b> Settings → Text-to-speech → Google speech services → Install voice data → Nederlands (Nederland).</li>
+      <li><b>Windows:</b> Edge has natural online Dutch voices (Fenna, Colette, Maarten); or add Dutch under Settings → Time &amp; language → Speech.</li>
+    </ul>
+    <p style="margin:0">Then come back here and pick it. A Belgian (nl-BE) voice is Flemish and sounds different from Netherlands Dutch.</p>
+  </div>
+</main>
 <main class="view" id="privacy" hidden>
   <div class="rtop" style="margin-bottom:12px">
     <button class="iconbtn" id="pBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -885,16 +907,49 @@ $('#scrim').onclick = closeSheet;
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#sheet').hidden) closeSheet(); });
 $('#sSeg').onclick = (e) => { const b = e.target.closest('button'); if (b) changeStatus(b.dataset.st); };
 $('#sMain').onclick = () => { const st = statusOf(sheet.k); changeStatus(st === 'new' ? 'learning' : st === 'learning' ? 'learned' : 'learning'); };
-const dutchVoice = () => { const v = speechSynthesis.getVoices(); return v.find(x => /^nl[-_]NL/i.test(x.lang)) || v.find(x => /^nl/i.test(x.lang)) || v.find(x => /dutch|nederlands/i.test(x.name)); };
-$('#sSpeak').onclick = async () => {
-  if (!('speechSynthesis' in window)) return toast('Speech is not supported in this browser.');
-  if (!speechSynthesis.getVoices().length) await new Promise(r => { speechSynthesis.onvoiceschanged = r; setTimeout(r, 1200); });
-  const voice = dutchVoice();
-  if (!voice) return toast('No Dutch voice on this device. Add one in your system text-to-speech settings.');
-  const u = new SpeechSynthesisUtterance(sheet.k); u.voice = voice; u.lang = voice.lang;
-  u.onerror = (e) => toast('Could not play audio (' + (e.error || 'unknown') + ').');
-  speechSynthesis.cancel(); speechSynthesis.speak(u);
+// ---- Voice: pick the most natural Dutch voice, speak slower by default ----
+const nlVoices = () => speechSynthesis.getVoices().filter(x => /^nl([-_]|$)/i.test(x.lang) || /dutch|nederlands/i.test(x.name));
+const voiceScore = (x) => {
+  let s = 0;
+  if (/^nl[-_]NL/i.test(x.lang)) s += 40; else if (/^nl[-_]BE/i.test(x.lang)) s += 10;
+  if (/natural|neural|premium|enhanced|wavenet|online/i.test(x.name)) s += 30;
+  if (/google/i.test(x.name)) s += 20;
+  if (/xander|claire|fenna|colette|maarten|ellen|laura|daan/i.test(x.name)) s += 10;
+  if (/compact|espeak|robot|novelty/i.test(x.name)) s -= 30;
+  return s;
 };
+const dutchVoice = () => {
+  const v = nlVoices(); if (!v.length) return null;
+  const saved = lsGet('woordje.voice', ''); const pick = saved && v.find(x => x.voiceURI === saved);
+  return pick || v.slice().sort((a, b) => voiceScore(b) - voiceScore(a))[0];
+};
+const nlRate = () => { const r = +lsGet('woordje.rate', 0.8); return r >= 0.4 && r <= 1.5 ? r : 0.8; };
+const voicesReady = () => speechSynthesis.getVoices().length ? Promise.resolve() : new Promise(r => { speechSynthesis.onvoiceschanged = r; setTimeout(r, 1200); });
+function nlUtter(text, voice, rate) {
+  const u = new SpeechSynthesisUtterance(text);
+  if (voice) u.voice = voice;
+  u.lang = voice && /^nl/i.test(voice.lang) ? voice.lang : 'nl-NL';
+  u.rate = rate || nlRate(); return u;
+}
+$('#sSpeak').onclick = () => speakNl(sheet.k);
+
+// ---- Voice & speed settings ----
+function renderVoice() {
+  const sel = $('#vcVoice'); sel.textContent = '';
+  const v = 'speechSynthesis' in window ? nlVoices().sort((a, b) => voiceScore(b) - voiceScore(a)) : [];
+  const auto = document.createElement('option'); auto.value = ''; auto.textContent = v.length ? 'Automatic (' + v[0].name + ')' : 'No Dutch voice found';
+  sel.append(auto);
+  for (const x of v) { const o = document.createElement('option'); o.value = x.voiceURI; o.textContent = x.name + ' · ' + x.lang + (x.localService ? '' : ' · online'); sel.append(o); }
+  sel.value = v.some(x => x.voiceURI === lsGet('woordje.voice', '')) ? lsGet('woordje.voice', '') : '';
+  $('#vcNone').hidden = v.length > 0;
+  const r = nlRate(); $('#vcRate').value = r; $('#vcRateV').textContent = r.toFixed(2).replace(/0$/, '') + '×';
+}
+$('#toVoice').onclick = async () => { show('voice'); renderVoice(); if ('speechSynthesis' in window) { await voicesReady(); renderVoice(); } };
+$('#vcBack').onclick = () => show('home');
+$('#vcVoice').onchange = (e) => lsSet('woordje.voice', e.target.value);
+$('#vcRate').oninput = (e) => { lsSet('woordje.rate', +e.target.value); $('#vcRateV').textContent = (+e.target.value).toFixed(2).replace(/0$/, '') + '×'; };
+$('#vcTest').onclick = () => speakNl('Hallo! Ik leer Nederlands. Mag ik er even langs?');
+if ('speechSynthesis' in window) speechSynthesis.addEventListener?.('voiceschanged', () => { if (!$('#voice').hidden) renderVoice(); });
 
 renderHome();
 </script>

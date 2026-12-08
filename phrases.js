@@ -20,11 +20,11 @@ const PH_LIMIT = 300;
 function phSave() { lsSet('woordje.phrases', [...phSaved]); lsSet('woordje.phrasesKnown', [...phKnown]); }
 async function speakNl(text) {
   if (!('speechSynthesis' in window)) return toast('Speech is not supported in this browser.');
-  if (!speechSynthesis.getVoices().length) await new Promise(r => { speechSynthesis.onvoiceschanged = r; setTimeout(r, 1200); });
+  await voicesReady();
   const voice = dutchVoice();
-  if (!voice) return toast('No Dutch voice on this device. Add one in your system text-to-speech settings.');
-  const u = new SpeechSynthesisUtterance(text); u.voice = voice; u.lang = voice.lang;
-  u.onerror = (e) => toast('Could not play audio (' + (e.error || 'unknown') + ').');
+  if (!voice) return toast('No Dutch voice on this device. See Voice & speed on the home screen.');
+  const u = nlUtter(text, voice);
+  u.onerror = (e) => { if (e.error !== 'interrupted' && e.error !== 'canceled') toast('Could not play audio (' + (e.error || 'unknown') + ').'); };
   speechSynthesis.cancel(); speechSynthesis.speak(u);
 }
 

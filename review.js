@@ -144,9 +144,9 @@ function finishReview() {
 async function speakQuiet(text) {
   try {
     if (!('speechSynthesis' in window)) return;
-    if (!speechSynthesis.getVoices().length) await new Promise(r => { speechSynthesis.onvoiceschanged = r; setTimeout(r, 800); });
+    await voicesReady();
     const v = dutchVoice(); if (!v) return;
-    const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; speechSynthesis.cancel(); speechSynthesis.speak(u);
+    speechSynthesis.cancel(); speechSynthesis.speak(nlUtter(text, v));
   } catch {}
 }
 function hint() {

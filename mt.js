@@ -476,16 +476,17 @@ function mtDone() {
 function englishVoice() { const v = speechSynthesis.getVoices(); return v.find(x => /^en[-_](GB|US)/i.test(x.lang)) || v.find(x => /^en/i.test(x.lang)); }
 function mtSay(text, voice, rate) {
   return new Promise(res => {
-    const u = new SpeechSynthesisUtterance(text);
-    if (voice) { u.voice = voice; u.lang = voice.lang; }
-    u.rate = rate || 1; u.onend = res; u.onerror = res; speechSynthesis.speak(u);
+    let u;
+    if (voice && /^nl/i.test(voice.lang)) u = nlUtter(text, voice, rate);
+    else { u = new SpeechSynthesisUtterance(text); if (voice) { u.voice = voice; u.lang = voice.lang; } u.rate = rate || 0.95; }
+    u.onend = res; u.onerror = res; speechSynthesis.speak(u);
     setTimeout(res, 15000);
   });
 }
 const mtWait = (ms) => new Promise(r => { mtS.timer = setTimeout(r, ms); });
 async function mtListen() {
   if (!('speechSynthesis' in window)) return toast('Speech is not supported in this browser.');
-  if (!speechSynthesis.getVoices().length) await new Promise(r => { speechSynthesis.onvoiceschanged = r; setTimeout(r, 1200); });
+  await voicesReady();
   const nlV = dutchVoice(); if (!nlV) return toast('No Dutch voice on this device. Add one in your system text-to-speech settings.');
   const enV = englishVoice();
   const L = MT[mtS.li]; const run = {}; mtS.listen = run;
@@ -498,13 +499,13 @@ async function mtListen() {
     if (mtS.listen !== run) return;
     const [en, nl] = L.steps[k], ans = mtAlts(nl)[0];
     prog.textContent = 'Hands-free · ' + (k + 1) + ' / ' + L.steps.length; enT.textContent = en; nlT.textContent = ''; st.textContent = '';
-    await mtSay(en, enV, 1); if (mtS.listen !== run) return;
+    await mtSay(en, enV, 0.95); if (mtS.listen !== run) return;
     st.textContent = 'Your turn. Say it out loud…';
     await mtWait(3000 + 600 * ans.split(' ').length); if (mtS.listen !== run) return;
     st.textContent = ''; nlT.textContent = ans;
-    await mtSay(ans, nlV, 0.9); if (mtS.listen !== run) return;
+    await mtSay(ans, nlV); if (mtS.listen !== run) return;
     await mtWait(900); if (mtS.listen !== run) return;
-    await mtSay(ans, nlV, 0.9); if (mtS.listen !== run) return;
+    await mtSay(ans, nlV); if (mtS.listen !== run) return;
     await mtWait(1500);
   }
   if (mtS.listen === run) { mtS.listen = false; st.textContent = 'Done. Now try it with the mic: Start speaking.'; stop.textContent = 'Back to lesson'; }
