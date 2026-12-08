@@ -175,7 +175,18 @@ body.typing #vQuiz{gap:8px}
 .phdiv{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 2px 8px}
 .phbtn{width:40px}
 .tico.gram{background:#E6DBFF;flex:none}
-#gOrder,#gPron{margin-top:14px}
+#gOrder,#gPron,#gLink{margin-top:14px}
+#gTabs button{padding:0 6px;font-size:13px}
+.lkhead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.lkbadge{flex:none;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;color:#fff}
+.lk0{background:#2E7D52}.lk1{background:#C8372D}.lk2{background:#2F5DA8}.lk3{background:#7A5AA6}
+.lkpat{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 10px}
+.lkpat .blk{padding:3px 7px}.lkpat .blk .w{font-size:13px}
+.lkwords{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin:4px 0 6px}
+.lkw{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1px solid #E6E0D0;border-radius:10px;padding:6px 9px;background:transparent;color:inherit;font:inherit;line-height:1.25}
+.lkw b{font-family:Newsreader,Georgia,serif;font-size:16px}
+.lkw span{font-size:12px;color:var(--muted)}
+.lkcmp .gex:first-of-type{border-top:0}
 .glegend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .glegend .blk{font-size:12px;font-weight:600;padding:3px 9px}
 .gcard{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px}
@@ -372,7 +383,7 @@ body.typing #vQuiz{gap:8px}
   </section>
   <section class="tile wide" aria-labelledby="tGram">
     <div class="tico gram"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h6M4 12h10M4 18h6"/><path d="M14 6h6M18 18h2"/></svg></div>
-    <div class="tw"><h2 id="tGram">Grammar</h2><p>Word order, pronouns and the many uses of er.</p></div>
+    <div class="tw"><h2 id="tGram">Grammar</h2><p>Word order, pronouns, er and linking words.</p></div>
     <button class="btn primary sm" id="btnGrammar">Open</button>
   </section>
   <input type="file" id="inCamera" accept="image/*" capture="environment" hidden>
@@ -475,10 +486,12 @@ body.typing #vQuiz{gap:8px}
     <button class="learning" data-gt="order" aria-pressed="true">Word order</button>
     <button class="learning" data-gt="pron" aria-pressed="false">Pronouns</button>
     <button class="learning" data-gt="er" aria-pressed="false">Er</button>
+    <button class="learning" data-gt="link" aria-pressed="false">Linking</button>
   </div>
   <div id="gOrder"></div>
   <div id="gPron" hidden></div>
   <div id="gEr" hidden></div>
+  <div id="gLink" hidden></div>
 </main>
 
 <main class="view" id="review" hidden>

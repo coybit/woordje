@@ -215,11 +215,78 @@ function renderEr() {
 }
 
 let gRendered = false;
-$('#btnGrammar').onclick = () => { show('grammar'); if (!gRendered) { renderOrder(); renderPron(); renderEr(); gRendered = true; } };
+$('#btnGrammar').onclick = () => { show('grammar'); if (!gRendered) { renderOrder(); renderPron(); renderEr(); renderLink(); gRendered = true; } };
 $('#gBack').onclick = () => show('home');
 $('#gTabs').onclick = (e) => {
   const b = e.target.closest('button'); if (!b) return;
   document.querySelectorAll('#gTabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  $('#gOrder').hidden = b.dataset.gt !== 'order'; $('#gPron').hidden = b.dataset.gt !== 'pron'; $('#gEr').hidden = b.dataset.gt !== 'er';
+  $('#gOrder').hidden = b.dataset.gt !== 'order'; $('#gPron').hidden = b.dataset.gt !== 'pron'; $('#gEr').hidden = b.dataset.gt !== 'er'; $('#gLink').hidden = b.dataset.gt !== 'link';
   window.scrollTo(0, 0);
 };
+
+/* Linking words (conjunctions), grouped by what they do to word order. */
+const LINK = [
+  { k: 0, badge: 'No change', t: 'Glue two normal sentences', r: 'Both halves keep normal order: subject, then verb.',
+    pat: 'S:S|V:V|…:X|, en:C|S:S|V:V|…:X',
+    w: [['en', 'and'], ['maar', 'but'], ['of', 'or'], ['want', 'because'], ['dus', 'so']],
+    ex: [['Ik:S|ben:V|moe:X|, want:C|ik:S|heb:V|slecht:M|geslapen:E', "I'm tired, because I slept badly."], ['Het:S|regent:V|, maar:C|we:S|gaan:V|toch:X|wandelen:E', "It's raining, but we're going for a walk anyway."]],
+    tip: 'Dus can also act like group 3: "…, dus blijf ik thuis". Both are fine.' },
+  { k: 1, badge: 'Verb → end', t: 'The verb jumps to the end', r: 'These start a side clause. Subject comes right after the word, the verb goes to the very end.',
+    pat: 'S:S|V:V|…:X|, omdat:C|S:S|…:X|V:E',
+    w: [['omdat', 'because'], ['dat', 'that'], ['als', 'if / when'], ['wanneer', 'when'], ['toen', 'when (past)'], ['terwijl', 'while'], ['hoewel', 'although'], ['voordat', 'before'], ['nadat', 'after'], ['zodat', 'so that'], ['totdat', 'until'], ['sinds', 'since'], ['zodra', 'as soon as'], ['of', 'whether / if'], ['tenzij', 'unless'], ['alsof', 'as if'], ['doordat', 'because (cause)'], ['zoals', 'like, as']],
+    ex: [['Ik:S|blijf:V|thuis:P|omdat:C|het:S|regent:E', "I'm staying home because it's raining."], ['Ik:S|bel:V|je:O|als:C|ik:S|thuis:P|ben:E', "I'll call you when I'm home."], ['Ze:S|zegt:V|dat:C|ze:S|morgen:T|kan:E|komen:E', 'She says she can come tomorrow.']],
+    tip: 'Want and omdat both mean "because": want = no change, omdat = verb to the end.' },
+  { k: 1, badge: 'Side clause first', t: 'Start with the side clause', r: 'The whole side clause counts as element 1, so the main verb comes next. Two verbs meet in the middle.',
+    pat: 'Omdat:C|S:S|…:X|V:E|, V:V|S:S|…:X',
+    w: [],
+    ex: [['Omdat:C|het:S|regent:E|, blijf:V|ik:S|thuis:P', "Because it's raining, I'm staying home."], ['Als:C|ik:S|tijd:O|heb:E|, kom:V|ik:S|langs:E', 'If I have time, I will drop by.']],
+    tip: 'Listen for the verb-comma-verb: "regent, blijf".' },
+  { k: 2, badge: 'Inversion', t: 'The verb comes right after the word', r: 'These link words take first place. The verb stays second, so the subject moves behind it.',
+    pat: 'S:S|V:V|…:X|. Daarom:C|V:V|S:S|…:X',
+    w: [['daarom', "that's why"], ['dus', 'so'], ['toch', 'still, anyway'], ['dan', 'then'], ['daarna', 'after that'], ['eerst', 'first'], ['bovendien', 'besides'], ['anders', 'otherwise'], ['trouwens', 'by the way'], ['ook', 'also'], ['daardoor', 'because of that'], ['intussen', 'meanwhile'], ['vervolgens', 'next'], ['tenslotte', 'finally']],
+    ex: [['Het:S|regent:V|. Daarom:C|blijf:V|ik:S|thuis:P', "It's raining. That's why I'm staying home."], ['Eerst:C|eten:V|we:S|, dan:C|gaan:V|we:S|weg:P', "First we eat, then we leave."], ['Schiet:V|op:E|, anders:C|missen:V|we:S|de trein:O', "Hurry up, otherwise we'll miss the train."]],
+    tip: 'Never "Daarom ik blijf": the verb always comes straight after.' },
+  { k: 3, badge: 'Pairs', t: 'Two-part linkers', r: 'They come in pairs. Word order stays normal.',
+    pat: null,
+    w: [['zowel … als', 'both … and'], ['niet alleen … maar ook', 'not only … but also'], ['of … of', 'either … or'], ['noch … noch', 'neither … nor'], ['hoe … hoe', 'the … the']],
+    ex: [['Ik:S|spreek:V|zowel:C|Engels:O|als:C|Nederlands:O', 'I speak both English and Dutch.'], ['Hoe:C|eerder:X|hoe:C|beter:X', 'The sooner the better.']],
+    tip: null }
+];
+function gBlocks(dsl, small) {
+  const row = document.createElement('div'); row.className = small ? 'lkpat' : 'blocks';
+  for (const part of dsl.split('|')) {
+    const j = part.lastIndexOf(':'), word = part.slice(0, j), role = part.slice(j + 1);
+    const b = document.createElement('span'); b.className = 'blk r' + role;
+    const w = document.createElement('span'); w.className = 'w'; w.textContent = word; b.append(w);
+    if (!small) { const l = document.createElement('small'); l.textContent = ROLES[role]; b.append(l); }
+    row.appendChild(b);
+  }
+  return row;
+}
+function gExample(dsl, en) {
+  const ex = mtEl('div', 'gex'); const top = mtEl('div', 'gtop');
+  const plain = dsl.split('|').map(p => p.slice(0, p.lastIndexOf(':'))).join(' ').replace(/ ([,.])/g, '$1');
+  top.append(gBlocks(dsl), mtSpk(plain, 'Hear this sentence'));
+  ex.append(top, mtEl('div', 'gen', en)); return ex;
+}
+function renderLink() {
+  const box = $('#gLink'); box.textContent = '';
+  const intro = mtEl('section', 'gcard lkcmp');
+  intro.append(mtEl('h3', null, 'One idea, three word orders'), mtEl('p', 'grule', 'Linking words fall into groups. The group decides where the verb goes.'));
+  [['Ik:S|blijf:V|thuis:P|, want:C|het:S|regent:V', 'want: no change'], ['Ik:S|blijf:V|thuis:P|, omdat:C|het:S|regent:E', 'omdat: verb to the end'], ['Het:S|regent:V|, daarom:C|blijf:V|ik:S|thuis:P', 'daarom: verb before subject']].forEach(([d, e]) => intro.append(gExample(d, e)));
+  box.append(intro);
+  for (const g of LINK) {
+    const card = mtEl('section', 'gcard');
+    const h = mtEl('div', 'lkhead'); h.append(mtEl('span', 'lkbadge lk' + g.k, g.badge), mtEl('h3', null, g.t)); h.lastChild.style.margin = '0';
+    card.append(h, mtEl('p', 'grule', g.r));
+    if (g.pat) card.append(gBlocks(g.pat, true));
+    if (g.w.length) {
+      const grid = mtEl('div', 'lkwords');
+      for (const [nl, en] of g.w) { const b = mtEl('button', 'lkw'); b.append(mtEl('b', null, nl), mtEl('span', null, en)); b.setAttribute('aria-label', 'Hear ' + nl + ', ' + en); b.onclick = () => speakNl(nl.replace(/ … /g, ', ')); grid.append(b); }
+      card.append(grid);
+    }
+    for (const [d, e] of g.ex) card.append(gExample(d, e));
+    if (g.tip) card.append(mtEl('p', 'gtip', g.tip));
+    box.append(card);
+  }
+}
