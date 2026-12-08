@@ -112,12 +112,14 @@ function nvRender() {
   d.append(intro('Small words, warm words: the -je and -ie endings Dutch speakers use all day. Tap a speaker to hear it.'));
   nvCards(NATIVE, d);
   e.append(intro('Ready-made reactions and sayings that make you sound like a local. Learn each one as a single block.'));
-  const chips = mtEl('div', 'chips-scroll nvjump'); e.append(chips);
+  const chips = $('#nvJump'); chips.textContent = '';
   nvCards(NATIVE_EXP, e);
   e.querySelectorAll('.gcard').forEach((card, i) => {
-    card.id = 'nvc' + i; const b = mtEl('button', 'chip', NATIVE_EXP[i].t);
-    b.onclick = () => card.scrollIntoView({ behavior: 'smooth', block: 'start' }); chips.append(b);
+    card.id = 'nvc' + i; const b = mtEl('button', 'chip', NATIVE_EXP[i].t); b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => { nvSpyOff = Date.now() + 900; nvMark(i); window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - $('#nvHead').offsetHeight - 8, behavior: 'smooth' }); };
+    chips.append(b);
   });
+  nvMark(0);
 }
 
 let nvDone = false;
@@ -126,6 +128,25 @@ $('#nvBack').onclick = () => show('home');
 $('#nvTabs').onclick = (ev) => {
   const b = ev.target.closest('button'); if (!b) return;
   document.querySelectorAll('#nvTabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  $('#nvDim').hidden = b.dataset.t !== 'dim'; $('#nvExp').hidden = b.dataset.t !== 'exp';
+  $('#nvDim').hidden = b.dataset.t !== 'dim'; $('#nvExp').hidden = b.dataset.t !== 'exp'; $('#nvJump').hidden = b.dataset.t !== 'exp';
   window.scrollTo(0, 0);
 };
+
+/* Keep the chip of the card you are reading highlighted. */
+let nvSpyOff = 0, nvTick = false;
+function nvMark(i) {
+  const chips = $('#nvJump').children; if (!chips.length) return;
+  for (let k = 0; k < chips.length; k++) chips[k].setAttribute('aria-pressed', k === i);
+  const c = chips[i], box = $('#nvJump');
+  if (c.offsetLeft < box.scrollLeft || c.offsetLeft + c.offsetWidth > box.scrollLeft + box.clientWidth) box.scrollTo({ left: c.offsetLeft - 20, behavior: 'smooth' });
+}
+window.addEventListener('scroll', () => {
+  if (nvTick || $('#native').hidden || $('#nvExp').hidden || Date.now() < nvSpyOff) return;
+  nvTick = true;
+  requestAnimationFrame(() => {
+    nvTick = false;
+    const lim = $('#nvHead').offsetHeight + 40; let cur = 0;
+    document.querySelectorAll('#nvExp .gcard').forEach((c, i) => { if (c.getBoundingClientRect().top <= lim) cur = i; });
+    nvMark(cur);
+  });
+}, { passive: true });

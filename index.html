@@ -242,8 +242,10 @@ body.typing #vQuiz{gap:8px}
 .mtverdict.close{color:var(--new-b)}
 .mtverdict.off{color:#C8372D}
 .mtbtns .btn{flex:1}
-.nvjump{margin:0 0 12px}
-#nvExp .gcard{scroll-margin-top:12px}
+#native{padding-top:0}
+.nvhead{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -20px 12px;padding:max(16px,env(safe-area-inset-top)) 20px 10px;border-bottom:1px solid #E6E0D0}
+.nvjump{margin:10px 0 0;padding-bottom:2px}
+.nvjump[hidden]{display:none}
 .nvrow{display:flex;align-items:center;gap:6px;padding:9px 0;border-top:1px solid #EFEADB}
 .nvtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .nvtx b{font-family:Newsreader,Georgia,serif;font-size:19px;font-weight:600}
@@ -432,13 +434,16 @@ body.typing #vQuiz{gap:8px}
 </main>
 
 <main class="view" id="native" hidden>
-  <div class="rtop" style="margin-bottom:12px">
-    <button class="iconbtn" id="nvBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <h2 style="font-size:30px">Sound native</h2>
-  </div>
-  <div class="seg" id="nvTabs">
-    <button class="learning" data-t="exp" aria-pressed="true">Expressions</button>
-    <button class="learning" data-t="dim" aria-pressed="false">-je &amp; -ie</button>
+  <div class="nvhead" id="nvHead">
+    <div class="rtop" style="margin-bottom:8px">
+      <button class="iconbtn" id="nvBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2 style="font-size:26px">Sound native</h2>
+    </div>
+    <div class="seg" id="nvTabs">
+      <button class="learning" data-t="exp" aria-pressed="true">Expressions</button>
+      <button class="learning" data-t="dim" aria-pressed="false">-je &amp; -ie</button>
+    </div>
+    <nav class="chips-scroll nvjump" id="nvJump" aria-label="Jump to a topic"></nav>
   </div>
   <div id="nvExp"></div>
   <div id="nvDim" hidden></div>
