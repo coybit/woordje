@@ -167,7 +167,7 @@ const SPK = '<svg class="icon" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"
 const MIC = '<svg class="icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 
 const mtAlts = (s) => s.split(' / ').map(x => x.trim());
-const EQ = { jij: 'je', wij: 'we', zij: 'ze', mij: 'me', kun: 'kan', alstublieft: 'alsjeblieft' };
+const EQ = { jij: 'je', wij: 'we', zij: 'ze', mij: 'me', kun: 'kan', alstublieft: 'alsjeblieft', hen: 'ze', 1: 'een', 2: 'twee', 3: 'drie', 4: 'vier', 5: 'vijf', 6: 'zes', 7: 'zeven', 8: 'acht', 9: 'negen', 10: 'tien' };
 const mtWords = (s) => normA(s).replace(/[.,!?;:"'()…]/g, ' ').split(/\s+/).filter(Boolean).map(w => EQ[w] || w);
 function mtNext() { for (let i = 0; i < MT.length; i++) if (!(mtProg[i] && mtProg[i].done)) return i; return 0; }
 function mtEl(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -181,9 +181,18 @@ function mtHome() {
   intro.append(mtEl('p', 'grule', 'Build Dutch sentences yourself, one small piece at a time. Read the English, take your time to think it out, then say it out loud. No memorising: each step reuses everything before it.'));
   const nxt = mtNext();
   const go = mtEl('button', 'btn primary', (mtProg[nxt] ? 'Continue: ' : 'Start: ') + MT[nxt].t); go.onclick = () => mtOpen(nxt);
-  intro.append(go); box.append(intro);
-  box.append(mtEl('div', 'sect', 'Lessons'));
+  intro.append(go);
+  const nDone = MT.filter((_, i) => mtProg[i] && mtProg[i].done).length;
+  const pr = mtEl('div', 'vprog'); const bar = mtEl('div', 'vbar'); const fill = document.createElement('i'); fill.style.width = (100 * nDone / MT.length) + '%';
+  bar.append(fill); pr.append(bar, mtEl('small', null, nDone + ' / ' + MT.length + ' lessons')); intro.append(pr);
+  if (nDone) {
+    const rv = mtEl('button', 'btn', 'Mixed review · 15 sentences'); rv.onclick = mtReview;
+    intro.append(rv, mtEl('p', 'grule mtsmall', 'Sentences from the lessons you have done, shuffled. Old pieces stay fresh.'));
+  }
+  box.append(intro);
+  const units = (typeof MT_UNITS !== 'undefined') ? MT_UNITS : [[0, 'Lessons']];
   MT.forEach((L, i) => {
+    const u = units.find(x => x[0] === i); if (u) box.append(mtEl('div', 'sect', u[1]));
     const p = mtProg[i];
     const row = mtEl('button', 'mtrow' + (p && p.done ? ' done' : ''));
     const n = mtEl('span', 'mtn', p && p.done ? '✓' : String(i + 1));
@@ -198,7 +207,7 @@ function mtHome() {
 
 function mtOpen(i) {
   mtStop();
-  mtS.li = i; const L = MT[i];
+  mtS.li = i; mtS.review = false; const L = MT[i];
   const box = $('#mtBody'); box.textContent = ''; window.scrollTo(0, 0);
   $('#mtTitle').textContent = (i + 1) + '. ' + L.t;
   const card = mtEl('div', 'vcard');
@@ -213,7 +222,7 @@ function mtOpen(i) {
 }
 
 function mtStart() {
-  const L = MT[mtS.li];
+  const L = MT[mtS.li]; mtS.steps = L.steps;
   mtS.queue = []; mtS.pos = 0; mtS.first = 0; mtS.missed = new Set(); mtS.mates = 0; mtS.judged = 0;
   const ms = MATES[mtS.li] || [];
   L.steps.forEach((_, j) => { mtS.queue.push(j); ms.forEach((x, k) => { if (x[0] === j) mtS.queue.push({ m: k }); }); });
@@ -230,7 +239,7 @@ function mtStep() {
   mtStopRec();
   if (mtS.pos >= mtS.queue.length) return mtDone();
   if (typeof mtS.queue[mtS.pos] === 'object') return mtMate(MATES[mtS.li][mtS.queue[mtS.pos].m]);
-  const L = MT[mtS.li], j = mtS.queue[mtS.pos], [en] = L.steps[j];
+  const j = mtS.queue[mtS.pos], [en] = mtS.steps[j];
   const box = $('#mtBody'); box.textContent = ''; window.scrollTo(0, 0);
   mtBar(box);
   const card = mtEl('div', 'vcard mtcard');
@@ -284,7 +293,7 @@ function mtGrade(spoken, ans) {
 
 function mtReveal(spoken) {
   mtStopRec();
-  const L = MT[mtS.li], j = mtS.queue[mtS.pos], [en, nl, note] = L.steps[j];
+  const j = mtS.queue[mtS.pos], [en, nl, note] = mtS.steps[j];
   const box = $('#mtBody'); box.textContent = '';
   mtBar(box);
   const card = mtEl('div', 'vcard mtcard');
@@ -409,7 +418,27 @@ function mtRate(ok) {
   mtS.pos++; mtStep();
 }
 
+function mtReview() {
+  mtStop();
+  const pool = [];
+  MT.forEach((L, i) => { if (mtProg[i] && mtProg[i].done) L.steps.forEach(s => pool.push(s)); });
+  for (let i = pool.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [pool[i], pool[k]] = [pool[k], pool[i]]; }
+  mtS.review = true; mtS.steps = pool.slice(0, 15);
+  mtS.queue = mtS.steps.map((_, j) => j); mtS.pos = 0; mtS.first = 0; mtS.missed = new Set(); mtS.mates = 0; mtS.judged = 0;
+  $('#mtTitle').textContent = 'Mixed review';
+  mtStep();
+}
+
 function mtDone() {
+  if (mtS.review) {
+    const n = mtS.steps.length, box = $('#mtBody'); box.textContent = '';
+    const card = mtEl('div', 'vcard');
+    card.append(mtEl('div', 'eyebrow', 'Review done'), mtEl('div', 'mten', mtS.first + ' of ' + n + ' right first time'));
+    card.append(mtEl('p', 'grule', mtS.first === n ? 'Everything is still there. Time for a new lesson.' : 'Good work. Mixing old sentences is how they stick.'));
+    const again = mtEl('button', 'btn primary', 'Another review'); again.onclick = mtReview;
+    const bk = mtEl('button', 'linkbtn', 'All lessons'); bk.onclick = mtHome;
+    card.append(again, bk); box.append(card); return;
+  }
   const L = MT[mtS.li], n = L.steps.length;
   const prev = mtProg[mtS.li];
   mtProg[mtS.li] = { done: 1, first: Math.max(mtS.first, prev ? prev.first : 0) }; lsSet('woordje.mt', mtProg);
