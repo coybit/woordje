@@ -16,23 +16,44 @@ const NATIVE = [
     table: [['Standard', 'Spoken', 'Meaning'], ['een bakje koffie', 'een bakkie', 'a cup of coffee'], ['een meisje', 'een meissie', 'a girl'], ['een jongetje', 'een jochie', 'a little boy'], ['schatje', 'schattie', 'darling'], ['een koekje', 'een koekie', 'a cookie'], ['een sjekje', 'een sjekkie', 'a rolled cigarette']],
     ex: [['Zullen we even een [bakkie] doen?', 'Shall we have a quick coffee?'], ['Kom maar hier, [jochie].', 'Come here, little man.'], ['Wat een lief [meissie].', 'What a sweet girl.']],
     tip: 'The -ie forms are warm and informal. Use them with friends, never in a formal email. Nicknames often get it too: Hennie, Gerrie, Robbie.' },
-  { nl: [0], t: 'Praise like a native', r: 'Short, cheerful words for "great", "thanks" and "all good". You will hear these every day.',
-    table: [['Word', 'Meaning', 'Tone'], ['een topper', 'a star, a legend (person or thing)', 'warm'], ['toppie!', 'great! perfect!', 'playful'], ['top!', 'great!', 'neutral'], ['prima', 'fine, good', 'neutral'], ['lekker', 'nice, tasty, great', 'casual'], ['helemaal goed', 'all good, totally fine', 'neutral']],
-    ex: [['Bedankt voor je hulp, je bent een [topper]!', "Thanks for your help, you're a star!"], ['Ik kom om acht uur. [Toppie]!', "I'll come at eight. Great!"], ['[Top], tot morgen!', 'Great, see you tomorrow!'], ['Alles goed? Ja, [prima].', 'All good? Yes, fine.'], ['[Lekker] weer vandaag, hè?', 'Lovely weather today, isn\'t it?'], ['Dat is [helemaal goed].', "That's totally fine."]],
-    tip: 'Toppie sounds a bit cheesy to some people. Topper is used for people and for hits: de topper van de avond, the highlight of the evening.' },
-  { nl: [0], t: 'The little words', r: 'Words like even, maar, hoor and toch have no exact English translation. They soften a sentence and add tone. Leaving them out makes you sound blunt.',
-    table: [['Word', 'What it adds'], ['even', 'just, quickly: makes a request lighter'], ['maar', 'go ahead: encouraging'], ['hoor', 'reassuring, friendly'], ['toch', '…right? You expect agreement'], ['wel', 'actually, sure: a mild yes'], ['nou', 'well…'], ['gewoon', 'just, simply'], ['eens', 'just (try): softens a command']],
-    ex: [['Kun je me [even] helpen?', 'Could you just help me for a moment?'], ['Kom [maar] binnen.', 'Do come in.'], ['Dat is goed [hoor].', "That's fine, really."], ['Je komt [toch] ook?', "You're coming too, right?"], ['Dat kan [wel].', "Sure, that's possible."], ['[Nou], ik weet het niet.', "Well, I don't know."], ['Ik doe het [gewoon].', "I'll just do it."], ['Probeer het [eens].', 'Give it a try.'], ['Kom [maar] [even] zitten.', 'Come and sit down for a bit.']],
-    tip: 'The quickest win: add even to requests. "Kun je het raam dichtdoen?" sounds blunt; "Kun je even het raam dichtdoen?" sounds natural.' },
   { t: "Careful: -ie that isn't small", r: 'Many words from Latin or French also end in -ie. They are normal words, not diminutives. Words in -tie are said "tsie".',
     ex: [['Mijn [familie] woont in Utrecht.', 'My family lives in Utrecht.'], ['Mijn [studie] is leuk.', 'My studies are fun.'], ['Bel de [politie]!', 'Call the police!'], ['Heeft u meer [informatie]?', 'Do you have more information?']] }
 ];
 
-function nvRender() {
-  const box = $('#nvBody'); box.textContent = '';
-  const intro = mtEl('p', 'grule', 'The informal side of Dutch that textbooks skip. Tap the speaker to hear each sentence.'); intro.style.margin = '0 2px 12px';
-  box.append(intro);
-  for (const c of NATIVE) {
+/* Expressions tab. list rows: [Dutch, English, optional note]. Examples use [marked] words. */
+const NATIVE_EXP = [
+  { t: 'One-word reactions', r: 'Short replies you hear all day. Saying these instead of a full sentence instantly sounds more Dutch.',
+    list: [['Lekker!', 'Nice! Great!', 'For food, weather, a holiday, almost anything pleasant.'], ['Gezellig!', 'Cosy, fun, nice company', 'The most Dutch word there is. A good evening, a café, a chat: all gezellig.'], ['Jammer!', 'What a pity!'], ['Klopt.', "That's right."], ['Precies!', 'Exactly!'], ['Echt?', 'Really?'], ['Gaaf!', 'Cool!'], ['Tof!', 'Great! Cool!'], ['Vet!', 'Cool!', 'Young people.'], ['Te gek!', 'Awesome!'], ['Hè hè!', 'Finally!', 'Relief after waiting or hard work.'], ['Jeetje!', 'Gosh! Wow!'], ['Mwah.', 'Meh. So-so.']] },
+  { t: 'Wat …!', r: 'Wat + adjective (or wat een + noun) is the standard way to react to something. Use it constantly.',
+    list: [['Wat leuk!', 'How nice! How fun!'], ['Wat jammer!', 'What a pity!'], ['Wat lekker!', 'How tasty! How nice!'], ['Wat gezellig!', 'How lovely! (company, place)'], ['Wat knap!', 'Well done! How clever!'], ['Wat mooi!', 'How beautiful!'], ['Wat een weer!', 'What weather!', 'Usually about bad weather.'], ['Wat een gedoe!', 'What a hassle!']],
+    ex: [['Je hebt een nieuwe baan? [Wat leuk]!', "You've got a new job? How nice!"], ['Het concert is afgelast. [Wat jammer]!', "The concert's cancelled. What a pity!"]] },
+  { nl: [0], t: 'Praise like a native', r: 'Short, cheerful words for "great", "thanks" and "all good". You will hear these every day.',
+    table: [['Word', 'Meaning', 'Tone'], ['een topper', 'a star, a legend (person or thing)', 'warm'], ['toppie!', 'great! perfect!', 'playful'], ['top!', 'great!', 'neutral'], ['prima', 'fine, good', 'neutral'], ['lekker', 'nice, tasty, great', 'casual'], ['helemaal goed', 'all good, totally fine', 'neutral'], ['goed bezig!', 'nice work! keep it up!', 'warm']],
+    ex: [['Bedankt voor je hulp, je bent een [topper]!', "Thanks for your help, you're a star!"], ['Ik kom om acht uur. [Toppie]!', "I'll come at eight. Great!"], ['[Top], tot morgen!', 'Great, see you tomorrow!'], ['Alles goed? Ja, [prima].', 'All good? Yes, fine.'], ['[Lekker] weer vandaag, hè?', "Lovely weather today, isn't it?"], ['Dat is [helemaal goed].', "That's totally fine."]],
+    tip: 'Toppie sounds a bit cheesy to some people. Topper is used for people and for hits: de topper van de avond, the highlight of the evening.' },
+  { t: 'Make it stronger', r: 'Instead of "heel" every time, natives mix their intensifiers.',
+    list: [['hartstikke', 'really, totally', 'hartstikke leuk, hartstikke bedankt'], ['super-', 'super', 'superleuk, supergoed: written as one word'], ['heel erg', 'very much', 'heel erg bedankt'], ['echt', 'really', 'echt lekker'], ['ontzettend', 'incredibly', 'ontzettend aardig'], ['best', 'quite, rather', 'best duur = quite expensive. Not "the best"!'], ['mega-', 'mega', 'megadruk = super busy. Young people.']],
+    ex: [['[Hartstikke] bedankt!', 'Thanks so much!'], ['Het was [superleuk].', 'It was great fun.'], ['Dat is [best] duur.', "That's quite expensive."]] },
+  { t: "No problem, it's fine", r: 'Reassuring replies. Dutch people use these to keep things relaxed.',
+    list: [['Geen punt.', 'No problem.'], ['Geen probleem.', 'No problem.'], ['Komt goed.', "It'll be fine."], ['Komt voor elkaar.', 'Consider it done.', 'When someone asks you to do something.'], ['Maakt niet uit.', "Doesn't matter."], ['Geeft niks.', 'Never mind. No harm done.', 'The reply to "sorry".'], ['Kan gebeuren.', 'These things happen.'], ['Valt mee.', 'Not as bad as I thought.'], ['Dat zit wel goed.', "That'll be fine."], ['Rustig aan.', 'Take it easy. Slow down.']],
+    ex: [['Sorry, ik ben te laat! — [Geeft niks].', "Sorry, I'm late! — No worries."], ['Kun je dit morgen sturen? — [Komt voor elkaar].', 'Can you send this tomorrow? — Will do.']] },
+  { t: 'Wishing people well', r: 'Dutch has a ready-made wish for almost every moment.',
+    list: [['Succes!', 'Good luck!', 'Before an exam, interview, match.'], ['Sterkte!', 'Be strong.', 'When someone has a hard time or bad news.'], ['Beterschap!', 'Get well soon!'], ['Eet smakelijk!', 'Enjoy your meal!', 'Said before eating together. Short: Smakelijk!'], ['Proost!', 'Cheers!'], ['Fijne dag!', 'Have a nice day!'], ['Fijn weekend!', 'Have a nice weekend!'], ['Lekker slapen!', 'Sleep well!'], ['Gefeliciteerd!', 'Congratulations!', "At a birthday, you also congratulate the family: Gefeliciteerd met je moeder!"], ['Tot zo!', 'See you in a bit!', 'Within minutes.'], ['Tot straks!', 'See you later!', 'Later today.'], ['Doei!', 'Bye!', 'Informal. Also: doeg, dag!']] },
+  { t: 'Everyday sayings', r: 'Whole little sentences that natives use as fixed blocks. Learn them as one piece.',
+    list: [['Ik heb er zin in!', "I'm looking forward to it!"], ['Ik heb er geen zin in.', "I don't feel like it."], ['Ik ben er klaar mee.', "I'm fed up with it."], ['Ik zie het wel.', "We'll see. I'll play it by ear."], ['Het is niet anders.', 'It is what it is.'], ['Ik ga ervoor!', "I'm going for it!"], ['Doe maar.', "Go ahead. / I'll have that.", 'Also when ordering: Doe maar een koffie.'], ['Laat maar.', 'Never mind. Forget it.'], ['Kom op!', 'Come on!'], ['Even kijken.', 'Let me see.'], ['Doe normaal!', 'Act normal!', 'Famous saying: Doe maar normaal, dan doe je al gek genoeg.'], ['Ik zit er doorheen.', "I'm exhausted. I've had it."]] },
+  { nl: [0], t: 'The little words', r: 'Words like even, maar, hoor and toch have no exact English translation. They soften a sentence and add tone. Leaving them out makes you sound blunt.',
+    table: [['Word', 'What it adds'], ['even', 'just, quickly: makes a request lighter'], ['maar', 'go ahead: encouraging'], ['hoor', 'reassuring, friendly'], ['toch', '…right? You expect agreement'], ['wel', 'actually, sure: a mild yes'], ['nou', 'well…'], ['gewoon', 'just, simply'], ['eens', 'just (try): softens a command']],
+    ex: [['Kun je me [even] helpen?', 'Could you just help me for a moment?'], ['Kom [maar] binnen.', 'Do come in.'], ['Dat is goed [hoor].', "That's fine, really."], ['Je komt [toch] ook?', "You're coming too, right?"], ['Dat kan [wel].', "Sure, that's possible."], ['[Nou], ik weet het niet.', "Well, I don't know."], ['Ik doe het [gewoon].', "I'll just do it."], ['Probeer het [eens].', 'Give it a try.'], ['Kom [maar] [even] zitten.', 'Come and sit down for a bit.']],
+    tip: 'The quickest win: add even to requests. "Kun je het raam dichtdoen?" sounds blunt; "Kun je even het raam dichtdoen?" sounds natural.' },
+  { t: 'Tags in conversation', r: 'Little words at the start or end of a sentence that make talk flow.',
+    list: [['…, joh!', 'mate, come on', 'Friendly and a bit casual: Natuurlijk joh! = Of course!'], ['…, hè?', "…, isn't it? …, right?", 'Mooi weer, hè?'], ['Ja hoor.', 'Sure.', 'Friendly, or sarcastic with the right tone.'], ['Nee hoor.', 'No, not at all.'], ['…, toch?', '…, right?'], ['zeg maar', 'like, sort of', 'Filler: Het is, zeg maar, een soort café.'], ['weet je', 'you know'], ['Nou ja.', 'Oh well.'], ['Ach ja.', 'Oh well. Never mind.']],
+    ex: [['Stoor ik? — [Nee hoor], kom binnen.', 'Am I disturbing you? — Not at all, come in.'], ['Lekker weer, [hè]?', "Nice weather, isn't it?"]] },
+  { t: 'A bit of irony', r: 'Dutch humour is dry. These say the opposite of what they mean, so watch the tone.',
+    list: [['Lekker belangrijk.', 'Like that matters.'], ['Nou, lekker dan!', 'Well, great!', 'When something goes wrong.'], ['Ja hoor…', 'Yeah, right…'], ['Goh, wat verrassend.', 'Gee, what a surprise.'], ['Lekker bezig!', 'Nice going!', 'Real praise, or sarcastic after a mistake.']] }
+];
+
+function nvCards(cards, box) {
+  for (const c of cards) {
     const card = mtEl('section', 'gcard');
     card.append(mtEl('h3', null, c.t), mtEl('p', 'grule', c.r));
     if (c.table) {
@@ -43,7 +64,14 @@ function nvRender() {
       for (const row of c.table.slice(1)) { const tr = body.insertRow(); row.forEach((v, k) => { const td = tr.insertCell(); td.textContent = v; if ((c.nl || []).includes(k)) td.className = 'nl'; }); }
       wrap.append(tbl); card.append(wrap);
     }
-    for (const [src, en] of c.ex) {
+    for (const [nl, en, note] of (c.list || [])) {
+      const row = mtEl('div', 'nvrow'); const tx = mtEl('div', 'nvtx');
+      tx.append(mtEl('b', null, nl), mtEl('span', null, en));
+      if (note) tx.append(mtEl('small', null, note));
+      row.append(tx, mtSpk(nl.replace(/…,?\s*/g, '').trim(), 'Hear ' + nl));
+      card.append(row);
+    }
+    for (const [src, en] of (c.ex || [])) {
       const row = mtEl('div', 'gex'); const top = mtEl('div', 'gtop'); const s = mtEl('div', 'ernl');
       for (const part of src.split(/(\[[^\]]+\])/)) {
         if (!part) continue;
@@ -56,7 +84,21 @@ function nvRender() {
     box.append(card);
   }
 }
+function nvRender() {
+  const intro = (t) => { const p = mtEl('p', 'grule', t); p.style.margin = '0 2px 12px'; return p; };
+  const d = $('#nvDim'), e = $('#nvExp'); d.textContent = ''; e.textContent = '';
+  d.append(intro('Small words, warm words: the -je and -ie endings Dutch speakers use all day. Tap a speaker to hear it.'));
+  nvCards(NATIVE, d);
+  e.append(intro('Ready-made reactions and sayings that make you sound like a local. Learn each one as a single block.'));
+  nvCards(NATIVE_EXP, e);
+}
 
 let nvDone = false;
 $('#btnNative').onclick = () => { show('native'); if (!nvDone) { nvRender(); nvDone = true; } };
 $('#nvBack').onclick = () => show('home');
+$('#nvTabs').onclick = (ev) => {
+  const b = ev.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#nvTabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('#nvDim').hidden = b.dataset.t !== 'dim'; $('#nvExp').hidden = b.dataset.t !== 'exp';
+  window.scrollTo(0, 0);
+};

@@ -242,6 +242,11 @@ body.typing #vQuiz{gap:8px}
 .mtverdict.close{color:var(--new-b)}
 .mtverdict.off{color:#C8372D}
 .mtbtns .btn{flex:1}
+.nvrow{display:flex;align-items:center;gap:6px;padding:9px 0;border-top:1px solid #EFEADB}
+.nvtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.nvtx b{font-family:Newsreader,Georgia,serif;font-size:19px;font-weight:600}
+.nvtx span{font-size:14px}
+.nvtx small{font-size:12.5px;color:var(--muted);line-height:1.4}
 .tico.nat{background:#D7EEF2;flex:none}
 .ntwrap{overflow-x:auto;margin:0 -4px 6px}
 .nt{width:100%;border-collapse:collapse;font-size:13.5px}
@@ -347,7 +352,7 @@ body.typing #vQuiz{gap:8px}
   </section>
   <section class="tile wide" aria-labelledby="tNative">
     <div class="tico nat"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg></div>
-    <div class="tw"><h2 id="tNative">Sound native</h2><p>Informal Dutch: -je and -ie, praise words, and little words like even and hoor.</p></div>
+    <div class="tw"><h2 id="tNative">Sound native</h2><p>Everyday reactions, sayings and the -je / -ie endings locals use.</p></div>
     <button class="btn primary sm" id="btnNative">Open</button>
   </section>
   <section class="tile wide" aria-labelledby="tGram">
@@ -429,7 +434,12 @@ body.typing #vQuiz{gap:8px}
     <button class="iconbtn" id="nvBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <h2 style="font-size:30px">Sound native</h2>
   </div>
-  <div id="nvBody"></div>
+  <div class="seg" id="nvTabs">
+    <button class="learning" data-t="exp" aria-pressed="true">Expressions</button>
+    <button class="learning" data-t="dim" aria-pressed="false">-je &amp; -ie</button>
+  </div>
+  <div id="nvExp"></div>
+  <div id="nvDim" hidden></div>
 </main>
 
 <main class="view" id="grammar" hidden>
