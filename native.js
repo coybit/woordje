@@ -87,11 +87,7 @@ function nvCards(cards, box) {
       wrap.append(tbl); card.append(wrap);
     }
     for (const [nl, en, note] of (c.list || [])) {
-      const row = mtEl('div', 'nvrow'); const tx = mtEl('div', 'nvtx');
-      tx.append(mtEl('b', null, nl), mtEl('span', null, en));
-      if (note) tx.append(mtEl('small', null, note));
-      row.append(tx, mtSpk(nl.replace(/…,?\s*/g, '').trim(), 'Hear ' + nl));
-      card.append(row);
+      card.append(nvRow({ nl, en, note }));
     }
     for (const [src, en] of (c.ex || [])) {
       const row = mtEl('div', 'gex'); const top = mtEl('div', 'gtop'); const s = mtEl('div', 'ernl');
@@ -125,12 +121,203 @@ function nvRender() {
 let nvDone = false;
 $('#btnNative').onclick = () => { show('native'); if (!nvDone) { nvRender(); nvDone = true; } };
 $('#nvBack').onclick = () => show('home');
+function nvTab(t) {
+  document.querySelectorAll('#nvTabs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.t === t));
+  const q = $('#nvQ').value.trim();
+  $('#nvFind').hidden = !q;
+  $('#nvDim').hidden = !!q || t !== 'dim'; $('#nvExp').hidden = !!q || t !== 'exp'; $('#nvJump').hidden = !!q || t !== 'exp';
+  $('#nvPr').hidden = !!q || t !== 'pr'; $('#nvStar').hidden = !!q || t !== 'star';
+  if (t === 'star' && !q) nvStarRender();
+  if (t === 'pr' && !q && !nvP.q.length) nvPrHome();
+}
+const nvCurTab = () => (document.querySelector('#nvTabs button[aria-pressed="true"]') || {}).dataset?.t || 'exp';
 $('#nvTabs').onclick = (ev) => {
   const b = ev.target.closest('button'); if (!b) return;
-  document.querySelectorAll('#nvTabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  $('#nvDim').hidden = b.dataset.t !== 'dim'; $('#nvExp').hidden = b.dataset.t !== 'exp'; $('#nvJump').hidden = b.dataset.t !== 'exp';
-  window.scrollTo(0, 0);
+  if ($('#nvQ').value) $('#nvQ').value = '';
+  nvTab(b.dataset.t); window.scrollTo(0, 0);
 };
+
+/* ---- Every expression, flattened: for search, stars and practice ---- */
+const nvClean = (nl) => nl.replace(/…,?\s*|,?\s*…/g, '').trim();
+let nvIdx = null;
+function nvIndex() {
+  if (nvIdx) return nvIdx;
+  const seen = new Set(); nvIdx = [];
+  const add = (nl, en, note, src) => { if (!nl || seen.has(nl)) return; seen.add(nl); nvIdx.push({ nl, en, note, src }); };
+  for (const c of NATIVE_EXP.concat(NATIVE)) {
+    for (const [nl, en, note] of (c.list || [])) add(nl, en, note, c.t);
+    if (c.table && c.nl) for (const row of c.table.slice(1)) add(row[c.nl[c.nl.length - 1]], row[row.length - 1], null, c.t);
+    for (const [src, en] of (c.ex || [])) add(src.replace(/[\[\]]/g, ''), en, null, c.t);
+  }
+  return nvIdx;
+}
+
+/* ---- Stars ---- */
+let nvStars = new Set(lsGet('woordje.nvStars', []));
+const STAR_SVG = '<svg class="icon" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8z"/></svg>';
+function nvStarCount() { $('#nvStarTab').textContent = '★ Mine' + (nvStars.size ? ' (' + nvStars.size + ')' : ''); }
+function nvRow(it, showSrc) {
+  const row = mtEl('div', 'nvrow'); const tx = mtEl('div', 'nvtx');
+  if (showSrc && it.src) tx.append(mtEl('span', 'nvsrc', it.src));
+  tx.append(mtEl('b', null, it.nl), mtEl('span', null, it.en));
+  if (it.note) tx.append(mtEl('small', null, it.note));
+  const st = mtEl('button', 'phbtn star'); st.innerHTML = STAR_SVG; st.dataset.nl = it.nl;
+  const sync = () => { const on = nvStars.has(it.nl); st.setAttribute('aria-pressed', on); st.setAttribute('aria-label', on ? 'Remove from Mine' : 'Add to Mine'); };
+  sync();
+  st.onclick = () => {
+    if (nvStars.has(it.nl)) nvStars.delete(it.nl); else { nvStars.add(it.nl); toast('Added to ★ Mine'); }
+    lsSet('woordje.nvStars', [...nvStars]); nvStarCount();
+    document.querySelectorAll('#native .phbtn.star').forEach(b => { if (b.dataset.nl === it.nl) { const on = nvStars.has(it.nl); b.setAttribute('aria-pressed', on); } });
+    sync();
+  };
+  row.append(tx, mtSpk(nvClean(it.nl), 'Hear ' + it.nl), st);
+  return row;
+}
+function nvStarRender() {
+  const box = $('#nvStar'); box.textContent = '';
+  const items = nvIndex().filter(x => nvStars.has(x.nl));
+  if (!items.length) {
+    const c = mtEl('section', 'gcard'); c.append(mtEl('h3', null, 'Your own list'), mtEl('p', 'grule', 'Tap the ☆ next to any expression to keep it here. Collect the ones you actually want to use, then practise them out loud.'));
+    box.append(c); return;
+  }
+  const go = mtEl('button', 'btn primary', 'Practise these ' + items.length + ' out loud');
+  go.onclick = () => { nvTab('pr'); nvPrStart('star'); };
+  go.style.marginBottom = '12px'; box.append(go);
+  const c = mtEl('section', 'gcard'); for (const it of items) c.append(nvRow(it, true)); box.append(c);
+}
+
+/* ---- Search ---- */
+$('#nvQ').oninput = () => {
+  const q = normA($('#nvQ').value.trim()); const box = $('#nvFind'); box.textContent = '';
+  nvTab(nvCurTab());
+  if (!q) return;
+  const hits = nvIndex().filter(x => normA(x.nl + ' ' + x.en + ' ' + (x.note || '')).includes(q));
+  if (!hits.length) { box.append(mtEl('p', 'grule', 'Nothing found for "' + $('#nvQ').value.trim() + '". Try an English word like "sorry", "thanks" or "busy".')); return; }
+  box.append(mtEl('p', 'grule', hits.length + (hits.length === 1 ? ' match' : ' matches')));
+  const c = mtEl('section', 'gcard'); for (const it of hits.slice(0, 80)) c.append(nvRow(it, true)); box.append(c);
+};
+
+/* ---- Practice: "What would you say?" ---- */
+const NV_DRILL = [
+  ['A friend tells you they got a new job.', 'Wat leuk! / Gefeliciteerd! / Wat goed!'],
+  ['Someone is blocking the supermarket aisle.', 'Mag ik er even langs? / Mag ik even langs? / Mag ik er langs?'],
+  ['The waiter asks: inside or outside? You really don\'t mind.', 'Maakt niet uit. / Het maakt niet uit. / Maakt me niet uit.'],
+  ['A colleague thanks you for your help.', 'Graag gedaan! / Geen probleem! / Geen dank!'],
+  ['Your friend tells you the party is cancelled.', 'Wat jammer! / Jammer! / Ah, jammer!'],
+  ['You bump into someone by accident.', 'Sorry! / Oh, sorry! / Pardon!'],
+  ['You didn\'t catch what your friend just said.', 'Wat zei je? / Sorry, wat zei je? / Hè?'],
+  ['Order a coffee, politely.', 'Een koffie, alsjeblieft. / Een koffie, alstublieft. / Mag ik een koffie? / Ik wil graag een koffie.'],
+  ['You want to pay at the café.', 'Mag ik afrekenen? / Mag ik de rekening? / Kan ik afrekenen?'],
+  ['Someone tells you something surprising.', 'Echt? / Echt waar? / Meen je dat?'],
+  ['The food is delicious.', 'Lekker! / Wat lekker! / Heerlijk!'],
+  ['Chat to your neighbour about the lovely weather.', 'Lekker weertje, hè? / Lekker weer, hè? / Mooi weer, hè?'],
+  ['Wish a colleague a nice weekend.', 'Fijn weekend! / Prettig weekend! / Fijn weekend hè!'],
+  ['Say bye to a friend you will see again later today.', 'Tot straks! / Tot zo! / Tot later!'],
+  ['Someone sneezes.', 'Gezondheid!'],
+  ['Everyone starts eating together.', 'Eet smakelijk! / Smakelijk!'],
+  ['You raise your glass.', 'Proost!'],
+  ['After a long wait, the train finally arrives.', 'Hè hè! / Eindelijk! / Hè hè, eindelijk!'],
+  ['You agree completely.', 'Precies! / Helemaal mee eens! / Klopt!'],
+  ['"Am I disturbing you?" They\'re not.', 'Nee hoor! / Nee hoor, kom binnen. / Helemaal niet!'],
+  ['Ask a friend casually how things are.', 'Alles goed? / Hoe gaat het? / Hoe is het?'],
+  ['Say you\'re fine, and ask back.', 'Goed, en met jou? / Prima, en jij? / Goed hoor, en jij?'],
+  ['Something small went wrong. Oh well.', 'Nou ja. / Ach ja. / Jammer dan.'],
+  ['Someone apologises. It\'s no problem.', 'Geeft niet! / Geen probleem! / Maakt niet uit!'],
+  ['Ask a stranger if this seat is free.', 'Is deze plek vrij? / Zit hier iemand? / Is dit plekje vrij?'],
+  ['Ask someone to wait a moment.', 'Momentje! / Eén momentje! / Even wachten!'],
+  ['Wish a friend good luck with their exam.', 'Succes! / Veel succes!'],
+  ['Friends are off to a concert. Wish them fun.', 'Veel plezier! / Veel plezier hè!'],
+  ['Your friend did a great job.', 'Goed gedaan! / Knap! / Top! / Goed zo!'],
+  ['A lovely evening with friends at the café.', 'Gezellig! / Wat gezellig! / Lekker gezellig!'],
+  ['Suggest a drink after work.', 'Zullen we wat drinken? / Zin in een biertje? / Zullen we een biertje doen?'],
+  ['All this paperwork! Complain about the hassle.', 'Wat een gedoe! / Wat een gedoe zeg!'],
+  ['Ask someone to speak more slowly.', 'Kun je wat langzamer praten? / Kunt u wat langzamer praten? / Iets langzamer, alsjeblieft.'],
+  ['Someone offers you a biscuit. Yes please!', 'Ja, graag! / Graag! / Lekker, graag!'],
+  ['They offer more food, but you\'re full.', 'Nee, dank je. / Nee, dank je wel. / Nee, bedankt.'],
+  ['A friend proposes a plan. Sounds good to you.', 'Is goed! / Prima! / Lijkt me leuk! / Goed!'],
+  ['A shop assistant asks if they can help. You\'re just looking.', 'Ik kijk even rond. / Ik kijk alleen even. / Nee, ik kijk even.'],
+  ['Thank the bus driver as you get off.', 'Dank je wel! / Bedankt! / Dank u wel!'],
+  ['A colleague is ill at home.', 'Beterschap!'],
+  ['It\'s your friend\'s birthday.', 'Gefeliciteerd! / Van harte gefeliciteerd! / Van harte!'],
+  ['You hand someone their keys.', 'Alsjeblieft! / Alsjeblieft. / Hier, alsjeblieft.'],
+  ['Someone is rushing for you. No hurry!', 'Rustig aan! / Doe maar rustig aan. / Geen haast!'],
+  ['"How was the film?" It was so-so.', 'Mwah. / Gaat wel. / Viel wel mee.'],
+  ['Your friend says something you know is true. "That\'s right."', 'Klopt. / Dat klopt. / Precies.']
+];
+const nvP = { q: [], i: 0, right: 0, mode: 'sit', again: new Set() };
+const nvShuf = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const nvOptParen = (nl) => { const m = nl.match(/^\((\w+)\)\s*(.+)$/); return m ? m[1] + ' ' + m[2] + ' / ' + m[2] : nl; };
+function nvPrHome() {
+  nvP.q = []; const box = $('#nvPr'); box.textContent = '';
+  const c = mtEl('section', 'gcard');
+  c.append(mtEl('h3', null, 'What would you say?'), mtEl('p', 'grule', 'You get a situation. Say your reaction out loud in Dutch, like you would on the street. Quick, natural answers beat perfect ones.'));
+  const b1 = mtEl('button', 'btn primary', 'Situations · 10 random'); b1.onclick = () => nvPrStart('sit');
+  const b2 = mtEl('button', 'btn', nvStars.size ? 'My starred · ' + nvStars.size : 'My starred (star some first)'); b2.disabled = !nvStars.size; b2.onclick = () => nvPrStart('star');
+  const btns = mtEl('div'); btns.style.cssText = 'display:flex;flex-direction:column;gap:10px;margin-top:12px'; btns.append(b1, b2); c.append(btns);
+  if (!SR) c.append(mtEl('p', 'gtip', 'Your browser cannot listen, so say it aloud and tap Show answer.'));
+  box.append(c);
+}
+function nvPrStart(mode) {
+  nvP.mode = mode; nvP.i = 0; nvP.right = 0; nvP.again = new Set();
+  nvP.q = mode === 'star'
+    ? nvShuf(nvIndex().filter(x => nvStars.has(x.nl)).map(x => [x.en + (x.note ? ' (' + x.note.replace(/\.$/, '') + ')' : ''), nvOptParen(nvClean(x.nl))]))
+    : nvShuf(NV_DRILL.slice()).slice(0, 10);
+  nvPrStep();
+}
+function nvPrStep() {
+  mtStopRec();
+  const box = $('#nvPr'); box.textContent = ''; window.scrollTo(0, 0);
+  if (nvP.i >= nvP.q.length) return nvPrDone();
+  const [sit] = nvP.q[nvP.i];
+  const card = mtEl('div', 'vcard mtcard');
+  card.append(mtEl('div', 'eyebrow', (nvP.mode === 'star' ? 'Say it in Dutch' : 'What would you say?') + ' · ' + (nvP.i + 1) + ' / ' + nvP.q.length), mtEl('div', 'mten', sit));
+  const heard = mtEl('div', 'mtheard'); heard.setAttribute('aria-live', 'polite');
+  if (SR) {
+    const mic = mtEl('button', 'mtmic'); mic.innerHTML = MIC + '<span>Tap and speak</span>'; mic.setAttribute('aria-label', 'Speak your answer');
+    mic.onclick = () => mtListenAnswer(mic, heard, nvPrReveal);
+    card.append(mic);
+  }
+  card.append(heard);
+  const sh = mtEl('button', SR ? 'btn' : 'btn primary', 'Show answer'); sh.onclick = () => nvPrReveal(null);
+  const quit = mtEl('button', 'linkbtn', 'Stop practice'); quit.onclick = () => { mtStopRec(); nvPrHome(); };
+  card.append(sh, quit); box.append(card);
+}
+function nvPrReveal(spoken) {
+  mtStopRec();
+  const [sit, ans] = nvP.q[nvP.i];
+  const box = $('#nvPr'); box.textContent = '';
+  const card = mtEl('div', 'vcard mtcard');
+  card.append(mtEl('div', 'mtq', sit));
+  const g = spoken ? mtGrade(spoken, ans) : null;
+  const main = g ? g.alt : mtAlts(ans)[0];
+  const row = mtEl('div', 'gtop'); row.append(mtEl('div', 'mtnl', main), mtSpk(main)); card.append(row);
+  const others = mtAlts(ans).filter(a => a !== main);
+  if (others.length) card.append(mtEl('div', 'gen', 'Also natural: ' + others.join(' · ')));
+  if (g) {
+    card.append(mtEl('div', 'mtverdict ' + g.level, g.level === 'ok' ? '✓ Spot on. Very Dutch!' : g.level === 'close' ? 'Almost there.' : 'Not quite. Listen and repeat it.'));
+    card.append(mtEl('div', 'gen', 'You said: ' + g.said));
+  }
+  const btns = mtEl('div', 'mtbtns'); btns.style.cssText = 'display:flex;gap:10px';
+  const again = mtEl('button', 'btn', 'Again later'); const ok = mtEl('button', 'btn primary', 'Got it');
+  again.onclick = () => { if (!nvP.again.has(nvP.i)) { nvP.again.add(nvP.q.length); nvP.q.push(nvP.q[nvP.i]); } nvP.i++; nvPrStep(); };
+  ok.onclick = () => { if (!nvP.again.has(nvP.i)) nvP.right++; nvP.i++; nvPrStep(); };
+  btns.append(again, ok); card.append(btns);
+  if (g && g.level === 'ok') ok.focus();
+  box.append(card);
+  speakQuiet(main);
+}
+function nvPrDone() {
+  const box = $('#nvPr'); box.textContent = '';
+  const first = nvP.q.length - nvP.again.size;
+  const c = mtEl('div', 'vcard mtcard');
+  c.append(mtEl('div', 'eyebrow', 'Done'), mtEl('div', 'mten', nvP.right + ' of ' + first + ' first time'),
+    mtEl('p', 'grule', nvP.right === first ? 'Lekker bezig! You sound like a local.' : 'Goed zo. The ones you repeated will stick better next time.'));
+  const more = mtEl('button', 'btn primary', 'Another round'); more.onclick = () => nvPrStart(nvP.mode);
+  const back = mtEl('button', 'btn', 'Back to practice'); back.onclick = nvPrHome;
+  c.append(more, back); box.append(c);
+  nvP.q = [];
+}
+nvStarCount();
 
 /* Keep the chip of the card you are reading highlighted. */
 let nvSpyOff = 0, nvTick = false;
