@@ -168,7 +168,16 @@ const MIC = '<svg class="icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" h
 
 const mtAlts = (s) => s.split(' / ').map(x => x.trim());
 const EQ = { jij: 'je', wij: 'we', zij: 'ze', mij: 'me', kun: 'kan', alstublieft: 'alsjeblieft', hen: 'ze', 1: 'een', 2: 'twee', 3: 'drie', 4: 'vier', 5: 'vijf', 6: 'zes', 7: 'zeven', 8: 'acht', 9: 'negen', 10: 'tien' };
-const mtWords = (s) => normA(s).replace(/[.,!?;:"'()…]/g, ' ').split(/\s+/).filter(Boolean).map(w => EQ[w] || w);
+function numNl(n) {
+  const U = ['nul', 'een', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen', 'tien', 'elf', 'twaalf', 'dertien', 'veertien', 'vijftien', 'zestien', 'zeventien', 'achttien', 'negentien'];
+  const T = ['', '', 'twintig', 'dertig', 'veertig', 'vijftig', 'zestig', 'zeventig', 'tachtig', 'negentig'];
+  if (n < 20) return U[n];
+  if (n < 100) return (n % 10 ? U[n % 10] + 'en' : '') + T[Math.floor(n / 10)];
+  if (n === 100) return 'honderd';
+  if (n === 1000) return 'duizend';
+  return String(n);
+}
+const mtWords = (s) => normA(s).replace(/[€.,!?;:"'()…]/g, ' ').split(/\s+/).filter(Boolean).map(w => /^\d+$/.test(w) ? numNl(+w) : (EQ[w] || w));
 function mtNext() { for (let i = 0; i < MT.length; i++) if (!(mtProg[i] && mtProg[i].done)) return i; return 0; }
 function mtEl(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function mtSpk(text, label) { const b = mtEl('button', 'phbtn'); b.innerHTML = SPK; b.setAttribute('aria-label', label || 'Hear ' + text); b.onclick = () => speakNl(text); return b; }
@@ -190,9 +199,19 @@ function mtHome() {
     intro.append(rv, mtEl('p', 'grule mtsmall', 'Sentences from the lessons you have done, shuffled. Old pieces stay fresh.'));
   }
   box.append(intro);
-  const units = (typeof MT_UNITS !== 'undefined') ? MT_UNITS : [[0, 'Lessons']];
+  const units = ((typeof MT_UNITS !== 'undefined') ? MT_UNITS : [[0, 'Lessons']]).slice().sort((a, b) => a[0] - b[0]);
+  let grp = box;
   MT.forEach((L, i) => {
-    const u = units.find(x => x[0] === i); if (u) box.append(mtEl('div', 'sect', u[1]));
+    const ui = units.findIndex(x => x[0] === i);
+    if (ui >= 0) {
+      const end = ui + 1 < units.length ? units[ui + 1][0] : MT.length;
+      const done = MT.slice(i, end).filter((_, k) => mtProg[i + k] && mtProg[i + k].done).length;
+      grp = document.createElement('details'); grp.className = 'mtunit';
+      if (nxt >= i && nxt < end) grp.open = true;
+      const sm = document.createElement('summary');
+      sm.append(mtEl('span', null, units[ui][1]), mtEl('small', null, done + ' / ' + (end - i)));
+      grp.append(sm); box.append(grp);
+    }
     const p = mtProg[i];
     const row = mtEl('button', 'mtrow' + (p && p.done ? ' done' : ''));
     const n = mtEl('span', 'mtn', p && p.done ? '✓' : String(i + 1));
@@ -200,7 +219,7 @@ function mtHome() {
     row.append(n, tx);
     if (p && p.done) row.append(mtEl('span', 'mtsc', p.first + '/' + MT[i].steps.length));
     row.onclick = () => mtOpen(i);
-    box.append(row);
+    grp.append(row);
   });
   if (!SR) box.append(mtEl('p', 'gtip', 'Your browser has no speech recognition, so you say each answer aloud and then tap Show answer. It works just as well.'));
 }
