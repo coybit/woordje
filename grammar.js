@@ -250,7 +250,27 @@ const LINK = [
     pat: null,
     w: [['zowel … als', 'both … and'], ['niet alleen … maar ook', 'not only … but also'], ['of … of', 'either … or'], ['noch … noch', 'neither … nor'], ['hoe … hoe', 'the … the']],
     ex: [['Ik:S|spreek:V|zowel:C|Engels:O|als:C|Nederlands:O', 'I speak both English and Dutch.'], ['Hoe:C|eerder:X|hoe:C|beter:X', 'The sooner the better.']],
-    tip: null }
+    tip: null },
+  { k: 4, badge: 'If: real', t: 'Conditionals 1: real "if"', r: 'Als is a verb-to-the-end word. Present tense in both halves, even when you mean the future. Dan after the comma is optional.',
+    pat: 'Als:C|S:S|…:X|V:E|, (dan):C|V:V|S:S|…:X',
+    w: [['als', 'if, when'], ['wanneer', 'if, whenever'], ['tenzij', 'unless'], ['zolang', 'as long as'], ['stel dat', 'suppose that'], ['op voorwaarde dat', 'provided that'], ['voor het geval dat', 'in case']],
+    ex: [['Als:C|het:S|mooi weer:X|is:E|, gaan:V|we:S|naar het strand:P', "If the weather's nice, we'll go to the beach."], ['Ik:S|help:V|je:O|als:C|ik:S|tijd:O|heb:E', "I'll help you if I have time."], ['Als:C|je:S|honger:O|hebt:E|, dan:C|eten:V|we:S|nu:T', "If you're hungry, then we'll eat now."], ['We:S|gaan:V|wandelen:E|, tenzij:C|het:S|regent:E', "We'll go for a walk, unless it rains."]],
+    tip: 'Use als for "if", not of. Of means "whether": "Ik weet niet of hij komt."' },
+  { k: 4, badge: 'If: imagine', t: 'Conditionals 2: imagining (would)', r: 'Als + past tense, then zou(den) in second place and the infinitive at the end.',
+    pat: 'Als:C|S:S|…:X|past:E|, zou:V|S:S|…:X|infinitive:E',
+    w: [['ik / jij / hij zou', 'I / you / he would'], ['wij / jullie / zij zouden', 'we / you / they would']],
+    ex: [['Als:C|ik:S|rijk:X|was:E|, zou:V|ik:S|een boot:O|kopen:E', "If I were rich, I'd buy a boat."], ['Als:C|ik:S|jou:X|was:E|, zou:V|ik:S|het:O|niet:N|doen:E', "If I were you, I wouldn't do it."], ['Ik:S|zou:V|graag:M|komen:E|, maar:C|ik:S|heb:V|geen:N|tijd:O', "I'd love to come, but I don't have time."], ['Zou:V|je:S|het raam:O|open:X|willen:E|doen:E', 'Would you open the window?']],
+    tip: 'In everyday speech Dutch often drops zou: "Als ik rijk was, kocht ik een boot."' },
+  { k: 4, badge: 'If: regret', t: 'Conditionals 3: the past that did not happen', r: 'Als + had/was + participle. In the main part, had/was comes second and the participle goes to the end.',
+    pat: 'Als:C|S:S|…:X|had:E|participle:E|, had:V|S:S|…:X|participle:E',
+    w: [],
+    ex: [['Als:C|ik:S|het:O|had:E|geweten:E|, was:V|ik:S|gekomen:E', "If I had known, I would have come."], ['Als:C|je:S|eerder:T|was:E|vertrokken:E|, had:V|je:S|de trein:O|gehaald:E', 'If you had left earlier, you would have caught the train.'], ['Ik:S|zou:V|het:O|gedaan:E|hebben:E|als:C|ik:S|tijd:O|had:E|gehad:E', 'I would have done it if I had had time.']],
+    tip: 'Had … had is what you hear most. Zou … hebben/zijn is also correct.' },
+  { k: 4, badge: 'If: no als', t: 'If without als: verb first', r: 'You can drop als and start with the verb, like a question. The main part then often starts with dan.',
+    pat: 'V:V|S:S|…:X|, dan:C|V:V|S:S|…:X',
+    w: [['mocht je …', 'should you … / if you happen to'], ['had ik …', 'had I …'], ['was ik …', 'if I had (zijn verbs)']],
+    ex: [['Mocht:V|je:S|vragen:O|hebben:E|, bel:V|me:O|dan:C', 'Should you have any questions, call me.'], ['Had:V|ik:S|het:O|geweten:E|, dan:C|was:V|ik:S|gekomen:E', 'Had I known, I would have come.']],
+    tip: 'Mocht … is very common in emails and messages: "Mocht je verhinderd zijn, laat het even weten."' }
 ];
 function gBlocks(dsl, small) {
   const row = document.createElement('div'); row.className = small ? 'lkpat' : 'blocks';
@@ -282,7 +302,7 @@ function renderLink() {
     if (g.pat) card.append(gBlocks(g.pat, true));
     if (g.w.length) {
       const grid = mtEl('div', 'lkwords');
-      for (const [nl, en] of g.w) { const b = mtEl('button', 'lkw'); b.append(mtEl('b', null, nl), mtEl('span', null, en)); b.setAttribute('aria-label', 'Hear ' + nl + ', ' + en); b.onclick = () => speakNl(nl.replace(/ … /g, ', ')); grid.append(b); }
+      for (const [nl, en] of g.w) { const b = mtEl('button', 'lkw'); b.append(mtEl('b', null, nl), mtEl('span', null, en)); b.setAttribute('aria-label', 'Hear ' + nl + ', ' + en); b.onclick = () => speakNl(nl.replace(/ … /g, ', ').replace(/ \/ /g, ', ').replace(/…/g, '').trim()); grid.append(b); }
       card.append(grid);
     }
     for (const [d, e] of g.ex) card.append(gExample(d, e));
