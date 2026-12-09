@@ -1,5 +1,5 @@
 /* Woordje service worker: app shell works offline; the OCR engine and Dutch data are cached on demand. */
-const VERSION = 'v19';
+const VERSION = 'v20';
 const SHELL = 'woordje-shell-' + VERSION;
 const OCR = 'woordje-ocr-v1';           // big, rarely changing files (kept across shell versions)
 const FONTS = 'woordje-fonts-v1';

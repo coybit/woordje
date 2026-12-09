@@ -326,7 +326,7 @@ function renderLink() {
   const qb = mtEl('button', 'btn primary', 'Start quiz'); qb.onclick = () => lkStart(); qc.append(qb); box.append(qc);
   if (little) {
     const intro = mtEl('section', 'gcard');
-    intro.append(mtEl('h3', null, 'Little words, big difference'), mtEl('p', 'grule', 'Words like al, nog, bijna, alleen, allebei and even are short but everywhere. Most sit right after the conjugated verb. The yellow blocks show where.'));
+    intro.append(mtEl('h3', null, 'Little words, big difference'), mtEl('p', 'grule', 'Words like al, nog, bijna, alleen, allebei, even and gewoon are short but everywhere. Most sit right after the conjugated verb. The yellow blocks show where.'));
     box.append(intro);
     for (const g of LITTLE) lkCard(g, box);
     return;
@@ -369,7 +369,12 @@ const LITTLE = [
     pat: 'V:V|S:S|even:L|…:X',
     w: [['even', 'for a sec (softens)'], ['maar', 'go ahead (encourages)'], ['toch', 'surely, after all'], ['wel', "it'll be fine / I do"], ['hoor', 'really (reassures, at the end)'], ['nou', 'well, so'], ['eens', 'just, some time'], ['gewoon', 'just, simply'], ['zeker', 'I bet, surely']],
     ex: [['Kom:V|maar:L|binnen:E', 'Come on in.'], ['Kun:V|je:S|even:L|helpen:E', 'Could you help for a sec?'], ['Dat:S|is:V|toch:L|niet:N|waar:X', "Surely that's not true!"], ['Ik:S|kom:V|wel:L', "I'll come, don't worry."], ['Het:S|is:V|goed:X|hoor:L', "It's fine, really."], ['Doe:V|gewoon:L|normaal:X', 'Just act normal.']],
-    tip: 'They stack in a fixed order: toch even, maar even, nou eens. "Kom maar even kijken."' }
+    tip: 'They stack in a fixed order: toch even, maar even, nou eens. "Kom maar even kijken."' },
+  { k: 5, badge: 'Three jobs', t: 'Gewoon: just, normal, honestly', r: 'After the verb it is a little word: "just, simply" (it makes things sound easy), or with stress "honestly, really" (surprise or annoyance). Before a noun it is an adjective: normal, ordinary.',
+    pat: 'S:S|V:V|gewoon:L|…:X',
+    w: [['gewoon', 'just, simply'], ['gewoon!', 'honestly, really'], ['gewoon / gewone', 'normal, ordinary'], ['normaal', 'normal'], ['gewend zijn', 'to be used to'], ['wennen aan', 'to get used to'], ['meestal', 'usually']],
+    ex: [['Ik:S|ga:V|gewoon:L|met de fiets:P', "I'll just go by bike."], ['Vraag:V|het:O|gewoon:L', 'Just ask.'], ['Hij:S|kwam:V|gewoon:L|niet:N|opdagen:E', "He just didn't show up!"], ['Het:S|was:V|een gewone dag:X', 'It was an ordinary day.'], ['Ik:S|ben:V|het:O|gewend:X', "I'm used to it."], ['Je:S|went:V|er:X|wel:L|aan:X', "You'll get used to it."]],
+    tip: 'As an adjective it takes -e like any other: een gewone dag, but een gewoon huis (het-word). "Usually" is meestal, not gewoon. And "I\'m used to it" is Ik ben het gewend.' }
 ];
 
 /* ---- Linking words quiz ---- */
@@ -440,7 +445,16 @@ const LKQ = [
   { s: 'l', en: "He's just left.", start: 'Hij is', w: ['net', 'vertrokken'], ok: ['net vertrokken'], why: 'Net after the verb, the participle at the end.' },
   { s: 'l', en: "Unfortunately I can't come.", start: 'Helaas', w: ['kan', 'ik', 'niet', 'komen'], ok: ['kan ik niet komen'], why: 'Helaas first, so the verb comes next, then the subject.' },
   { s: 'l', en: 'Everyone is already here.', start: 'Iedereen', w: ['is', 'er', 'al'], ok: ['is er al'], why: 'Er is a little pronoun, so it comes before al.' },
-  { s: 'l', en: "I'm almost done with my homework.", start: 'Ik ben', w: ['bijna', 'klaar', 'met mijn huiswerk'], ok: ['bijna klaar met mijn huiswerk'], why: 'Bijna right before klaar, the word it is about.' }
+  { s: 'l', en: "I'm almost done with my homework.", start: 'Ik ben', w: ['bijna', 'klaar', 'met mijn huiswerk'], ok: ['bijna klaar met mijn huiswerk'], why: 'Bijna right before klaar, the word it is about.' },
+  // gewoon
+  { s: 'l', g: 'Weet je het niet? Vraag het ___ aan de buurvrouw.', ok: 'gewoon', o: ['meestal', 'gewend'], en: "Don't know? Just ask the neighbour.", why: 'Gewoon = just: it makes it sound easy.' },
+  { s: 'l', g: 'Het was een ___ dag, er gebeurde niets.', ok: 'gewone', o: ['gewoon', 'gewend'], en: 'It was an ordinary day, nothing happened.', why: 'De dag is a de-word, so the adjective gets -e: een gewone dag.' },
+  { s: 'l', g: 'We wonen in een heel ___ huis.', ok: 'gewoon', o: ['gewone', 'gewend'], en: 'We live in a very ordinary house.', why: 'Het huis is a het-word; after een there is no -e: een gewoon huis.' },
+  { s: 'l', g: 'Ik woon hier pas twee maanden. Ik ben het nog niet ___.', ok: 'gewend', o: ['gewoon', 'gewone'], en: "I've only lived here two months. I'm not used to it yet.", why: 'To be used to = gewend zijn.' },
+  { s: 'l', g: 'Ik fiets ___ naar mijn werk, soms neem ik de bus.', ok: 'meestal', o: ['gewoon', 'gewend'], en: 'I usually cycle to work, sometimes I take the bus.', why: '"Usually" = meestal. Gewoon means just or normal, not usually.' },
+  { s: 'l', en: "I'll just do it.", ok: 'Ik doe het gewoon.', o: ['Ik gewoon doe het.', 'Gewoon ik doe het.'], why: 'Gewoon sits after the verb and after het.' },
+  { s: 'l', en: "He just didn't show up!", start: 'Hij kwam', w: ['gewoon', 'niet', 'opdagen'], ok: ['gewoon niet opdagen'], why: 'Gewoon before niet; opdagen goes to the end.' },
+  { s: 'l', en: "You'll get used to it.", start: 'Je went', w: ['er', 'wel', 'aan'], ok: ['er wel aan'], why: 'Er comes early; aan goes to the end (wennen aan).' }
 ];
 const lkQ = { q: [], i: 0, right: 0 };
 const lkShuf = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -598,4 +612,4 @@ const ERQ = [
 const LV_ORDER = ['A1', 'A1', 'A2', 'A1', 'A1', 'A1', 'A2', 'A1', 'A2', 'A2', 'B1', 'A2', 'A2', 'A1', 'B1', 'B1'];
 const LV_ER = ['A1', 'A2', 'B1', 'B1', 'B1', 'B1', 'A2', 'B1'];
 ['A1', 'A2', 'A2', 'A2', 'B1', 'A2', 'B1', 'B1', 'B1'].forEach((l, i) => { if (LINK[i]) LINK[i].lv = l; });
-['A2', 'A2', 'A1', 'A2', 'A2', 'B1'].forEach((l, i) => { if (LITTLE[i]) LITTLE[i].lv = l; });
+['A2', 'A2', 'A1', 'A2', 'A2', 'B1', 'A2'].forEach((l, i) => { if (LITTLE[i]) LITTLE[i].lv = l; });
