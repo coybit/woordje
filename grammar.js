@@ -1,6 +1,6 @@
 'use strict';
 /* Grammar section: Dutch word order (colour-coded sentence blocks) and a personal pronoun table. */
-const ROLES = { S: 'subject', V: 'verb', E: 'verb (end)', O: 'object', T: 'time', M: 'manner', P: 'place', C: 'connector', N: 'negation', X: 'other' };
+const ROLES = { S: 'subject', V: 'verb', E: 'verb (end)', O: 'object', T: 'time', M: 'manner', P: 'place', C: 'connector', N: 'negation', L: 'little word', X: 'other' };
 
 /* Example format: "word:ROLE|word:ROLE|..." */
 const ORDER = [
@@ -289,30 +289,80 @@ function gExample(dsl, en) {
   top.append(gBlocks(dsl), mtSpk(plain, 'Hear this sentence'));
   ex.append(top, mtEl('div', 'gen', en)); return ex;
 }
+let lkSub = 'link';
+function lkCard(g, box) {
+  const card = mtEl('section', 'gcard');
+  const h = mtEl('div', 'lkhead'); h.append(mtEl('span', 'lkbadge lk' + g.k, g.badge), mtEl('h3', null, g.t)); h.lastChild.style.margin = '0';
+  card.append(h, mtEl('p', 'grule', g.r));
+  if (g.pat) card.append(gBlocks(g.pat, true));
+  if (g.w.length) {
+    const grid = mtEl('div', 'lkwords');
+    for (const [nl, en] of g.w) { const b = mtEl('button', 'lkw'); b.append(mtEl('b', null, nl), mtEl('span', null, en)); b.setAttribute('aria-label', 'Hear ' + nl + ', ' + en); b.onclick = () => speakNl(nl.replace(/ … /g, ', ').replace(/ \/ /g, ', ').replace(/…/g, '').trim()); grid.append(b); }
+    card.append(grid);
+  }
+  for (const [d, e] of g.ex) card.append(gExample(d, e));
+  if (g.tip) card.append(mtEl('p', 'gtip', g.tip));
+  box.append(card);
+}
 function renderLink() {
   const box = $('#gLink'); box.textContent = '';
+  const seg = mtEl('div', 'seg'); seg.style.marginBottom = '12px';
+  for (const [k, label] of [['link', 'Linking words'], ['little', 'Little words']]) {
+    const b = mtEl('button', 'learning', label); b.setAttribute('aria-pressed', lkSub === k);
+    b.onclick = () => { lkSub = k; renderLink(); window.scrollTo(0, 0); }; seg.append(b);
+  }
+  box.append(seg);
+  const little = lkSub === 'little';
   const qc = mtEl('section', 'gcard');
-  qc.append(mtEl('h3', null, 'Practice quiz'), mtEl('p', 'grule', '10 quick questions: pick the linking word, spot the right word order, and build sentences.'));
+  qc.append(mtEl('h3', null, 'Practice quiz'), mtEl('p', 'grule', little ? '10 quick questions: pick the right little word, spot where it goes, and build sentences.' : '10 quick questions: pick the linking word, spot the right word order, and build sentences.'));
   const qb = mtEl('button', 'btn primary', 'Start quiz'); qb.onclick = lkStart; qc.append(qb); box.append(qc);
+  if (little) {
+    const intro = mtEl('section', 'gcard');
+    intro.append(mtEl('h3', null, 'Little words, big difference'), mtEl('p', 'grule', 'Words like al, nog, bijna, alleen, allebei and even are short but everywhere. Most sit right after the conjugated verb. The yellow blocks show where.'));
+    box.append(intro);
+    for (const g of LITTLE) lkCard(g, box);
+    return;
+  }
   const intro = mtEl('section', 'gcard lkcmp');
   intro.append(mtEl('h3', null, 'One idea, three word orders'), mtEl('p', 'grule', 'Linking words fall into groups. The group decides where the verb goes.'));
   [['Ik:S|blijf:V|thuis:P|, want:C|het:S|regent:V', 'want: no change'], ['Ik:S|blijf:V|thuis:P|, omdat:C|het:S|regent:E', 'omdat: verb to the end'], ['Het:S|regent:V|, daarom:C|blijf:V|ik:S|thuis:P', 'daarom: verb before subject']].forEach(([d, e]) => intro.append(gExample(d, e)));
   box.append(intro);
-  for (const g of LINK) {
-    const card = mtEl('section', 'gcard');
-    const h = mtEl('div', 'lkhead'); h.append(mtEl('span', 'lkbadge lk' + g.k, g.badge), mtEl('h3', null, g.t)); h.lastChild.style.margin = '0';
-    card.append(h, mtEl('p', 'grule', g.r));
-    if (g.pat) card.append(gBlocks(g.pat, true));
-    if (g.w.length) {
-      const grid = mtEl('div', 'lkwords');
-      for (const [nl, en] of g.w) { const b = mtEl('button', 'lkw'); b.append(mtEl('b', null, nl), mtEl('span', null, en)); b.setAttribute('aria-label', 'Hear ' + nl + ', ' + en); b.onclick = () => speakNl(nl.replace(/ … /g, ', ').replace(/ \/ /g, ', ').replace(/…/g, '').trim()); grid.append(b); }
-      card.append(grid);
-    }
-    for (const [d, e] of g.ex) card.append(gExample(d, e));
-    if (g.tip) card.append(mtEl('p', 'gtip', g.tip));
-    box.append(card);
-  }
+  for (const g of LINK) lkCard(g, box);
 }
+
+/* Little words: adverbs, quantifiers and particles. */
+const LITTLE = [
+  { k: 5, badge: 'When', t: 'Time words: al, nog, net, pas', r: 'They sit after the conjugated verb (and after het, me, je…), before niet and before the verb at the end.',
+    pat: 'S:S|V:V|al:L|…:X|V:E',
+    w: [['al', 'already'], ['nog', 'still, yet'], ['nog niet', 'not yet'], ['net', 'just (now)'], ['pas', 'only, not until'], ['meteen', 'straight away'], ['straks', 'later today'], ['ooit', 'ever'], ['nooit', 'never'], ['altijd', 'always'], ['vaak', 'often'], ['soms', 'sometimes']],
+    ex: [['Ik:S|heb:V|het:O|al:L|gedaan:E', "I've already done it."], ['Ik:S|ben:V|nog:L|niet:N|klaar:X', "I'm not ready yet."], ['Hij:S|is:V|net:L|vertrokken:E', "He's just left."], ['De winkel:S|gaat:V|pas:L|om tien uur:T|open:E', "The shop doesn't open until ten."]],
+    tip: 'Pas also means "only" for age and time: Hij is pas twintig = He is only twenty.' },
+  { k: 5, badge: 'Focus', t: 'Pointing words: bijna, alleen, ook, zelfs', r: 'They point at one thing. Put them right before the word they are about.',
+    pat: 'S:S|V:V|bijna:L|klaar:X',
+    w: [['bijna', 'almost'], ['alleen', 'only / alone'], ['maar', 'only (amounts)'], ['ook', 'also, too'], ['zelfs', 'even'], ['precies', 'exactly'], ['vooral', 'especially'], ['ongeveer', 'about, roughly']],
+    ex: [['Ik:S|ben:V|bijna:L|klaar:X', "I'm almost done."], ['Ik:S|drink:V|alleen:L|thee:O', 'I only drink tea.'], ['Ik:S|heb:V|maar:L|vijf euro:O', 'I only have five euros.'], ['Ik:S|wil:V|ook:L|koffie:O', 'I want coffee too.'], ['Zelfs:L|mijn oma:S|gebruikt:V|WhatsApp:O', 'Even my grandma uses WhatsApp.']],
+    tip: 'Alleen also means "alone": Ik woon alleen. For small amounts, maar sounds more natural: maar twee, maar even.' },
+  { k: 5, badge: 'How much', t: 'Strength words: heel, erg, best, te', r: 'Before an adjective, like "very" or "too" in English.',
+    pat: 'S:S|V:V|heel:L|adjective:X',
+    w: [['heel', 'very'], ['erg', 'very'], ['echt', 'really'], ['best', 'quite, pretty'], ['nogal', 'rather'], ['vrij', 'fairly'], ['te', 'too'], ['zo', 'so'], ['een beetje', 'a bit'], ['helemaal', 'completely']],
+    ex: [['Het:S|is:V|heel:L|lekker:X', "It's very tasty."], ['De film:S|was:V|best:L|goed:X', 'The film was pretty good.'], ['Het:S|is:V|te:L|duur:X', "It's too expensive."], ['Ik:S|ben:V|een beetje:L|moe:X', "I'm a bit tired."]],
+    tip: 'Best here means "quite, pretty", not "best". Heel is the most common "very" in speech.' },
+  { k: 5, badge: 'Who / how many', t: 'Quantity words: allebei, allemaal, iedereen', r: 'Allebei and allemaal usually come after the verb, not at the start of the sentence.',
+    pat: 'S:S|V:V|allebei:L|…:X',
+    w: [['allebei', 'both (two)'], ['allemaal', 'all (three or more)'], ['iedereen', 'everyone'], ['niemand', 'no one'], ['alles', 'everything'], ['iets', 'something'], ['niets / niks', 'nothing'], ['veel', 'a lot'], ['weinig', 'little, few'], ['genoeg', 'enough'], ['een paar', 'a few'], ['sommige', 'some']],
+    ex: [['We:S|gaan:V|allebei:L|mee:E', "We're both coming along."], ['Ik:S|wil:V|ze:O|allebei:L', 'I want them both.'], ['Ze:S|komen:V|allemaal:L', "They're all coming."], ['Iedereen:S|is:V|er:X', 'Everyone is here.'], ['Ik:S|heb:V|niets:L|gezien:E', "I didn't see anything."]],
+    tip: 'Iedereen and niemand take a singular verb: iedereen is, niemand weet.' },
+  { k: 5, badge: 'Opinion', t: 'Attitude words: misschien, eigenlijk, gelukkig', r: 'Your view on what you say. After the verb, or at the start. At the start the verb comes next and the subject moves behind it.',
+    pat: 'Misschien:L|V:V|S:S|…:X',
+    w: [['misschien', 'maybe'], ['eigenlijk', 'actually'], ['natuurlijk', 'of course'], ['gelukkig', 'luckily'], ['helaas', 'unfortunately'], ['waarschijnlijk', 'probably'], ['zeker', 'definitely'], ['trouwens', 'by the way']],
+    ex: [['Ik:S|kom:V|misschien:L|morgen:T', 'I might come tomorrow.'], ['Misschien:L|kom:V|ik:S|morgen:T', "Maybe I'll come tomorrow."], ['Gelukkig:L|was:V|het:S|droog:X', 'Luckily it was dry.'], ['Ik:S|heb:V|eigenlijk:L|geen:N|tijd:O', "Actually, I don't have time."]],
+    tip: 'Never "Misschien ik kom": it works like daarom.' },
+  { k: 5, badge: 'Tone', t: 'Tone words: even, maar, toch, wel, hoor', r: 'They add tone, not meaning: friendlier, softer, surprised. They sit after the verb (and after het, me, je…).',
+    pat: 'V:V|S:S|even:L|…:X',
+    w: [['even', 'for a sec (softens)'], ['maar', 'go ahead (encourages)'], ['toch', 'surely, after all'], ['wel', "it'll be fine / I do"], ['hoor', 'really (reassures, at the end)'], ['nou', 'well, so'], ['eens', 'just, some time'], ['gewoon', 'just, simply'], ['zeker', 'I bet, surely']],
+    ex: [['Kom:V|maar:L|binnen:E', 'Come on in.'], ['Kun:V|je:S|even:L|helpen:E', 'Could you help for a sec?'], ['Dat:S|is:V|toch:L|niet:N|waar:X', "Surely that's not true!"], ['Ik:S|kom:V|wel:L', "I'll come, don't worry."], ['Het:S|is:V|goed:X|hoor:L', "It's fine, really."], ['Doe:V|gewoon:L|normaal:X', 'Just act normal.']],
+    tip: 'They stack in a fixed order: toch even, maar even, nou eens. "Kom maar even kijken."' }
+];
 
 /* ---- Linking words quiz ---- */
 const LKQ_WHY = { inv: 'The verb comes straight after this word, then the subject.', end: 'This word sends the verb to the end.', none: 'This word keeps normal order: subject, then verb.' };
@@ -357,12 +407,38 @@ const LKQ = [
   { en: "He's ill, but he's working anyway.", start: 'Hij is ziek, maar', w: ['hij', 'werkt', 'toch'], ok: ['hij werkt toch'], why: LKQ_WHY.none },
   { en: 'Do you know where my keys are?', start: 'Weet je waar', w: ['mijn sleutels', 'zijn'], ok: ['mijn sleutels zijn'], why: 'An embedded question works like omdat: verb to the end.' },
   { en: "I don't know whether she's coming tonight.", start: 'Ik weet niet of', w: ['ze', 'vanavond', 'komt'], ok: ['ze vanavond komt'], why: LKQ_WHY.end },
-  { en: "Although it's cold, we're going swimming.", start: 'Hoewel het koud is,', w: ['gaan', 'we', 'zwemmen'], ok: ['gaan we zwemmen'], why: 'The hoewel part is element 1, so the main verb comes next.' }
+  { en: "Although it's cold, we're going swimming.", start: 'Hoewel het koud is,', w: ['gaan', 'we', 'zwemmen'], ok: ['gaan we zwemmen'], why: 'The hoewel part is element 1, so the main verb comes next.' },
+  // ---- Little words (s: 'l') ----
+  { s: 'l', g: 'Ik ben ___ klaar. Nog vijf minuten.', ok: 'bijna', o: ['al', 'allebei'], en: "I'm almost done. Five more minutes.", why: 'Bijna = almost.' },
+  { s: 'l', g: 'Ik ben ___ niet klaar.', ok: 'nog', o: ['al', 'ook'], en: "I'm not ready yet.", why: 'Nog niet = not yet.' },
+  { s: 'l', g: 'Heb je het ___ gedaan? Ja, gisteren.', ok: 'al', o: ['nog', 'pas'], en: 'Have you done it already? Yes, yesterday.', why: 'Al = already.' },
+  { s: 'l', g: 'We gaan ___ mee, mijn vrouw en ik.', ok: 'allebei', o: ['allemaal', 'iedereen'], en: "We're both coming along, my wife and I.", why: 'Two people = allebei. Allemaal is for three or more.' },
+  { s: 'l', g: 'De kinderen komen ___: Tim, Eva en Sara.', ok: 'allemaal', o: ['allebei', 'iedereen'], en: 'The children are all coming: Tim, Eva and Sara.', why: 'Three or more = allemaal.' },
+  { s: 'l', g: 'Ik drink ___ thee, nooit koffie.', ok: 'alleen', o: ['ook', 'bijna'], en: 'I only drink tea, never coffee.', why: 'Alleen = only, right before the word it is about.' },
+  { s: 'l', g: 'Het is ___ duur, ik kan het niet betalen.', ok: 'te', o: ['veel', 'zelfs'], en: "It's too expensive, I can't afford it.", why: 'Te = too. Veel goes with nouns (veel geld), not adjectives.' },
+  { s: 'l', g: 'Kun je ___ helpen? Het duurt maar een minuut.', ok: 'even', o: ['nooit', 'allebei'], en: "Could you help for a sec? It'll only take a minute.", why: 'Even makes a request short and friendly.' },
+  { s: 'l', g: '___ was het droog, dus we konden fietsen.', ok: 'Gelukkig', o: ['Helaas', 'Niemand'], en: 'Luckily it was dry, so we could cycle.', why: 'Gelukkig = luckily. Note the inversion: was het.' },
+  { s: 'l', g: 'Ik heb ___ vijf euro, dat is niet genoeg.', ok: 'maar', o: ['ook', 'veel'], en: "I only have five euros, that's not enough.", why: 'Maar = only, for small amounts.' },
+  { s: 'l', g: '___ weet het antwoord. Het is te moeilijk.', ok: 'Niemand', o: ['Iedereen', 'Allebei'], en: 'Nobody knows the answer. It is too hard.', why: 'Niemand = no one. Singular verb: weet.' },
+  { s: 'l', g: 'De winkel gaat ___ om tien uur open, niet om negen.', ok: 'pas', o: ['al', 'ook'], en: "The shop doesn't open until ten, not at nine.", why: 'Pas = not until (later than you expect). Al = already (earlier).' },
+  { s: 'l', en: "Maybe I'll come tomorrow.", ok: 'Misschien kom ik morgen.', o: ['Misschien ik kom morgen.', 'Misschien ik morgen kom.'], why: 'At the start, misschien is followed by the verb, then the subject.' },
+  { s: 'l', en: "I've already done it.", ok: 'Ik heb het al gedaan.', o: ['Ik heb al gedaan het.', 'Ik al heb het gedaan.'], why: 'Al comes after the verb and after het, before the participle.' },
+  { s: 'l', en: "We're both going.", ok: 'We gaan allebei.', o: ['Allebei we gaan.', 'We allebei gaan.'], why: 'Allebei comes after the verb.' },
+  { s: 'l', en: "I'm not ready yet.", ok: 'Ik ben nog niet klaar.', o: ['Ik ben niet nog klaar.', 'Ik nog ben niet klaar.'], why: 'Nog niet = not yet, always in that order.' },
+  { s: 'l', en: 'Luckily it was dry.', ok: 'Gelukkig was het droog.', o: ['Gelukkig het was droog.', 'Gelukkig het droog was.'], why: 'At the start, gelukkig is followed by the verb, then the subject.' },
+  { s: 'l', en: 'Could you help for a sec?', ok: 'Kun je even helpen?', o: ['Kun je helpen even?', 'Even kun je helpen?'], why: 'Even sits after the subject, before the verb at the end.' },
+  { s: 'l', en: "Actually I don't have time.", start: 'Ik heb', w: ['eigenlijk', 'geen', 'tijd'], ok: ['eigenlijk geen tijd'], why: 'Eigenlijk sits right after the verb, before geen.' },
+  { s: 'l', en: 'Come on in.', start: 'Kom', w: ['maar', 'binnen'], ok: ['maar binnen'], why: 'Maar after the verb makes it an inviting "go ahead".' },
+  { s: 'l', en: "He's just left.", start: 'Hij is', w: ['net', 'vertrokken'], ok: ['net vertrokken'], why: 'Net after the verb, the participle at the end.' },
+  { s: 'l', en: "Unfortunately I can't come.", start: 'Helaas', w: ['kan', 'ik', 'niet', 'komen'], ok: ['kan ik niet komen'], why: 'Helaas first, so the verb comes next, then the subject.' },
+  { s: 'l', en: 'Everyone is already here.', start: 'Iedereen', w: ['is', 'er', 'al'], ok: ['is er al'], why: 'Er is a little pronoun, so it comes before al.' },
+  { s: 'l', en: "I'm almost done with my homework.", start: 'Ik ben', w: ['bijna', 'klaar', 'met mijn huiswerk'], ok: ['bijna klaar met mijn huiswerk'], why: 'Bijna right before klaar, the word it is about.' }
 ];
 const lkQ = { q: [], i: 0, right: 0 };
 const lkShuf = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function lkStart() {
-  const by = (f) => lkShuf(LKQ.filter(f));
+  const pool = LKQ.filter(x => (x.s === 'l') === (lkSub === 'little'));
+  const by = (f) => lkShuf(pool.filter(f));
   lkQ.q = lkShuf([...by(x => x.g).slice(0, 4), ...by(x => !x.g && !x.start).slice(0, 3), ...by(x => x.start).slice(0, 3)]);
   lkQ.i = 0; lkQ.right = 0; lkAsk();
 }
@@ -371,7 +447,7 @@ function lkAsk() {
   if (lkQ.i >= lkQ.q.length) return lkDone();
   const it = lkQ.q[lkQ.i];
   const card = mtEl('div', 'vcard mtcard');
-  const kind = it.g ? 'Pick the linking word' : it.start ? 'Put the words in order' : 'Which word order is right?';
+  const kind = it.g ? (it.s === 'l' ? 'Pick the right word' : 'Pick the linking word') : it.start ? 'Put the words in order' : 'Which word order is right?';
   card.append(mtEl('div', 'eyebrow', kind + ' · ' + (lkQ.i + 1) + ' / ' + lkQ.q.length));
   const fb = mtEl('div'); fb.style.cssText = 'display:flex;flex-direction:column;gap:10px';
   const finish = (good, full) => {
@@ -441,8 +517,8 @@ function lkDone() {
   const n = lkQ.q.length, r = lkQ.right;
   const c = mtEl('div', 'vcard mtcard');
   c.append(mtEl('div', 'eyebrow', 'Quiz done'), mtEl('div', 'mten', r + ' / ' + n),
-    mtEl('p', 'grule', r === n ? 'Perfect! You know where the verb goes.' : r >= n * 0.7 ? 'Goed zo! Check the cards for the ones you missed.' : 'Keep going: look at the coloured patterns once more, then try again.'));
+    mtEl('p', 'grule', r === n ? 'Perfect! Lekker bezig.' : r >= n * 0.7 ? 'Goed zo! Check the cards for the ones you missed.' : 'Keep going: look at the coloured patterns once more, then try again.'));
   const again = mtEl('button', 'btn primary', 'New quiz'); again.onclick = lkStart;
-  const back = mtEl('button', 'btn', 'Back to linking words'); back.onclick = renderLink;
+  const back = mtEl('button', 'btn', lkSub === 'little' ? 'Back to little words' : 'Back to linking words'); back.onclick = renderLink;
   c.append(again, back); box.append(c);
 }
