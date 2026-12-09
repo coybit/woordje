@@ -75,47 +75,53 @@ const NATIVE_EXP = [
 ];
 
 function nvCards(cards, box) {
-  for (const c of cards) {
-    const card = mtEl('section', 'gcard');
-    card.append(mtEl('h3', null, c.t), mtEl('p', 'grule', c.r));
+  cards.forEach((c, idx) => {
+    const card = mtEl('details', 'gcard nvcard');
+    const n = (c.list || []).length + (c.table ? c.table.length - 1 : 0) + (c.ex || []).length;
+    const sum = mtEl('summary'); const st = mtEl('span', 'nvst');
+    st.append(mtEl('h3', null, c.t), mtEl('span', 'nvcount', n + (n === 1 ? ' phrase' : ' phrases')));
+    sum.append(st); card.append(sum);
+    const body = mtEl('div', 'nvbody'); body.append(mtEl('p', 'grule', c.r));
     if (c.table) {
       const wrap = mtEl('div', 'ntwrap'); const tbl = mtEl('table', 'nt');
       const hr = tbl.createTHead().insertRow();
       for (const h of c.table[0]) { const th = mtEl('th', null, h); th.scope = 'col'; hr.append(th); }
-      const body = tbl.createTBody();
-      for (const row of c.table.slice(1)) { const tr = body.insertRow(); row.forEach((v, k) => { const td = tr.insertCell(); td.textContent = v; if ((c.nl || []).includes(k)) td.className = 'nl'; }); }
-      wrap.append(tbl); card.append(wrap);
+      const tb = tbl.createTBody();
+      for (const row of c.table.slice(1)) {
+        const tr = tb.insertRow(); const say = row[(c.nl || [0]).slice(-1)[0]];
+        row.forEach((v, k) => { const td = tr.insertCell(); td.textContent = v; if ((c.nl || []).includes(k)) td.className = 'nl'; });
+        tr.className = 'nttap'; tr.onclick = () => speakNl(say);
+      }
+      wrap.append(tbl); body.append(wrap);
     }
-    for (const [nl, en, note] of (c.list || [])) {
-      card.append(nvRow({ nl, en, note }));
-    }
+    for (const [nl, en, note] of (c.list || [])) body.append(nvRow({ nl, en, note }));
     for (const [src, en] of (c.ex || [])) {
-      const row = mtEl('div', 'gex'); const top = mtEl('div', 'gtop'); const s = mtEl('div', 'ernl');
+      const row = mtEl('button', 'gex nvex'); const s = mtEl('div', 'ernl');
       for (const part of src.split(/(\[[^\]]+\])/)) {
         if (!part) continue;
         if (part[0] === '[') s.append(mtEl('mark', 'erhl', part.slice(1, -1))); else s.append(document.createTextNode(part));
       }
-      top.append(s, mtSpk(src.replace(/[\[\]]/g, ''), 'Hear this sentence'));
-      row.append(top, mtEl('div', 'gen', en)); card.append(row);
+      row.append(s, mtEl('div', 'gen', en)); row.onclick = () => speakNl(src.replace(/[\[\]]/g, ''));
+      body.append(row);
     }
-    if (c.tip) card.append(mtEl('p', 'gtip', c.tip));
+    if (c.tip) body.append(mtEl('p', 'gtip', c.tip));
+    card.append(body);
+    card.addEventListener('toggle', () => {
+      if (!card.open) return;
+      box.querySelectorAll('details.nvcard[open]').forEach(d => { if (d !== card) d.open = false; });
+      requestAnimationFrame(() => { const top = card.getBoundingClientRect().top - $('#nvHead').offsetHeight - 8; if (top < 0) window.scrollBy({ top, behavior: 'smooth' }); });
+    });
     box.append(card);
-  }
+  });
 }
 function nvRender() {
   const intro = (t) => { const p = mtEl('p', 'grule', t); p.style.margin = '0 2px 12px'; return p; };
   const d = $('#nvDim'), e = $('#nvExp'); d.textContent = ''; e.textContent = '';
-  d.append(intro('Small words, warm words: the -je and -ie endings Dutch speakers use all day. Tap a speaker to hear it.'));
+  d.append(intro('Small words, warm words: the -je and -ie endings locals use all day. Tap a phrase to hear it.'));
   nvCards(NATIVE, d);
-  e.append(intro('Ready-made reactions and sayings that make you sound like a local. Learn each one as a single block.'));
-  const chips = $('#nvJump'); chips.textContent = '';
+  e.append(intro('Ready-made reactions locals use. Open a topic and tap a phrase to hear it.'));
+  $('#nvJump').textContent = '';
   nvCards(NATIVE_EXP, e);
-  e.querySelectorAll('.gcard').forEach((card, i) => {
-    card.id = 'nvc' + i; const b = mtEl('button', 'chip', NATIVE_EXP[i].t); b.setAttribute('aria-pressed', 'false');
-    b.onclick = () => { nvSpyOff = Date.now() + 900; nvMark(i); window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - $('#nvHead').offsetHeight - 8, behavior: 'smooth' }); };
-    chips.append(b);
-  });
-  nvMark(0);
 }
 
 let nvDone = false;
@@ -125,7 +131,7 @@ function nvTab(t) {
   document.querySelectorAll('#nvTabs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.t === t));
   const q = $('#nvQ').value.trim();
   $('#nvFind').hidden = !q;
-  $('#nvDim').hidden = !!q || t !== 'dim'; $('#nvExp').hidden = !!q || t !== 'exp'; $('#nvJump').hidden = !!q || t !== 'exp';
+  $('#nvDim').hidden = !!q || t !== 'dim'; $('#nvExp').hidden = !!q || t !== 'exp'; $('#nvJump').hidden = true;
   $('#nvPr').hidden = !!q || t !== 'pr'; $('#nvStar').hidden = !!q || t !== 'star';
   if (t === 'star' && !q) nvStarRender();
   if (t === 'pr' && !q && !nvP.q.length) nvPrHome();
@@ -157,7 +163,7 @@ let nvStars = new Set(lsGet('woordje.nvStars', []));
 const STAR_SVG = '<svg class="icon" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8z"/></svg>';
 function nvStarCount() { $('#nvStarTab').textContent = '★ Mine' + (nvStars.size ? ' (' + nvStars.size + ')' : ''); }
 function nvRow(it, showSrc) {
-  const row = mtEl('div', 'nvrow'); const tx = mtEl('div', 'nvtx');
+  const row = mtEl('div', 'nvrow'); const tx = mtEl('button', 'nvtx'); tx.onclick = () => speakNl(nvClean(it.nl)); tx.setAttribute('aria-label', 'Hear ' + it.nl + ', ' + it.en);
   if (showSrc && it.src) tx.append(mtEl('span', 'nvsrc', it.src));
   tx.append(mtEl('b', null, it.nl), mtEl('span', null, it.en));
   if (it.note) tx.append(mtEl('small', null, it.note));
@@ -170,7 +176,8 @@ function nvRow(it, showSrc) {
     document.querySelectorAll('#native .phbtn.star').forEach(b => { if (b.dataset.nl === it.nl) { const on = nvStars.has(it.nl); b.setAttribute('aria-pressed', on); } });
     sync();
   };
-  row.append(tx, mtSpk(nvClean(it.nl), 'Hear ' + it.nl), st);
+  const ic = mtEl('span', 'nvspk'); ic.innerHTML = SPK; tx.append(ic);
+  row.append(tx, st);
   return row;
 }
 function nvStarRender() {
@@ -315,6 +322,7 @@ function nvPrDone() {
   const more = mtEl('button', 'btn primary', 'Another round'); more.onclick = () => nvPrStart(nvP.mode);
   const back = mtEl('button', 'btn', 'Back to practice'); back.onclick = nvPrHome;
   c.append(more, back); box.append(c);
+  if (nvP.right >= first * 0.7) cheer(c);
   nvP.q = [];
 }
 nvStarCount();

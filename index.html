@@ -357,6 +357,49 @@ body.typing #vQuiz{gap:8px}
 .bar{width:220px;height:8px;border-radius:4px;background:var(--seg);margin:14px auto 0;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .2s}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:30;background:rgba(29,35,48,.94);color:#fff;font-size:14px;padding:10px 16px;border-radius:999px;max-width:90vw}
+
+/* ---- Motion: small, calm, and off for reduced-motion users ---- */
+@media (prefers-reduced-motion: no-preference){
+  .view:not([hidden]){animation:wIn .22s ease-out}
+  .gcard,.vcard,.hgroup,.today,.scanrow{animation:wRise .34s cubic-bezier(.2,.8,.2,1) both}
+  .gcard:nth-of-type(2),.hgroup:nth-of-type(2){animation-delay:.04s}
+  .gcard:nth-of-type(3),.hgroup:nth-of-type(3){animation-delay:.08s}
+  .gcard:nth-of-type(4){animation-delay:.12s}
+  .gcard:nth-of-type(5){animation-delay:.16s}
+  .gcard:nth-of-type(n+6){animation-delay:.2s}
+  .btn,.chip,.phbtn,.lkw,.hrow,.nvtx,.nvex,.seg button,.mtmic .icon{transition:transform .14s ease,background-color .18s ease,border-color .18s ease,color .18s ease}
+  .btn:active,.chip:active,.phbtn:active,.lkw:active,.seg button:active,.mtmic:active .icon{transform:scale(.95)}
+  .hrow:active,.nvtx:active,.nvex:active{transform:scale(.985)}
+  .mtverdict.ok{animation:wPop .42s cubic-bezier(.3,1.6,.5,1)}
+  .mtverdict.off{animation:wShake .38s ease}
+  .phbtn.star[aria-pressed=true] .icon{animation:wPop .36s cubic-bezier(.3,1.6,.5,1)}
+  details.nvcard[open]>.nvbody{animation:wDown .26s ease-out}
+  .talking .nvspk,.talking>.icon,.talking .icon{animation:wTalk .7s ease-in-out infinite}
+}
+@keyframes wIn{from{opacity:0}}
+@keyframes wRise{from{opacity:0;transform:translateY(10px)}}
+@keyframes wDown{from{opacity:0;transform:translateY(-6px)}}
+@keyframes wPop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+@keyframes wShake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@keyframes wTalk{50%{transform:scale(1.18);color:var(--known)}}
+@keyframes wBurst{to{transform:translate(var(--x),var(--y)) rotate(220deg);opacity:0}}
+.cheer{position:absolute;left:50%;top:44px;width:0;height:0;pointer-events:none}
+.cheer i{position:absolute;width:8px;height:8px;border-radius:2px;animation:wBurst .95s cubic-bezier(.2,.7,.3,1) forwards}
+/* Sound native: lean, tap-to-hear */
+details.nvcard{padding:0}
+details.nvcard>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer}
+details.nvcard>summary::-webkit-details-marker{display:none}
+details.nvcard>summary::after{content:'';flex:none;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:-4px 4px 0;transition:transform .2s}
+details.nvcard[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.nvst{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.nvst h3{margin:0}
+.nvcount{font-size:12.5px;color:var(--muted)}
+.nvbody{padding:0 16px 14px}
+.nvtx{background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit;position:relative;padding-right:26px;cursor:pointer}
+.nvspk{position:absolute;right:2px;top:50%;margin-top:-9px;color:var(--muted);width:18px;height:18px}
+.nvspk .icon{width:18px;height:18px}
+.nvex{display:block;width:100%;background:none;border:0;border-top:1px solid #EFEADB;text-align:left;color:inherit;font:inherit;cursor:pointer}
+tr.nttap{cursor:pointer}
 </style>
 </head>
 <body>
@@ -978,6 +1021,29 @@ function nlUtter(text, voice, rate) {
   u.rate = rate || nlRate(); return u;
 }
 $('#sSpeak').onclick = () => speakNl(sheet.k);
+// Remember what was tapped, so the speaker icon can pulse while it talks.
+let lastTap = null, lastTapAt = 0;
+document.addEventListener('pointerdown', (e) => { lastTap = e.target.closest('button, tr'); lastTapAt = Date.now(); }, true);
+function markTalking(u) {
+  const el = Date.now() - lastTapAt < 1500 ? lastTap : null; if (!el) return;
+  document.querySelectorAll('.talking').forEach(x => x.classList.remove('talking'));
+  el.classList.add('talking');
+  const off = () => el.classList.remove('talking'); const prevEnd = u.onend, prevErr = u.onerror;
+  u.onend = (e) => { off(); prevEnd && prevEnd(e); }; u.onerror = (e) => { off(); prevErr && prevErr(e); };
+  setTimeout(off, 12000);
+}
+function cheer(host) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = document.createElement('div'); box.className = 'cheer';
+  const cols = ['#F2A196', '#FFD08A', '#9FD3B5', '#A9C4FF', '#D8C2FF'];
+  for (let i = 0; i < 18; i++) {
+    const d = document.createElement('i'), a = Math.random() * Math.PI * 2, r = 50 + Math.random() * 80;
+    d.style.setProperty('--x', Math.cos(a) * r + 'px'); d.style.setProperty('--y', Math.sin(a) * r - 30 + 'px');
+    d.style.background = cols[i % cols.length]; d.style.animationDelay = Math.random() * 90 + 'ms'; box.append(d);
+  }
+  if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+  host.append(box); setTimeout(() => box.remove(), 1300);
+}
 
 // ---- Voice & speed settings ----
 function renderVoice() {

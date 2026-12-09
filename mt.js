@@ -456,7 +456,7 @@ function mtDone() {
     card.append(mtEl('p', 'grule', mtS.first === n ? 'Everything is still there. Time for a new lesson.' : 'Good work. Mixing old sentences is how they stick.'));
     const again = mtEl('button', 'btn primary', 'Another review'); again.onclick = mtReview;
     const bk = mtEl('button', 'linkbtn', 'All lessons'); bk.onclick = mtHome;
-    card.append(again, bk); box.append(card); return;
+    card.append(again, bk); box.append(card); cheer(card); return;
   }
   const L = MT[mtS.li], n = L.steps.length;
   const prev = mtProg[mtS.li];
@@ -469,7 +469,7 @@ function mtDone() {
   if (mtS.li + 1 < MT.length) { const nx = mtEl('button', 'btn primary', 'Next: ' + MT[mtS.li + 1].t); nx.onclick = () => mtOpen(mtS.li + 1); card.append(nx); }
   const re = mtEl('button', 'btn', 'Do it again'); re.onclick = () => mtStart();
   const bk = mtEl('button', 'linkbtn', 'All lessons'); bk.onclick = mtHome;
-  card.append(re, bk); box.append(card);
+  card.append(re, bk); box.append(card); cheer(card);
 }
 
 /* Hands-free: English prompt, pause to answer aloud, Dutch answer. */

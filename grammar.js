@@ -544,6 +544,7 @@ function lkDone() {
   const again = mtEl('button', 'btn primary', 'New quiz'); again.onclick = () => lkStart(lkQ.er ? 'er' : '');
   const back = mtEl('button', 'btn', lkQ.er ? 'Back to er' : lkSub === 'little' ? 'Back to little words' : 'Back to linking words'); back.onclick = lkBack;
   c.append(again, back); box.append(c);
+  if (r >= n * 0.7) cheer(c);
 }
 
 /* ---- Er quiz ---- */
