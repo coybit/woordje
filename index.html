@@ -384,7 +384,7 @@ body.typing #vQuiz{gap:8px}
 @keyframes wTalk{50%{transform:scale(1.18);color:var(--known)}}
 @keyframes wBurst{to{transform:translate(var(--x),var(--y)) rotate(220deg);opacity:0}}
 .lvl{display:inline-block;vertical-align:middle;font:700 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.03em;padding:3px 6px;border-radius:6px;margin-left:6px;color:#fff}
-.lvl.a1{background:#2E7D52}.lvl.a2{background:#2F5DA8}.lvl.b1{background:#7A5AA6}
+.lvl.a1{background:#2E7D52}.lvl.a2{background:#2F5DA8}.lvl.b1{background:#7A5AA6}.lvl.b2{background:#B0412E}
 .chip .lvl{margin:0 0 0 6px;padding:2px 5px;font-size:9.5px}
 .lvllegend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 2px 12px;font-size:12px;color:var(--muted)}
 .lvllegend .lvl{margin:0}
@@ -423,7 +423,7 @@ tr.nttap{cursor:pointer}
 
   <h2 class="hsect">Speak</h2>
   <div class="hgroup">
-    <button class="hrow" id="btnMt"><span class="tico mt"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="tw"><b>Speaking lessons</b><span>100 lessons: build sentences out loud</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="hrow" id="btnMt"><span class="tico mt"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="tw"><b>Speaking lessons</b><span>120 lessons, A1 to B2: build sentences out loud</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="btnPhrases"><span class="tico phr"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="tw"><b>Phrasebook</b><span><span id="phCountHome">1,000+</span> phrases for daily life</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="btnNative"><span class="tico nat"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg></span><span class="tw"><b>Talk like a local</b><span>Reactions, sayings and practice situations</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
@@ -1038,10 +1038,10 @@ function markTalking(u) {
   setTimeout(off, 12000);
 }
 // CEFR level badge: A1 beginner, A2 everyday (inburgering level), B1 independent.
-function lvlTag(l) { const s = document.createElement('span'); s.className = 'lvl ' + l.toLowerCase(); s.textContent = l; s.title = { A1: 'A1 · beginner', A2: 'A2 · everyday, inburgering level', B1: 'B1 · independent' }[l] || l; return s; }
-function lvlLegend() {
+function lvlTag(l) { const s = document.createElement('span'); s.className = 'lvl ' + l.toLowerCase(); s.textContent = l; s.title = { A1: 'A1 · beginner', A2: 'A2 · everyday, inburgering level', B1: 'B1 · independent', B2: 'B2 · fluent and precise' }[l] || l; return s; }
+function lvlLegend(withB2) {
   const d = document.createElement('p'); d.className = 'lvllegend';
-  for (const [l, t] of [['A1', 'beginner'], ['A2', 'everyday · inburgering'], ['B1', 'independent']]) { const w = document.createElement('span'); w.append(lvlTag(l), ' ' + t); d.append(w); }
+  for (const [l, t] of [['A1', 'beginner'], ['A2', 'everyday · inburgering'], ['B1', 'independent']].concat(withB2 ? [['B2', 'fluent']] : [])) { const w = document.createElement('span'); w.append(lvlTag(l), ' ' + t); d.append(w); }
   return d;
 }
 function cheer(host) {
@@ -1092,6 +1092,7 @@ renderHome();
 <script src="mt4.js"></script>
 <script src="mt5.js"></script>
 <script src="mt6.js"></script>
+<script src="mt7.js"></script>
 <script src="native.js"></script>
 <script src="offline.js"></script>
 </body>

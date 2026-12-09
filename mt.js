@@ -198,7 +198,7 @@ function mtHome() {
     const rv = mtEl('button', 'btn', 'Mixed review · 15 sentences'); rv.onclick = mtReview;
     intro.append(rv, mtEl('p', 'grule mtsmall', 'Sentences from the lessons you have done, shuffled. Old pieces stay fresh.'));
   }
-  box.append(intro, lvlLegend());
+  box.append(intro, lvlLegend(true));
   const units = ((typeof MT_UNITS !== 'undefined') ? MT_UNITS : [[0, 'Lessons']]).slice().sort((a, b) => a[0] - b[0]);
   let grp = box;
   MT.forEach((L, i) => {
@@ -209,7 +209,7 @@ function mtHome() {
       grp = document.createElement('details'); grp.className = 'mtunit';
       if (nxt >= i && nxt < end) grp.open = true;
       const sm = document.createElement('summary');
-      const ut = mtEl('span', null, units[ui][1]); ut.append(lvlTag(ui < 5 ? 'A1' : ui < 10 ? 'A2' : 'B1'));
+      const ut = mtEl('span', null, units[ui][1]); ut.append(lvlTag(units[ui][2] || (ui < 5 ? 'A1' : ui < 10 ? 'A2' : 'B1')));
       sm.append(ut, mtEl('small', null, done + ' / ' + (end - i)));
       grp.append(sm); box.append(grp);
     }
