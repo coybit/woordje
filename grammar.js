@@ -291,6 +291,9 @@ function gExample(dsl, en) {
 }
 function renderLink() {
   const box = $('#gLink'); box.textContent = '';
+  const qc = mtEl('section', 'gcard');
+  qc.append(mtEl('h3', null, 'Practice quiz'), mtEl('p', 'grule', '10 quick questions: pick the linking word, spot the right word order, and build sentences.'));
+  const qb = mtEl('button', 'btn primary', 'Start quiz'); qb.onclick = lkStart; qc.append(qb); box.append(qc);
   const intro = mtEl('section', 'gcard lkcmp');
   intro.append(mtEl('h3', null, 'One idea, three word orders'), mtEl('p', 'grule', 'Linking words fall into groups. The group decides where the verb goes.'));
   [['Ik:S|blijf:V|thuis:P|, want:C|het:S|regent:V', 'want: no change'], ['Ik:S|blijf:V|thuis:P|, omdat:C|het:S|regent:E', 'omdat: verb to the end'], ['Het:S|regent:V|, daarom:C|blijf:V|ik:S|thuis:P', 'daarom: verb before subject']].forEach(([d, e]) => intro.append(gExample(d, e)));
@@ -309,4 +312,137 @@ function renderLink() {
     if (g.tip) card.append(mtEl('p', 'gtip', g.tip));
     box.append(card);
   }
+}
+
+/* ---- Linking words quiz ---- */
+const LKQ_WHY = { inv: 'The verb comes straight after this word, then the subject.', end: 'This word sends the verb to the end.', none: 'This word keeps normal order: subject, then verb.' };
+const LKQ = [
+  // gap: pick the linking word that fits the word order
+  { g: 'Het regent, ___ blijf ik thuis.', ok: 'daarom', o: ['omdat', 'want'], en: "It's raining, so I'm staying home.", why: 'Blijf ik = verb before subject. Only an inversion word like daarom fits.' },
+  { g: 'Ik blijf thuis ___ het hard regent.', ok: 'omdat', o: ['want', 'daarom'], en: "I'm staying home because it's raining hard.", why: 'Regent is at the end, so you need a verb-to-the-end word: omdat.' },
+  { g: 'Ik blijf thuis, ___ het regent hard.', ok: 'want', o: ['omdat', 'daarom'], en: "I'm staying home, because it's raining hard.", why: 'Het regent = normal order, so it is want. With omdat it would be "omdat het hard regent".' },
+  { g: 'Ik weet ___ hij morgen komt.', ok: 'dat', o: ['want', 'dus'], en: "I know that he's coming tomorrow.", why: 'Dat = "that". It sends komt to the end.' },
+  { g: 'Ik weet niet ___ hij morgen komt.', ok: 'of', o: ['als', 'want'], en: "I don't know whether he's coming tomorrow.", why: 'Of = "whether". Als is only for conditions ("if … then").' },
+  { g: '___ je honger hebt, eten we nu.', ok: 'Als', o: ['Of', 'Want'], en: "If you're hungry, we'll eat now.", why: 'Als = if (a condition). Of means whether.' },
+  { g: 'Hij is ziek, ___ blijft hij thuis.', ok: 'dus', o: ['omdat', 'maar'], en: "He's ill, so he's staying home.", why: 'Blijft hij = inversion. Dus can take inversion; maar and omdat cannot here.' },
+  { g: '___ ik rijk was, zou ik een boot kopen.', ok: 'Als', o: ['Toen', 'Dus'], en: "If I were rich, I'd buy a boat.", why: 'Imagining: als + past tense, then zou.' },
+  { g: '___ ik thuiskwam, was het al donker.', ok: 'Toen', o: ['Want', 'Daarom'], en: 'When I came home, it was already dark.', why: 'Toen = "when" for one moment in the past. Verb to the end.' },
+  { g: 'We gaan wandelen, ___ het regent.', ok: 'tenzij', o: ['want', 'daarom'], en: "We'll go for a walk, unless it rains.", why: 'Tenzij = unless. Verb to the end.' },
+  { g: 'Ze werkt door, ___ ze moe is.', ok: 'hoewel', o: ['want', 'daarom'], en: "She keeps working, although she's tired.", why: 'Moe is = verb at the end, and the meaning is "although".' },
+  { g: 'Ik lees een boek ___ hij kookt.', ok: 'terwijl', o: ['want', 'dan'], en: "I read a book while he's cooking.", why: 'Terwijl = while. Verb to the end.' },
+  { g: 'Eerst eten we, ___ gaan we weg.', ok: 'dan', o: ['als', 'omdat'], en: 'First we eat, then we leave.', why: 'Gaan we = inversion. Dan ("then") takes first place.' },
+  { g: 'Schiet op, ___ missen we de trein.', ok: 'anders', o: ['tenzij', 'omdat'], en: "Hurry up, otherwise we'll miss the train.", why: 'Anders = otherwise. Inversion: missen we.' },
+  { g: 'Ik spreek ___ Engels als Nederlands.', ok: 'zowel', o: ['of', 'noch'], en: 'I speak both English and Dutch.', why: 'Zowel … als = both … and.' },
+  { g: '___ je vragen hebben, bel me dan.', ok: 'Mocht', o: ['Als', 'Want'], en: 'Should you have questions, call me.', why: 'Mocht + infinitive at the end (hebben). With als it would be "als je vragen hebt".' },
+  { g: 'Bel me ___ je thuis bent.', ok: 'zodra', o: ['daarna', 'want'], en: "Call me as soon as you're home.", why: 'Zodra = as soon as. Bent is at the end.' },
+  // pick: which sentence has the right word order?
+  { en: "Because it's raining, I'm staying home.", ok: 'Omdat het regent, blijf ik thuis.', o: ['Omdat het regent, ik blijf thuis.', 'Omdat regent het, blijf ik thuis.'], why: 'The omdat part is element 1, so the main verb (blijf) comes next.' },
+  { en: "That's why I'm staying home.", ok: 'Daarom blijf ik thuis.', o: ['Daarom ik blijf thuis.', 'Daarom ik thuis blijf.'], why: LKQ_WHY.inv },
+  { en: 'I know that he drinks coffee.', ok: 'Ik weet dat hij koffie drinkt.', o: ['Ik weet dat hij drinkt koffie.', 'Ik weet dat drinkt hij koffie.'], why: LKQ_WHY.end },
+  { en: "I'm tired, because I slept badly.", ok: 'Ik ben moe, want ik heb slecht geslapen.', o: ['Ik ben moe, want ik slecht heb geslapen.', 'Ik ben moe, want heb ik slecht geslapen.'], why: LKQ_WHY.none },
+  { en: "If I were you, I wouldn't do it.", ok: 'Als ik jou was, zou ik het niet doen.', o: ['Als ik jou was, ik zou het niet doen.', 'Als ik was jou, zou ik het niet doen.'], why: 'Was goes to the end of the als part, then zou comes right after the comma.' },
+  { en: 'If I had known, I would have come.', ok: 'Als ik het had geweten, was ik gekomen.', o: ['Als ik had het geweten, was ik gekomen.', 'Als ik het had geweten, ik was gekomen.'], why: 'Had geweten at the end, then the main verb (was) right after the comma.' },
+  { en: 'She says she can come tomorrow.', ok: 'Ze zegt dat ze morgen kan komen.', o: ['Ze zegt dat ze kan morgen komen.', 'Ze zegt dat kan ze morgen komen.'], why: 'After dat both verbs go to the end.' },
+  { en: "If the weather's nice, we'll go to the beach.", ok: 'Als het mooi weer is, gaan we naar het strand.', o: ['Als het is mooi weer, gaan we naar het strand.', 'Als het mooi weer is, we gaan naar het strand.'], why: 'Is goes to the end of the als part, then gaan we.' },
+  { en: "It's raining, but we're going anyway.", ok: 'Het regent, maar we gaan toch.', o: ['Het regent, maar gaan we toch.', 'Het regent, maar we toch gaan.'], why: LKQ_WHY.none },
+  { en: "I'll call you when I'm home.", ok: 'Ik bel je als ik thuis ben.', o: ['Ik bel je als ik ben thuis.', 'Ik bel je als ben ik thuis.'], why: LKQ_WHY.end },
+  { en: 'After that we went home.', ok: 'Daarna gingen we naar huis.', o: ['Daarna we gingen naar huis.', 'Daarna we naar huis gingen.'], why: LKQ_WHY.inv },
+  // build: put the words in order
+  { en: "I'm staying home because I'm ill.", start: 'Ik blijf thuis omdat', w: ['ik', 'ziek', 'ben'], ok: ['ik ziek ben'], why: LKQ_WHY.end },
+  { en: "I think he's working tomorrow.", start: 'Ik denk dat', w: ['hij', 'morgen', 'werkt'], ok: ['hij morgen werkt'], why: LKQ_WHY.end },
+  { en: "It's raining, that's why I'm taking the bus.", start: 'Het regent, daarom', w: ['neem', 'ik', 'de bus'], ok: ['neem ik de bus'], why: LKQ_WHY.inv },
+  { en: "If I have time, I'll drop by.", start: 'Als ik tijd heb,', w: ['kom', 'ik', 'langs'], ok: ['kom ik langs'], why: 'After the als part, the main verb comes first.' },
+  { en: "I'm tired because I slept badly.", start: 'Ik ben moe omdat', w: ['ik', 'slecht', 'heb', 'geslapen'], ok: ['ik slecht heb geslapen', 'ik slecht geslapen heb'], why: 'Both verbs go to the end.' },
+  { en: "If I were rich, I'd travel.", start: 'Als ik rijk was,', w: ['zou', 'ik', 'reizen'], ok: ['zou ik reizen'], why: 'Zou right after the comma, infinitive at the end.' },
+  { en: "He's ill, but he's working anyway.", start: 'Hij is ziek, maar', w: ['hij', 'werkt', 'toch'], ok: ['hij werkt toch'], why: LKQ_WHY.none },
+  { en: 'Do you know where my keys are?', start: 'Weet je waar', w: ['mijn sleutels', 'zijn'], ok: ['mijn sleutels zijn'], why: 'An embedded question works like omdat: verb to the end.' },
+  { en: "I don't know whether she's coming tonight.", start: 'Ik weet niet of', w: ['ze', 'vanavond', 'komt'], ok: ['ze vanavond komt'], why: LKQ_WHY.end },
+  { en: "Although it's cold, we're going swimming.", start: 'Hoewel het koud is,', w: ['gaan', 'we', 'zwemmen'], ok: ['gaan we zwemmen'], why: 'The hoewel part is element 1, so the main verb comes next.' }
+];
+const lkQ = { q: [], i: 0, right: 0 };
+const lkShuf = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function lkStart() {
+  const by = (f) => lkShuf(LKQ.filter(f));
+  lkQ.q = lkShuf([...by(x => x.g).slice(0, 4), ...by(x => !x.g && !x.start).slice(0, 3), ...by(x => x.start).slice(0, 3)]);
+  lkQ.i = 0; lkQ.right = 0; lkAsk();
+}
+function lkAsk() {
+  const box = $('#gLink'); box.textContent = ''; window.scrollTo(0, 0);
+  if (lkQ.i >= lkQ.q.length) return lkDone();
+  const it = lkQ.q[lkQ.i];
+  const card = mtEl('div', 'vcard mtcard');
+  const kind = it.g ? 'Pick the linking word' : it.start ? 'Put the words in order' : 'Which word order is right?';
+  card.append(mtEl('div', 'eyebrow', kind + ' · ' + (lkQ.i + 1) + ' / ' + lkQ.q.length));
+  const fb = mtEl('div'); fb.style.cssText = 'display:flex;flex-direction:column;gap:10px';
+  const finish = (good, full) => {
+    if (good) lkQ.right++;
+    fb.textContent = '';
+    fb.append(mtEl('div', 'mtverdict ' + (good ? 'ok' : 'off'), good ? '✓ Correct.' : '✗ Not quite.'));
+    const row = mtEl('div', 'gtop'); row.append(mtEl('div', 'mtnl', full), mtSpk(full)); row.firstChild.style.flex = '1';
+    fb.append(row, mtEl('p', 'grule', it.why));
+    const nx = mtEl('button', 'btn primary', lkQ.i + 1 < lkQ.q.length ? 'Next' : 'See score'); nx.onclick = () => { lkQ.i++; lkAsk(); };
+    fb.append(nx); speakQuiet(full);
+  };
+  if (it.g) {
+    card.append(mtEl('div', 'mten', it.g), mtEl('div', 'gen', it.en));
+    const opts = mtEl('div'); opts.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px';
+    for (const o of lkShuf([it.ok, ...it.o])) {
+      const b = mtEl('button', 'chip', o); b.style.fontSize = '16px';
+      b.onclick = () => {
+        opts.querySelectorAll('button').forEach(x => { x.disabled = true; if (x.textContent === it.ok) x.setAttribute('aria-pressed', 'true'); });
+        if (o !== it.ok) b.style.cssText += ';border-color:#C8372D;color:#C8372D;text-decoration:line-through';
+        finish(o === it.ok, it.g.replace('___', it.ok));
+      };
+      opts.append(b);
+    }
+    card.append(opts);
+  } else if (it.start) {
+    card.append(mtEl('div', 'mten', it.en));
+    const line = mtEl('div', 'blocks'); line.style.cssText = 'min-height:44px;align-items:center;border-bottom:2px dashed #CFC8B6;padding-bottom:6px';
+    const startB = mtEl('span', 'blk rX'); startB.append(mtEl('span', 'w', it.start)); line.append(startB);
+    const pool = mtEl('div', 'blocks'); pool.style.gap = '8px';
+    let order = lkShuf(it.w); while (it.w.length > 1 && it.ok.includes(order.join(' '))) order = lkShuf(it.w);
+    const picked = [];
+    const check = () => {
+      if (picked.length < it.w.length) return;
+      const ans = picked.map(b => b.textContent).join(' '); const good = it.ok.includes(ans);
+      line.querySelectorAll('button').forEach(b => b.disabled = true);
+      if (!good) line.style.borderColor = '#C8372D';
+      finish(good, it.start + ' ' + it.ok[0] + '.');
+    };
+    for (const w of order) {
+      const b = mtEl('button', 'chip', w); b.style.fontSize = '16px';
+      b.onclick = () => {
+        if (b.parentNode === pool) { line.append(b); picked.push(b); check(); }
+        else if (!b.disabled) { pool.append(b); picked.splice(picked.indexOf(b), 1); }
+      };
+      pool.append(b);
+    }
+    card.append(line, pool, mtEl('p', 'grule mtsmall', 'Tap the words in order. Tap a placed word to take it back.'));
+  } else {
+    card.append(mtEl('div', 'mten', it.en));
+    const opts = mtEl('div'); opts.style.cssText = 'display:flex;flex-direction:column;gap:8px';
+    for (const o of lkShuf([it.ok, ...it.o])) {
+      const b = mtEl('button', 'btn', o); b.style.cssText = 'justify-content:flex-start;text-align:left;font-family:Newsreader,Georgia,serif;font-size:17px;min-height:48px;padding:8px 14px';
+      b.onclick = () => {
+        opts.querySelectorAll('button').forEach(x => { x.disabled = true; if (x.textContent === it.ok) x.style.cssText += ';border-color:var(--known);background:#E3F2E8'; });
+        if (o !== it.ok) b.style.cssText += ';border-color:#C8372D;text-decoration:line-through';
+        finish(o === it.ok, it.ok);
+      };
+      opts.append(b);
+    }
+    card.append(opts);
+  }
+  const quit = mtEl('button', 'linkbtn', 'Stop quiz'); quit.onclick = renderLink;
+  card.append(fb, quit); box.append(card);
+}
+function lkDone() {
+  const box = $('#gLink'); box.textContent = '';
+  const n = lkQ.q.length, r = lkQ.right;
+  const c = mtEl('div', 'vcard mtcard');
+  c.append(mtEl('div', 'eyebrow', 'Quiz done'), mtEl('div', 'mten', r + ' / ' + n),
+    mtEl('p', 'grule', r === n ? 'Perfect! You know where the verb goes.' : r >= n * 0.7 ? 'Goed zo! Check the cards for the ones you missed.' : 'Keep going: look at the coloured patterns once more, then try again.'));
+  const again = mtEl('button', 'btn primary', 'New quiz'); again.onclick = lkStart;
+  const back = mtEl('button', 'btn', 'Back to linking words'); back.onclick = renderLink;
+  c.append(again, back); box.append(c);
 }
