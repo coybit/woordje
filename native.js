@@ -161,17 +161,17 @@ function nvIndex() {
 /* ---- Stars ---- */
 let nvStars = new Set(lsGet('woordje.nvStars', []));
 const STAR_SVG = '<svg class="icon" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8z"/></svg>';
-function nvStarCount() { $('#nvStarTab').textContent = '★ Mine' + (nvStars.size ? ' (' + nvStars.size + ')' : ''); }
+function nvStarCount() { $('#nvStarTab').textContent = '★ Saved' + (nvStars.size ? ' (' + nvStars.size + ')' : ''); }
 function nvRow(it, showSrc) {
   const row = mtEl('div', 'nvrow'); const tx = mtEl('button', 'nvtx'); tx.onclick = () => speakNl(nvClean(it.nl)); tx.setAttribute('aria-label', 'Hear ' + it.nl + ', ' + it.en);
   if (showSrc && it.src) tx.append(mtEl('span', 'nvsrc', it.src));
   tx.append(mtEl('b', null, it.nl), mtEl('span', null, it.en));
   if (it.note) tx.append(mtEl('small', null, it.note));
   const st = mtEl('button', 'phbtn star'); st.innerHTML = STAR_SVG; st.dataset.nl = it.nl;
-  const sync = () => { const on = nvStars.has(it.nl); st.setAttribute('aria-pressed', on); st.setAttribute('aria-label', on ? 'Remove from Mine' : 'Add to Mine'); };
+  const sync = () => { const on = nvStars.has(it.nl); st.setAttribute('aria-pressed', on); st.setAttribute('aria-label', on ? 'Remove from saved' : 'Save'); };
   sync();
   st.onclick = () => {
-    if (nvStars.has(it.nl)) nvStars.delete(it.nl); else { nvStars.add(it.nl); toast('Added to ★ Mine'); }
+    if (nvStars.has(it.nl)) nvStars.delete(it.nl); else { nvStars.add(it.nl); toast('Saved ★'); }
     lsSet('woordje.nvStars', [...nvStars]); nvStarCount();
     document.querySelectorAll('#native .phbtn.star').forEach(b => { if (b.dataset.nl === it.nl) { const on = nvStars.has(it.nl); b.setAttribute('aria-pressed', on); } });
     sync();

@@ -185,7 +185,7 @@ function mtSpk(text, label) { const b = mtEl('button', 'phbtn'); b.innerHTML = S
 function mtHome() {
   mtStop();
   const box = $('#mtBody'); box.textContent = '';
-  $('#mtTitle').textContent = 'Speak Dutch';
+  $('#mtTitle').textContent = 'Speaking lessons';
   const intro = mtEl('div', 'vcard');
   intro.append(mtEl('p', 'grule', 'Build Dutch sentences yourself, one small piece at a time. Read the English, take your time to think it out, then say it out loud. No memorising: each step reuses everything before it.'));
   const nxt = mtNext();
@@ -516,6 +516,6 @@ function mtStop() { mtStopRec(); if (mtS.listen) { mtS.listen = false; clearTime
 
 $('#btnMt').onclick = () => { show('mt'); mtHome(); };
 $('#mtBack').onclick = () => {
-  const inLesson = $('#mtTitle').textContent !== 'Speak Dutch';
+  const inLesson = $('#mtTitle').textContent !== 'Speaking lessons';
   if (inLesson) mtHome(); else { mtStop(); show('home'); }
 };
