@@ -266,6 +266,10 @@ body.typing #vQuiz{gap:8px}
 .mtverdict.off{color:#C8372D}
 .mtbtns .btn{flex:1}
 #native{padding-top:0}
+.view.hashead{padding-top:0}
+.vhead{position:sticky;top:0;z-index:6;background:var(--bg);margin:0 -20px 12px;padding:max(14px,env(safe-area-inset-top)) 20px 10px;border-bottom:1px solid #E6E0D0}
+.vhead .rtop{margin-bottom:8px!important}.vhead .seg{margin-bottom:0}.vhead #phSearch{margin:0 0 8px}
+#reader .vhead{margin-bottom:8px}
 .nvhead{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -20px 12px;padding:max(16px,env(safe-area-inset-top)) 20px 10px;border-bottom:1px solid #E6E0D0}
 .nvjump{margin:10px 0 0;padding-bottom:2px}
 .nvjump[hidden]{display:none}
@@ -395,7 +399,8 @@ body.typing #vQuiz{gap:8px}
   <div style="margin-top:auto;padding-top:24px;text-align:center"><button class="linkbtn" id="toVoice">Voice &amp; speed</button> · <button class="linkbtn" id="toPrivacy">Privacy</button></div>
 </main>
 
-<main class="view" id="verbs" hidden>
+<main class="view hashead" id="verbs" hidden>
+  <div class="vhead">
   <div class="rtop" style="margin-bottom:12px">
     <button class="iconbtn" id="vBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <h2 style="font-size:30px">Verbs</h2>
@@ -403,6 +408,7 @@ body.typing #vQuiz{gap:8px}
   <div class="seg" id="vTabs">
     <button class="learning" data-vt="practice" aria-pressed="true">Practice</button>
     <button class="learning" data-vt="browse" aria-pressed="false">Browse</button>
+  </div>
   </div>
   <div id="vPractice">
     <div class="chips" id="vChips"></div>
@@ -437,21 +443,25 @@ body.typing #vQuiz{gap:8px}
   </div>
 </main>
 
-<main class="view" id="phrases" hidden>
+<main class="view hashead" id="phrases" hidden>
+  <div class="vhead">
   <div class="rtop" style="margin-bottom:8px">
     <button class="iconbtn" id="phBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <h2 style="font-size:30px">Phrases</h2>
   </div>
   <input id="phSearch" type="search" placeholder="Search Dutch or English" aria-label="Search phrases" autocomplete="off">
   <div class="chips-scroll" id="phChips"></div>
+  </div>
   <div class="phbar"><span id="phCount"></span><span class="phtools"><button class="chip" id="phHide" aria-pressed="false">Hide known</button><button class="chip" id="phTest" aria-pressed="false">Test myself</button></span></div>
   <div id="phList"></div>
 </main>
 
-<main class="view" id="mt" hidden>
+<main class="view hashead" id="mt" hidden>
+  <div class="vhead">
   <div class="rtop" style="margin-bottom:12px">
     <button class="iconbtn" id="mtBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <h2 style="font-size:26px" id="mtTitle">Speak Dutch</h2>
+  </div>
   </div>
   <div id="mtBody" class="mtbody"></div>
 </main>
@@ -478,7 +488,8 @@ body.typing #vQuiz{gap:8px}
   <div id="nvFind" hidden></div>
 </main>
 
-<main class="view" id="grammar" hidden>
+<main class="view hashead" id="grammar" hidden>
+  <div class="vhead">
   <div class="rtop" style="margin-bottom:12px">
     <button class="iconbtn" id="gBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <h2 style="font-size:30px">Grammar</h2>
@@ -489,16 +500,19 @@ body.typing #vQuiz{gap:8px}
     <button class="learning" data-gt="er" aria-pressed="false">Er</button>
     <button class="learning" data-gt="link" aria-pressed="false">Small words</button>
   </div>
+  </div>
   <div id="gOrder"></div>
   <div id="gPron" hidden></div>
   <div id="gEr" hidden></div>
   <div id="gLink" hidden></div>
 </main>
 
-<main class="view" id="review" hidden>
+<main class="view hashead" id="review" hidden>
+  <div class="vhead">
   <div class="rtop" style="margin-bottom:12px">
     <button class="iconbtn" id="rvBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <h2 style="font-size:30px">Review</h2>
+  </div>
   </div>
 
   <div id="rvHome">
@@ -553,10 +567,12 @@ body.typing #vQuiz{gap:8px}
   </div>
 </main>
 
-<main class="view" id="voice" hidden>
+<main class="view hashead" id="voice" hidden>
+  <div class="vhead">
   <div class="rtop" style="margin-bottom:12px">
     <button class="iconbtn" id="vcBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <h2 style="font-size:30px">Voice &amp; speed</h2>
+  </div>
   </div>
   <div style="font-size:15px;line-height:1.6;display:flex;flex-direction:column;gap:16px">
     <label style="display:flex;flex-direction:column;gap:6px"><b>Dutch voice</b>
@@ -575,10 +591,12 @@ body.typing #vQuiz{gap:8px}
     <p style="margin:0">Then come back here and pick it. A Belgian (nl-BE) voice is Flemish and sounds different from Netherlands Dutch.</p>
   </div>
 </main>
-<main class="view" id="privacy" hidden>
+<main class="view hashead" id="privacy" hidden>
+  <div class="vhead">
   <div class="rtop" style="margin-bottom:12px">
     <button class="iconbtn" id="pBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <h2 style="font-size:30px">Privacy</h2>
+  </div>
   </div>
   <div style="font-size:15px;line-height:1.6;display:flex;flex-direction:column;gap:14px">
     <p style="margin:0"><b>Your photos stay on your device.</b> Text is read inside your browser. Photos are never uploaded.</p>
@@ -588,11 +606,13 @@ body.typing #vQuiz{gap:8px}
   </div>
 </main>
 
-<main class="view" id="reader" hidden>
+<main class="view hashead" id="reader" hidden>
+  <div class="vhead">
   <div class="rtop">
     <button class="iconbtn" id="rBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="title"><b id="rTitle"></b><span id="rSub"></span></div>
     <button class="iconbtn" id="rDelete" aria-label="Delete this scan"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+  </div>
   </div>
   <div class="legend">
     <div><span class="sw"></span>New <small id="cNew">0</small></div>
@@ -603,7 +623,8 @@ body.typing #vQuiz{gap:8px}
   <p class="hint">Tap any word to see its meaning</p>
 </main>
 
-<main class="view" id="words" hidden>
+<main class="view hashead" id="words" hidden>
+  <div class="vhead">
   <div class="rtop" style="margin-bottom:12px">
     <button class="iconbtn" id="wBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <h2 style="font-size:30px">My words</h2>
@@ -611,6 +632,7 @@ body.typing #vQuiz{gap:8px}
   <div class="seg" id="wTabs">
     <button class="learning" data-tab="learning" aria-pressed="true">Learning</button>
     <button class="learned" data-tab="learned" aria-pressed="false">Learned</button>
+  </div>
   </div>
   <div class="cards" id="wList"></div>
 </main>
