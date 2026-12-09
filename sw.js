@@ -1,9 +1,9 @@
 /* Woordje service worker: app shell works offline; the OCR engine and Dutch data are cached on demand. */
-const VERSION = 'v17';
+const VERSION = 'v18';
 const SHELL = 'woordje-shell-' + VERSION;
 const OCR = 'woordje-ocr-v1';           // big, rarely changing files (kept across shell versions)
 const FONTS = 'woordje-fonts-v1';
-const SHELL_FILES = ['./', 'index.html', 'verbs.js', 'phrases1.js', 'phrases2.js', 'phrases3.js', 'phrases4.js', 'phrases5.js', 'phrases.js', 'review.js', 'grammar.js', 'mt.js', 'mt2.js', 'mt3.js', 'mt4.js', 'mt5.js', 'mt6.js', 'mt7.js', 'tenses.js', 'native.js', 'offline.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png'];
+const SHELL_FILES = ['./', 'index.html', 'verbs.js', 'phrases1.js', 'phrases2.js', 'phrases3.js', 'phrases4.js', 'phrases5.js', 'piper.js', 'phrases.js', 'review.js', 'grammar.js', 'mt.js', 'mt2.js', 'mt3.js', 'mt4.js', 'mt5.js', 'mt6.js', 'mt7.js', 'tenses.js', 'native.js', 'offline.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png'];
 const OCR_FILES = ['vendor/tesseract/tesseract.min.js', 'vendor/tesseract/worker.min.js', 'vendor/tesseract/tesseract-core-lstm.wasm.js', 'vendor/tesseract/tesseract-core-simd-lstm.wasm.js', 'vendor/tesseract/lang/nld.traineddata.gz'];
 
 self.addEventListener('install', (e) => {

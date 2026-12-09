@@ -476,6 +476,10 @@ function mtDone() {
 /* Hands-free: English prompt, pause to answer aloud, Dutch answer. */
 function englishVoice() { const v = speechSynthesis.getVoices(); return v.find(x => /^en[-_](GB|US)/i.test(x.lang)) || v.find(x => /^en/i.test(x.lang)); }
 function mtSay(text, voice, rate) {
+  if (piperVoice() && voice && /^nl/i.test(voice.lang)) return piperSpeak(text, rate).catch(() => mtSayDevice(text, voice, rate));
+  return mtSayDevice(text, voice, rate);
+}
+function mtSayDevice(text, voice, rate) {
   return new Promise(res => {
     let u;
     if (voice && /^nl/i.test(voice.lang)) u = nlUtter(text, voice, rate);
@@ -513,7 +517,7 @@ async function mtListen() {
 }
 
 function mtStopRec() { if (mtS.rec) { try { mtS.rec.abort(); } catch (e) {} mtS.rec = null; } }
-function mtStop() { mtStopRec(); if (mtS.listen) { mtS.listen = false; clearTimeout(mtS.timer); speechSynthesis.cancel(); } }
+function mtStop() { mtStopRec(); if (mtS.listen) { mtS.listen = false; clearTimeout(mtS.timer); speechSynthesis.cancel(); piperStop(); } }
 
 $('#btnMt').onclick = () => { show('mt'); mtHome(); };
 $('#mtBack').onclick = () => {

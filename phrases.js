@@ -19,6 +19,10 @@ const PH_LIMIT = 300;
 
 function phSave() { lsSet('woordje.phrases', [...phSaved]); lsSet('woordje.phrasesKnown', [...phKnown]); }
 async function speakNl(text) {
+  if (piperVoice()) {
+    const hooks = {}; markTalking(hooks); if ('speechSynthesis' in window) speechSynthesis.cancel();
+    try { return await piperSpeak(text, 0, hooks); } catch (e) { hooks.onend && hooks.onend(); }
+  }
   if (!('speechSynthesis' in window)) return toast('Speech is not supported in this browser.');
   await voicesReady();
   const voice = dutchVoice();

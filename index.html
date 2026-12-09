@@ -84,6 +84,14 @@ h1,h2{font-family:Newsreader,Georgia,serif;font-weight:600;margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 12px}
 .chip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-size:13px;font-weight:600}
 .chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.natv{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px;background:var(--card)}
+.natvh{font-family:Newsreader,serif;font-size:22px;font-weight:600}
+.natvlist{display:flex;flex-wrap:wrap;gap:8px}
+.natvlist .chip small{margin-left:6px}
+.natvbar{height:6px;border-radius:3px;background:var(--seg);overflow:hidden}
+.natvbar i{display:block;height:100%;width:0;background:var(--known);transition:width .3s}
+.natvst{margin:0;font-size:13px;color:var(--muted);min-height:1em}
+.linkbtn{align-self:flex-start;border:0;background:none;padding:0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline}
 .vcard{background:var(--card);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px}
 #vEn{font-size:14px;color:var(--muted)}
 #vInf{font-family:Newsreader,Georgia,serif;font-size:38px;font-weight:600;line-height:1.1;margin-top:-6px}
@@ -630,13 +638,21 @@ tr.nttap{cursor:pointer}
   </div>
   </div>
   <div style="font-size:15px;line-height:1.6;display:flex;flex-direction:column;gap:16px">
-    <label style="display:flex;flex-direction:column;gap:6px"><b>Dutch voice</b>
+    <section class="natv" id="vcNat">
+      <b class="natvh">Natural voice</b>
+      <p style="margin:0">A lifelike Dutch voice that runs on this device. Download it once (about 90 MB, Wi-Fi recommended); after that it works offline and nothing you hear is sent anywhere.</p>
+      <div class="natvlist" id="vcNatList"></div>
+      <div class="natvbar" id="vcNatBar" hidden><i></i></div>
+      <p class="natvst" id="vcNatSt"></p>
+      <button class="linkbtn" id="vcNatDel" hidden>Remove downloaded voices</button>
+    </section>
+    <label style="display:flex;flex-direction:column;gap:6px"><b>Device voice</b>
       <select id="vcVoice" style="font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line, #ccc);background:var(--card, #fff);color:inherit"></select></label>
     <label style="display:flex;flex-direction:column;gap:6px"><b>Speed <span id="vcRateV"></span></b>
       <input type="range" id="vcRate" min="0.5" max="1.2" step="0.05"></label>
     <button class="btn" id="vcTest">Play a test sentence</button>
     <p id="vcNone" style="margin:0"><b>No Dutch voice found.</b> Your browser is using another language's voice, which is why it sounds wrong.</p>
-    <p style="margin:0"><b>Want a more natural voice?</b> Voices come from your device, so the best fix is to install a good Dutch one:</p>
+    <p style="margin:0"><b>Prefer your device voice?</b> Install a good Dutch one for it to use:</p>
     <ul style="margin:0;padding-left:20px">
       <li><b>iPhone/iPad:</b> Settings → Accessibility → Spoken Content → Voices → Dutch → download <i>Xander</i> or <i>Claire</i> (Enhanced or Premium).</li>
       <li><b>Mac:</b> System Settings → Accessibility → Spoken Content → System voice → Manage Voices → Dutch.</li>
@@ -657,6 +673,7 @@ tr.nttap{cursor:pointer}
     <p style="margin:0"><b>Your photos stay on your device.</b> Text is read inside your browser. Photos are never uploaded.</p>
     <p style="margin:0"><b>Your words stay on your device.</b> Scans and saved words are stored in your browser. Clearing your browser data deletes them. There is no account and no sync.</p>
     <p style="margin:0"><b>What leaves your device.</b> When you tap a word, that single word (not your photo or sentence) is sent to Wiktionary, and to the MyMemory translation service if Wiktionary has no entry. The first scan also downloads the Dutch language data and the page loads fonts from Google Fonts, so those services can see your IP address.</p>
+    <p style="margin:0"><b>Natural voice.</b> If you turn it on, the voice and its speech engine are downloaded once from Hugging Face and jsDelivr. Speech is then made on your device; the sentences themselves are never sent anywhere.</p>
     <p style="margin:0"><b>No tracking.</b> No analytics, no ads, no cookies of our own, and nothing is sold or shared.</p>
   </div>
 </main>
@@ -1074,10 +1091,46 @@ function renderVoice() {
   $('#vcNone').hidden = v.length > 0;
   const r = nlRate(); $('#vcRate').value = r; $('#vcRateV').textContent = r.toFixed(2).replace(/0$/, '') + '×';
 }
-$('#toVoice').onclick = async () => { show('voice'); renderVoice(); if ('speechSynthesis' in window) { await voicesReady(); renderVoice(); } };
+$('#toVoice').onclick = async () => { show('voice'); renderVoice(); renderNatural(); if ('speechSynthesis' in window) { await voicesReady(); renderVoice(); } };
 $('#vcBack').onclick = () => show('home');
 $('#vcVoice').onchange = (e) => lsSet('woordje.voice', e.target.value);
 $('#vcRate').oninput = (e) => { lsSet('woordje.rate', +e.target.value); $('#vcRateV').textContent = (+e.target.value).toFixed(2).replace(/0$/, '') + '×'; };
+// ---- Natural voice (Piper) ----
+let natBusy = false;
+async function renderNatural() {
+  const list = $('#vcNatList'); if (!list) return;
+  if (!piperSupported()) { $('#vcNat').hidden = true; return; }
+  const cur = piperVoice(), have = {};
+  for (const k in PIPER.voices) have[k] = await piperHas(PIPER.runtime.concat(PIPER.files(k)));
+  list.textContent = '';
+  const chip = (k, label, note) => {
+    const b = document.createElement('button'); b.className = 'chip'; b.setAttribute('aria-pressed', cur === k); b.textContent = label;
+    if (note) { const s = document.createElement('small'); s.textContent = note; b.append(s); }
+    b.disabled = natBusy; b.onclick = () => pickNatural(k, have[k]); list.append(b);
+  };
+  chip('', 'Off', '');
+  const rt = await piperHas(PIPER.runtime);
+  for (const k in PIPER.voices) chip(k, PIPER.names[k], have[k] ? '' : (rt ? PIPER.MB.voice : PIPER.MB.voice + PIPER.MB.runtime) + ' MB');
+  $('#vcNatDel').hidden = natBusy || !Object.values(have).some(Boolean) && !rt;
+  if (!natBusy) $('#vcNatSt').textContent = cur ? PIPER.names[cur] + ' is on. Every Dutch sentence in the app uses it.' : 'Off: the app uses your device voice below.';
+}
+async function pickNatural(k, have) {
+  piperUnlock();
+  if (!k) { lsSet('woordje.piper', ''); piperStop(); return renderNatural(); }
+  if (!have) {
+    if (!navigator.onLine) return toast('Connect to the internet to download the voice.');
+    natBusy = true; renderNatural(); const bar = $('#vcNatBar'); bar.hidden = false;
+    $('#vcNatSt').textContent = 'Downloading ' + PIPER.names[k] + '…';
+    try { await piperDownload(k, (p) => { bar.firstChild.style.width = Math.round(p * 100) + '%'; $('#vcNatSt').textContent = 'Downloading ' + PIPER.names[k] + '… ' + Math.round(p * 100) + '%'; }); }
+    catch (e) { natBusy = false; bar.hidden = true; renderNatural(); $('#vcNatSt').textContent = 'Download failed. Check your connection and try again.'; return; }
+    natBusy = false; bar.hidden = true;
+  }
+  lsSet('woordje.piper', k); await renderNatural();
+  $('#vcNatSt').textContent = 'Getting ' + PIPER.names[k] + ' ready…';
+  try { await piperSpeak('Hallo! Ik ben ' + PIPER.names[k] + '. Zullen we samen Nederlands oefenen?'); renderNatural(); }
+  catch (e) { lsSet('woordje.piper', ''); renderNatural(); $('#vcNatSt').textContent = 'This device could not run the natural voice, so the device voice stays on.'; }
+}
+$('#vcNatDel').onclick = async () => { if (!confirm('Remove the downloaded natural voices? You can download them again later.')) return; lsSet('woordje.piper', ''); piperStop(); await piperRemoveAll(); renderNatural(); };
 $('#vcTest').onclick = () => speakNl('Hallo! Ik leer Nederlands. Mag ik er even langs?');
 if ('speechSynthesis' in window) speechSynthesis.addEventListener?.('voiceschanged', () => { if (!$('#voice').hidden) renderVoice(); });
 
@@ -1089,6 +1142,7 @@ renderHome();
 <script src="phrases3.js"></script>
 <script src="phrases4.js"></script>
 <script src="phrases5.js"></script>
+<script src="piper.js"></script>
 <script src="phrases.js"></script>
 <script src="review.js"></script>
 <script src="grammar.js"></script>

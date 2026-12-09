@@ -144,6 +144,7 @@ function finishReview() {
   updateDue();
 }
 async function speakQuiet(text) {
+  if (piperVoice()) try { return await piperSpeak(text); } catch {}
   try {
     if (!('speechSynthesis' in window)) return;
     await voicesReady();
