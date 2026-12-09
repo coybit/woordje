@@ -150,6 +150,22 @@ body.typing #vQuiz{gap:8px}
 .tile.wide p{margin:2px 0 0;font-size:13px}
 .tile.wide .btn.sm{width:auto;min-width:88px}
 .tico.phr{background:#CFE8D8;flex:none}
+.hero{margin:20px 0 16px}
+.hsect{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:22px 2px 8px;font-family:inherit}
+.hgroup{background:var(--card);border-radius:18px;overflow:hidden}
+.hrow{display:flex;align-items:center;gap:12px;width:100%;background:transparent;border:0;padding:12px 14px;text-align:left;color:inherit;font:inherit;min-height:68px}
+.hrow+.hrow{border-top:1px solid #EFEADB}
+.hrow .tico,.today .tico{flex:none}
+.hrow .tw,.today .tw{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.hrow .tw b{font-size:17px}
+.hrow .tw>span,.today p{font-size:13px;color:var(--muted);line-height:1.35;margin:0}
+.hrow .chev{width:20px;height:20px;color:var(--muted);flex:none}
+.hrow:active{background:#F4F0E6}
+.today{background:var(--card);border-radius:18px;padding:14px;display:flex;align-items:center;gap:12px}
+.today h2{font-size:19px;line-height:1.2}
+.today .btn.sm{width:auto;min-width:84px;min-height:46px;font-size:15px;padding:0 14px}
+.tico.rv{background:#FFE6B3}
+.scanbtns{display:flex;flex-direction:column;align-items:center;gap:2px}
 #nvQ{width:100%;min-height:42px;border-radius:12px;border:1.5px solid #B9BDC8;padding:0 14px;font:inherit;font-size:16px;background:#fff;margin:10px 0 0}
 #nvTabs button{padding:0 6px;font-size:13px}
 .nvsrc{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
@@ -350,46 +366,31 @@ body.typing #vQuiz{gap:8px}
     <div class="eyebrow">Woordje</div>
     <h1>Learn Dutch,<br>word by word.</h1>
   </div>
-  <div class="tiles">
-    <section class="tile" aria-labelledby="tScan">
-      <div class="tico scan"><svg class="icon" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
-      <h2 id="tScan">Scan a text</h2>
-      <p>Photograph Dutch text, then tap any word to learn it.</p>
-      <button class="btn primary sm" id="btnCamera">Take a photo</button>
-      <button class="linkbtn" id="btnUpload">Upload instead</button>
-    </section>
-    <section class="tile" aria-labelledby="tVerbs">
-      <div class="tico verbs"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h16"/><path d="M17 10l3 2-3 2"/></svg></div>
-      <h2 id="tVerbs">Practise verbs</h2>
-      <p>250 common verbs in four tenses, with hints.</p>
-      <button class="btn primary sm" id="btnVerbs">Start quiz</button>
-      <button class="linkbtn" id="btnBrowse">Browse the list</button>
-    </section>
+
+  <section class="today" aria-labelledby="tToday">
+    <span class="tico rv"><svg class="icon" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></span>
+    <div class="tw"><h2 id="tToday">Daily review</h2><p id="dueLine">Phrases you are learning, spaced out so they stick.</p></div>
+    <button class="btn primary sm" id="btnReview">Start <span class="dueb" id="dueBadge" hidden></span></button>
+  </section>
+
+  <h2 class="hsect">Speak</h2>
+  <div class="hgroup">
+    <button class="hrow" id="btnMt"><span class="tico mt"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="tw"><b>Speak Dutch</b><span>100 lessons: build sentences out loud</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="hrow" id="btnPhrases"><span class="tico phr"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="tw"><b>Everyday phrases</b><span><span id="phCountHome">1,000+</span> phrases for daily life</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="hrow" id="btnNative"><span class="tico nat"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg></span><span class="tw"><b>Sound native</b><span>Reactions, sayings and practice situations</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
-  <section class="tile wide2" aria-labelledby="tPhr">
-    <div class="twrow">
-      <div class="tico phr"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></div>
-      <div class="tw"><h2 id="tPhr">Everyday phrases</h2><p><span id="phCountHome">1,000+</span> phrases for daily life. Memorize them with spaced review.</p></div>
-    </div>
-    <div class="tbtns">
-      <button class="btn primary sm" id="btnReview">Review <span class="dueb" id="dueBadge" hidden></span></button>
-      <button class="btn sm" id="btnPhrases">Browse</button>
-    </div>
-  </section>
-  <section class="tile wide" aria-labelledby="tMt">
-    <div class="tico mt"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
-    <div class="tw"><h2 id="tMt">Speak Dutch</h2><p>100 lessons: build sentences out loud, one small piece at a time.</p></div>
-    <button class="btn primary sm" id="btnMt">Start</button>
-  </section>
-  <section class="tile wide" aria-labelledby="tNative">
-    <div class="tico nat"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg></div>
-    <div class="tw"><h2 id="tNative">Sound native</h2><p>Everyday reactions, sayings and the -je / -ie endings locals use.</p></div>
-    <button class="btn primary sm" id="btnNative">Open</button>
-  </section>
-  <section class="tile wide" aria-labelledby="tGram">
-    <div class="tico gram"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h6M4 12h10M4 18h6"/><path d="M14 6h6M18 18h2"/></svg></div>
-    <div class="tw"><h2 id="tGram">Grammar</h2><p>Word order, pronouns, er, linking and little words.</p></div>
-    <button class="btn primary sm" id="btnGrammar">Open</button>
+
+  <h2 class="hsect">Grammar</h2>
+  <div class="hgroup">
+    <button class="hrow" id="btnVerbs"><span class="tico verbs"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h16"/><path d="M17 10l3 2-3 2"/></svg></span><span class="tw"><b>Verbs</b><span>250 verbs in four tenses</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="hrow" id="btnGrammar"><span class="tico gram"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h6M4 12h10M4 18h6"/><path d="M14 6h6M18 18h2"/></svg></span><span class="tw"><b>Grammar topics</b><span>Word order, pronouns, er, linking and little words</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+
+  <h2 class="hsect">Read</h2>
+  <section class="today scan" aria-labelledby="tScan">
+    <span class="tico scan"><svg class="icon" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+    <div class="tw"><h2 id="tScan">Scan a text</h2><p>Photograph Dutch text, then tap any word.</p></div>
+    <div class="scanbtns"><button class="btn primary sm" id="btnCamera">Photo</button><button class="linkbtn" id="btnUpload">Upload</button></div>
   </section>
   <input type="file" id="inCamera" accept="image/*" capture="environment" hidden>
   <input type="file" id="inUpload" accept="image/*" hidden>

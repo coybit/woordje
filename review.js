@@ -44,6 +44,8 @@ function srsCounts() { const due = dueList().length, fresh = Math.min(newList().
 function updateDue() {
   const c = srsCounts(), badge = $('#dueBadge');
   badge.textContent = c.total ? c.total : ''; badge.hidden = !c.total;
+  const line = $('#dueLine');
+  if (line) line.textContent = c.total ? c.total + (c.total === 1 ? ' phrase' : ' phrases') + ' ready today. A few minutes keeps them fresh.' : 'All done for today. Come back tomorrow, or browse phrases below.';
 }
 
 /* ---------- dashboard and settings ---------- */
