@@ -438,6 +438,7 @@ tr.nttap{cursor:pointer}
     <button class="hrow" id="btnMt"><span class="tico mt"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="tw"><b>Speaking lessons</b><span>120 lessons, A1 to B2: build sentences out loud</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="btnPhrases"><span class="tico phr"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="tw"><b>Phrasebook</b><span><span id="phCountHome">1,000+</span> phrases for daily life</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="btnNative"><span class="tico nat"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg></span><span class="tw"><b>Talk like a local</b><span>Reactions, sayings and practice situations</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="hrow" id="btnVoice"><span class="tico phr"><svg class="icon" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></span><span class="tw"><b>Voice &amp; speed</b><span id="voiceHome">Try the natural Dutch voice</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 
   <h2 class="hsect">Grammar</h2>
@@ -1092,7 +1093,9 @@ function renderVoice() {
   const r = nlRate(); $('#vcRate').value = r; $('#vcRateV').textContent = r.toFixed(2).replace(/0$/, '') + '×';
 }
 $('#toVoice').onclick = async () => { show('voice'); renderVoice(); renderNatural(); if ('speechSynthesis' in window) { await voicesReady(); renderVoice(); } };
-$('#vcBack').onclick = () => show('home');
+$('#vcBack').onclick = () => { show('home'); voiceHome(); };
+$('#btnVoice').onclick = () => $('#toVoice').onclick();
+function voiceHome() { const k = piperVoice(); $('#voiceHome').textContent = k ? 'Natural voice: ' + PIPER.names[k] : 'Try the natural Dutch voice'; }
 $('#vcVoice').onchange = (e) => lsSet('woordje.voice', e.target.value);
 $('#vcRate').oninput = (e) => { lsSet('woordje.rate', +e.target.value); $('#vcRateV').textContent = (+e.target.value).toFixed(2).replace(/0$/, '') + '×'; };
 // ---- Natural voice (Piper) ----

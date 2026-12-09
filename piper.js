@@ -135,3 +135,4 @@ async function piperSpeak(text, rate, hooks) {
 // Warm up in the background so the first tap is quick.
 function piperWarm() { const k = piperVoice(); if (k) pvSession(k).catch(() => {}); }
 if (piperVoice()) setTimeout(() => (window.requestIdleCallback || ((f) => f()))(piperWarm), 2500);
+if (window.voiceHome) voiceHome();
