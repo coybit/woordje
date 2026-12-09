@@ -79,7 +79,8 @@ function nvCards(cards, box) {
     const card = mtEl('details', 'gcard nvcard');
     const n = (c.list || []).length + (c.table ? c.table.length - 1 : 0) + (c.ex || []).length;
     const sum = mtEl('summary'); const st = mtEl('span', 'nvst');
-    st.append(mtEl('h3', null, c.t), mtEl('span', 'nvcount', n + (n === 1 ? ' phrase' : ' phrases')));
+    const h3 = mtEl('h3', null, c.t); if (c.lv) h3.append(lvlTag(c.lv));
+    st.append(h3, mtEl('span', 'nvcount', n + (n === 1 ? ' phrase' : ' phrases')));
     sum.append(st); card.append(sum);
     const body = mtEl('div', 'nvbody'); body.append(mtEl('p', 'grule', c.r));
     if (c.table) {
@@ -345,3 +346,7 @@ window.addEventListener('scroll', () => {
     nvMark(cur);
   });
 }, { passive: true });
+
+/* CEFR levels per topic. */
+['A1', 'A2', 'A2', 'B1', 'B1'].forEach((l, i) => { if (NATIVE[i]) NATIVE[i].lv = l; });
+['A1', 'A1', 'A2', 'A2', 'A1', 'A1', 'A2', 'A1', 'A2', 'A2', 'A2', 'A2', 'B1', 'A1', 'B1', 'A1', 'B1', 'B1', 'B1', 'B1'].forEach((l, i) => { if (NATIVE_EXP[i]) NATIVE_EXP[i].lv = l; });

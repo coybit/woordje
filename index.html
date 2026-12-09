@@ -383,6 +383,11 @@ body.typing #vQuiz{gap:8px}
 @keyframes wShake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 @keyframes wTalk{50%{transform:scale(1.18);color:var(--known)}}
 @keyframes wBurst{to{transform:translate(var(--x),var(--y)) rotate(220deg);opacity:0}}
+.lvl{display:inline-block;vertical-align:middle;font:700 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.03em;padding:3px 6px;border-radius:6px;margin-left:6px;color:#fff}
+.lvl.a1{background:#2E7D52}.lvl.a2{background:#2F5DA8}.lvl.b1{background:#7A5AA6}
+.chip .lvl{margin:0 0 0 6px;padding:2px 5px;font-size:9.5px}
+.lvllegend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 2px 12px;font-size:12px;color:var(--muted)}
+.lvllegend .lvl{margin:0}
 .cheer{position:absolute;left:50%;top:44px;width:0;height:0;pointer-events:none}
 .cheer i{position:absolute;width:8px;height:8px;border-radius:2px;animation:wBurst .95s cubic-bezier(.2,.7,.3,1) forwards}
 /* Sound native: lean, tap-to-hear */
@@ -1031,6 +1036,13 @@ function markTalking(u) {
   const off = () => el.classList.remove('talking'); const prevEnd = u.onend, prevErr = u.onerror;
   u.onend = (e) => { off(); prevEnd && prevEnd(e); }; u.onerror = (e) => { off(); prevErr && prevErr(e); };
   setTimeout(off, 12000);
+}
+// CEFR level badge: A1 beginner, A2 everyday (inburgering level), B1 independent.
+function lvlTag(l) { const s = document.createElement('span'); s.className = 'lvl ' + l.toLowerCase(); s.textContent = l; s.title = { A1: 'A1 · beginner', A2: 'A2 · everyday, inburgering level', B1: 'B1 · independent' }[l] || l; return s; }
+function lvlLegend() {
+  const d = document.createElement('p'); d.className = 'lvllegend';
+  for (const [l, t] of [['A1', 'beginner'], ['A2', 'everyday · inburgering'], ['B1', 'independent']]) { const w = document.createElement('span'); w.append(lvlTag(l), ' ' + t); d.append(w); }
+  return d;
 }
 function cheer(host) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;

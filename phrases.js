@@ -34,6 +34,7 @@ function phChips() {
   const add = (id, label, n) => {
     const b = document.createElement('button'); b.className = 'chip'; b.setAttribute('aria-pressed', phState.cat === id && !phState.term);
     b.textContent = label + ' '; const s = document.createElement('small'); s.textContent = n; b.appendChild(s);
+    if (PH_LV[id]) b.append(lvlTag(PH_LV[id]));
     b.onclick = () => { phState.cat = id; phState.term = ''; $('#phSearch').value = ''; phChips(); phList(); };
     box.appendChild(b);
   };
@@ -86,3 +87,12 @@ $('#phBack').onclick = () => show('home');
 $('#phSearch').oninput = (e) => { phState.term = e.target.value; phChips(); phList(); };
 $('#phHide').onclick = () => { phState.hideKnown = !phState.hideKnown; $('#phHide').setAttribute('aria-pressed', phState.hideKnown); phList(); };
 $('#phTest').onclick = () => { phState.test = !phState.test; $('#phTest').setAttribute('aria-pressed', phState.test); phList(); };
+
+/* CEFR level per category (A1 beginner, A2 everyday/inburgering, B1 independent). */
+const PH_LV = {
+  'Greetings and goodbyes': 'A1', 'Politeness and courtesy': 'A1', 'Introductions and small talk': 'A1', 'Family and friends': 'A1', 'Time, dates and weather': 'A1',
+  'Shopping and prices': 'A1', 'Restaurants and cafés': 'A1', 'Getting help and understanding': 'A1', 'Learning Dutch': 'A1',
+  'Directions and transport': 'A2', 'Home and daily life': 'A2', 'Health and emergencies': 'A2', 'Hotel and accommodation': 'A2', 'Money, bank and post': 'A2',
+  'Phone and internet': 'A2', 'Travel and sightseeing': 'A2', 'Feelings and opinions': 'A2', 'Work and office': 'A2', 'Celebrations and wishes': 'A2', 'Dutch life and culture': 'A2',
+  'Everyday expressions and slang': 'B1', 'Dutch idioms and sayings': 'B1'
+};

@@ -132,9 +132,10 @@ function renderOrder() {
   const legend = document.createElement('div'); legend.className = 'glegend';
   for (const k of Object.keys(ROLES)) { const s = document.createElement('span'); s.className = 'blk r' + k; s.textContent = ROLES[k]; legend.appendChild(s); }
   box.appendChild(legend);
+  box.appendChild(lvlLegend());
   ORDER.forEach((sec, i) => {
     const card = document.createElement('section'); card.className = 'gcard';
-    const h = document.createElement('h3'); h.textContent = (i + 1) + '. ' + sec.t; card.appendChild(h);
+    const h = document.createElement('h3'); h.textContent = (i + 1) + '. ' + sec.t; h.append(lvlTag(LV_ORDER[i])); card.appendChild(h);
     const r = document.createElement('p'); r.className = 'grule'; r.textContent = sec.r; card.appendChild(r);
     for (const [dsl, en] of sec.ex) {
       const ex = document.createElement('div'); ex.className = 'gex';
@@ -192,9 +193,9 @@ function renderEr() {
   const qb = mtEl('button', 'btn primary', 'Start quiz'); qb.onclick = () => lkStart('er'); qc.append(qb);
   box.append(qc);
   box.appendChild(intro);
-  for (const [title, rule, ex, tip] of ER) {
+  ER.forEach(([title, rule, ex, tip], ei) => {
     const card = document.createElement('section'); card.className = 'gcard';
-    const h = document.createElement('h3'); h.textContent = title; card.appendChild(h);
+    const h = document.createElement('h3'); h.textContent = title; h.append(lvlTag(LV_ER[ei])); card.appendChild(h);
     const r = document.createElement('p'); r.className = 'grule'; r.textContent = rule; card.appendChild(r);
     for (const [src, en] of ex) {
       const row = document.createElement('div'); row.className = 'gex';
@@ -215,7 +216,7 @@ function renderEr() {
     }
     if (tip) { const t = document.createElement('p'); t.className = 'gtip'; t.textContent = tip; card.appendChild(t); }
     box.appendChild(card);
-  }
+  });
 }
 
 let gRendered = false;
@@ -296,7 +297,7 @@ function gExample(dsl, en) {
 let lkSub = 'link';
 function lkCard(g, box) {
   const card = mtEl('section', 'gcard');
-  const h = mtEl('div', 'lkhead'); h.append(mtEl('span', 'lkbadge lk' + g.k, g.badge), mtEl('h3', null, g.t)); h.lastChild.style.margin = '0';
+  const h = mtEl('div', 'lkhead'); h.append(mtEl('span', 'lkbadge lk' + g.k, g.badge), mtEl('h3', null, g.t)); h.lastChild.style.margin = '0'; if (g.lv) h.lastChild.append(lvlTag(g.lv));
   card.append(h, mtEl('p', 'grule', g.r));
   if (g.pat) card.append(gBlocks(g.pat, true));
   if (g.w.length) {
@@ -589,3 +590,9 @@ const ERQ = [
   { en: "I don't feel like it.", start: 'Ik heb', w: ['er', 'geen', 'zin', 'in'], ok: ['er geen zin in'], why: 'Er early, in at the end.' },
   { en: 'I thought about it for a long time.', start: 'Ik heb', w: ['er', 'lang', 'over', 'nagedacht'], ok: ['er lang over nagedacht'], why: 'Er early, over right before the participle: er … over = about it.' }
 ];
+
+/* CEFR levels per card (A1 beginner, A2 everyday/inburgering, B1 independent). */
+const LV_ORDER = ['A1', 'A1', 'A2', 'A1', 'A1', 'A1', 'A2', 'A1', 'A2', 'A2', 'B1', 'A2', 'A2', 'A1', 'B1', 'B1'];
+const LV_ER = ['A1', 'A2', 'B1', 'B1', 'B1', 'B1', 'A2', 'B1'];
+['A1', 'A2', 'A2', 'A2', 'B1', 'A2', 'B1', 'B1', 'B1'].forEach((l, i) => { if (LINK[i]) LINK[i].lv = l; });
+['A2', 'A2', 'A1', 'A2', 'A2', 'B1'].forEach((l, i) => { if (LITTLE[i]) LITTLE[i].lv = l; });

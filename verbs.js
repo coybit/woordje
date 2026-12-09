@@ -457,7 +457,7 @@ function renderBrowse() {
 function renderChips() {
   const box = $('#vChips'); box.textContent = '';
   for (const t of TENSES) {
-    const b = document.createElement('button'); b.className = 'chip'; b.textContent = t.label; b.setAttribute('aria-pressed', vState.on.has(t.id));
+    const b = document.createElement('button'); b.className = 'chip'; b.textContent = t.label; b.append(lvlTag({ present: 'A1', imperfect: 'A2', perfect: 'A2', pastperfect: 'B1' }[t.id] || 'A2')); b.setAttribute('aria-pressed', vState.on.has(t.id));
     b.onclick = () => { if (vState.on.has(t.id)) { if (vState.on.size > 1) vState.on.delete(t.id); } else vState.on.add(t.id); renderChips(); nextQuestion(); };
     box.appendChild(b);
   }
