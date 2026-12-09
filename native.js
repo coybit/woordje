@@ -250,7 +250,14 @@ const NV_DRILL = [
   ['You hand someone their keys.', 'Alsjeblieft! / Alsjeblieft. / Hier, alsjeblieft.'],
   ['Someone is rushing for you. No hurry!', 'Rustig aan! / Doe maar rustig aan. / Geen haast!'],
   ['"How was the film?" It was so-so.', 'Mwah. / Gaat wel. / Viel wel mee.'],
-  ['Your friend says something you know is true. "That\'s right."', 'Klopt. / Dat klopt. / Precies.']
+  ['Your friend says something you know is true. "That\'s right."', 'Klopt. / Dat klopt. / Precies.'],
+  // Dry irony: say the opposite, with a flat tone
+  ['Irony: your train is cancelled. "Oh, great…"', 'Nou, lekker dan! / Lekker dan! / Nou, lekker!'],
+  ['Irony: it starts pouring the moment you get on your bike.', 'Lekker weertje, hè! / Lekker dan! / Lekker weer, hè!'],
+  ['Irony: your friend drops the cake on the floor. Tease them.', 'Lekker bezig! / Nou, lekker bezig! / Goed gedaan, hoor!'],
+  ['Irony: someone brags about something you couldn\'t care less about.', 'Lekker belangrijk. / Nou, lekker belangrijk!'],
+  ['Irony: "I\'ll be on time tomorrow, promise!" You don\'t believe it.', 'Ja hoor… / Ja ja. / Ja hoor, tuurlijk.'],
+  ['Irony: the bus is late again. Of course it is.', 'Goh, wat verrassend. / Wat verrassend. / Hoe verrassend.']
 ];
 const nvP = { q: [], i: 0, right: 0, mode: 'sit', again: new Set() };
 const nvShuf = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
