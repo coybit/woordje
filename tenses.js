@@ -33,11 +33,46 @@ const TENSE_SHEET = [
   ], tip: 'Add who did it with door: Het huis is door mijn opa gebouwd. In the perfect passive, geworden is usually dropped.' }
 ];
 const TENSE_RULES = [
-  ['Hebben or zijn?', 'Most verbs take hebben. Zijn is for moving to a place or a change: gaan, komen, vertrekken, worden, blijven, sterven, beginnen. Some take both: Ik heb gefietst (activity) but Ik ben naar huis gefietst (to a place).'],
+  ['Hebben or zijn?', 'Most verbs take hebben. Zijn is for moving to a place or a change of state. See the full list in "Perfect with zijn" above.'],
   ["'t kofschip: -te or -de, -t or -d?", "If the stem ends in a letter of 't kofschip (t, k, f, s, ch, p), use -te(n) and -t: werkte, gewerkt. Otherwise -de(n) and -d: woonde, gewoond. Check the letter before -en in the infinitive: leven → leefde, verhuizen → verhuisde."],
   ['When is there no ge-?', 'Verbs starting with be-, ge-, her-, er-, ver- or ont- get no extra ge-: betaald, gebeurd, herhaald, vertrokken, ontmoet. Separable verbs put ge- in the middle: opgebeld, meegenomen.'],
   ['Where do the verbs go?', 'The conjugated verb is second; all other verbs go to the end. In a side clause (omdat, dat…) they all go to the end: omdat het huis gebouwd wordt.']
 ];
+
+/* Perfect with zijn. [infinitive, participle, English] */
+const ZIJN_PERFECT = [
+  { t: 'Going somewhere', r: 'Movement away, towards or to a place.', w: [['gaan', 'gegaan', 'to go'], ['komen', 'gekomen', 'to come'], ['vertrekken', 'vertrokken', 'to leave'], ['aankomen', 'aangekomen', 'to arrive'], ['weggaan', 'weggegaan', 'to go away'], ['terugkomen', 'teruggekomen', 'to come back'], ['vallen', 'gevallen', 'to fall'], ['instappen', 'ingestapt', 'to get on'], ['uitstappen', 'uitgestapt', 'to get off'], ['verhuizen', 'verhuisd', 'to move house']] },
+  { t: 'Changing', r: 'Something becomes different, starts or ends.', w: [['worden', 'geworden', 'to become'], ['beginnen', 'begonnen', 'to begin'], ['stoppen (met)', 'gestopt', 'to stop, to quit'], ['opstaan', 'opgestaan', 'to get up'], ['wakker worden', 'wakker geworden', 'to wake up'], ['in slaap vallen', 'in slaap gevallen', 'to fall asleep'], ['groeien', 'gegroeid', 'to grow'], ['trouwen', 'getrouwd', 'to get married'], ['sterven', 'gestorven', 'to die'], ['overlijden', 'overleden', 'to pass away'], ['verdwijnen', 'verdwenen', 'to disappear'], ['ontstaan', 'ontstaan', 'to arise'], ['stijgen', 'gestegen', 'to rise'], ['dalen', 'gedaald', 'to fall, drop'], ['afvallen', 'afgevallen', 'to lose weight'], ['slagen', 'geslaagd', 'to pass (exam)'], ['zakken', 'gezakt', 'to fail (exam)']] },
+  { t: 'Staying and being', r: 'Zijn itself and blijven.', w: [['zijn', 'geweest', 'to be'], ['blijven', 'gebleven', 'to stay']] },
+  { t: 'Happening and turning out', r: 'Things that happen to you.', w: [['gebeuren', 'gebeurd', 'to happen'], ['lukken', 'gelukt', 'to succeed'], ['mislukken', 'mislukt', 'to fail'], ['vergeten', 'vergeten', 'to forget'], ['meevallen', 'meegevallen', 'to be better than expected'], ['tegenvallen', 'tegengevallen', 'to be disappointing'], ['bevallen', 'bevallen', 'to please / to give birth']] }
+];
+const ZIJN_HET = new Set(['gebeuren', 'lukken', 'mislukken', 'meevallen', 'tegenvallen', 'ontstaan', 'stijgen', 'dalen', 'verdwijnen']);
+const ZIJN_BOTH = [['lopen', 'gelopen'], ['rijden', 'gereden'], ['fietsen', 'gefietst'], ['zwemmen', 'gezwommen'], ['vliegen', 'gevlogen'], ['rennen', 'gerend'], ['wandelen', 'gewandeld']];
+function renderZijn(box) {
+  const card = mtEl('section', 'gcard');
+  const h = mtEl('h3', null, 'Perfect with zijn'); h.append(lvlTag('A2')); card.append(h);
+  card.append(mtEl('p', 'grule', 'Most verbs use hebben. These use zijn: they show movement to a place or a change of state. Tap a word to hear it.'));
+  const ex = mtEl('button', 'gex tsrow'); const s = mtEl('div', 'ernl');
+  s.append(document.createTextNode('Ik '), mtEl('mark', 'erhl', 'ben'), document.createTextNode(' naar huis '), mtEl('mark', 'erhl', 'gegaan'), document.createTextNode('.'));
+  ex.append(s, mtEl('div', 'gen', 'I went home.')); ex.onclick = () => speakNl('Ik ben naar huis gegaan.'); card.append(ex);
+  for (const g of ZIJN_PERFECT) {
+    const sub = mtEl('div', 'tshead'); sub.style.marginTop = '12px'; sub.append(mtEl('b', null, g.t), mtEl('span', 'tsform', g.r)); card.append(sub);
+    const grid = mtEl('div', 'lkwords');
+    for (const [inf, part, en] of g.w) {
+      const b = mtEl('button', 'lkw'); b.append(mtEl('b', null, 'is ' + part), mtEl('span', null, inf + ' · ' + en));
+      const say = (ZIJN_HET.has(inf) ? 'Het is ' : 'Ik ben ') + part + '.'; b.setAttribute('aria-label', 'Hear: ' + say); b.onclick = () => speakNl(say); grid.append(b);
+    }
+    card.append(grid);
+  }
+  const sub = mtEl('div', 'tshead'); sub.style.marginTop = '12px'; sub.append(mtEl('b', null, 'Both: hebben or zijn'), mtEl('span', 'tsform', 'Hebben for the activity, zijn when you go somewhere.')); card.append(sub);
+  for (const [inf, part] of ZIJN_BOTH.slice(0, 2)) {
+    for (const [txt, en] of [['Ik heb vandaag veel ' + part + '.', 'I ' + (inf === 'lopen' ? 'walked' : 'drove') + ' a lot today.'], ['Ik ben naar huis ' + part + '.', 'I ' + (inf === 'lopen' ? 'walked' : 'drove') + ' home.']]) {
+      const r = mtEl('button', 'gex tsrow'); r.append(mtEl('div', 'ernl', txt), mtEl('div', 'gen', en)); r.onclick = () => speakNl(txt); card.append(r);
+    }
+  }
+  card.append(mtEl('p', 'gtip', 'Same for ' + ZIJN_BOTH.slice(2).map(x => x[0]).join(', ') + '. Quick test: is there a destination (naar…, weg, terug) or a change? Then use zijn.'));
+  box.append(card);
+}
 
 function renderTenses() {
   const box = $('#vTenses'); if (box.dataset.done) return; box.dataset.done = '1';
@@ -56,6 +91,7 @@ function renderTenses() {
     }
     if (g.tip) card.append(mtEl('p', 'gtip', g.tip));
     box.append(card);
+    if (g.t === 'Past') renderZijn(box);
   }
   const rules = mtEl('section', 'gcard'); rules.append(mtEl('h3', null, 'Four rules that cover the rest'));
   for (const [q, a] of TENSE_RULES) { const d = mtEl('div', 'gex'); d.append(mtEl('b', null, q), mtEl('p', 'grule', a)); d.lastChild.style.margin = '4px 0 0'; rules.append(d); }
