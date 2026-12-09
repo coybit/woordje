@@ -388,6 +388,10 @@ body.typing #vQuiz{gap:8px}
 .chip .lvl{margin:0 0 0 6px;padding:2px 5px;font-size:9.5px}
 .lvllegend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 2px 12px;font-size:12px;color:var(--muted)}
 .lvllegend .lvl{margin:0}
+.tsrow{display:block;width:100%;background:none;border:0;border-top:1px solid #EFEADB;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.tshead{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-bottom:4px;font-size:14px}
+.tsform{font-size:12px;color:var(--muted)}
+#vTenses{margin-top:14px}
 .cheer{position:absolute;left:50%;top:44px;width:0;height:0;pointer-events:none}
 .cheer i{position:absolute;width:8px;height:8px;border-radius:2px;animation:wBurst .95s cubic-bezier(.2,.7,.3,1) forwards}
 /* Sound native: lean, tap-to-hear */
@@ -457,6 +461,7 @@ tr.nttap{cursor:pointer}
   <div class="seg" id="vTabs">
     <button class="learning" data-vt="practice" aria-pressed="true">Practice</button>
     <button class="learning" data-vt="browse" aria-pressed="false">Browse</button>
+    <button class="learning" data-vt="tenses" aria-pressed="false">Tenses</button>
   </div>
   </div>
   <div id="vPractice">
@@ -490,6 +495,7 @@ tr.nttap{cursor:pointer}
     <input id="vSearch" type="search" placeholder="Search a verb or its meaning" aria-label="Search verbs" autocomplete="off">
     <div id="vList"></div>
   </div>
+  <div id="vTenses" hidden></div>
 </main>
 
 <main class="view hashead" id="phrases" hidden>
@@ -1093,6 +1099,7 @@ renderHome();
 <script src="mt5.js"></script>
 <script src="mt6.js"></script>
 <script src="mt7.js"></script>
+<script src="tenses.js"></script>
 <script src="native.js"></script>
 <script src="offline.js"></script>
 </body>

@@ -132,6 +132,9 @@ function renderOrder() {
   const legend = document.createElement('div'); legend.className = 'glegend';
   for (const k of Object.keys(ROLES)) { const s = document.createElement('span'); s.className = 'blk r' + k; s.textContent = ROLES[k]; legend.appendChild(s); }
   box.appendChild(legend);
+  const ts = mtEl('button', 'linkbtn', 'Looking for tenses and the passive? Open the tenses cheat sheet →'); ts.style.cssText = 'display:block;margin:0 2px 12px;text-align:left';
+  ts.onclick = () => { show('verbs'); renderChips(); $('#vTabs button[data-vt=tenses]').click(); };
+  box.appendChild(ts);
   box.appendChild(lvlLegend());
   ORDER.forEach((sec, i) => {
     const card = document.createElement('section'); card.className = 'gcard';

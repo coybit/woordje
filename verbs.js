@@ -470,8 +470,9 @@ $('#vInput').addEventListener('blur', () => document.body.classList.remove('typi
 $('#vTabs').onclick = (e) => {
   const b = e.target.closest('button'); if (!b) return;
   document.querySelectorAll('#vTabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  $('#vPractice').hidden = b.dataset.vt !== 'practice'; $('#vBrowse').hidden = b.dataset.vt !== 'browse';
+  $('#vPractice').hidden = b.dataset.vt !== 'practice'; $('#vBrowse').hidden = b.dataset.vt !== 'browse'; $('#vTenses').hidden = b.dataset.vt !== 'tenses';
   if (b.dataset.vt === 'browse') renderBrowse();
+  if (b.dataset.vt === 'tenses') { renderTenses(); window.scrollTo(0, 0); }
 };
 $('#vSearch').oninput = renderBrowse;
 for (const id of ['#vBtn', '#vHint', '#vSkip', '#vGramBtn']) $(id).addEventListener('pointerdown', (e) => e.preventDefault());
