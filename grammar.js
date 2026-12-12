@@ -28,6 +28,9 @@ const ORDER = [
   { t: 'Modal verbs and "gaan": the infinitive goes to the end', r: 'The modal verb (willen, moeten, kunnen, mogen, zullen) or gaan is in second place. The infinitive goes to the end.',
     ex: [['Ik:S|wil:V|koffie:O|drinken:E', 'I want to drink coffee.'], ['Je:S|moet:V|morgen:T|naar de dokter:P|gaan:E', 'You have to go to the doctor tomorrow.'], ['Hij:S|kan:V|goed:M|zwemmen:E', 'He can swim well.'], ['Ik:S|ga:V|morgen:T|koffie:O|drinken:E', "I'm going to drink coffee tomorrow."]],
     tip: 'The same pattern works for the future with gaan.' },
+  { t: 'Perfect tense with a modal verb: two infinitives at the end', r: 'When a modal verb (willen, kunnen, moeten, mogen) is used with another verb in the perfect tense, the modal stays an infinitive instead of becoming a participle. So it is "heb willen doen", never "heb gewild doen". The same goes for laten, gaan, zien, horen, blijven and komen.',
+    ex: [['Ik:S|heb:V|het:O|willen:E|doen:E', 'I wanted to do it.'], ['Ik:S|heb:V|gisteren:T|moeten:E|werken:E', 'I had to work yesterday.'], ['Ik:S|heb:V|niet:N|kunnen:E|slapen:E', "I couldn't sleep."], ['Ik:S|heb:V|mijn fiets:O|laten:E|repareren:E', 'I had my bike repaired.'], ['Heb:V|ik:S|het:O|willen:E|doen:E', 'Did I want to do it?'], ['Ik:S|heb:V|het:O|gewild:E', 'I wanted it. (modal on its own, so ge- is fine)']],
+    tip: 'Only use gewild, gekund, gemoeten or gemogen when the modal stands alone. In everyday speech the simple past is more common: "Ik wilde het doen."' },
   { t: 'Separable verbs: the prefix goes to the end', r: 'In a main clause the prefix (op, mee, aan, uit...) is split off and placed at the end.',
     ex: [['Ik:S|sta:V|om zeven uur:T|op:E', 'I get up at seven.'], ['Hij:S|belt:V|zijn moeder:O|op:E', 'He calls his mother.'], ['Ik:S|neem:V|mijn laptop:O|mee:E', "I'm taking my laptop."]],
     tip: 'In a subordinate clause the verb stays whole: "omdat ik om zeven uur opsta".' },
@@ -609,7 +612,7 @@ const ERQ = [
 ];
 
 /* CEFR levels per card (A1 beginner, A2 everyday/inburgering, B1 independent). */
-const LV_ORDER = ['A1', 'A1', 'A2', 'A1', 'A1', 'A1', 'A2', 'A1', 'A2', 'A2', 'B1', 'A2', 'A2', 'A1', 'B1', 'B1'];
+const LV_ORDER = ['A1', 'A1', 'A2', 'A1', 'A1', 'A1', 'A2', 'A1', 'B1', 'A2', 'A2', 'B1', 'A2', 'A2', 'A1', 'B1', 'B1'];
 const LV_ER = ['A1', 'A2', 'B1', 'B1', 'B1', 'B1', 'A2', 'B1'];
 ['A1', 'A2', 'A2', 'A2', 'B1', 'A2', 'B1', 'B1', 'B1'].forEach((l, i) => { if (LINK[i]) LINK[i].lv = l; });
 ['A2', 'A2', 'A1', 'A2', 'A2', 'B1', 'A2'].forEach((l, i) => { if (LITTLE[i]) LITTLE[i].lv = l; });
