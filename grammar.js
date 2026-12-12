@@ -377,7 +377,12 @@ const LITTLE = [
     pat: 'S:S|V:V|gewoon:L|…:X',
     w: [['gewoon', 'just, simply'], ['gewoon!', 'honestly, really'], ['gewoon / gewone', 'normal, ordinary'], ['normaal', 'normal'], ['gewend zijn', 'to be used to'], ['wennen aan', 'to get used to'], ['meestal', 'usually']],
     ex: [['Ik:S|ga:V|gewoon:L|met de fiets:P', "I'll just go by bike."], ['Vraag:V|het:O|gewoon:L', 'Just ask.'], ['Hij:S|kwam:V|gewoon:L|niet:N|opdagen:E', "He just didn't show up!"], ['Het:S|was:V|een gewone dag:X', 'It was an ordinary day.'], ['Ik:S|ben:V|het:O|gewend:X', "I'm used to it."], ['Je:S|went:V|er:X|wel:L|aan:X', "You'll get used to it."]],
-    tip: 'As an adjective it takes -e like any other: een gewone dag, but een gewoon huis (het-word). "Usually" is meestal, not gewoon. And "I\'m used to it" is Ik ben het gewend.' }
+    tip: 'As an adjective it takes -e like any other: een gewone dag, but een gewoon huis (het-word). "Usually" is meestal, not gewoon. And "I\'m used to it" is Ik ben het gewend.' },
+  { k: 5, badge: 'Many moods', t: 'Nou: well, now, come on', r: 'Nou is the spoken form of nu ("now"), but it is mostly used for tone. At the start it means "well…" and does not count as element 1, so normal order follows. After the verb it adds impatience, surprise or emphasis. The tone of voice does a lot of the work.',
+    pat: 'Nou:L|S:S|V:V|…:X',
+    w: [['nou', 'well… (to start)'], ['nu / nou', 'now (time)'], ['kom nou', 'oh come on!'], ['nou ja', 'oh well, anyway'], ['nou nou', 'well well / easy now'], ['nou en?', 'so what?'], ['krijg nou wat', 'well I never!'], ['nou, lekker dan!', 'oh great (sarcastic)'], ['nou eenmaal', "that's just how it is"], ['nou eens', 'for once (impatient)']],
+    ex: [['Nou:L|ik:S|weet:V|het:O|niet:N', "Well, I don't know."], ['Nou:L|dat:S|valt:V|mee:E', "Well, that's not so bad."], ['Wat:X|doe:V|je:S|nou:L', 'What on earth are you doing?'], ['Ben:V|je:S|nou:L|helemaal:L|gek:X|geworden:E', 'Have you gone completely mad?'], ['Kom:V|nou:L', 'Oh come on!'], ['Nou:L|ja:X|het:S|is:V|niet:N|anders:X', "Oh well, it can't be helped."], ['Krijg:V|nou:L|wat:O', 'Well I never!'], ['Nou:L|lekker:X|dan:L', 'Oh, great. (sarcastic)'], ['Zo:X|is:V|het:S|nou:L|eenmaal:L', "That's just the way it is."], ['Doe:V|nou:L|eens:L|normaal:X', 'Will you just act normal for once!'], ['De trein:S|vertrekt:V|nu:T', 'The train is leaving now.']],
+    tip: 'For clock time, write and say nu: "nou" as plain "now" is casual speech. "Nou!" on its own can also mean "Absolutely!" (Was het leuk? Nou!). In a particle stack it comes before eens: Doe nou eens normaal, Kom nou eens kijken.' }
 ];
 
 /* ---- Linking words quiz ---- */
@@ -615,4 +620,4 @@ const ERQ = [
 const LV_ORDER = ['A1', 'A1', 'A2', 'A1', 'A1', 'A1', 'A2', 'A1', 'B1', 'A2', 'A2', 'B1', 'A2', 'A2', 'A1', 'B1', 'B1'];
 const LV_ER = ['A1', 'A2', 'B1', 'B1', 'B1', 'B1', 'A2', 'B1'];
 ['A1', 'A2', 'A2', 'A2', 'B1', 'A2', 'B1', 'B1', 'B1'].forEach((l, i) => { if (LINK[i]) LINK[i].lv = l; });
-['A2', 'A2', 'A1', 'A2', 'A2', 'B1', 'A2'].forEach((l, i) => { if (LITTLE[i]) LITTLE[i].lv = l; });
+['A2', 'A2', 'A1', 'A2', 'A2', 'B1', 'A2', 'B1'].forEach((l, i) => { if (LITTLE[i]) LITTLE[i].lv = l; });
