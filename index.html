@@ -303,6 +303,19 @@ body.typing #vQuiz{gap:8px}
 .nvtx span{font-size:14px}
 .nvtx small{font-size:12.5px;color:var(--muted);line-height:1.4}
 .tico.nat{background:#D7EEF2;flex:none}
+.tico.st{background:#F5D9C4;flex:none}
+#stSearch{width:100%;min-height:48px;border-radius:12px;border:1.5px solid #B9BDC8;padding:0 14px;font:inherit;font-size:16px;background:#fff;margin:0 0 8px}
+.stcard{align-items:flex-start}
+#street .phtools .chip{white-space:nowrap}
+.stbtns{display:flex;flex-direction:column}
+.stbody{margin-top:4px;display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.4}
+.stbody.hide{filter:blur(6px);cursor:pointer;user-select:none}
+.stlit{color:var(--muted);font-style:italic}
+.stlit b,.stfig b{font-style:normal;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.stfig{color:var(--ink)}
+.stnote{color:var(--muted);font-size:13px}
+.stcard .nvsrc{margin-top:4px}
+.strude{display:inline-block;vertical-align:middle;font-family:Inter,system-ui,sans-serif;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#9B2C1F;background:#F9DCD6;border-radius:6px;padding:1px 6px}
 .ntwrap{overflow-x:auto;margin:0 -4px 6px}
 .nt{width:100%;border-collapse:collapse;font-size:13.5px}
 .nt th,.nt td{padding:7px 4px;text-align:left;border-top:1px solid #EFEADB;vertical-align:top}
@@ -438,6 +451,7 @@ tr.nttap{cursor:pointer}
     <button class="hrow" id="btnMt"><span class="tico mt"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="tw"><b>Speaking lessons</b><span>120 lessons, A1 to B2: build sentences out loud</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="btnPhrases"><span class="tico phr"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="tw"><b>Phrasebook</b><span><span id="phCountHome">1,000+</span> phrases for daily life</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="btnNative"><span class="tico nat"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg></span><span class="tw"><b>Talk like a local</b><span>Reactions, sayings and practice situations</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="hrow" id="btnStreet"><span class="tico st"><svg class="icon" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 20V9l6-5 6 5v11"/><path d="M10 20v-5h4v5"/></svg></span><span class="tw"><b>Street talk</b><span><span id="stCountHome">1,000+</span> slang words and sayings, literal and real meaning</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="btnVoice"><span class="tico phr"><svg class="icon" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></span><span class="tw"><b>Voice &amp; speed</b><span id="voiceHome">Try the natural Dutch voice</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 
@@ -518,6 +532,19 @@ tr.nttap{cursor:pointer}
   </div>
   <div class="phbar"><span id="phCount"></span><span class="phtools"><button class="chip" id="phHide" aria-pressed="false">Hide known</button><button class="chip" id="phTest" aria-pressed="false">Test myself</button></span></div>
   <div id="phList"></div>
+</main>
+
+<main class="view hashead" id="street" hidden>
+  <div class="vhead">
+  <div class="rtop" style="margin-bottom:8px">
+    <button class="iconbtn" id="stBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 style="font-size:30px">Street talk</h2>
+  </div>
+  <input id="stSearch" type="search" placeholder="Search: lekker, kat, broke…" aria-label="Search street talk" autocomplete="off">
+  <div class="chips-scroll" id="stChips"></div>
+  </div>
+  <div class="phbar"><span id="stCount"></span><span class="phtools"><button class="chip" id="stClean" aria-pressed="false">Hide rude</button><button class="chip" id="stTest" aria-pressed="false">Test myself</button></span></div>
+  <div id="stList"></div>
 </main>
 
 <main class="view hashead" id="mt" hidden>
@@ -1158,6 +1185,11 @@ renderHome();
 <script src="mt7.js"></script>
 <script src="tenses.js"></script>
 <script src="native.js"></script>
+<script src="street1.js"></script>
+<script src="street2.js"></script>
+<script src="street3.js"></script>
+<script src="street4.js"></script>
+<script src="street.js"></script>
 <script src="offline.js"></script>
 </body>
 </html>
