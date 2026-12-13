@@ -1,0 +1,453 @@
+'use strict';
+/* Navigation: five tabs (Today, Learn, Practice, Library, Me), a level-based course built from the existing
+   lessons, grammar and phrases, one practice hub, one search, one saved list, weak spots and a daily streak.
+   Every older screen is still used; this file only decides how you get there and where Back goes. */
+
+const HUBS = ['home', 'learn', 'practice', 'library', 'me'];
+const LEVELS = ['A1', 'A2', 'B1', 'B2'];
+const LEVEL_INFO = {
+  A1: 'Beginner: short sentences, the basics, first everyday phrases.',
+  A2: 'Everyday Dutch: daily life, work and friends. The inburgering level.',
+  B1: 'Independent: stories, opinions, longer sentences.',
+  B2: 'Fluent and precise: formal Dutch, discussing, presenting.'
+};
+const CHEV = '<svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
+
+/* ---- The course: each unit of the Sentence builder, plus the grammar, phrases and quizzes that belong to it.
+   Refs: o:N word order card · p pronouns · e:job er chapter · k:N linking card · l:N little-words card · t tenses
+   ph:Category phrasebook · nv:Title Sound natural card · q:pool quiz (er, er:job, link, little). */
+const COURSE = {
+  0: { g: ['o:0', 'o:7', 'o:6', 'o:14'], ph: ['ph:Greetings and goodbyes', 'ph:Politeness and courtesy', 'nv:One-word reactions'] },
+  8: { g: ['p', 'o:4', 'o:3'], ph: ['ph:Introductions and small talk', 'ph:Family and friends'] },
+  14: { g: ['o:1', 'o:9', 'o:10', 'e:sub', 't'], ph: ['ph:Time, dates and weather', 'nv:Wat …!'], q: ['er:sub'] },
+  19: { g: ['k:0', 'k:1', 'k:5'], ph: ['ph:Feelings and opinions', 'nv:No problem, it\'s fine'], q: ['link'] },
+  23: { g: ['o:2', 'o:12', 'o:13'], ph: ['ph:Restaurants and cafés', 'nv:Café and restaurant', 'nv:Thanks and sorry'] },
+  27: { g: ['o:2', 'l:0', 'e:place'], ph: ['ph:Shopping and prices', 'ph:Directions and transport', 'ph:Health and emergencies', 'ph:Home and daily life', 'nv:Out and about'], q: ['er:place'] },
+  36: { g: ['t', 'o:6', 'o:11'], ph: ['ph:Work and office', 'ph:Phone and internet', 'ph:Learning Dutch', 'nv:At work', 'nv:Phone and messages'] },
+  43: { g: ['l:2', 'l:4', 'e:qty'], ph: ['ph:Celebrations and wishes', 'nv:Praise like a native', 'nv:Wishing people well', 'nv:Small talk', 'nv:Making plans'], q: ['er:qty'] },
+  50: { g: ['o:15', 'k:6', 'o:8', 't'], ph: [], q: ['link'] },
+  58: { g: ['e:prep', 'l:0', 'l:1', 'l:5', 'l:6', 'o:14'], ph: ['nv:The little words', 'nv:Maar: go ahead, just, only', 'nv:Hoor: friendly, reassuring', 'nv:Even: just, quickly, a moment'], q: ['er:prep', 'little'] },
+  63: { g: ['o:10', 'l:3'], ph: ['ph:Money, bank and post', 'ph:Hotel and accommodation', 'ph:Travel and sightseeing', 'nv:Moaning (a Dutch hobby)'], q: ['little'] },
+  73: { g: ['l:4', 'k:3', 'o:16'], ph: ['ph:Getting help and understanding', 'nv:When you don\'t understand', 'nv:Tags in conversation', 'nv:Agreeing and disagreeing'], q: ['little'] },
+  82: { g: ['o:16', 'k:2', 'k:7', 't'], ph: ['nv:Everyday sayings'], q: ['link'] },
+  86: { g: ['k:3'], ph: ['ph:Dutch idioms and sayings', 'ph:Everyday expressions and slang', 'nv:A bit of irony'] },
+  89: { g: ['o:12', 'e:fixed'], ph: ['ph:Dutch life and culture', 'nv:Stack them: maar even … hoor'], q: ['er'] },
+  100: { g: ['k:4', 'k:2', 'o:11', 'k:7'], ph: [], q: ['link'] },
+  105: { g: ['l:4', 'o:16', 'e:prep', 'p'], ph: ['ph:Feelings and opinions'], q: ['er:prep', 'little'] },
+  111: { g: ['t', 'e:sub', 'e:prep', 'p'], ph: [], q: ['er'] },
+  115: { g: ['k:4', 'k:8'], ph: ['ph:Dutch idioms and sayings'], q: ['link'] }
+};
+const UNITS = MT_UNITS.slice().sort((a, b) => a[0] - b[0]).map((u, i, arr) => {
+  const m = u[1].match(/^(Unit \d+) · (.+)$/) || [null, 'Unit ' + (i + 1), u[1]];
+  return { i, s: u[0], e: i + 1 < arr.length ? arr[i + 1][0] : MT.length, n: m[1], name: m[2], lv: u[2] || (i < 5 ? 'A1' : i < 10 ? 'A2' : 'B1'), c: COURSE[u[0]] || { g: [], ph: [] } };
+});
+const unitOf = (li) => UNITS.find(u => li >= u.s && li < u.e) || UNITS[0];
+const lessonDone = (i) => !!(mtProg[i] && mtProg[i].done);
+const unitDone = (u) => { let n = 0; for (let i = u.s; i < u.e; i++) if (lessonDone(i)) n++; return n; };
+const allDone = () => MT.every((_, i) => lessonDone(i));
+const userLevel = () => { const l = lsGet('woordje.level', ''); return LEVELS.includes(l) ? l : unitOf(mtNext()).lv; };
+
+/* ---- Streak and weak spots ---- */
+const dayStr = (d) => d.toLocaleDateString('en-CA');
+function dayMark() { const d = lsGet('woordje.days', []), t = dayStr(new Date()); if (d[d.length - 1] !== t) { d.push(t); lsSet('woordje.days', d.slice(-400)); } }
+function streak() {
+  const set = new Set(lsGet('woordje.days', [])); const d = new Date(); let n = 0;
+  if (!set.has(dayStr(d))) d.setDate(d.getDate() - 1);
+  while (set.has(dayStr(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+const qKey = (it) => (it.u || it.g || it.en) + '|' + (Array.isArray(it.ok) ? it.ok[0] : it.ok);
+let weak = lsGet('woordje.weak', {});
+window.weakMark = (it, good) => {
+  const k = qKey(it);
+  if (good) { if (weak[k]) { weak[k]--; if (!weak[k]) delete weak[k]; } } else weak[k] = Math.min(3, (weak[k] || 0) + 1);
+  lsSet('woordje.weak', weak); dayMark();
+};
+const allQ = () => LKQ.concat(ERQ);
+const weakList = () => allQ().filter(x => weak[qKey(x)]);
+{ const _rate = rate; rate = function (r) { dayMark(); return _rate(r); }; }
+{ const _done = mtDone; mtDone = function () { dayMark(); return _done(); }; }
+
+/* ---- Navigation core ---- */
+let navReturn = 'home', navTab = 'home';
+const curView = () => (document.querySelector('.view:not([hidden])') || {}).id || 'home';
+const _navShow = show;
+show = function (id) {
+  if (id === 'home' && navReturn !== 'home') id = navReturn;
+  _navShow(id);
+  if (HUBS.includes(id)) { navTab = id; navReturn = id; }
+  navMark(); navRender(id);
+};
+function navGo(hub) { navReturn = hub; navTab = hub; show(hub); }
+function navOpen(fn) { const from = curView(); navReturn = from; fn(); if (curView() !== from && !HUBS.includes(curView())) navReturn = from; }
+function navMark() { document.querySelectorAll('#tabbar button').forEach(b => { if (b.dataset.tab === navTab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }); }
+function navRender(id) {
+  if (id === 'home') renderToday();
+  else if (id === 'learn') renderLearn();
+  else if (id === 'practice') renderPractice();
+  else if (id === 'library') { renderHome(); }
+  else if (id === 'me') renderMe();
+  else if (id === 'unit' && navUnit != null) renderUnit(navUnit);
+  else if (id === 'saved') renderSaved();
+}
+$('#tabbar').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.tab === 'library' && navTab === 'library') { $('#libQ').value = ''; libSearch(); } navGo(b.dataset.tab); };
+
+/* ---- Opening things ---- */
+function openLesson(i) { show('mt'); mtOpen(i); mtS.fromNav = true; }
+function openUnitCheck(u) { show('mt'); mtReview([u.s, u.e]); mtS.fromNav = true; }
+function openGrammar(tab) { $('#btnGrammar').onclick(); $('#gTabs [data-gt=' + tab + ']').click(); }
+function scrollToTitle(box, title, open) {
+  requestAnimationFrame(() => {
+    const h = [...document.querySelectorAll(box + ' h3')].find(x => x.textContent.startsWith(title)); if (!h) return;
+    const card = h.closest('details, section, .gcard') || h;
+    if (open && card.tagName === 'DETAILS') card.open = true;
+    card.scrollIntoView({ block: 'start' });
+  });
+}
+function refInfo(r) {
+  const i = r.indexOf(':'), k = i < 0 ? r : r.slice(0, i), a = i < 0 ? '' : r.slice(i + 1);
+  switch (k) {
+    case 'o': return { t: ORDER[+a].t, c: 'Word order', lv: LV_ORDER[+a] };
+    case 'p': return { t: 'Pronouns: ik, mij, mijn, zich…', c: 'Pronouns' };
+    case 'e': { const j = ER_JOBS.find(x => x.id === a); return j ? { t: 'Er: ' + j.t, c: 'Er · job ' + j.n, lv: j.lv } : { t: 'Everyday expressions with er', c: 'Er', lv: 'A2' }; }
+    case 'k': return { t: LINK[+a].t, c: 'Linking words', lv: LINK[+a].lv };
+    case 'l': return { t: LITTLE[+a].t, c: 'Little words', lv: LITTLE[+a].lv };
+    case 't': return { t: 'Tenses and the passive', c: 'Verbs · cheat sheet' };
+    case 'ph': { const c = PH_CATS.find(x => x.name === a); return { t: a, c: 'Everyday phrases' + (c ? ' · ' + c.n : '') }; }
+    case 'nv': return { t: a, c: 'Sound natural' };
+    case 'st': return { t: a, c: 'Slang & sayings' };
+  }
+  return { t: r, c: '' };
+}
+function openRef(r) {
+  const i = r.indexOf(':'), k = i < 0 ? r : r.slice(0, i), a = i < 0 ? '' : r.slice(i + 1);
+  if (k === 'o') { openGrammar('order'); scrollToTitle('#gOrder', (+a + 1) + '. ' + ORDER[+a].t); }
+  else if (k === 'p') openGrammar('pron');
+  else if (k === 'e') { openGrammar('er'); renderEr(a === 'fixed' ? '' : a); if (a === 'fixed') scrollToTitle('#gEr', 'Everyday expressions'); }
+  else if (k === 'k' || k === 'l') { lkSub = k === 'k' ? 'link' : 'little'; openGrammar('link'); renderLink(); scrollToTitle('#gLink', (k === 'k' ? LINK : LITTLE)[+a].t); }
+  else if (k === 't') { show('verbs'); renderChips(); $('#vTabs button[data-vt=tenses]').click(); }
+  else if (k === 'ph') { phState.cat = a; phState.term = ''; const q = $('#phSearch'); if (q) q.value = ''; show('phrases'); phChips(); phList(); }
+  else if (k === 'nv') { $('#btnNative').onclick(); $('#nvQ').value = ''; nvTab('exp'); scrollToTitle('#nvExp', a, true); }
+  else if (k === 'st') { stState.cat = a; stState.term = ''; show('street'); stChips(); stList(); }
+}
+
+/* ---- Quizzes inside Practice ---- */
+const ER_LV = { sub: 'A1', place: 'A2', qty: 'A2', fixed: 'A2', prep: 'B1' };
+function qPool(p) {
+  if (p === 'er') return ERQ;
+  if (p.startsWith('er:')) return ERQ.filter(x => x.j === p.slice(3));
+  if (p === 'link') return LKQ.filter(x => x.s !== 'l');
+  if (p === 'little') return LKQ.filter(x => x.s === 'l');
+  return [];
+}
+const qName = { er: 'Er quiz', link: 'Linking words quiz', little: 'Little words quiz', 'er:sub': 'Er quiz · job 1', 'er:place': 'Er quiz · job 2', 'er:qty': 'Er quiz · job 3', 'er:prep': 'Er quiz · job 4' };
+function qMake(pool, n) {
+  const by = (f) => lkShuf(pool.filter(f));
+  const pick = lkShuf([...by(x => x.u).slice(0, 3), ...by(x => x.g).slice(0, 4), ...by(x => !x.u && !x.g && !x.start).slice(0, 3), ...by(x => x.start).slice(0, 3)]);
+  return pick.slice(0, n || 10);
+}
+function pqStart(make, title) {
+  const list = make(); if (!list.length) return toast('Nothing to practise here yet.');
+  show('pq'); $('#pqTitle').textContent = title;
+  Object.assign(lkQ, { host: $('#pqBody'), er: true, erJob: '', q: list, i: 0, right: 0, again: () => pqStart(make, title), onBack: () => show('home') });
+  lkAsk();
+}
+$('#pqBack').onclick = () => show('home');
+function mixList() {
+  const L = LEVELS.indexOf(userLevel());
+  const er = ERQ.filter(x => LEVELS.indexOf(ER_LV[x.j] || 'A2') <= Math.max(L, 0));
+  const little = qPool('little'), link = qPool('link');
+  return lkShuf([...qMake(er, 4), ...qMake(little, 3), ...qMake(L >= 1 ? link : little, 3)].filter((x, i, a) => a.indexOf(x) === i)).slice(0, 10);
+}
+const startMix = () => pqStart(mixList, '5-minute mix');
+const startWeak = () => pqStart(() => lkShuf(weakList()).slice(0, 10), 'Weak spots');
+const startPool = (p) => pqStart(() => qMake(qPool(p)), qName[p] || 'Quiz');
+
+/* ---- Small builders ---- */
+function hubRow(title, sub, onClick, ico, icls) {
+  const b = mtEl('button', 'hrow');
+  if (ico) { const t = mtEl('span', 'tico ' + (icls || 'phr')); t.innerHTML = ico; b.append(t); }
+  const tw = mtEl('span', 'tw'); tw.append(mtEl('b', null, title), mtEl('span', null, sub)); b.append(tw);
+  b.insertAdjacentHTML('beforeend', CHEV); b.onclick = onClick; return b;
+}
+function uLink(title, sub, onClick, lv) {
+  const b = mtEl('button', 'ulink'); const tw = mtEl('span', 'tw'); const tb = mtEl('b', null, title); if (lv) tb.append(lvlTag(lv));
+  tw.append(tb, mtEl('span', null, sub)); b.append(tw); b.insertAdjacentHTML('beforeend', CHEV); b.onclick = onClick; return b;
+}
+function progBar(done, total, label) {
+  const pr = mtEl('div', 'vprog'); const bar = mtEl('div', 'vbar'); const fill = document.createElement('i'); fill.style.width = (total ? 100 * done / total : 0) + '%';
+  bar.append(fill); pr.append(bar, mtEl('small', null, label || done + ' / ' + total)); return pr;
+}
+function levelStats() {
+  return LEVELS.map(l => { const us = UNITS.filter(u => u.lv === l); const tot = us.reduce((s, u) => s + u.e - u.s, 0), done = us.reduce((s, u) => s + unitDone(u), 0); return { l, tot, done }; });
+}
+function levelBars() {
+  const box = mtEl('div', 'lvrows');
+  for (const s of levelStats()) { const r = mtEl('div', 'lvrow'); r.append(lvlTag(s.l)); const bar = progBar(s.done, s.tot, ''); bar.lastChild.remove(); r.append(bar, mtEl('small', null, s.done + ' / ' + s.tot)); box.append(r); }
+  return box;
+}
+const savedCount = () => phSaved.size + nvStars.size + stSaved.size;
+
+/* ---- Today ---- */
+function continueCard(compact) {
+  const c = mtEl('div', 'tdcont');
+  if (allDone()) {
+    c.append(mtEl('div', 'eyebrow', 'Course complete'), mtEl('h2', null, 'You finished all ' + MT.length + ' lessons!'), mtEl('p', null, 'Keep it fresh with the daily review and the 5-minute mix.'));
+    return c;
+  }
+  const i = mtNext(), u = unitOf(i), d = unitDone(u);
+  c.append(mtEl('div', 'eyebrow', (mtProg[i] || d ? 'Continue' : 'Start') + ' · ' + u.lv + ' · ' + u.n), mtEl('h2', null, MT[i].t), mtEl('p', null, u.name + ' · lesson ' + (i - u.s + 1) + ' of ' + (u.e - u.s)));
+  if (!compact) c.append(progBar(d, u.e - u.s, d + ' / ' + (u.e - u.s) + ' in this unit'));
+  const btns = mtEl('div', 'btns');
+  const go = mtEl('button', 'btn', 'Continue'); go.onclick = () => navOpen(() => openLesson(i));
+  const un = mtEl('button', 'linkbtn', 'Open unit'); un.onclick = () => navOpen(() => openUnit(u.i));
+  btns.append(go, un); c.append(btns); return c;
+}
+function renderToday() {
+  const h = new Date().getHours();
+  $('#tdHello').textContent = h < 12 ? 'Goedemorgen!' : h < 18 ? 'Goedemiddag!' : 'Goedenavond!';
+  const st = streak();
+  $('#tdEyebrow').textContent = new Date().toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
+  $('#tdSub').textContent = 'Level ' + userLevel() + (st ? ' · 🔥 ' + st + (st === 1 ? ' day' : ' days') + ' in a row' : ' · Do one thing today to start a streak');
+  const cont = $('#tdContinue'); cont.textContent = ''; cont.append(continueCard());
+  const cards = $('#tdCards'); cards.textContent = '';
+  const mix = mtEl('section', 'today');
+  const mi = mtEl('span', 'tico mt'); mi.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>';
+  const mt = mtEl('div', 'tw'); mt.append(mtEl('h2', null, '5-minute mix'), mtEl('p', null, '10 quick questions at ' + userLevel() + ': er, word order, little words.'));
+  const mb = mtEl('button', 'btn primary sm', 'Go'); mb.onclick = () => navOpen(startMix);
+  mix.append(mi, mt, mb); cards.append(mix);
+  const wl = weakList().length;
+  if (wl) {
+    const w = mtEl('section', 'today');
+    const wi = mtEl('span', 'tico gram'); wi.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>';
+    const wt = mtEl('div', 'tw'); wt.append(mtEl('h2', null, 'Weak spots'), mtEl('p', null, wl + (wl === 1 ? ' question' : ' questions') + ' you missed before. Get them right to clear them.'));
+    const wb = mtEl('button', 'btn sm', 'Fix'); wb.onclick = () => navOpen(startWeak);
+    w.append(wi, wt, wb); cards.append(w);
+  }
+  $('#tdSaved').lastChild.textContent = savedCount() ? 'Saved · ' + savedCount() : 'Saved';
+  const pr = $('#tdProgress'); pr.textContent = '';
+  const s = mtEl('div', 'sect'); s.append(mtEl('span', null, 'Your progress')); const lk = mtEl('button', 'linkbtn', 'See course'); lk.onclick = () => navGo('learn'); s.append(lk);
+  const card = mtEl('div', 'gcard'); card.append(levelBars());
+  pr.append(s, card);
+  updateDue();
+}
+$('#tdScan').onclick = () => $('#btnCamera').click();
+$('#tdSearch').onclick = () => { navGo('library'); $('#libQ').focus(); };
+$('#tdSaved').onclick = () => navOpen(() => show('saved'));
+
+/* ---- Learn ---- */
+let learnLv = null, navUnit = null;
+function renderLearn() {
+  const lv = learnLv || userLevel();
+  const seg = $('#lnLevels'); seg.textContent = '';
+  for (const l of LEVELS) { const b = mtEl('button', 'learning', l); b.setAttribute('aria-pressed', l === lv); b.onclick = () => { learnLv = l; renderLearn(); }; seg.append(b); }
+  const box = $('#lnBody'); box.textContent = '';
+  box.append(mtEl('p', 'grule', LEVEL_INFO[lv]));
+  const next = allDone() ? -1 : mtNext();
+  if (next >= 0 && unitOf(next).lv === lv) box.append(continueCard(true));
+  for (const u of UNITS.filter(x => x.lv === lv)) {
+    const d = unitDone(u), tot = u.e - u.s, now = next >= u.s && next < u.e;
+    const c = mtEl('button', 'ucard' + (d === tot ? ' done' : now ? ' now' : ''));
+    const h = mtEl('div', 'uhead'); h.append(mtEl('b', null, u.name), mtEl('span', 'ust', d === tot ? '✓ Done' : now ? 'Now' : d ? 'Started' : u.n));
+    const parts = [tot + ' lessons']; if (u.c.g.length) parts.push(u.c.g.length + ' grammar'); if (u.c.ph.length) parts.push(u.c.ph.length + ' phrase sets'); if (u.c.q && u.c.q.length) parts.push('quiz');
+    c.append(h, mtEl('small', 'grule', u.n + ' · ' + parts.join(' · ')), progBar(d, tot));
+    c.lastChild.previousSibling.style.margin = '0';
+    c.onclick = () => navOpen(() => openUnit(u.i));
+    box.append(c);
+  }
+}
+function openUnit(i) { navUnit = i; show('unit'); renderUnit(i); }
+function renderUnit(i) {
+  const u = UNITS[i], box = $('#unBody'); box.textContent = '';
+  $('#unTitle').textContent = u.n;
+  const head = mtEl('div', 'gcard'); const t = mtEl('h3', null, u.name); t.append(lvlTag(u.lv)); head.append(t);
+  const d = unitDone(u); head.append(progBar(d, u.e - u.s, d + ' / ' + (u.e - u.s) + ' lessons'));
+  box.append(head);
+  const step = (n, title) => { const s = mtEl('div', 'ustep'); s.append(mtEl('span', 'n', String(n)), mtEl('b', null, title)); box.append(s); };
+  let n = 1;
+  step(n++, 'Speak');
+  const ls = mtEl('div', 'ulist');
+  for (let k = u.s; k < u.e; k++) {
+    const p = mtProg[k], row = mtEl('button', 'mtrow' + (p && p.done ? ' done' : ''));
+    const tx = mtEl('span', 'mttx'); tx.append(mtEl('b', null, MT[k].t), mtEl('small', null, MT[k].steps.length + ' sentences · ' + MT[k].pieces.map(x => x[0]).slice(0, 3).join(', ')));
+    row.append(mtEl('span', 'mtn', p && p.done ? '✓' : String(k - u.s + 1)), tx);
+    row.onclick = () => navOpen(() => openLesson(k)); ls.append(row);
+  }
+  box.append(ls);
+  if (u.c.g.length) {
+    step(n++, 'Why it works');
+    const g = mtEl('div', 'ulist');
+    for (const r of u.c.g) { const f = refInfo(r); g.append(uLink(f.t, 'How Dutch works · ' + f.c, () => navOpen(() => openRef(r)), f.lv)); }
+    box.append(g);
+  }
+  if (u.c.ph.length) {
+    step(n++, 'Phrases for this unit');
+    const g = mtEl('div', 'ulist');
+    for (const r of u.c.ph) { const f = refInfo(r); g.append(uLink(f.t, f.c, () => navOpen(() => openRef(r)))); }
+    box.append(g);
+  }
+  step(n++, 'Check yourself');
+  const q = mtEl('div', 'ulist');
+  q.append(uLink('Unit check: speak 15 sentences', 'Sentences from every lesson in this unit, shuffled', () => navOpen(() => openUnitCheck(u))));
+  for (const p of (u.c.q || [])) q.append(uLink(qName[p] || 'Quiz', '10 quick questions', () => navOpen(() => startPool(p))));
+  box.append(q);
+  if (i + 1 < UNITS.length) { const nx = mtEl('button', 'btn', 'Next: ' + UNITS[i + 1].n + ' · ' + UNITS[i + 1].name); nx.style.marginTop = '18px'; nx.onclick = () => openUnit(i + 1); box.append(nx); }
+}
+$('#unBack').onclick = () => navGo('learn');
+
+/* ---- Practice ---- */
+const I = {
+  rv: '<svg class="icon" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>',
+  mic: '<svg class="icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+  chat: '<svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+  ear: '<svg class="icon" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>',
+  card: '<svg class="icon" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h6M7 14h10"/></svg>'
+};
+function renderPractice() {
+  const box = $('#prBody'); box.textContent = '';
+  const c = srsCounts();
+  const rv = mtEl('section', 'today'); rv.style.marginTop = '14px';
+  const ri = mtEl('span', 'tico rv'); ri.innerHTML = I.rv;
+  const rt = mtEl('div', 'tw'); rt.append(mtEl('h2', null, 'Daily review'), mtEl('p', null, c.total ? c.due + ' due · ' + c.fresh + ' new. Your saved items come first.' : 'All done for today.'));
+  const rb = mtEl('button', 'btn primary sm', c.total ? 'Start' : 'Open'); rb.onclick = () => navOpen(() => $('#btnReview').click());
+  rv.append(ri, rt, rb); box.append(rv);
+  const grid = mtEl('div', 'prgrid'); grid.style.marginTop = '10px';
+  const tile = (t, s, fn, dis) => { const b = mtEl('button', 'prtile'); b.append(mtEl('b', null, t), mtEl('span', null, s)); b.disabled = !!dis; b.onclick = () => navOpen(fn); grid.append(b); };
+  const wl = weakList().length;
+  tile('5-minute mix', '10 questions at ' + userLevel(), startMix);
+  tile('Weak spots', wl ? wl + ' to fix' : 'Nothing missed yet', startWeak, !wl);
+  box.append(grid);
+
+  box.append(mtEl('h2', 'hsect', 'Speak'));
+  const sp = mtEl('div', 'hgroup');
+  const doneN = MT.filter((_, i) => lessonDone(i)).length;
+  sp.append(hubRow('Next lesson', allDone() ? 'All lessons done' : MT[mtNext()].t + ' · ' + unitOf(mtNext()).n, () => navOpen(() => openLesson(mtNext())), I.mic, 'mt'));
+  sp.append(hubRow('Sentence review', doneN ? '15 sentences from lessons you did' : 'Finish a lesson first', () => { if (!doneN) return toast('Finish a lesson first.'); navOpen(() => { show('mt'); mtReview(); mtS.fromNav = true; }); }, I.rv, 'mt'));
+  sp.append(hubRow('Hands-free listening', 'English, pause, Dutch. For walks and commutes', () => navOpen(() => { openLesson(mtNext()); mtListen(); }), I.ear, 'phr'));
+  sp.append(hubRow('What would you say?', 'Real situations: react like a local', () => navOpen(() => { $('#btnNative').onclick(); $('#nvQ').value = ''; nvTab('pr'); nvPrStart('sit'); }), I.chat, 'nat'));
+  box.append(sp);
+
+  box.append(mtEl('h2', 'hsect', 'Grammar quizzes'));
+  const gr = mtEl('div', 'hgroup');
+  gr.append(hubRow('Er · all four jobs', 'There is, there, of them, with it', () => navOpen(() => startPool('er')), null));
+  gr.append(hubRow('Linking words', 'omdat, want, daarom, als, zou…', () => navOpen(() => startPool('link')), null));
+  gr.append(hubRow('Little words', 'al, nog, bijna, even, gewoon…', () => navOpen(() => startPool('little')), null));
+  gr.append(hubRow('Verb forms', 'Present, past and perfect of 250 verbs', () => navOpen(() => $('#btnVerbs').onclick()), null));
+  box.append(gr);
+  const jobs = mtEl('div', 'chips'); jobs.style.margin = '10px 0 0';
+  for (const j of ER_JOBS) { const b = mtEl('button', 'chip', 'Er job ' + j.n + ': ' + j.name); b.onclick = () => navOpen(() => startPool('er:' + j.id)); jobs.append(b); }
+  box.append(jobs);
+
+  box.append(mtEl('h2', 'hsect', 'Flashcards'));
+  const fc = mtEl('div', 'hgroup');
+  fc.append(hubRow('Everyday phrases', 'Hide the English, test yourself', () => navOpen(() => { $('#btnPhrases').click(); if (!phState.test) $('#phTest').click(); }), I.card, 'phr'));
+  fc.append(hubRow('Slang & sayings', 'Hide the meaning, test yourself', () => navOpen(() => { $('#btnStreet').click(); if (!stState.test) $('#stTest').click(); }), I.card, 'st'));
+  box.append(fc);
+}
+
+/* ---- Library: one search across everything ---- */
+let libIdx = null, libReg = 'All', libLimit = 40, libT = 0;
+function libIndex() {
+  if (libIdx) return libIdx;
+  const ph = [], gr = [], ls = [], vb = [];
+  for (const p of PHRASES) ph.push({ reg: 'Everyday', nl: p.nl, en: p.en, sub: p.cat });
+  for (const x of nvIndex()) ph.push({ reg: 'Natural', nl: x.nl, en: x.en, sub: x.src });
+  for (const x of STREET) ph.push({ reg: 'Slang', nl: x.nl, en: x.fig, sub: x.cat });
+  ORDER.forEach((o, i) => gr.push({ t: o.t, c: 'Word order', r: 'o:' + i, k: o.t + ' ' + (o.r || '') }));
+  gr.push({ t: 'Pronouns', c: 'Pronouns', r: 'p', k: 'pronouns ik mij mijn jij jou jouw hij hem zijn zij haar wij ons onze zich u uw hun hen ' + PRON_NOTES.map(x => x.join(' ')).join(' ') });
+  for (const j of ER_JOBS) gr.push({ t: 'Er: ' + j.t, c: 'Er · job ' + j.n, r: 'e:' + j.id, k: 'er ' + j.t + ' ' + j.idea + ' ' + (j.forms || []).map(x => x[0]).join(' ') });
+  gr.push({ t: 'Everyday expressions with er', c: 'Er', r: 'e:fixed', k: 'er ' + ER_FIXED.map(x => x[0].replace(/[\[\]]/g, '')).join(' ') });
+  LINK.forEach((x, i) => gr.push({ t: x.t, c: 'Linking words', r: 'k:' + i, k: x.t + ' ' + x.r + ' ' + x.w.map(w => w.join(' ')).join(' ') }));
+  LITTLE.forEach((x, i) => gr.push({ t: x.t, c: 'Little words', r: 'l:' + i, k: x.t + ' ' + x.r + ' ' + x.w.map(w => w.join(' ')).join(' ') }));
+  gr.push({ t: 'Tenses and the passive', c: 'Verbs · cheat sheet', r: 't', k: 'tenses tense passive present past perfect future would worden zou zal hebben zijn ' + TENSE_SHEET.map(g => g.t).join(' ') });
+  MT.forEach((L, i) => ls.push({ t: L.t, c: unitOf(i).n + ' · ' + unitOf(i).name, i, k: L.t + ' ' + L.pieces.map(p => p.join(' ')).join(' ') }));
+  for (const v of VERBS) vb.push({ t: v.inf, c: v.en, k: v.inf + ' ' + v.en + ' ' + v.sg + ' ' + v.pl + ' ' + v.pp });
+  for (const a of [ph, gr, ls, vb]) for (const x of a) x.n = normA((x.nl || '') + ' ' + (x.en || '') + ' ' + (x.k || ''));
+  return (libIdx = { ph, gr, ls, vb });
+}
+function saveToggle(x, btn) {
+  const set = x.reg === 'Everyday' ? phSaved : x.reg === 'Natural' ? nvStars : stSaved;
+  if (set.has(x.nl)) set.delete(x.nl); else { set.add(x.nl); toast('Saved ★ It joins your daily review.'); }
+  if (x.reg === 'Everyday') phSave(); else if (x.reg === 'Natural') { lsSet('woordje.nvStars', [...nvStars]); nvStarCount(); } else stSave();
+  if (btn) btn.setAttribute('aria-pressed', set.has(x.nl));
+  updateDue();
+}
+function phraseRow(x, withReg) {
+  const row = mtEl('div', 'nvrow'); const tx = mtEl('button', 'nvtx');
+  tx.onclick = () => speakNl(x.reg === 'Natural' ? nvClean(x.nl) : x.nl); tx.setAttribute('aria-label', 'Hear ' + x.nl);
+  const b = mtEl('b'); if (withReg) b.append(mtEl('span', 'libreg ' + x.reg, x.reg)); b.append(x.nl);
+  tx.append(b, mtEl('span', null, x.en)); if (x.sub) tx.append(mtEl('small', null, x.sub));
+  const st = mtEl('button', 'phbtn star'); st.innerHTML = STAR_SVG;
+  const set = x.reg === 'Everyday' ? phSaved : x.reg === 'Natural' ? nvStars : stSaved;
+  st.setAttribute('aria-pressed', set.has(x.nl)); st.setAttribute('aria-label', 'Save'); st.onclick = () => saveToggle(x, st);
+  row.append(tx, st); return row;
+}
+function libSearch() {
+  const q = normA($('#libQ').value.trim()), res = $('#libRes'), reg = $('#libReg');
+  $('#libMain').hidden = !!q; res.hidden = !q; reg.hidden = !q;
+  if (!q) return;
+  const X = libIndex(), m = (a) => a.filter(x => x.n.includes(q));
+  const ph = m(X.ph), gr = m(X.gr), ls = m(X.ls), vb = m(X.vb);
+  reg.textContent = '';
+  for (const r of ['All', 'Everyday', 'Natural', 'Slang']) {
+    const n = r === 'All' ? ph.length : ph.filter(x => x.reg === r).length;
+    const b = mtEl('button', 'chip', r + ' '); b.append(mtEl('small', null, String(n))); b.setAttribute('aria-pressed', libReg === r);
+    b.onclick = () => { libReg = r; libLimit = 40; libSearch(); }; reg.append(b);
+  }
+  res.textContent = '';
+  if (!ph.length && !gr.length && !ls.length && !vb.length) { res.append(mtEl('div', 'empty', 'Nothing found. Try a shorter word, in Dutch or English.')); return; }
+  if (gr.length) { res.append(mtEl('div', 'libgrp', 'Grammar · ' + gr.length)); const g = mtEl('div', 'ulist'); for (const x of gr.slice(0, 8)) g.append(uLink(x.t, x.c, () => navOpen(() => openRef(x.r)))); res.append(g); }
+  if (ls.length) { res.append(mtEl('div', 'libgrp', 'Lessons · ' + ls.length)); const g = mtEl('div', 'ulist'); for (const x of ls.slice(0, 6)) g.append(uLink(x.t, x.c, () => navOpen(() => openLesson(x.i)))); res.append(g); }
+  const phF = libReg === 'All' ? ph : ph.filter(x => x.reg === libReg);
+  if (phF.length) {
+    res.append(mtEl('div', 'libgrp', 'Phrases · ' + phF.length));
+    const g = mtEl('section', 'gcard'); for (const x of phF.slice(0, libLimit)) g.append(phraseRow(x, true)); res.append(g);
+    if (phF.length > libLimit) { const more = mtEl('button', 'btn', 'Show more'); more.onclick = () => { libLimit += 60; libSearch(); }; res.append(more); }
+  }
+  if (vb.length) {
+    res.append(mtEl('div', 'libgrp', 'Verbs · ' + vb.length)); const g = mtEl('div', 'ulist');
+    for (const x of vb.slice(0, 6)) g.append(uLink(x.t, x.c, () => navOpen(() => { show('verbs'); renderChips(); $('#vTabs button[data-vt=browse]').click(); $('#vSearch').value = x.t; renderBrowse(); })));
+    res.append(g);
+  }
+}
+$('#libQ').oninput = () => { clearTimeout(libT); libLimit = 40; libT = setTimeout(libSearch, 120); };
+$('#libTenses').onclick = () => navOpen(() => openRef('t'));
+
+/* ---- Me and Saved ---- */
+function renderMe() {
+  const box = $('#meBody'); box.textContent = '';
+  const st = mtEl('div', 'mestats');
+  const stat = (n, l) => { const d = mtEl('div', 'mestat'); d.append(mtEl('b', null, String(n)), mtEl('span', null, l)); st.append(d); };
+  stat(streak(), 'day streak'); stat(MT.filter((_, i) => lessonDone(i)).length, 'lessons done'); stat(phKnown.size, 'phrases known');
+  box.append(st);
+  const lv = mtEl('div', 'gcard'); lv.append(mtEl('h3', null, 'My level'), mtEl('p', 'grule', 'Sets the 5-minute mix and which level Learn opens on. Automatic follows your next lesson.'));
+  const seg = mtEl('div', 'seg'); const cur = lsGet('woordje.level', '');
+  for (const l of ['', ...LEVELS]) { const b = mtEl('button', 'learning', l || 'Auto'); b.setAttribute('aria-pressed', cur === l); b.onclick = () => { lsSet('woordje.level', l); learnLv = null; renderMe(); }; seg.append(b); }
+  lv.append(seg, mtEl('div', null)); lv.lastChild.style.height = '14px'; lv.append(levelBars()); box.append(lv);
+  $('#meSavedN').textContent = savedCount() ? savedCount() + ' saved · all part of your daily review' : 'Star phrases anywhere to collect them here';
+}
+$('#meSaved').onclick = () => navOpen(() => show('saved'));
+$('#meReview').onclick = () => navOpen(() => $('#btnReview').click());
+function renderSaved() {
+  const box = $('#svBody'); box.textContent = '';
+  const n = savedCount();
+  const top = mtEl('div', 'gcard');
+  top.append(mtEl('p', 'grule', n ? 'Everything you star, in one place. Saved items are added to your daily review first.' : 'Nothing saved yet. Tap the ☆ next to any phrase, in Everyday phrases, Sound natural, Slang & sayings or search.'));
+  if (n) { const b = mtEl('button', 'btn primary', 'Review now'); b.onclick = () => navOpen(() => $('#btnReview').click()); top.append(b); }
+  box.append(top);
+  const group = (title, items) => {
+    if (!items.length) return;
+    box.append(mtEl('div', 'svh', title + ' · ' + items.length));
+    const g = mtEl('section', 'gcard'); for (const x of items) g.append(phraseRow(x)); box.append(g);
+  };
+  const phM = new Map(PHRASES.map(p => [p.nl, p])), nvM = new Map(nvIndex().map(x => [x.nl, x])), stM = new Map(STREET.map(x => [x.nl, x]));
+  group('Everyday phrases', [...phSaved].filter(k => phM.has(k)).map(k => ({ reg: 'Everyday', nl: k, en: phM.get(k).en, sub: phM.get(k).cat })));
+  group('Sound natural', [...nvStars].filter(k => nvM.has(k)).map(k => ({ reg: 'Natural', nl: k, en: nvM.get(k).en, sub: nvM.get(k).src })));
+  group('Slang & sayings', [...stSaved].filter(k => stM.has(k)).map(k => ({ reg: 'Slang', nl: k, en: stM.get(k).fig, sub: stM.get(k).cat })));
+  box.append(mtEl('div', 'svh', 'Words from your scans'));
+  box.append(uLink('Saved words', 'New, learning and learned words from photos you scanned', () => navOpen(() => $('#toWords').click())));
+}
+$('#svBack').onclick = () => show('home');
+
+/* ---- Start ---- */
+navMark(); renderToday();

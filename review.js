@@ -36,8 +36,20 @@ function schedule(card, rating) {
 }
 
 /* ---------- queues and counts ---------- */
-const dueList = () => Object.keys(srs).filter(k => srs[k].d <= Date.now() && PH_BY_NL.has(k)).sort((a, b) => srs[a].d - srs[b].d);
-const newList = () => PHRASES.filter(p => !srs[p.nl] && !phKnown.has(p.nl) && catOn(p.cat)).map(p => p.nl);
+/* Everything starred anywhere (Sound natural, Slang & sayings) joins the review too, and saved items come first. */
+function rvSaved() {
+  const out = [];
+  if (typeof nvStars !== 'undefined' && nvStars.size) { const m = new Map(nvIndex().map(x => [x.nl, x])); for (const nl of nvStars) { const x = m.get(nl); if (x) out.push({ nl, en: x.en, cat: 'Sound natural' }); } }
+  if (typeof stSaved !== 'undefined' && stSaved.size) { const m = new Map(STREET.map(x => [x.nl, x])); for (const nl of stSaved) { const x = m.get(nl); if (x) out.push({ nl, en: x.fig, cat: 'Slang & sayings' }); } }
+  for (const p of out) if (!PH_BY_NL.has(p.nl)) PH_BY_NL.set(p.nl, p);
+  return out;
+}
+const dueList = () => { rvSaved(); return Object.keys(srs).filter(k => srs[k].d <= Date.now() && PH_BY_NL.has(k)).sort((a, b) => srs[a].d - srs[b].d); };
+const newList = () => {
+  const extra = rvSaved().filter(p => !srs[p.nl] && !phKnown.has(p.nl)).map(p => p.nl);
+  const all = PHRASES.filter(p => !srs[p.nl] && !phKnown.has(p.nl) && catOn(p.cat));
+  return [...new Set([...extra, ...all.filter(p => phSaved.has(p.nl)).map(p => p.nl), ...all.map(p => p.nl)])];
+};
 const newQuota = () => Math.max(0, srsCfg.newPerDay - newToday());
 function srsCounts() { const due = dueList().length, fresh = Math.min(newList().length, newQuota()); return { due, fresh, total: due + fresh }; }
 

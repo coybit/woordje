@@ -376,6 +376,7 @@ const LKQ = [
 const lkQ = { q: [], i: 0, right: 0 };
 const lkShuf = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function lkStart(mode, job) {
+  lkQ.host = null; lkQ.again = null;
   lkQ.er = mode === 'er'; lkQ.erJob = lkQ.er ? job || '' : '';
   const pool = lkQ.er ? ERQ.filter(x => !lkQ.erJob || x.j === lkQ.erJob) : LKQ.filter(x => (x.s === 'l') === (lkSub === 'little'));
   const by = (f) => lkShuf(pool.filter(f));
@@ -386,8 +387,8 @@ function lkStart(mode, job) {
     : lkShuf([...by(x => x.g).slice(0, 4), ...by(x => !x.g && !x.start).slice(0, 3), ...by(x => x.start).slice(0, 3)]);
   lkQ.i = 0; lkQ.right = 0; lkAsk();
 }
-const lkBox = () => lkQ.er ? $('#gEr') : $('#gLink');
-const lkBack = () => lkQ.er ? renderEr(lkQ.erJob) : renderLink();
+const lkBox = () => lkQ.host || (lkQ.er ? $('#gEr') : $('#gLink'));
+const lkBack = () => lkQ.host ? lkQ.onBack() : lkQ.er ? renderEr(lkQ.erJob) : renderLink();
 function lkAsk() {
   const box = lkBox(); box.textContent = ''; window.scrollTo(0, 0);
   if (lkQ.i >= lkQ.q.length) return lkDone();
@@ -398,6 +399,7 @@ function lkAsk() {
   const fb = mtEl('div'); fb.style.cssText = 'display:flex;flex-direction:column;gap:10px';
   const finish = (good, full) => {
     if (good) lkQ.right++;
+    if (window.weakMark) weakMark(it, good);
     fb.textContent = '';
     fb.append(mtEl('div', 'mtverdict ' + (good ? 'ok' : 'off'), good ? '✓ Correct.' : '✗ Not quite.'));
     const row = mtEl('div', 'gtop'); row.append(mtEl('div', 'mtnl', full), mtSpk(full)); row.firstChild.style.flex = '1';
@@ -478,8 +480,8 @@ function lkDone() {
   const c = mtEl('div', 'vcard mtcard');
   c.append(mtEl('div', 'eyebrow', 'Quiz done'), mtEl('div', 'mten', r + ' / ' + n),
     mtEl('p', 'grule', r === n ? 'Perfect! Lekker bezig.' : r >= n * 0.7 ? 'Goed zo! Check the cards for the ones you missed.' : 'Keep going: look at the coloured patterns once more, then try again.'));
-  const again = mtEl('button', 'btn primary', 'New quiz'); again.onclick = () => lkStart(lkQ.er ? 'er' : '', lkQ.erJob);
-  const back = mtEl('button', 'btn', lkQ.er ? 'Back to er' : lkSub === 'little' ? 'Back to little words' : 'Back to linking words'); back.onclick = lkBack;
+  const again = mtEl('button', 'btn primary', 'New quiz'); again.onclick = () => lkQ.again ? lkQ.again() : lkStart(lkQ.er ? 'er' : '', lkQ.erJob);
+  const back = mtEl('button', 'btn', lkQ.host ? 'Back' : lkQ.er ? 'Back to er' : lkSub === 'little' ? 'Back to little words' : 'Back to linking words'); back.onclick = lkBack;
   c.append(again, back); box.append(c);
   if (r >= n * 0.7) cheer(c);
 }
