@@ -385,7 +385,9 @@ function lkStart(mode, job) {
   lkQ.pv = mode === 'pv'; lkQ.er = mode === 'er' || lkQ.pv; lkQ.erJob = lkQ.er ? job || '' : '';
   const pool = lkQ.pv ? PVQ.filter(x => !lkQ.erJob || x.j === lkQ.erJob) : lkQ.er ? ERQ.filter(x => !lkQ.erJob || x.j === lkQ.erJob) : LKQ.filter(x => (x.s === 'l') === (lkSub === 'little'));
   const by = (f) => lkShuf(pool.filter(f));
-  lkQ.q = lkQ.erJob || lkQ.pv
+  lkQ.q = lkQ.pv
+    ? (() => { const pick = [...by(x => x.g).slice(0, 3), ...by(x => x.u).slice(0, 2), ...by(x => !x.u && !x.g && !x.start).slice(0, 2), ...by(x => x.start).slice(0, 3)]; return lkShuf(pick.concat(lkShuf(pool.filter(x => !pick.includes(x)))).slice(0, 10)); })()
+    : lkQ.erJob
     ? lkShuf([...by(x => x.g).slice(0, 4), ...by(x => !x.u && !x.g && !x.start).slice(0, 3), ...by(x => x.start).slice(0, 3)])
     : lkQ.er
     ? lkShuf([...by(x => x.u).slice(0, 3), ...by(x => x.g).slice(0, 3), ...by(x => !x.u && !x.g && !x.start).slice(0, 2), ...by(x => x.start).slice(0, 2)])
@@ -399,7 +401,7 @@ function lkAsk() {
   if (lkQ.i >= lkQ.q.length) return lkDone();
   const it = lkQ.q[lkQ.i];
   const card = mtEl('div', 'vcard mtcard');
-  const kind = it.u ? 'What does er do here?' : it.g ? (it.s === 'l' || lkQ.er ? 'Pick the right word' : 'Pick the linking word') : it.start ? 'Put the words in order' : 'Which word order is right?';
+  const kind = it.p ? it.p : it.u ? 'What does er do here?' : it.g ? (it.s === 'l' || lkQ.er ? 'Pick the right word' : 'Pick the linking word') : it.start ? 'Put the words in order' : 'Which word order is right?';
   card.append(mtEl('div', 'eyebrow', kind + ' · ' + (lkQ.i + 1) + ' / ' + lkQ.q.length));
   const fb = mtEl('div'); fb.style.cssText = 'display:flex;flex-direction:column;gap:10px';
   const finish = (good, full) => {
