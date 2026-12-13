@@ -24,7 +24,21 @@ const PV_STEPS = [
         ['Wanneer [wordt] het pakket [bezorgd]?', 'When will the package be delivered?'],
         ['[Word] je morgen [opgehaald]?', 'Are you being picked up tomorrow?'],
         ['Ik weet niet wanneer het pakket [bezorgd] [wordt].', "I don't know when the package is being delivered."],
-        ['Weet je of de vergadering [verplaatst] [wordt]?', 'Do you know if the meeting is being moved?']] }],
+        ['Weet je of de vergadering [verplaatst] [wordt]?', 'Do you know if the meeting is being moved?']] },
+      { h: 'Useful questions', lv: 'A2', ex: [
+        ['Hoe [wordt] dit woord [uitgesproken]?', 'How is this word pronounced?'],
+        ['Hoe [wordt] dat [geschreven]?', 'How is that spelled?'],
+        ['Hoe [wordt] dit [gebruikt]?', 'How is this used?'],
+        ['[Wordt] het ontbijt ook [geserveerd]?', 'Is breakfast served too?'],
+        ['Wanneer [word] ik [teruggebeld]?', 'When will I be called back?']] },
+      { h: 'Work, home and the news', lv: 'A2', ex: [
+        ['Je [wordt] om negen uur [verwacht].', "You're expected at nine."],
+        ['Het salaris [wordt] aan het eind van de maand [betaald].', 'The salary is paid at the end of the month.'],
+        ['De vergadering [wordt] naar donderdag [verplaatst].', 'The meeting is being moved to Thursday.'],
+        ['Ons huis [wordt] [verbouwd].', 'Our house is being renovated.'],
+        ['De baby [wordt] elke drie uur [gevoed].', 'The baby is fed every three hours.'],
+        ['De weg [wordt] morgen [afgesloten].', 'The road will be closed tomorrow.'],
+        ['In oktober [worden] de klokken een uur [teruggezet].', 'In October the clocks go back an hour.']] }],
     wrong: [['Mijn fiets wordt repareren.', 'Mijn fiets wordt gerepareerd.', 'The passive always needs the participle (ge-…-d/t), not the infinitive.'],
       ['Het huis wordt gebouwt.', 'Het huis wordt gebouwd.', 'Participle spelling: bouwen → gebouwd (d, because bouw is not in \'t kofschip).'],
       ['Word u al geholpen?', 'Wordt u al geholpen?', 'U always takes the -t: u wordt, wordt u.'],
@@ -48,7 +62,18 @@ const PV_STEPS = [
       { h: 'History', lv: 'B1', ex: [
         ['De Nachtwacht [werd] in 1642 [geschilderd].', 'The Night Watch was painted in 1642.'],
         ['De Afsluitdijk [werd] in 1932 [voltooid].', 'The Afsluitdijk was completed in 1932.'],
-        ['Deze kerk [werd] in de middeleeuwen [gebouwd].', 'This church was built in the Middle Ages.']] }],
+        ['Deze kerk [werd] in de middeleeuwen [gebouwd].', 'This church was built in the Middle Ages.']] },
+      { h: 'Daily life', lv: 'A2', ex: [
+        ['Ik [werd] om zeven uur [gewekt].', 'I was woken at seven.'],
+        ['Ik [werd] gisteren door mijn baas [gebeld].', 'My boss called me yesterday.'],
+        ['Het pakket [werd] bij de buren [afgeleverd].', 'The package was delivered to the neighbours.'],
+        ['Ze [werd] met de ambulance naar het ziekenhuis [gebracht].', 'She was taken to hospital by ambulance.'],
+        ['Het concert [werd] op het laatste moment [afgezegd].', 'The concert was cancelled at the last minute.'],
+        ['Het huis [werd] binnen een week [verkocht].', 'The house was sold within a week.']] },
+      { h: 'More history', lv: 'B1', ex: [
+        ['Anne Frank [werd] in 1929 in Frankfurt [geboren].', 'Anne Frank was born in Frankfurt in 1929.'],
+        ['Amsterdam [werd] in 1275 voor het eerst [genoemd].', 'Amsterdam was first mentioned in 1275.'],
+        ['De euro [werd] in 2002 [ingevoerd].', 'The euro was introduced in 2002.']] }],
     wrong: [['Mijn fiets wordt gisteren gestolen.', 'Mijn fiets werd gisteren gestolen.', 'Gisteren is the past: wordt → werd.'],
       ['De huizen werd in 1920 gebouwd.', 'De huizen werden in 1920 gebouwd.', 'More than one: werden.'],
       ['Ik werd wakker gemaakt geworden.', 'Ik werd wakker gemaakt.', 'One form of worden is enough.']],
@@ -75,7 +100,20 @@ const PV_STEPS = [
         ['Het eten [is] [klaargemaakt].', 'The food has been prepared. (it is ready)']] },
       { h: 'Had been: was + participle', lv: 'B1', ex: [
         ['Toen we aankwamen, [was] alles al [opgeruimd].', 'When we arrived, everything had already been tidied up.'],
-        ['De kaartjes [waren] al [verkocht].', 'The tickets had already been sold.']] }],
+        ['De kaartjes [waren] al [verkocht].', 'The tickets had already been sold.']] },
+      { h: 'Problems and bad news', lv: 'A2', ex: [
+        ['Mijn portemonnee [is] [gestolen].', 'My wallet has been stolen.'],
+        ['Mijn vlucht [is] [geannuleerd].', 'My flight has been cancelled.'],
+        ['De trein [is] [vertraagd].', 'The train has been delayed.'],
+        ['Hij [is] [ontslagen].', "He's been fired."],
+        ['Ik [ben] [beroofd]!', "I've been robbed!"]] },
+      { h: 'Is it done yet?', lv: 'A2', ex: [
+        ['[Is] de rekening al [betaald]?', 'Has the bill been paid yet?'],
+        ['[Is] alles [geregeld]?', 'Is everything sorted?'],
+        ['[Ben] je al [geholpen]?', 'Have you been helped yet?'],
+        ['De kamer [is] al [schoongemaakt].', 'The room has already been cleaned.'],
+        ['Mijn fiets [is] eindelijk [gerepareerd].', 'My bike has finally been repaired.'],
+        ['Het huis [is] [verkocht]!', 'The house has been sold!']] }],
     wrong: [['Het is gestolen geworden.', 'Het is gestolen.', 'Geworden is dropped in everyday Dutch.'],
       ['Ik heb geboren in 1990.', 'Ik ben in 1990 geboren.', 'Geboren is passive: always with zijn.'],
       ['Ik heb gebeld. (meaning: someone called me)', 'Ik ben gebeld.', 'Ik heb gebeld = I made the call. Ik ben gebeld = I received a call.'],
@@ -100,7 +138,16 @@ const PV_STEPS = [
       { h: 'Door, van or met?', lv: 'B1', note: 'Door = by a person or cause. Van = made of a material. Met = with a tool.', ex: [
         ['De tafel is {door} mijn vader gemaakt.', 'The table was made by my father.'],
         ['De tafel is {van} hout gemaakt.', 'The table is made of wood.'],
-        ['De tafel is {met} de hand gemaakt.', 'The table was made by hand (with the hand).']] }],
+        ['De tafel is {met} de hand gemaakt.', 'The table was made by hand (with the hand).']] },
+      { h: 'News, sport and history', lv: 'B1', ex: [
+        ['Het schilderij [werd] {door Rembrandt} [geschilderd].', 'The painting was painted by Rembrandt.'],
+        ['Het ongeluk [werd] {door een dronken bestuurder} [veroorzaakt].', 'The accident was caused by a drunk driver.'],
+        ['De wet [is] {door de Tweede Kamer} [aangenomen].', 'The law has been passed by parliament.'],
+        ['De wedstrijd [werd] {door Ajax} [gewonnen].', 'The match was won by Ajax.']] },
+      { h: 'Door = because of', lv: 'B1', note: 'Door can also name a cause, not a person: through, because of.', ex: [
+        ['Het huis [werd] {door brand} [verwoest].', 'The house was destroyed by fire.'],
+        ['De weg [is] {door de storm} [geblokkeerd].', 'The road has been blocked by the storm.'],
+        ['Ik [werd] wakker [gemaakt] {door het lawaai}.', 'I was woken up by the noise.']] }],
     wrong: [['Het is gemaakt van mijn zus.', 'Het is door mijn zus gemaakt.', 'By a person = door. Van is for materials.'],
       ['Ik werd gebeten bij een hond.', 'Ik werd door een hond gebeten.', 'Bij never means "by" in a passive.'],
       ['Van wie is dit geschreven?', 'Door wie is dit geschreven?', 'Van wie is dit? = Whose is this?']],
@@ -123,7 +170,15 @@ const PV_STEPS = [
         ['Op het feest [werd] [er] veel [gelachen].', 'There was a lot of laughter at the party.'],
         ['[Er] [werd] hard [gewerkt].', 'People worked hard.'],
         ['[Er] [is] een fout [gemaakt].', 'A mistake has been made.'],
-        ['[Er] [zijn] drie mensen [gearresteerd].', 'Three people have been arrested.']] }],
+        ['[Er] [zijn] drie mensen [gearresteerd].', 'Three people have been arrested.']] },
+      { h: 'Everyday er wordt', lv: 'B1', ex: [
+        ['[Er] [wordt] op de deur [geklopt].', "Someone's knocking at the door."],
+        ['[Er] [wordt] hier veel Engels [gesproken].', 'A lot of English is spoken here.'],
+        ['[Er] [wordt] een nieuwe supermarkt [gebouwd].', 'A new supermarket is being built.'],
+        ['[Er] [worden] vandaag geen pakketten [bezorgd].', 'No parcels are delivered today.'],
+        ['[Er] [is] bij de buren [ingebroken].', "There's been a break-in at the neighbours'."],
+        ['[Er] [wordt] nog naar een oplossing [gezocht].', "They're still looking for a solution."],
+        ['Hier [wordt] alleen [gepind].', 'Card payments only here.']] }],
     wrong: [['Het wordt gedanst.', 'Er wordt gedanst.', 'The empty seat is er, not het.'],
       ['Er wordt veel huizen gebouwd.', 'Er worden veel huizen gebouwd.', 'Huizen is plural: worden.'],
       ['Hier er wordt niet gerookt.', 'Hier wordt niet gerookt.', 'Er never comes before the verb when another word is first.']],
@@ -148,7 +203,15 @@ const PV_STEPS = [
         ['Ik hoop dat het pakket morgen [bezorgd] [wordt].', 'I hope the package is delivered tomorrow.'],
         ['Hij zegt dat zijn fiets [gestolen] [is].', 'He says his bike has been stolen.'],
         ['Ik weet niet of het nog [gerepareerd] kan [worden].', "I don't know if it can still be repaired."],
-        ['Je moet buiten roken, omdat hier niet [gerookt] mag [worden].', "You have to smoke outside, because smoking isn't allowed here."]] }],
+        ['Je moet buiten roken, omdat hier niet [gerookt] mag [worden].', "You have to smoke outside, because smoking isn't allowed here."]] },
+      { h: 'Home, rules and work', lv: 'B1', ex: [
+        ['Het gras moet [gemaaid] [worden].', 'The lawn needs mowing.'],
+        ['Dit kan niet in de machine [gewassen] [worden].', "This can't go in the washing machine."],
+        ['Hier mag niet [geparkeerd] [worden].', 'No parking here.'],
+        ['Mag hier [gefotografeerd] [worden]?', 'Is photography allowed here?'],
+        ['Kan er met pin [betaald] [worden]?', 'Can you pay by card?'],
+        ['Dat moet nog [besproken] [worden].', 'That still needs to be discussed.'],
+        ['De afspraak kan helaas niet [verzet] [worden].', "Unfortunately the appointment can't be moved."]] }],
     wrong: [['Het moet wordt gedaan.', 'Het moet gedaan worden.', 'After a modal, worden stays an infinitive at the end.'],
       ['Het kan worden niet gerepareerd.', 'Het kan niet gerepareerd worden.', 'Niet comes before the verbs at the end.'],
       ['Ik hoop dat het pakket wordt morgen bezorgd.', 'Ik hoop dat het pakket morgen bezorgd wordt.', 'After dat, the verbs go to the end.']],
@@ -169,13 +232,18 @@ const PV_BECOME = [
   ['Hij [werd] boos.', 'He got angry. (become)'],
   ['Hij [werd] [ontslagen].', 'He was fired. (passive)'],
   ['Ze [wordt] dokter.', "She's going to be a doctor. (become + noun)"],
-  ['Het [wordt] koud.', "It's getting cold. (become)"]
+  ['Het [wordt] koud.', "It's getting cold. (become)"],
+  ['Wat wil je later [worden]?', 'What do you want to be when you grow up? (become)'],
+  ['Het [wordt] beter.', "It's getting better. (become)"],
+  ['Het [wordt] [verbeterd].', "It's being improved. (passive)"]
 ];
 const PV_ALT = [
   ['Hier [wordt] een nieuwe brug [gebouwd].', '{Ze} bouwen hier een nieuwe brug.', 'They are building a new bridge here.'],
   ['Hier mag niet [gerookt] [worden].', '{Je} mag hier niet roken.', "You can't smoke here."],
   ['[Er] [wordt] [gezegd] dat hij vertrekt.', '{Ze} zeggen dat hij vertrekt.', "They say he's leaving."],
   ['In Nederland [wordt] veel [gefietst].', 'In Nederland fietsen {mensen} veel.', 'People cycle a lot in the Netherlands.'],
+  ['De winkel [wordt] om zes uur [gesloten].', '{Ze} sluiten de winkel om zes uur.', 'The shop closes at six.'],
+  ['Hoe [wordt] dit [uitgesproken]?', 'Hoe spreek {je} dit uit?', 'How do you pronounce this?'],
   ['[Er] [wordt] [aangenomen] dat …', '{Men} neemt aan dat …', 'It is assumed that … (men: formal, written)']
 ];
 const PV_FIXED = [
@@ -186,6 +254,9 @@ const PV_FIXED = [
   ['Het [is] [uitverkocht].', "It's sold out."],
   ['Het [is] al [geregeld].', "It's already sorted."],
   ['U [wordt] [verzocht] …', 'You are kindly requested to … (formal signs and announcements)'],
+  ['Hier [wordt] alleen [gepind].', 'Card payments only.'],
+  ['Dat [wordt] [gewaardeerd].', "That's appreciated."],
+  ['Ik [word] [geleefd].', "I'm being run ragged. (life is too busy; colloquial)"],
   ['[Gesloten] · [Geopend] · [Verboden] te roken', 'Closed · Open · No smoking (signs: just the participle)']
 ];
 
