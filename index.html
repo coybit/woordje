@@ -245,6 +245,38 @@ body.typing #vQuiz{gap:8px}
 .pt td:nth-child(2){background:#EEF3FF}
 .ernl{flex:1;font-family:Newsreader,Georgia,serif;font-size:18px;line-height:1.4;padding:6px 0}
 .erhl{background:var(--new);color:var(--ink);border-radius:4px;padding:0 3px;box-shadow:inset 0 0 0 1px var(--new-b)}
+.j1{--c:#2F5DA8;--tint:#DCE7FA}.j2{--c:#2E7D52;--tint:#DDF0E3}.j3{--c:#B26A00;--tint:#FCE9CC}.j4{--c:#7A5AA6;--tint:#ECE3F7}.j5{--c:#8A7300;--tint:#FFF4B8}
+.erhl.j1,.erhl.j2,.erhl.j3,.erhl.j4,.erhl.j5{background:var(--tint);box-shadow:inset 0 0 0 1px var(--c)}
+.eralt{background:transparent;color:var(--ink);border-radius:4px;padding:0 3px;box-shadow:inset 0 0 0 1.5px var(--muted)}
+.ertiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
+.ertile{text-align:left;border:0;border-radius:14px;padding:10px 12px;background:var(--tint);color:var(--ink);font:inherit;display:flex;flex-direction:column;gap:2px;min-width:0}
+.ertile .n{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.ertile b{font-size:15px}
+.ertile .ernl{font-size:17px;padding:2px 0}
+.ertile .erhl{background:#fff}
+.ertile small{color:var(--muted);font-size:12px}
+.erask{margin:0 0 10px;padding-left:22px;font-size:14px;line-height:1.5}
+.erask li{margin:6px 0}.erask li::marker{color:var(--c);font-weight:700}
+.erask b{font-weight:600;color:var(--c)}
+.erjob{scroll-margin-top:150px;border-top:4px solid var(--c)}
+#er-pos{scroll-margin-top:150px}
+.erjobhead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ernum{flex:none;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;display:grid;place-items:center}
+h4.ersub{margin:16px 0 4px;font-size:14px;font-weight:700;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.ersmall{font-size:13px;margin-bottom:4px}
+.erbuild{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:#F7F4EC;margin:8px 0}
+.erbuild .from{color:var(--muted);font-family:Newsreader,Georgia,serif;font-size:16px}
+.erbuild .from.bad{text-decoration:line-through;text-decoration-color:#C8372D}
+.erbuild .to{display:flex;gap:6px;align-items:baseline}.erbuild .to::before{content:'→';color:var(--c);font-weight:700}
+.erbuild .to .ernl{padding:0}
+.erbuild small{color:var(--muted);font-size:12.5px;line-height:1.45}
+.erwrong{margin-top:14px;border-radius:12px;background:#FBEDEA;padding:10px 12px}
+.erwrong h4{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#C8372D}
+.erw{padding:7px 0;border-top:1px solid #F2D9D4;font-size:14.5px;line-height:1.45}.erw:first-of-type{border-top:0}
+.erw .x{text-decoration:line-through;text-decoration-color:#C8372D;color:var(--muted)}
+.erw .ok{color:var(--known);font-weight:600}
+.erw small{display:block;color:var(--muted);font-size:12.5px}
+.erpractice{margin-top:12px;min-height:46px;border-color:var(--c);color:var(--c)}
 .tico.mt{background:#FFD6D0;flex:none}
 .mtbody{display:flex;flex-direction:column;gap:12px}
 .mtbody .sect{margin:8px 0 0}
@@ -1184,6 +1216,7 @@ renderHome();
 <script src="mt6.js"></script>
 <script src="mt7.js"></script>
 <script src="tenses.js"></script>
+<script src="er.js"></script>
 <script src="native.js"></script>
 <script src="street1.js"></script>
 <script src="street2.js"></script>
