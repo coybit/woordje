@@ -76,57 +76,6 @@ const PRON_NOTES = [
   ['Things with a preposition', 'For things you cannot say "met het". Use er plus the preposition instead.', 'Ik werk ermee. · Wat denk je ervan? · Ik ben er blij mee.']
 ];
 
-/* Usages of "er": [title, rule, [[sentence with [er] marked, English], ...], optional tip] */
-const ER = [
-  ['1. There is / there are', 'Er introduces something new in the sentence: "there is" or "there are". The real subject comes after the verb. The verb agrees with it: singular or plural.', [
-    ['[Er] is een probleem.', 'There is a problem.'],
-    ['[Er] staan drie boeken op tafel.', 'There are three books on the table.'],
-    ['Is [er] een supermarkt in de buurt?', 'Is there a supermarket nearby?'],
-    ['[Er] was niemand thuis.', 'There was nobody home.']],
-    'Use staat/staan, ligt/liggen, zit/zitten for things standing, lying or sitting somewhere: Er ligt een tas op de stoel.'],
-  ['2. There (a place)', 'Unstressed er replaces a place that was already mentioned. It cannot start the sentence in this meaning, and it sits early in the sentence, after the verb and subject.', [
-    ['Ik woon [er] al tien jaar.', 'I have lived there for ten years.'],
-    ['Ga je naar het station? Ja, ik ga [er] nu naartoe.', 'Are you going to the station? Yes, I am going there now.'],
-    ['Ben je al in Amsterdam geweest? Ja, ik ben [er] twee keer geweest.', 'Have you been to Amsterdam? Yes, I have been there twice.']],
-    'With stress or contrast use daar (or hier): Ik woon daar, niet hier. And to start a sentence, use Daar: Daar woon ik.'],
-  ['3. A quantity (some, of them)', 'When a number or amount stands alone, er stands for the noun that was left out. English often says "of them" or leaves it out entirely.', [
-    ['Heb je broers? Ja, ik heb [er] twee.', 'Do you have brothers? Yes, I have two (of them).'],
-    ['Ik wil koekjes. Ik wil [er] drie.', 'I want cookies. I want three.'],
-    ['Er zijn appels. Wil je [er] een paar?', 'There are apples. Do you want a few?'],
-    ['Hoeveel kinderen heb je? Ik heb [er] geen.', 'How many children do you have? I have none.']],
-    'Without a quantity you use it or them instead: Ik heb een fiets. Ik heb hem al lang. (not: Ik heb er een)'],
-  ['4. Preposition + a thing (ermee, erover...)', 'You cannot say "met het" or "over het" for things. Instead er joins the preposition into one word: ermee, erover, eraan, erop, erin, ervan, ervoor, erna, eruit, erbij, ertegen.', [
-    ['Ik werk [ermee].', 'I work with it.'],
-    ['Wat denk je [ervan]?', 'What do you think of it?'],
-    ['Ik heb [erover] nagedacht.', 'I thought about it.'],
-    ['Heb je [eraan] gedacht?', 'Did you think of it?'],
-    ['Ik ben [er] blij [mee].', 'I am happy with it.']],
-    'For people use the preposition + pronoun: Ik praat met hem, not "ermee". Er can also be separated from the preposition: Ik ben er blij mee.'],
-  ['5. Impersonal passive (er wordt...)', 'To say that something is being done without saying by whom, Dutch uses er wordt (or er is) plus a past participle. English uses "people" or a passive.', [
-    ['[Er] wordt veel gedanst.', 'People dance a lot.'],
-    ['[Er] wordt gebeld.', 'Someone is ringing.'],
-    ['[Er] is hier niet gerookt.', 'There was no smoking here.'],
-    ['[Er] wordt gezegd dat het gaat regenen.', 'They say it is going to rain.']]],
-  ['6. Something happens: a new subject', 'With an indefinite subject (een, geen, iemand, niemand, veel, meer) Dutch likes to open with er, then the verb. It adds no meaning but sounds more natural than the subject first.', [
-    ['[Er] komt iemand aan.', 'Someone is coming.'],
-    ['[Er] is een kind gevallen.', 'A child has fallen.'],
-    ['[Er] zijn veel mensen op straat.', 'There are many people in the street.'],
-    ['[Er] gebeurt niets.', 'Nothing is happening.']],
-    'Not with definite subjects: say De bus komt, not "Er komt de bus".'],
-  ['7. Fixed expressions', 'Some verbs and phrases contain er as a fixed part.', [
-    ['Ik ga [ervan] uit dat je komt.', 'I assume you are coming.'],
-    ['Hoe gaat het [ermee]?', 'How is it going?'],
-    ['Ik heb [er] zin [in].', 'I feel like it.'],
-    ['Ik kan [er] niets aan doen.', 'I cannot help it.'],
-    ['Wat vind je [ervan]?', 'What do you think of it?']]],
-  ['8. Where does er go?', 'Er stands early in the middle of the sentence: after the verb and subject, before most other things (time, object, place). In a clause with an extra verb it goes before the end verb.', [
-    ['Ik zie [er] twee.', 'I see two of them.'],
-    ['Ik heb [er] gisteren drie gekocht.', 'I bought three yesterday.'],
-    ['Wil jij [er] morgen met mij over praten?', 'Do you want to talk about it with me tomorrow?'],
-    ['Ik weet dat [er] iemand komt.', 'I know someone is coming.']],
-    'Rule of thumb: pronouns first. Order is subject, verb, then (er) before time, then the rest.']
-];
-
 function renderOrder() {
   const box = $('#gOrder'); box.textContent = '';
   const legend = document.createElement('div'); legend.className = 'glegend';
@@ -185,41 +134,6 @@ function renderPron() {
     p.append(b, dd, em); ex.appendChild(p);
   }
   box.appendChild(ex);
-}
-
-function renderEr() {
-  const box = $('#gEr'); box.textContent = '';
-  const intro = document.createElement('p'); intro.className = 'grule'; intro.style.margin = '0 2px 12px';
-  intro.textContent = 'Er is the most flexible little word in Dutch. It has several jobs. The highlighted word shows where er is used.';
-  const qc = mtEl('section', 'gcard');
-  qc.append(mtEl('h3', null, 'Practice quiz'), mtEl('p', 'grule', '10 quick questions: name the job of er, pick er or another word, and put er in the right place.'));
-  const qb = mtEl('button', 'btn primary', 'Start quiz'); qb.onclick = () => lkStart('er'); qc.append(qb);
-  box.append(qc);
-  box.appendChild(intro);
-  ER.forEach(([title, rule, ex, tip], ei) => {
-    const card = document.createElement('section'); card.className = 'gcard';
-    const h = document.createElement('h3'); h.textContent = title; h.append(lvlTag(LV_ER[ei])); card.appendChild(h);
-    const r = document.createElement('p'); r.className = 'grule'; r.textContent = rule; card.appendChild(r);
-    for (const [src, en] of ex) {
-      const row = document.createElement('div'); row.className = 'gex';
-      const top = document.createElement('div'); top.className = 'gtop';
-      const s = document.createElement('div'); s.className = 'ernl';
-      for (const part of src.split(/(\[[^\]]+\])/)) {
-        if (!part) continue;
-        if (part[0] === '[') { const m = document.createElement('mark'); m.className = 'erhl'; m.textContent = part.slice(1, -1); s.appendChild(m); }
-        else s.appendChild(document.createTextNode(part));
-      }
-      const plain = src.replace(/[\[\]]/g, '');
-      const sp = document.createElement('button'); sp.className = 'phbtn'; sp.setAttribute('aria-label', 'Hear this sentence');
-      sp.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
-      sp.onclick = () => speakNl(plain);
-      top.append(s, sp);
-      const e = document.createElement('div'); e.className = 'gen'; e.textContent = en;
-      row.append(top, e); card.appendChild(row);
-    }
-    if (tip) { const t = document.createElement('p'); t.className = 'gtip'; t.textContent = tip; card.appendChild(t); }
-    box.appendChild(card);
-  });
 }
 
 let gRendered = false;
@@ -458,17 +372,19 @@ const LKQ = [
 ];
 const lkQ = { q: [], i: 0, right: 0 };
 const lkShuf = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-function lkStart(mode) {
-  lkQ.er = mode === 'er';
-  const pool = lkQ.er ? ERQ : LKQ.filter(x => (x.s === 'l') === (lkSub === 'little'));
+function lkStart(mode, job) {
+  lkQ.er = mode === 'er'; lkQ.erJob = lkQ.er ? job || '' : '';
+  const pool = lkQ.er ? ERQ.filter(x => !lkQ.erJob || x.j === lkQ.erJob) : LKQ.filter(x => (x.s === 'l') === (lkSub === 'little'));
   const by = (f) => lkShuf(pool.filter(f));
-  lkQ.q = lkQ.er
+  lkQ.q = lkQ.erJob
+    ? lkShuf([...by(x => x.g).slice(0, 4), ...by(x => !x.u && !x.g && !x.start).slice(0, 3), ...by(x => x.start).slice(0, 3)])
+    : lkQ.er
     ? lkShuf([...by(x => x.u).slice(0, 3), ...by(x => x.g).slice(0, 3), ...by(x => !x.u && !x.g && !x.start).slice(0, 2), ...by(x => x.start).slice(0, 2)])
     : lkShuf([...by(x => x.g).slice(0, 4), ...by(x => !x.g && !x.start).slice(0, 3), ...by(x => x.start).slice(0, 3)]);
   lkQ.i = 0; lkQ.right = 0; lkAsk();
 }
 const lkBox = () => lkQ.er ? $('#gEr') : $('#gLink');
-const lkBack = () => lkQ.er ? renderEr() : renderLink();
+const lkBack = () => lkQ.er ? renderEr(lkQ.erJob) : renderLink();
 function lkAsk() {
   const box = lkBox(); box.textContent = ''; window.scrollTo(0, 0);
   if (lkQ.i >= lkQ.q.length) return lkDone();
@@ -559,57 +475,13 @@ function lkDone() {
   const c = mtEl('div', 'vcard mtcard');
   c.append(mtEl('div', 'eyebrow', 'Quiz done'), mtEl('div', 'mten', r + ' / ' + n),
     mtEl('p', 'grule', r === n ? 'Perfect! Lekker bezig.' : r >= n * 0.7 ? 'Goed zo! Check the cards for the ones you missed.' : 'Keep going: look at the coloured patterns once more, then try again.'));
-  const again = mtEl('button', 'btn primary', 'New quiz'); again.onclick = () => lkStart(lkQ.er ? 'er' : '');
+  const again = mtEl('button', 'btn primary', 'New quiz'); again.onclick = () => lkStart(lkQ.er ? 'er' : '', lkQ.erJob);
   const back = mtEl('button', 'btn', lkQ.er ? 'Back to er' : lkSub === 'little' ? 'Back to little words' : 'Back to linking words'); back.onclick = lkBack;
   c.append(again, back); box.append(c);
   if (r >= n * 0.7) cheer(c);
 }
 
-/* ---- Er quiz ---- */
-const ERU = { there: 'There is / there are', place: 'A place: there', qty: 'A quantity: of them', prep: 'Preposition + it (ermee, erover…)', pass: 'Passive: er wordt…', subj: 'Opening for a new subject (er komt iemand)', fixed: 'Fixed expression' };
-const ERQ = [
-  // u: which use?
-  { u: 'Er staan drie fietsen voor de deur.', en: 'There are three bikes in front of the door.', ok: ERU.there, o: [ERU.place, ERU.qty], why: 'Er + verb + the real subject (drie fietsen): "there are".' },
-  { u: 'Er is geen melk meer.', en: "There's no milk left.", ok: ERU.there, o: [ERU.qty, ERU.pass], why: 'Er is + a new thing: "there is".' },
-  { u: 'Utrecht? Ik woon er al vijf jaar.', en: "Utrecht? I've lived there for five years.", ok: ERU.place, o: [ERU.there, ERU.qty], why: 'Er replaces a place already mentioned (Utrecht).' },
-  { u: 'Parijs? Ja, ik ben er vorig jaar geweest.', en: 'Paris? Yes, I was there last year.', ok: ERU.place, o: [ERU.fixed, ERU.qty], why: 'Er = there, the place just mentioned.' },
-  { u: 'Appels? Ik heb er nog drie.', en: 'Apples? I have three left.', ok: ERU.qty, o: [ERU.place, ERU.there], why: 'A number stands alone (drie), so er stands for the noun: apples.' },
-  { u: 'Hoeveel broers heb je? Ik heb er geen.', en: 'How many brothers do you have? None.', ok: ERU.qty, o: [ERU.place, ERU.fixed], why: 'Geen without a noun needs er: "none of them".' },
-  { u: 'Die pen? Ik schrijf ermee.', en: 'That pen? I write with it.', ok: ERU.prep, o: [ERU.place, ERU.qty], why: 'Met + it (a thing) becomes ermee.' },
-  { u: 'Dat plan? Ik denk erover na.', en: "That plan? I'm thinking about it.", ok: ERU.prep, o: [ERU.there, ERU.pass], why: 'Over + it becomes erover.' },
-  { u: 'Er wordt hier veel gelachen.', en: 'People laugh a lot here.', ok: ERU.pass, o: [ERU.there, ERU.subj], why: 'Er wordt + participle: something is done, no one named.' },
-  { u: 'Er wordt gebeld.', en: 'Someone is ringing the bell.', ok: ERU.pass, o: [ERU.place, ERU.fixed], why: 'Er wordt + participle (gebeld) = impersonal passive.' },
-  { u: 'Er belt iemand aan.', en: 'Someone is ringing the doorbell.', ok: ERU.subj, o: [ERU.place, ERU.qty], why: 'Iemand is an indefinite subject, so Dutch opens with er.' },
-  { u: 'Ik heb er zin in.', en: 'I feel like it.', ok: ERU.fixed, o: [ERU.qty, ERU.place], why: 'Zin hebben in iets: er … in is part of the fixed expression.' },
-  { u: 'Hoe gaat het ermee?', en: 'How are things?', ok: ERU.fixed, o: [ERU.place, ERU.pass], why: 'A fixed everyday phrase.' },
-  // g: pick the word
-  { g: '___ ligt een tas op de stoel.', ok: 'Er', o: ['Het', 'Hij'], en: "There's a bag on the chair.", why: 'A new, indefinite thing (een tas): open with er.' },
-  { g: 'Heb je kinderen? Ja, ik heb ___ twee.', ok: 'er', o: ['ze', 'het'], en: 'Do you have children? Yes, I have two.', why: 'Number without a noun → er.' },
-  { g: 'Mijn nieuwe fiets? Ik ben ___ heel blij mee.', ok: 'er', o: ['het', 'hem'], en: "My new bike? I'm very happy with it.", why: 'Er … mee = with it. Er and mee can be split.' },
-  { g: 'Die film? Wat vind je ___?', ok: 'ervan', o: ['van het', 'van hem'], en: 'That film? What do you think of it?', why: 'For things: er + preposition (ervan), never "van het".' },
-  { g: 'Mijn zus? Ik praat vaak met ___.', ok: 'haar', o: ['ermee', 'er'], en: 'My sister? I often talk with her.', why: 'For people use the preposition + pronoun, not er.' },
-  { g: 'Leiden? Ik woon ___ graag.', ok: 'er', o: ['het', 'hem'], en: 'Leiden? I like living there.', why: 'Unstressed "there" for a place already mentioned → er.' },
-  { g: 'Woon je hier? Nee, ik woon ___, aan de overkant.', ok: 'daar', o: ['er', 'het'], en: 'Do you live here? No, I live there, across the road.', why: 'Contrast or stress (there, not here) → daar.' },
-  { g: '___ wordt hier veel gefietst.', ok: 'Er', o: ['Het', 'Men'], en: 'People cycle a lot here.', why: 'Impersonal passive: er wordt + participle.' },
-  { g: 'Ik heb ___ geen zin in.', ok: 'er', o: ['het', 'hem'], en: "I don't feel like it.", why: 'Fixed: zin hebben in → er … in.' },
-  // pick: which order?
-  { en: 'I bought three yesterday.', ok: 'Ik heb er gisteren drie gekocht.', o: ['Ik heb gisteren drie er gekocht.', 'Er ik heb gisteren drie gekocht.'], why: 'Er comes early: right after the verb, before time.' },
-  { en: 'Someone is coming.', ok: 'Er komt iemand.', o: ['Er iemand komt.', 'Iemand er komt.'], why: 'Er first, then the verb, then the indefinite subject.' },
-  { en: 'I know someone is coming.', ok: 'Ik weet dat er iemand komt.', o: ['Ik weet dat er komt iemand.', 'Ik weet er dat iemand komt.'], why: 'After dat: er right after it, verb at the end.' },
-  { en: "I'm happy with it.", ok: 'Ik ben er blij mee.', o: ['Ik ben blij er mee.', 'Ik ben mee er blij.'], why: 'Er sits early, mee goes right before the end.' },
-  { en: "I've lived there for ten years.", ok: 'Ik woon er al tien jaar.', o: ['Er woon ik al tien jaar.', 'Ik woon al tien jaar er.'], why: 'Er (there) cannot start the sentence and comes right after the verb. To start, use Daar.' },
-  { en: 'The bus is coming.', ok: 'De bus komt.', o: ['Er komt de bus.', 'Er de bus komt.'], why: 'A definite subject (de bus) does not take opening er.' },
-  // build
-  { en: 'There are two cats in the garden.', start: 'Er', w: ['zijn', 'twee katten', 'in de tuin'], ok: ['zijn twee katten in de tuin'], why: 'Er, then the verb, then the real subject.' },
-  { en: 'I have two of them.', start: 'Ik heb', w: ['er', 'twee'], ok: ['er twee'], why: 'Er comes before the number.' },
-  { en: "I'm going there tomorrow.", start: 'Ik ga', w: ['er', 'morgen', 'naartoe'], ok: ['er morgen naartoe'], why: 'Er early (before time), naartoe at the end.' },
-  { en: 'Nothing is happening.', start: 'Er', w: ['gebeurt', 'niets'], ok: ['gebeurt niets'], why: 'Er, verb, then the indefinite subject.' },
-  { en: "I don't feel like it.", start: 'Ik heb', w: ['er', 'geen', 'zin', 'in'], ok: ['er geen zin in'], why: 'Er early, in at the end.' },
-  { en: 'I thought about it for a long time.', start: 'Ik heb', w: ['er', 'lang', 'over', 'nagedacht'], ok: ['er lang over nagedacht'], why: 'Er early, over right before the participle: er … over = about it.' }
-];
-
 /* CEFR levels per card (A1 beginner, A2 everyday/inburgering, B1 independent). */
 const LV_ORDER = ['A1', 'A1', 'A2', 'A1', 'A1', 'A1', 'A2', 'A1', 'A2', 'A2', 'B1', 'A2', 'A2', 'A1', 'B1', 'B1'];
-const LV_ER = ['A1', 'A2', 'B1', 'B1', 'B1', 'B1', 'A2', 'B1'];
 ['A1', 'A2', 'A2', 'A2', 'B1', 'A2', 'B1', 'B1', 'B1'].forEach((l, i) => { if (LINK[i]) LINK[i].lv = l; });
 ['A2', 'A2', 'A1', 'A2', 'A2', 'B1', 'A2'].forEach((l, i) => { if (LITTLE[i]) LITTLE[i].lv = l; });
