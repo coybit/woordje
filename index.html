@@ -245,8 +245,8 @@ body.typing #vQuiz{gap:8px}
 .pt td:nth-child(2){background:#EEF3FF}
 .ernl{flex:1;font-family:Newsreader,Georgia,serif;font-size:18px;line-height:1.4;padding:6px 0}
 .erhl{background:var(--new);color:var(--ink);border-radius:4px;padding:0 3px;box-shadow:inset 0 0 0 1px var(--new-b)}
-.j1{--c:#2F5DA8;--tint:#DCE7FA}.j2{--c:#2E7D52;--tint:#DDF0E3}.j3{--c:#B26A00;--tint:#FCE9CC}.j4{--c:#7A5AA6;--tint:#ECE3F7}.j5{--c:#8A7300;--tint:#FFF4B8}
-.erhl.j1,.erhl.j2,.erhl.j3,.erhl.j4,.erhl.j5{background:var(--tint);box-shadow:inset 0 0 0 1px var(--c)}
+.j1{--c:#2F5DA8;--tint:#DCE7FA}.j2{--c:#2E7D52;--tint:#DDF0E3}.j3{--c:#B26A00;--tint:#FCE9CC}.j4{--c:#7A5AA6;--tint:#ECE3F7}.j5{--c:#8A7300;--tint:#FFF4B8}.j6{--c:#1F7A7A;--tint:#D7EFEF}
+.erhl.j1,.erhl.j2,.erhl.j3,.erhl.j4,.erhl.j5,.erhl.j6{background:var(--tint);box-shadow:inset 0 0 0 1px var(--c)}
 .eralt{background:transparent;color:var(--ink);border-radius:4px;padding:0 3px;box-shadow:inset 0 0 0 1.5px var(--muted)}
 .ertiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
 .ertile{text-align:left;border:0;border-radius:14px;padding:10px 12px;background:var(--tint);color:var(--ink);font:inherit;display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -583,7 +583,7 @@ body.notabs .tabbar{display:none}
   </div>
   <h2 class="hsect">Grammar</h2>
   <div class="hgroup">
-    <button class="hrow" id="btnGrammar"><span class="tico gram"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h6M4 12h10M4 18h6"/><path d="M14 6h6M18 18h2"/></svg></span><span class="tw"><b>How Dutch works</b><span>Word order, pronouns, er, linking and little words</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="hrow" id="btnGrammar"><span class="tico gram"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h6M4 12h10M4 18h6"/><path d="M14 6h6M18 18h2"/></svg></span><span class="tw"><b>How Dutch works</b><span>Word order, pronouns, er, the passive, little words</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="btnVerbs"><span class="tico verbs"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h16"/><path d="M17 10l3 2-3 2"/></svg></span><span class="tw"><b>Verbs</b><span>250 verbs in four tenses</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="libTenses"><span class="tico verbs"><svg class="icon" viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8"/></svg></span><span class="tw"><b>Tenses &amp; passive</b><span>Every tense on one screen, with zijn or hebben</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
@@ -737,12 +737,14 @@ body.notabs .tabbar{display:none}
     <button class="learning" data-gt="order" aria-pressed="true">Word order</button>
     <button class="learning" data-gt="pron" aria-pressed="false">Pronouns</button>
     <button class="learning" data-gt="er" aria-pressed="false">Er</button>
+    <button class="learning" data-gt="pv" aria-pressed="false">Passive</button>
     <button class="learning" data-gt="link" aria-pressed="false">Little words</button>
   </div>
   </div>
   <div id="gOrder"></div>
   <div id="gPron" hidden></div>
   <div id="gEr" hidden></div>
+  <div id="gPv" hidden></div>
   <div id="gLink" hidden></div>
 </main>
 
@@ -1342,6 +1344,7 @@ renderHome();
 <script src="mt7.js"></script>
 <script src="tenses.js"></script>
 <script src="er.js"></script>
+<script src="passive.js"></script>
 <script src="native.js"></script>
 <script src="street1.js"></script>
 <script src="street2.js"></script>

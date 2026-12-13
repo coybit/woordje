@@ -140,12 +140,12 @@ function renderPron() {
 }
 
 let gRendered = false;
-$('#btnGrammar').onclick = () => { show('grammar'); if (!gRendered) { renderOrder(); renderPron(); renderEr(); renderLink(); gRendered = true; } };
+$('#btnGrammar').onclick = () => { show('grammar'); if (!gRendered) { renderOrder(); renderPron(); renderEr(); renderPv(); renderLink(); gRendered = true; } };
 $('#gBack').onclick = () => show('home');
 $('#gTabs').onclick = (e) => {
   const b = e.target.closest('button'); if (!b) return;
   document.querySelectorAll('#gTabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  $('#gOrder').hidden = b.dataset.gt !== 'order'; $('#gPron').hidden = b.dataset.gt !== 'pron'; $('#gEr').hidden = b.dataset.gt !== 'er'; $('#gLink').hidden = b.dataset.gt !== 'link';
+  $('#gOrder').hidden = b.dataset.gt !== 'order'; $('#gPron').hidden = b.dataset.gt !== 'pron'; $('#gEr').hidden = b.dataset.gt !== 'er'; $('#gPv').hidden = b.dataset.gt !== 'pv'; $('#gLink').hidden = b.dataset.gt !== 'link';
   window.scrollTo(0, 0);
 };
 
@@ -382,18 +382,18 @@ const lkQ = { q: [], i: 0, right: 0 };
 const lkShuf = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function lkStart(mode, job) {
   lkQ.host = null; lkQ.again = null;
-  lkQ.er = mode === 'er'; lkQ.erJob = lkQ.er ? job || '' : '';
-  const pool = lkQ.er ? ERQ.filter(x => !lkQ.erJob || x.j === lkQ.erJob) : LKQ.filter(x => (x.s === 'l') === (lkSub === 'little'));
+  lkQ.pv = mode === 'pv'; lkQ.er = mode === 'er' || lkQ.pv; lkQ.erJob = lkQ.er ? job || '' : '';
+  const pool = lkQ.pv ? PVQ.filter(x => !lkQ.erJob || x.j === lkQ.erJob) : lkQ.er ? ERQ.filter(x => !lkQ.erJob || x.j === lkQ.erJob) : LKQ.filter(x => (x.s === 'l') === (lkSub === 'little'));
   const by = (f) => lkShuf(pool.filter(f));
-  lkQ.q = lkQ.erJob
+  lkQ.q = lkQ.erJob || lkQ.pv
     ? lkShuf([...by(x => x.g).slice(0, 4), ...by(x => !x.u && !x.g && !x.start).slice(0, 3), ...by(x => x.start).slice(0, 3)])
     : lkQ.er
     ? lkShuf([...by(x => x.u).slice(0, 3), ...by(x => x.g).slice(0, 3), ...by(x => !x.u && !x.g && !x.start).slice(0, 2), ...by(x => x.start).slice(0, 2)])
     : lkShuf([...by(x => x.g).slice(0, 4), ...by(x => !x.g && !x.start).slice(0, 3), ...by(x => x.start).slice(0, 3)]);
   lkQ.i = 0; lkQ.right = 0; lkAsk();
 }
-const lkBox = () => lkQ.host || (lkQ.er ? $('#gEr') : $('#gLink'));
-const lkBack = () => lkQ.host ? lkQ.onBack() : lkQ.er ? renderEr(lkQ.erJob) : renderLink();
+const lkBox = () => lkQ.host || (lkQ.pv ? $('#gPv') : lkQ.er ? $('#gEr') : $('#gLink'));
+const lkBack = () => lkQ.host ? lkQ.onBack() : lkQ.pv ? renderPv(lkQ.erJob) : lkQ.er ? renderEr(lkQ.erJob) : renderLink();
 function lkAsk() {
   const box = lkBox(); box.textContent = ''; window.scrollTo(0, 0);
   if (lkQ.i >= lkQ.q.length) return lkDone();
@@ -485,8 +485,8 @@ function lkDone() {
   const c = mtEl('div', 'vcard mtcard');
   c.append(mtEl('div', 'eyebrow', 'Quiz done'), mtEl('div', 'mten', r + ' / ' + n),
     mtEl('p', 'grule', r === n ? 'Perfect! Lekker bezig.' : r >= n * 0.7 ? 'Goed zo! Check the cards for the ones you missed.' : 'Keep going: look at the coloured patterns once more, then try again.'));
-  const again = mtEl('button', 'btn primary', 'New quiz'); again.onclick = () => lkQ.again ? lkQ.again() : lkStart(lkQ.er ? 'er' : '', lkQ.erJob);
-  const back = mtEl('button', 'btn', lkQ.host ? 'Back' : lkQ.er ? 'Back to er' : lkSub === 'little' ? 'Back to little words' : 'Back to linking words'); back.onclick = lkBack;
+  const again = mtEl('button', 'btn primary', 'New quiz'); again.onclick = () => lkQ.again ? lkQ.again() : lkStart(lkQ.pv ? 'pv' : lkQ.er ? 'er' : '', lkQ.erJob);
+  const back = mtEl('button', 'btn', lkQ.host ? 'Back' : lkQ.pv ? 'Back to the passive' : lkQ.er ? 'Back to er' : lkSub === 'little' ? 'Back to little words' : 'Back to linking words'); back.onclick = lkBack;
   c.append(again, back); box.append(c);
   if (r >= n * 0.7) cheer(c);
 }

@@ -15,7 +15,8 @@ const CHEV = '<svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/
 
 /* ---- The course: each unit of the Sentence builder, plus the grammar, phrases and quizzes that belong to it.
    Refs: o:N word order card · p pronouns · e:job er chapter · k:N linking card · l:N little-words card · t tenses
-   ph:Category phrasebook · nv:Title Sound natural card · q:pool quiz (er, er:job, link, little). */
+   v:step passive chapter (now, past, done, door, er, modal, become, alt, fixed)
+   ph:Category phrasebook · nv:Title Sound natural card · q:pool quiz (er, er:job, pv, pv:step, link, little). */
 const COURSE = {
   0: { g: ['o:0', 'o:7', 'o:6', 'o:14'], ph: ['ph:Greetings and goodbyes', 'ph:Politeness and courtesy', 'nv:One-word reactions'] },
   8: { g: ['p', 'o:4', 'o:3'], ph: ['ph:Introductions and small talk', 'ph:Family and friends'] },
@@ -23,18 +24,18 @@ const COURSE = {
   19: { g: ['k:0', 'k:1', 'k:5'], ph: ['ph:Feelings and opinions', 'nv:No problem, it\'s fine'], q: ['link'] },
   23: { g: ['o:2', 'o:12', 'o:13'], ph: ['ph:Restaurants and cafés', 'nv:Café and restaurant', 'nv:Thanks and sorry'] },
   27: { g: ['o:2', 'l:0', 'e:place'], ph: ['ph:Shopping and prices', 'ph:Directions and transport', 'ph:Health and emergencies', 'ph:Home and daily life', 'nv:Out and about'], q: ['er:place'] },
-  36: { g: ['t', 'o:6', 'o:11'], ph: ['ph:Work and office', 'ph:Phone and internet', 'ph:Learning Dutch', 'nv:At work', 'nv:Phone and messages'] },
+  36: { g: ['t', 'o:6', 'o:11', 'v:become'], ph: ['ph:Work and office', 'ph:Phone and internet', 'ph:Learning Dutch', 'nv:At work', 'nv:Phone and messages'] },
   43: { g: ['l:2', 'l:4', 'e:qty'], ph: ['ph:Celebrations and wishes', 'nv:Praise like a native', 'nv:Wishing people well', 'nv:Small talk', 'nv:Making plans'], q: ['er:qty'] },
-  50: { g: ['o:15', 'k:6', 'o:8', 't'], ph: [], q: ['link'] },
+  50: { g: ['o:15', 'k:6', 'o:8', 'v:now', 'v:door', 'v:fixed', 't'], ph: [], q: ['link', 'pv:now'] },
   58: { g: ['e:prep', 'l:0', 'l:1', 'l:5', 'l:6', 'o:14'], ph: ['nv:The little words', 'nv:Maar: go ahead, just, only', 'nv:Hoor: friendly, reassuring', 'nv:Even: just, quickly, a moment'], q: ['er:prep', 'little'] },
   63: { g: ['o:10', 'l:3'], ph: ['ph:Money, bank and post', 'ph:Hotel and accommodation', 'ph:Travel and sightseeing', 'nv:Moaning (a Dutch hobby)'], q: ['little'] },
   73: { g: ['l:4', 'k:3', 'o:16'], ph: ['ph:Getting help and understanding', 'nv:When you don\'t understand', 'nv:Tags in conversation', 'nv:Agreeing and disagreeing'], q: ['little'] },
-  82: { g: ['o:16', 'k:2', 'k:7', 't'], ph: ['nv:Everyday sayings'], q: ['link'] },
+  82: { g: ['o:16', 'k:2', 'k:7', 'v:past', 'v:done', 't'], ph: ['nv:Everyday sayings'], q: ['link', 'pv:past', 'pv:done'] },
   86: { g: ['k:3'], ph: ['ph:Dutch idioms and sayings', 'ph:Everyday expressions and slang', 'nv:A bit of irony'] },
   89: { g: ['o:12', 'e:fixed'], ph: ['ph:Dutch life and culture', 'nv:Stack them: maar even … hoor'], q: ['er'] },
   100: { g: ['k:4', 'k:2', 'o:11', 'k:7'], ph: [], q: ['link'] },
   105: { g: ['l:4', 'o:16', 'e:prep', 'p'], ph: ['ph:Feelings and opinions'], q: ['er:prep', 'little'] },
-  111: { g: ['t', 'e:sub', 'e:prep', 'p'], ph: [], q: ['er'] },
+  111: { g: ['v:er', 'v:modal', 'v:alt', 't', 'e:sub', 'e:prep', 'p'], ph: [], q: ['pv', 'er'] },
   115: { g: ['k:4', 'k:8'], ph: ['ph:Dutch idioms and sayings'], q: ['link'] }
 };
 const UNITS = MT_UNITS.slice().sort((a, b) => a[0] - b[0]).map((u, i, arr) => {
@@ -63,7 +64,7 @@ window.weakMark = (it, good) => {
   if (good) { if (weak[k]) { weak[k]--; if (!weak[k]) delete weak[k]; } } else weak[k] = Math.min(3, (weak[k] || 0) + 1);
   lsSet('woordje.weak', weak); dayMark();
 };
-const allQ = () => LKQ.concat(ERQ);
+const allQ = () => LKQ.concat(ERQ, PVQ);
 const weakList = () => allQ().filter(x => weak[qKey(x)]);
 { const _rate = rate; rate = function (r) { dayMark(); return _rate(r); }; }
 { const _done = mtDone; mtDone = function () { dayMark(); return _done(); }; }
@@ -110,6 +111,7 @@ function refInfo(r) {
     case 'o': return { t: ORDER[+a].t, c: 'Word order', lv: LV_ORDER[+a] };
     case 'p': return { t: 'Pronouns: ik, mij, mijn, zich…', c: 'Pronouns' };
     case 'e': { const j = ER_JOBS.find(x => x.id === a); return j ? { t: 'Er: ' + j.t, c: 'Er · job ' + j.n, lv: j.lv } : { t: 'Everyday expressions with er', c: 'Er', lv: 'A2' }; }
+    case 'v': { const s = PV_STEPS.find(x => x.id === a); return s ? { t: 'Passive: ' + s.t, c: 'Passive · step ' + s.n, lv: s.lv } : PV_EXTRA[a]; }
     case 'k': return { t: LINK[+a].t, c: 'Linking words', lv: LINK[+a].lv };
     case 'l': return { t: LITTLE[+a].t, c: 'Little words', lv: LITTLE[+a].lv };
     case 't': return { t: 'Tenses and the passive', c: 'Verbs · cheat sheet' };
@@ -124,6 +126,7 @@ function openRef(r) {
   if (k === 'o') { openGrammar('order'); scrollToTitle('#gOrder', (+a + 1) + '. ' + ORDER[+a].t); }
   else if (k === 'p') openGrammar('pron');
   else if (k === 'e') { openGrammar('er'); renderEr(a === 'fixed' ? '' : a); if (a === 'fixed') scrollToTitle('#gEr', 'Everyday expressions'); }
+  else if (k === 'v') { openGrammar('pv'); renderPv(a); }
   else if (k === 'k' || k === 'l') { lkSub = k === 'k' ? 'link' : 'little'; openGrammar('link'); renderLink(); scrollToTitle('#gLink', (k === 'k' ? LINK : LITTLE)[+a].t); }
   else if (k === 't') { show('verbs'); renderChips(); $('#vTabs button[data-vt=tenses]').click(); }
   else if (k === 'ph') { phState.cat = a; phState.term = ''; const q = $('#phSearch'); if (q) q.value = ''; show('phrases'); phChips(); phList(); }
@@ -132,15 +135,19 @@ function openRef(r) {
 }
 
 /* ---- Quizzes inside Practice ---- */
+const PV_EXTRA = { become: { t: 'Worden: "become" or passive?', c: 'Passive', lv: 'A2' }, alt: { t: 'Passive or not? How people really say it', c: 'Passive', lv: 'B1' }, fixed: { t: 'Everyday passive phrases', c: 'Passive', lv: 'A2' } };
 const ER_LV = { sub: 'A1', place: 'A2', qty: 'A2', fixed: 'A2', prep: 'B1' };
 function qPool(p) {
   if (p === 'er') return ERQ;
   if (p.startsWith('er:')) return ERQ.filter(x => x.j === p.slice(3));
+  if (p === 'pv') return PVQ;
+  if (p.startsWith('pv:')) return PVQ.filter(x => x.j === p.slice(3));
   if (p === 'link') return LKQ.filter(x => x.s !== 'l');
   if (p === 'little') return LKQ.filter(x => x.s === 'l');
   return [];
 }
-const qName = { er: 'Er quiz', link: 'Linking words quiz', little: 'Little words quiz', 'er:sub': 'Er quiz · job 1', 'er:place': 'Er quiz · job 2', 'er:qty': 'Er quiz · job 3', 'er:prep': 'Er quiz · job 4' };
+const qName = { er: 'Er quiz', link: 'Linking words quiz', little: 'Little words quiz', 'er:sub': 'Er quiz · job 1', 'er:place': 'Er quiz · job 2', 'er:qty': 'Er quiz · job 3', 'er:prep': 'Er quiz · job 4', pv: 'Passive quiz' };
+PV_STEPS.forEach(s => { qName['pv:' + s.id] = 'Passive quiz · step ' + s.n; });
 function qMake(pool, n) {
   const by = (f) => lkShuf(pool.filter(f));
   const pick = lkShuf([...by(x => x.u).slice(0, 3), ...by(x => x.g).slice(0, 4), ...by(x => !x.u && !x.g && !x.start).slice(0, 3), ...by(x => x.start).slice(0, 3)]);
@@ -157,7 +164,8 @@ function mixList() {
   const L = LEVELS.indexOf(userLevel());
   const er = ERQ.filter(x => LEVELS.indexOf(ER_LV[x.j] || 'A2') <= Math.max(L, 0));
   const little = qPool('little'), link = qPool('link');
-  return lkShuf([...qMake(er, 4), ...qMake(little, 3), ...qMake(L >= 1 ? link : little, 3)].filter((x, i, a) => a.indexOf(x) === i)).slice(0, 10);
+  const pv = PVQ.filter(x => LEVELS.indexOf(PV_LV[x.j]) <= Math.max(L, 0));
+  return lkShuf([...qMake(er, pv.length ? 3 : 4), ...qMake(pv, 2), ...qMake(little, 3), ...qMake(L >= 1 ? link : little, 3)].filter((x, i, a) => a.indexOf(x) === i)).slice(0, 10);
 }
 const startMix = () => pqStart(mixList, '5-minute mix');
 const startWeak = () => pqStart(() => lkShuf(weakList()).slice(0, 10), 'Weak spots');
@@ -213,7 +221,7 @@ function renderToday() {
   const cards = $('#tdCards'); cards.textContent = '';
   const mix = mtEl('section', 'today');
   const mi = mtEl('span', 'tico mt'); mi.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>';
-  const mt = mtEl('div', 'tw'); mt.append(mtEl('h2', null, '5-minute mix'), mtEl('p', null, '10 quick questions at ' + userLevel() + ': er, word order, little words.'));
+  const mt = mtEl('div', 'tw'); mt.append(mtEl('h2', null, '5-minute mix'), mtEl('p', null, '10 quick questions at ' + userLevel() + ': er, word order, little words' + (LEVELS.indexOf(userLevel()) ? ', passive.' : '.')));
   const mb = mtEl('button', 'btn primary sm', 'Go'); mb.onclick = () => navOpen(startMix);
   mix.append(mi, mt, mb); cards.append(mix);
   const wl = weakList().length;
@@ -330,6 +338,7 @@ function renderPractice() {
   box.append(mtEl('h2', 'hsect', 'Grammar quizzes'));
   const gr = mtEl('div', 'hgroup');
   gr.append(hubRow('Er · all four jobs', 'There is, there, of them, with it', () => navOpen(() => startPool('er')), null));
+  gr.append(hubRow('Passive', 'wordt gemaakt, is gemaakt, door, er wordt…', () => navOpen(() => startPool('pv')), null));
   gr.append(hubRow('Linking words', 'omdat, want, daarom, als, zou…', () => navOpen(() => startPool('link')), null));
   gr.append(hubRow('Little words', 'al, nog, bijna, even, gewoon…', () => navOpen(() => startPool('little')), null));
   gr.append(hubRow('Verb forms', 'Present, past and perfect of 250 verbs', () => navOpen(() => $('#btnVerbs').onclick()), null));
@@ -337,6 +346,9 @@ function renderPractice() {
   const jobs = mtEl('div', 'chips'); jobs.style.margin = '10px 0 0';
   for (const j of ER_JOBS) { const b = mtEl('button', 'chip', 'Er job ' + j.n + ': ' + j.name); b.onclick = () => navOpen(() => startPool('er:' + j.id)); jobs.append(b); }
   box.append(jobs);
+  const steps = mtEl('div', 'chips'); steps.style.margin = '8px 0 0';
+  for (const s of PV_STEPS) { const b = mtEl('button', 'chip', 'Passive ' + s.n + ': ' + s.name); b.onclick = () => navOpen(() => startPool('pv:' + s.id)); steps.append(b); }
+  box.append(steps);
 
   box.append(mtEl('h2', 'hsect', 'Flashcards'));
   const fc = mtEl('div', 'hgroup');
@@ -356,6 +368,8 @@ function libIndex() {
   ORDER.forEach((o, i) => gr.push({ t: o.t, c: 'Word order', r: 'o:' + i, k: o.t + ' ' + (o.r || '') }));
   gr.push({ t: 'Pronouns', c: 'Pronouns', r: 'p', k: 'pronouns ik mij mijn jij jou jouw hij hem zijn zij haar wij ons onze zich u uw hun hen ' + PRON_NOTES.map(x => x.join(' ')).join(' ') });
   for (const j of ER_JOBS) gr.push({ t: 'Er: ' + j.t, c: 'Er · job ' + j.n, r: 'e:' + j.id, k: 'er ' + j.t + ' ' + j.idea + ' ' + (j.forms || []).map(x => x[0]).join(' ') });
+  for (const s of PV_STEPS) gr.push({ t: 'Passive: ' + s.t, c: 'Passive · step ' + s.n, r: 'v:' + s.id, k: 'passive passief lijdende vorm worden wordt werd ' + s.t + ' ' + s.idea + ' ' + s.groups.map(g => g.ex.map(e => e[0] + ' ' + e[1]).join(' ')).join(' ') });
+  for (const id in PV_EXTRA) gr.push({ t: PV_EXTRA[id].t, c: 'Passive', r: 'v:' + id, k: 'passive worden ' + (id === 'fixed' ? PV_FIXED : id === 'alt' ? PV_ALT : PV_BECOME).map(e => e.join(' ')).join(' ') });
   gr.push({ t: 'Everyday expressions with er', c: 'Er', r: 'e:fixed', k: 'er ' + ER_FIXED.map(x => x[0].replace(/[\[\]]/g, '')).join(' ') });
   LINK.forEach((x, i) => gr.push({ t: x.t, c: 'Linking words', r: 'k:' + i, k: x.t + ' ' + x.r + ' ' + x.w.map(w => w.join(' ')).join(' ') }));
   LITTLE.forEach((x, i) => gr.push({ t: x.t, c: 'Little words', r: 'l:' + i, k: x.t + ' ' + x.r + ' ' + x.w.map(w => w.join(' ')).join(' ') }));
