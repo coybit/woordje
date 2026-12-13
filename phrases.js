@@ -26,7 +26,7 @@ async function speakNl(text) {
   if (!('speechSynthesis' in window)) return toast('Speech is not supported in this browser.');
   await voicesReady();
   const voice = dutchVoice();
-  if (!voice) return toast('No Dutch voice on this device. See Voice & speed on the home screen.');
+  if (!voice) return toast('No Dutch voice on this device. See Voice settings on the home screen.');
   const u = nlUtter(text, voice);
   u.onerror = (e) => { if (e.error !== 'interrupted' && e.error !== 'canceled') toast('Could not play audio (' + (e.error || 'unknown') + ').'); };
   markTalking(u);
