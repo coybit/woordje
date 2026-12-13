@@ -183,9 +183,9 @@ function mtEl(tag, cls, text) { const e = document.createElement(tag); if (cls) 
 function mtSpk(text, label) { const b = mtEl('button', 'phbtn'); b.innerHTML = SPK; b.setAttribute('aria-label', label || 'Hear ' + text); b.onclick = () => speakNl(text); return b; }
 
 function mtHome() {
-  mtStop();
+  mtStop(); mtS.fromNav = false;
   const box = $('#mtBody'); box.textContent = '';
-  $('#mtTitle').textContent = 'Speaking lessons';
+  $('#mtTitle').textContent = 'Sentence builder';
   const intro = mtEl('div', 'vcard');
   intro.append(mtEl('p', 'grule', 'Build Dutch sentences yourself, one small piece at a time. Read the English, take your time to think it out, then say it out loud. No memorising: each step reuses everything before it.'));
   const nxt = mtNext();
@@ -438,14 +438,14 @@ function mtRate(ok) {
   mtS.pos++; mtStep();
 }
 
-function mtReview() {
+function mtReview(range) {
   mtStop();
-  const pool = [];
-  MT.forEach((L, i) => { if (mtProg[i] && mtProg[i].done) L.steps.forEach(s => pool.push(s)); });
+  const pool = []; mtS.range = Array.isArray(range) ? range : null;
+  MT.forEach((L, i) => { if (mtS.range ? i >= mtS.range[0] && i < mtS.range[1] : mtProg[i] && mtProg[i].done) L.steps.forEach(s => pool.push(s)); });
   for (let i = pool.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [pool[i], pool[k]] = [pool[k], pool[i]]; }
   mtS.review = true; mtS.steps = pool.slice(0, 15);
   mtS.queue = mtS.steps.map((_, j) => j); mtS.pos = 0; mtS.first = 0; mtS.missed = new Set(); mtS.mates = 0; mtS.judged = 0;
-  $('#mtTitle').textContent = 'Mixed review';
+  $('#mtTitle').textContent = mtS.range ? 'Unit check' : 'Mixed review';
   mtStep();
 }
 
@@ -455,7 +455,7 @@ function mtDone() {
     const card = mtEl('div', 'vcard');
     card.append(mtEl('div', 'eyebrow', 'Review done'), mtEl('div', 'mten', mtS.first + ' of ' + n + ' right first time'));
     card.append(mtEl('p', 'grule', mtS.first === n ? 'Everything is still there. Time for a new lesson.' : 'Good work. Mixing old sentences is how they stick.'));
-    const again = mtEl('button', 'btn primary', 'Another review'); again.onclick = mtReview;
+    const again = mtEl('button', 'btn primary', 'Another review'); again.onclick = () => mtReview(mtS.range);
     const bk = mtEl('button', 'linkbtn', 'All lessons'); bk.onclick = mtHome;
     card.append(again, bk); box.append(card); cheer(card); return;
   }
@@ -521,6 +521,6 @@ function mtStop() { mtStopRec(); if (mtS.listen) { mtS.listen = false; clearTime
 
 $('#btnMt').onclick = () => { show('mt'); mtHome(); };
 $('#mtBack').onclick = () => {
-  const inLesson = $('#mtTitle').textContent !== 'Speaking lessons';
-  if (inLesson) mtHome(); else { mtStop(); show('home'); }
+  const inLesson = $('#mtTitle').textContent !== 'Sentence builder';
+  if (inLesson && !mtS.fromNav) mtHome(); else { mtStop(); mtS.fromNav = false; show('home'); }
 };

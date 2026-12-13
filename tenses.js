@@ -1,5 +1,5 @@
 'use strict';
-/* Verb trainer → Tenses: a one-screen cheat sheet of every tense, active and passive.
+/* Verbs → Tenses: a one-screen cheat sheet of every tense, active and passive.
    Row: [name, CEFR level, formula, Dutch example with [verb parts] marked, English]. */
 const TENSE_SHEET = [
   { t: 'Now and future', rows: [
