@@ -71,7 +71,32 @@ const NATIVE_EXP = [
     list: [['…, joh!', 'mate, come on', 'Friendly and a bit casual: Natuurlijk joh! = Of course!'], ['…, hè?', "…, isn't it? …, right?", 'Mooi weer, hè?'], ['Ja hoor.', 'Sure.', 'Friendly, or sarcastic with the right tone.'], ['Nee hoor.', 'No, not at all.'], ['…, toch?', '…, right?'], ['zeg maar', 'like, sort of', 'Filler: Het is, zeg maar, een soort café.'], ['weet je', 'you know'], ['Nou ja.', 'Oh well.'], ['Ach ja.', 'Oh well. Never mind.']],
     ex: [['Stoor ik? — [Nee hoor], kom binnen.', 'Am I disturbing you? — Not at all, come in.'], ['Lekker weer, [hè]?', "Nice weather, isn't it?"]] },
   { t: 'A bit of irony', r: 'Dutch humour is dry. These say the opposite of what they mean, so watch the tone.',
-    list: [['Lekker belangrijk.', 'Like that matters.'], ['Nou, lekker dan!', 'Well, great!', 'When something goes wrong.'], ['Ja hoor…', 'Yeah, right…'], ['Goh, wat verrassend.', 'Gee, what a surprise.'], ['Lekker bezig!', 'Nice going!', 'Real praise, or sarcastic after a mistake.']] }
+    list: [['Lekker belangrijk.', 'Like that matters.'], ['Nou, lekker dan!', 'Well, great!', 'When something goes wrong.'], ['Ja hoor…', 'Yeah, right…'], ['Goh, wat verrassend.', 'Gee, what a surprise.'], ['Lekker bezig!', 'Nice going!', 'Real praise, or sarcastic after a mistake.']] },
+  { lv: 'A2', t: 'Maar: go ahead, just, only', r: 'Besides "but", maar after the verb turns an order into a friendly invitation: go ahead, feel free. It also means "only", and it turns up in lots of sayings.',
+    list: [['Kom maar binnen.', 'Come on in.', 'A friendly invitation, not an order.'], ['Ga maar zitten.', 'Have a seat. Go ahead and sit.'], ['Zeg het maar.', 'Go ahead, tell me. What can I get you?', 'What staff say at the counter. Polite: Zegt u het maar.'],
+      ['Doe mij maar een koffie.', "I'll have a coffee."], ['Doe maar.', 'Go ahead. Sure.'], ['Laat maar.', 'Never mind. Forget it.'], ['Neem maar.', 'Take it, go ahead.'], ['Probeer maar.', 'Go on, try it.'], ['Vraag maar.', 'Feel free to ask.'],
+      ['Rustig maar.', 'Easy now. Calm down.'], ['Wacht maar.', "Just wait. You'll see.", 'Can sound like a playful warning.'], ['Zie maar.', "Up to you. See what you can do."], ['Dat zou ik maar niet doen.', "I wouldn't do that if I were you.", 'A polite warning.'],
+      ['Maar goed…', 'Anyway…', 'To move on in a story.'], ['Het is maar een spelletje.', "It's only a game."], ['Het is maar vijf minuten lopen.', "It's only a five-minute walk."], ['Als het maar leuk is.', 'As long as it is fun.'],
+      ['Was het maar weekend!', 'If only it were the weekend!'], ['Je moet het maar durven!', 'The nerve! Some people!', 'About cheeky behaviour.'], ['Dat moet je zelf maar weten.', "That's up to you.", 'Can sound a bit cool or annoyed.'],
+      ['Doe maar gewoon, dan doe je al gek genoeg.', "Just act normal, that's crazy enough.", 'The national motto.']],
+    tip: 'Ga zitten! is an order. Ga maar zitten is an invitation. One small word, very different feeling.' },
+  { lv: 'A2', t: 'Hoor: friendly, reassuring', r: 'Hoor (literally "hear") at the very end of a sentence adds warmth. It reassures, softens a no, or makes a statement friendlier. Said flat, it can sound annoyed or sarcastic. Mostly spoken.',
+    list: [['Ja hoor!', 'Sure! Of course!', 'A warm yes.'], ['Nee hoor.', 'No, not at all.', 'A friendly no.'], ['Ja hoor…', 'Yeah, right…', 'Flat tone: sarcastic.'], ['Geen probleem hoor.', 'No problem at all.'],
+      ['Het geeft niet hoor.', "Don't worry, it's fine."], ['Het is goed hoor.', "It's fine, really."], ['Hij doet niks hoor!', "Don't worry, he doesn't bite!", 'What every Dutch dog owner says.'], ['Ik ben niet boos hoor.', "I'm not angry, really."],
+      ['Dat valt wel mee hoor.', "It's not that bad, really."], ['Ik kom zo hoor!', "I'm coming, don't worry!"], ['Doe maar rustig aan hoor.', 'Take your time.'], ['Lekker hoor!', 'Really tasty! Lovely!'],
+      ['Mooi hoor!', 'Very nice!', 'Also sarcastic with a flat tone.'], ['Dank je wel hoor!', 'Thanks a lot!'], ['Succes hoor!', 'Good luck!'], ['Tot morgen hoor!', 'See you tomorrow!'],
+      ['Nou, dat weet ik niet hoor.', "Well, I'm not so sure about that.", 'Polite doubt.'], ['Ik zeg het maar even hoor.', 'Just saying.', 'Gentle criticism.']],
+    tip: 'Hoor always goes last. Keep it for speech and chat: in an email it can sound old-fashioned or patronising.' },
+  { lv: 'A1', t: 'Even: just, quickly, a moment', r: 'Even makes a request or action small and quick: "just for a sec". It is the most useful word for sounding polite and relaxed. On its own, Even… means "Hang on, let me…".',
+    list: [['Even kijken.', 'Let me see.'], ['Even denken…', 'Let me think…'], ['Wacht even!', 'Wait a sec!'], ['Heb je even?', 'Got a minute?'], ['Mag ik er even langs?', 'Can I just get past?'], ['Kun je even helpen?', 'Could you give me a hand?'],
+      ['Ik ga even boodschappen doen.', "I'm just popping to the shops."], ['Ik moet even naar de wc.', 'I just need the toilet.'], ['Ik bel je zo even terug.', "I'll call you back in a minute."], ['Even voorstellen: ik ben Sara.', "Let me introduce myself: I'm Sara."],
+      ['Even geduld, alstublieft.', 'One moment, please.', 'Shops, phone queues.'], ['Even niet.', 'Not now. Not right now.', "When you can't deal with something."], ['Ik ben er even niet.', "I'm away for a bit.", 'Voicemail, out of office.'],
+      ['Even ter info: …', 'Just so you know: …', 'Chat and email.'], ['Doe even normaal!', 'Just behave! Act normal!', 'Irritated.'], ['Effe chillen.', 'Just chilling.', 'Effe = spoken even, very casual.'], ['ff', 'even, in texts', 'ff wachten = wait a sec, ff bellen = quick call.']],
+    tip: 'Even + adjective can also mean "just as": Ik ben even oud als jij = I am just as old as you. The English word "even" is zelfs.' },
+  { lv: 'B1', t: 'Stack them: maar even … hoor', r: 'Natives stack these words. The order is fixed: maar before even, and hoor at the very end.',
+    list: [['Kom maar even kijken.', 'Come and have a look.'], ['Ga maar even zitten hoor.', 'Do sit down for a moment.'], ['Wacht maar even hoor.', "Just wait a moment, it's fine."], ['Doe maar even rustig aan.', 'Just take it easy for a bit.'],
+      ['Laat maar even.', 'Leave it for now.'], ['Zeg het maar even.', 'Go on, tell me.'], ['Ik kijk het nog wel even na hoor.', "I'll check it, don't worry."], ['Probeer het maar eens.', 'Go on, give it a try.', 'Eens: like even, softens a suggestion.']],
+    tip: 'Kom maar even, never "kom even maar". Hoor never goes in the middle.' }
 ];
 
 function nvCards(cards, box) {
@@ -257,7 +282,16 @@ const NV_DRILL = [
   ['Irony: your friend drops the cake on the floor. Tease them.', 'Lekker bezig! / Nou, lekker bezig! / Goed gedaan, hoor!'],
   ['Irony: someone brags about something you couldn\'t care less about.', 'Lekker belangrijk. / Nou, lekker belangrijk!'],
   ['Irony: "I\'ll be on time tomorrow, promise!" You don\'t believe it.', 'Ja hoor… / Ja ja. / Ja hoor, tuurlijk.'],
-  ['Irony: the bus is late again. Of course it is.', 'Goh, wat verrassend. / Wat verrassend. / Hoe verrassend.']
+  ['Irony: the bus is late again. Of course it is.', 'Goh, wat verrassend. / Wat verrassend. / Hoe verrassend.'],
+  // maar, hoor, even
+  ['You work at a counter. Invite the next customer to order.', 'Zegt u het maar. / Zeg het maar. / Wat mag het zijn?'],
+  ['A friend knocks on your open door. Invite them in warmly.', 'Kom maar binnen! / Kom binnen! / Kom maar!'],
+  ['Your dog runs up to a nervous stranger. Reassure them.', 'Hij doet niks hoor! / Hij doet niets hoor! / Hij doet niks!'],
+  ['Your friend asks if you are angry. You are not.', 'Nee hoor! / Nee hoor, helemaal niet. / Ik ben niet boos hoor.'],
+  ['You need a moment to look something up.', 'Even kijken. / Even kijken hoor. / Momentje, even kijken.'],
+  ['Ask a colleague if they have a minute.', 'Heb je even? / Heb je even tijd? / Heb je effe?'],
+  ['You asked for something, then changed your mind.', 'Laat maar. / Laat maar zitten. / Nee, laat maar.'],
+  ['Someone is in a hurry for you. Tell them to take their time.', 'Doe maar rustig aan. / Rustig aan hoor. / Doe maar rustig aan hoor.']
 ];
 const nvP = { q: [], i: 0, right: 0, mode: 'sit', again: new Set() };
 const nvShuf = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
