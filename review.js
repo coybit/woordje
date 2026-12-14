@@ -45,9 +45,17 @@ function rvSaved() {
   return out;
 }
 const dueList = () => { rvSaved(); return Object.keys(srs).filter(k => srs[k].d <= Date.now() && PH_BY_NL.has(k)).sort((a, b) => srs[a].d - srs[b].d); };
+/* A shuffle that stays the same all day and changes tomorrow, so new phrases come from every category. */
+function dayShuffle(a, salt) {
+  const d = new Date(), key = d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate() + '|' + (salt || 0); let h = 1779033703;
+  for (let k = 0; k < key.length; k++) { h = Math.imul(h ^ key.charCodeAt(k), 3432918353); h = (h << 13) | (h >>> 19); }
+  const rnd = () => { h = (h + 0x6D2B79F5) | 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  for (let k = 0; k < 4; k++) rnd();
+  a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a;
+}
 const newList = () => {
   const extra = rvSaved().filter(p => !srs[p.nl] && !phKnown.has(p.nl)).map(p => p.nl);
-  const all = PHRASES.filter(p => !srs[p.nl] && !phKnown.has(p.nl) && catOn(p.cat));
+  const all = dayShuffle(PHRASES.filter(p => !srs[p.nl] && !phKnown.has(p.nl) && catOn(p.cat)));
   return [...new Set([...extra, ...all.filter(p => phSaved.has(p.nl)).map(p => p.nl), ...all.map(p => p.nl)])];
 };
 const newQuota = () => Math.max(0, srsCfg.newPerDay - newToday());

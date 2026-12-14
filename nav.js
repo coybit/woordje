@@ -211,6 +211,33 @@ function continueCard(compact) {
   const un = mtEl('button', 'linkbtn', 'Open unit'); un.onclick = () => navOpen(() => openUnit(u.i));
   btns.append(go, un); c.append(btns); return c;
 }
+/* ---- Lesson of the day: a random lesson at or below your level, the same all day, with a reroll ---- */
+function dayPick(reroll) {
+  const today = dayStr(new Date()), saved = lsGet('woordje.pick', {});
+  const L = LEVELS.indexOf(userLevel()), next = allDone() ? -1 : mtNext();
+  const pool = MT.map((_, i) => i).filter(i => i !== next && LEVELS.indexOf(unitOf(i).lv) <= L);
+  if (!pool.length) return -1;
+  if (!reroll && saved.day === today && pool.includes(saved.i)) return saved.i;
+  const week = Date.now() - 7 * 864e5;
+  const hist = (saved.hist || []).slice(-6);
+  const fresh = pool.filter(i => !(mtProg[i] && mtProg[i].at > week) && i !== saved.i && !hist.includes(i));
+  const from = fresh.length ? fresh : pool.filter(i => i !== saved.i);
+  const i = reroll ? from[Math.floor(Math.random() * from.length)] : dayShuffle(from, 7)[0];
+  if (saved.day !== today && saved.i != null) hist.push(saved.i);
+  lsSet('woordje.pick', { day: today, i, hist: hist.slice(-6) }); return i;
+}
+function pickCard(reroll) {
+  const i = dayPick(reroll), sec = mtEl('section', 'today'); sec.id = 'tdPick';
+  if (i < 0) return sec;
+  const u = unitOf(i), ic = mtEl('span', 'tico phr');
+  ic.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/></svg>';
+  const tw = mtEl('div', 'tw'); const h = mtEl('h2', null, MT[i].t); h.append(lvlTag(u.lv));
+  const ag = mtEl('button', 'linkbtn', 'Another'); ag.style.cssText = 'align-self:flex-start;margin-top:2px';
+  ag.onclick = () => { const c = pickCard(true); sec.replaceWith(c); };
+  tw.append(mtEl('div', 'eyebrow', 'Lesson of the day' + (lessonDone(i) ? ' · review' : '')), h, mtEl('p', null, u.n + ' · ' + u.name), ag);
+  const go = mtEl('button', 'btn primary sm', 'Start'); go.onclick = () => navOpen(() => openLesson(i));
+  sec.append(ic, tw, go); return sec;
+}
 function renderToday() {
   const h = new Date().getHours();
   $('#tdHello').textContent = h < 12 ? 'Goedemorgen!' : h < 18 ? 'Goedemiddag!' : 'Goedenavond!';
@@ -219,6 +246,7 @@ function renderToday() {
   $('#tdSub').textContent = 'Level ' + userLevel() + (st ? ' · 🔥 ' + st + (st === 1 ? ' day' : ' days') + ' in a row' : ' · Do one thing today to start a streak');
   const cont = $('#tdContinue'); cont.textContent = ''; cont.append(continueCard());
   const cards = $('#tdCards'); cards.textContent = '';
+  cards.append(pickCard());
   const mix = mtEl('section', 'today');
   const mi = mtEl('span', 'tico mt'); mi.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>';
   const mt = mtEl('div', 'tw'); mt.append(mtEl('h2', null, '5-minute mix'), mtEl('p', null, '10 quick questions at ' + userLevel() + ': er, word order, little words' + (LEVELS.indexOf(userLevel()) ? ', passive.' : '.')));
