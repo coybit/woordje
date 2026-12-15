@@ -41,6 +41,7 @@ function rvSaved() {
   const out = [];
   if (typeof nvStars !== 'undefined' && nvStars.size) { const m = new Map(nvIndex().map(x => [x.nl, x])); for (const nl of nvStars) { const x = m.get(nl); if (x) out.push({ nl, en: x.en, cat: 'Sound natural' }); } }
   if (typeof stSaved !== 'undefined' && stSaved.size) { const m = new Map(STREET.map(x => [x.nl, x])); for (const nl of stSaved) { const x = m.get(nl); if (x) out.push({ nl, en: x.fig, cat: 'Slang & sayings' }); } }
+  if (typeof ewSavedMap !== 'undefined') for (const nl in ewSavedMap) out.push({ nl, en: ewSavedMap[nl], cat: 'Earworms' });
   for (const p of out) if (!PH_BY_NL.has(p.nl)) PH_BY_NL.set(p.nl, p);
   return out;
 }
