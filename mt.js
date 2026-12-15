@@ -461,7 +461,7 @@ function mtDone() {
   }
   const L = MT[mtS.li], n = L.steps.length;
   const prev = mtProg[mtS.li];
-  mtProg[mtS.li] = { done: 1, first: Math.max(mtS.first, prev ? prev.first : 0) }; lsSet('woordje.mt', mtProg);
+  mtProg[mtS.li] = { done: 1, first: Math.max(mtS.first, prev ? prev.first : 0), at: Date.now() }; lsSet('woordje.mt', mtProg);
   const box = $('#mtBody'); box.textContent = '';
   const card = mtEl('div', 'vcard');
   card.append(mtEl('div', 'eyebrow', 'Lesson done'), mtEl('div', 'mten', mtS.first + ' of ' + n + ' right first time'));

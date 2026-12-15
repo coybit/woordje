@@ -117,6 +117,7 @@ function refInfo(r) {
     case 't': return { t: 'Tenses and the passive', c: 'Verbs · cheat sheet' };
     case 'ph': { const c = PH_CATS.find(x => x.name === a); return { t: a, c: 'Everyday phrases' + (c ? ' · ' + c.n : '') }; }
     case 'nv': return { t: a, c: 'Sound natural' };
+    case 'ew': { const s = EW_SECS.find(x => x.id === a); return s ? { t: 'Earworms: ' + s.name, c: 'Earworms · ' + s.topic, lv: s.lv } : { t: 'Earworms', c: 'Practice' }; }
     case 'st': return { t: a, c: 'Slang & sayings' };
   }
   return { t: r, c: '' };
@@ -131,6 +132,7 @@ function openRef(r) {
   else if (k === 't') { show('verbs'); renderChips(); $('#vTabs button[data-vt=tenses]').click(); }
   else if (k === 'ph') { phState.cat = a; phState.term = ''; const q = $('#phSearch'); if (q) q.value = ''; show('phrases'); phChips(); phList(); }
   else if (k === 'nv') { $('#btnNative').onclick(); $('#nvQ').value = ''; nvTab('exp'); scrollToTitle('#nvExp', a, true); }
+  else if (k === 'ew') openEw(a);
   else if (k === 'st') { stState.cat = a; stState.term = ''; show('street'); stChips(); stList(); }
 }
 
@@ -194,7 +196,7 @@ function levelBars() {
   for (const s of levelStats()) { const r = mtEl('div', 'lvrow'); r.append(lvlTag(s.l)); const bar = progBar(s.done, s.tot, ''); bar.lastChild.remove(); r.append(bar, mtEl('small', null, s.done + ' / ' + s.tot)); box.append(r); }
   return box;
 }
-const savedCount = () => phSaved.size + nvStars.size + stSaved.size;
+const savedCount = () => phSaved.size + nvStars.size + stSaved.size + (typeof ewSavedMap !== 'undefined' ? Object.keys(ewSavedMap).length : 0);
 
 /* ---- Today ---- */
 function continueCard(compact) {
@@ -211,6 +213,33 @@ function continueCard(compact) {
   const un = mtEl('button', 'linkbtn', 'Open unit'); un.onclick = () => navOpen(() => openUnit(u.i));
   btns.append(go, un); c.append(btns); return c;
 }
+/* ---- Lesson of the day: a random lesson at or below your level, the same all day, with a reroll ---- */
+function dayPick(reroll) {
+  const today = dayStr(new Date()), saved = lsGet('woordje.pick', {});
+  const L = LEVELS.indexOf(userLevel()), next = allDone() ? -1 : mtNext();
+  const pool = MT.map((_, i) => i).filter(i => i !== next && LEVELS.indexOf(unitOf(i).lv) <= L);
+  if (!pool.length) return -1;
+  if (!reroll && saved.day === today && pool.includes(saved.i)) return saved.i;
+  const week = Date.now() - 7 * 864e5;
+  const hist = (saved.hist || []).slice(-6);
+  const fresh = pool.filter(i => !(mtProg[i] && mtProg[i].at > week) && i !== saved.i && !hist.includes(i));
+  const from = fresh.length ? fresh : pool.filter(i => i !== saved.i);
+  const i = reroll ? from[Math.floor(Math.random() * from.length)] : dayShuffle(from, 7)[0];
+  if (saved.day !== today && saved.i != null) hist.push(saved.i);
+  lsSet('woordje.pick', { day: today, i, hist: hist.slice(-6) }); return i;
+}
+function pickCard(reroll) {
+  const i = dayPick(reroll), sec = mtEl('section', 'today'); sec.id = 'tdPick';
+  if (i < 0) return sec;
+  const u = unitOf(i), ic = mtEl('span', 'tico phr');
+  ic.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/></svg>';
+  const tw = mtEl('div', 'tw'); const h = mtEl('h2', null, MT[i].t); h.append(lvlTag(u.lv));
+  const ag = mtEl('button', 'linkbtn', 'Another'); ag.style.cssText = 'align-self:flex-start;margin-top:2px';
+  ag.onclick = () => { const c = pickCard(true); sec.replaceWith(c); };
+  tw.append(mtEl('div', 'eyebrow', 'Lesson of the day' + (lessonDone(i) ? ' · review' : '')), h, mtEl('p', null, u.n + ' · ' + u.name), ag);
+  const go = mtEl('button', 'btn primary sm', 'Start'); go.onclick = () => navOpen(() => openLesson(i));
+  sec.append(ic, tw, go); return sec;
+}
 function renderToday() {
   const h = new Date().getHours();
   $('#tdHello').textContent = h < 12 ? 'Goedemorgen!' : h < 18 ? 'Goedemiddag!' : 'Goedenavond!';
@@ -219,6 +248,7 @@ function renderToday() {
   $('#tdSub').textContent = 'Level ' + userLevel() + (st ? ' · 🔥 ' + st + (st === 1 ? ' day' : ' days') + ' in a row' : ' · Do one thing today to start a streak');
   const cont = $('#tdContinue'); cont.textContent = ''; cont.append(continueCard());
   const cards = $('#tdCards'); cards.textContent = '';
+  cards.append(pickCard());
   const mix = mtEl('section', 'today');
   const mi = mtEl('span', 'tico mt'); mi.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>';
   const mt = mtEl('div', 'tw'); mt.append(mtEl('h2', null, '5-minute mix'), mtEl('p', null, '10 quick questions at ' + userLevel() + ': er, word order, little words' + (LEVELS.indexOf(userLevel()) ? ', passive.' : '.')));
@@ -313,6 +343,11 @@ const I = {
 };
 function renderPractice() {
   const box = $('#prBody'); box.textContent = '';
+  if (typeof EW_SECS !== 'undefined') {
+    const t = ewTotals(), ew = mtEl('button', 'ewtile'); const ic = mtEl('span', 'tico'); ic.innerHTML = EW_ICON;
+    const tw = mtEl('span', 'tw'); tw.append(mtEl('h2', null, 'Earworms'), mtEl('p', null, 'Say a sentence pattern until it sticks. The blank changes every round, so you learn new words too.'), mtEl('small', null, EW_SECS.length + ' sections · ' + t.stuck + ' of ' + t.pats + ' patterns stuck'));
+    ew.append(ic, tw); ew.onclick = () => navOpen(() => openEw()); box.append(ew);
+  }
   const c = srsCounts();
   const rv = mtEl('section', 'today'); rv.style.marginTop = '14px';
   const ri = mtEl('span', 'tico rv'); ri.innerHTML = I.rv;
@@ -374,12 +409,14 @@ function libIndex() {
   LINK.forEach((x, i) => gr.push({ t: x.t, c: 'Linking words', r: 'k:' + i, k: x.t + ' ' + x.r + ' ' + x.w.map(w => w.join(' ')).join(' ') }));
   LITTLE.forEach((x, i) => gr.push({ t: x.t, c: 'Little words', r: 'l:' + i, k: x.t + ' ' + x.r + ' ' + x.w.map(w => w.join(' ')).join(' ') }));
   gr.push({ t: 'Tenses and the passive', c: 'Verbs · cheat sheet', r: 't', k: 'tenses tense passive present past perfect future would worden zou zal hebben zijn ' + TENSE_SHEET.map(g => g.t).join(' ') });
+  if (typeof EW_SECS !== 'undefined') for (const s of EW_SECS) gr.push({ t: 'Earworms: ' + s.name, c: 'Earworms · ' + s.topic, r: 'ew:' + s.id, k: 'earworms pattern rhythm ' + s.name + ' ' + s.g + ' ' + s.pats.map(p => p.nl + ' ' + p.en + ' ' + p.fills.map(f => f.w.join(' ') + ' ' + f.gl.join(' ')).join(' ')).join(' ') });
   MT.forEach((L, i) => ls.push({ t: L.t, c: unitOf(i).n + ' · ' + unitOf(i).name, i, k: L.t + ' ' + L.pieces.map(p => p.join(' ')).join(' ') }));
   for (const v of VERBS) vb.push({ t: v.inf, c: v.en, k: v.inf + ' ' + v.en + ' ' + v.sg + ' ' + v.pl + ' ' + v.pp });
   for (const a of [ph, gr, ls, vb]) for (const x of a) x.n = normA((x.nl || '') + ' ' + (x.en || '') + ' ' + (x.k || ''));
   return (libIdx = { ph, gr, ls, vb });
 }
 function saveToggle(x, btn) {
+  if (x.reg === 'Earworm') { const on = ewStar(x.nl, x.en); if (btn) btn.setAttribute('aria-pressed', on); return; }
   const set = x.reg === 'Everyday' ? phSaved : x.reg === 'Natural' ? nvStars : stSaved;
   if (set.has(x.nl)) set.delete(x.nl); else { set.add(x.nl); toast('Saved ★ It joins your daily review.'); }
   if (x.reg === 'Everyday') phSave(); else if (x.reg === 'Natural') { lsSet('woordje.nvStars', [...nvStars]); nvStarCount(); } else stSave();
@@ -392,7 +429,7 @@ function phraseRow(x, withReg) {
   const b = mtEl('b'); if (withReg) b.append(mtEl('span', 'libreg ' + x.reg, x.reg)); b.append(x.nl);
   tx.append(b, mtEl('span', null, x.en)); if (x.sub) tx.append(mtEl('small', null, x.sub));
   const st = mtEl('button', 'phbtn star'); st.innerHTML = STAR_SVG;
-  const set = x.reg === 'Everyday' ? phSaved : x.reg === 'Natural' ? nvStars : stSaved;
+  const set = x.reg === 'Earworm' ? { has: (k) => k in ewSavedMap } : x.reg === 'Everyday' ? phSaved : x.reg === 'Natural' ? nvStars : stSaved;
   st.setAttribute('aria-pressed', set.has(x.nl)); st.setAttribute('aria-label', 'Save'); st.onclick = () => saveToggle(x, st);
   row.append(tx, st); return row;
 }
@@ -457,6 +494,7 @@ function renderSaved() {
   const phM = new Map(PHRASES.map(p => [p.nl, p])), nvM = new Map(nvIndex().map(x => [x.nl, x])), stM = new Map(STREET.map(x => [x.nl, x]));
   group('Everyday phrases', [...phSaved].filter(k => phM.has(k)).map(k => ({ reg: 'Everyday', nl: k, en: phM.get(k).en, sub: phM.get(k).cat })));
   group('Sound natural', [...nvStars].filter(k => nvM.has(k)).map(k => ({ reg: 'Natural', nl: k, en: nvM.get(k).en, sub: nvM.get(k).src })));
+  if (typeof ewSavedMap !== 'undefined') group('Earworms', Object.keys(ewSavedMap).map(k => ({ reg: 'Earworm', nl: k, en: ewSavedMap[k], sub: 'Earworms' })));
   group('Slang & sayings', [...stSaved].filter(k => stM.has(k)).map(k => ({ reg: 'Slang', nl: k, en: stM.get(k).fig, sub: stM.get(k).cat })));
   box.append(mtEl('div', 'svh', 'Words from your scans'));
   box.append(uLink('Saved words', 'New, learning and learned words from photos you scanned', () => navOpen(() => $('#toWords').click())));

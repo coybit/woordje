@@ -523,6 +523,53 @@ body.notabs .tabbar{display:none}
 .mestat{background:var(--card);border-radius:16px;padding:12px;text-align:center}
 .mestat b{display:block;font-family:Newsreader,Georgia,serif;font-size:28px;line-height:1.1}
 .mestat span{font-size:12px;color:var(--muted)}
+
+/* Earworms */
+:root{--ew:#6B4FD8;--ewt:#ECE6FF}
+.ewtile{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:linear-gradient(135deg,#6B4FD8,#8E6CF0);color:#fff;border-radius:18px;padding:16px;margin-top:14px;font:inherit}
+.ewtile .tico{background:rgba(255,255,255,.2);color:#fff;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}
+.ewtile h2{color:#fff;font-size:21px;margin:0}.ewtile p{margin:2px 0 0;font-size:13px;opacity:.92;line-height:1.35}.ewtile small{display:block;margin-top:6px;font-size:12px;font-weight:600;opacity:.9}
+.ewtgrp{display:flex;justify-content:space-between;align-items:baseline;margin:18px 2px 6px}.ewtgrp b{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.ewtgrp span{font-size:12px;color:var(--muted)}
+.ewsec{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:var(--card);border-radius:16px;padding:11px 12px;margin-bottom:6px;color:var(--ink);font:inherit}
+.ewsec.later{opacity:.62}
+.ewnum{width:32px;height:32px;border-radius:10px;background:var(--ewt);color:var(--ew);font-weight:700;font-size:13px;display:grid;place-items:center;flex:none}
+.ewsec .tw{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.ewsec .tw b{font-family:Newsreader,Georgia,serif;font-size:18px;font-weight:600}.ewsec small{font-size:12px;color:var(--muted)}
+.ewsec .chev{width:18px;height:18px;color:var(--muted);flex:none}
+.ewdots{display:flex;gap:3px;margin-top:5px}.ewdots i{width:14px;height:4px;border-radius:2px;background:#E6E0D0}.ewdots i.f{background:var(--ew)}
+.ewgram{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:var(--ewt);border-radius:14px;padding:12px 14px;margin:2px 0 12px;font:inherit;font-size:13.5px;line-height:1.4;color:var(--ink)}.ewgram b{color:var(--ew)}
+.ewpat{display:block;width:100%;text-align:left;border:0;background:var(--card);border-radius:16px;padding:14px;margin-bottom:8px;color:var(--ink);font:inherit}
+.ewpat .fr{font-family:Newsreader,Georgia,serif;font-size:21px;font-weight:600;line-height:1.35}
+.ewpat .en{font-size:13px;color:var(--muted);margin-top:2px}
+.ewpat .meta{display:flex;justify-content:space-between;margin-top:9px;font-size:12px;color:var(--muted)}.ewpat .meta .ok{color:var(--known);font-weight:600}
+.ewgap{display:inline-block;min-width:54px;border-bottom:2.5px dashed var(--ew);margin:0 3px;height:1em;vertical-align:-2px}
+.ewsteps{display:flex;gap:4px;margin:4px 0 12px}.ewsteps i{flex:1;height:5px;border-radius:3px;background:#E6E0D0}.ewsteps i.f{background:var(--ew)}
+.ewcard{background:var(--card);border-radius:22px;padding:20px 16px 16px;text-align:center;margin-bottom:12px}
+.ewfr{font-family:Newsreader,Georgia,serif;font-size:30px;font-weight:600;line-height:1.4;margin:8px 0 2px}.ewfr.sm{font-size:22px;margin:2px 0}
+.ewen{font-size:14px;color:var(--muted);min-height:20px}
+.ewslot{display:inline;background:var(--ewt);color:var(--ew);border:0;border-radius:10px;padding:0 7px;font:inherit;box-shadow:inset 0 -3px 0 #CDBFFF;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ewslot.nw{background:#FFF1D6;color:#9A5200;box-shadow:inset 0 -3px 0 #FFC266}
+.ewpop{display:flex;gap:10px;align-items:center;margin:10px auto 2px;width:max-content;max-width:100%;background:var(--ink);color:#fff;border-radius:14px;padding:9px 10px 9px 14px;text-align:left}
+.ewpop[hidden]{display:none}.ewpop b{font-family:Newsreader,Georgia,serif;font-size:19px;display:block}.ewpop span{font-size:13px;opacity:.88}
+.ewstar{width:38px;height:38px;flex:none;border-radius:10px;border:0;background:rgba(255,255,255,.12);color:#FFD08A;font-size:19px}
+.ewbeat{display:flex;justify-content:center;gap:7px;margin:14px 0 4px;align-items:flex-end;height:26px}
+.ewbeat i{width:9px;height:10px;border-radius:5px;background:#D8D0F5}.ewbeat i.big{height:20px;background:var(--ew)}.ewbeat i.gp{width:30px;height:15px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--ew) 0 5px,transparent 5px 9px)}
+.ewctrl{display:flex;justify-content:center;gap:12px;align-items:center;margin-top:12px}
+.ewround{width:54px;height:54px;border-radius:50%;border:0;display:grid;place-items:center;background:#F1EDE3;color:var(--ink)}
+.ewround .icon{width:24px;height:24px}
+.ewmic{width:74px;height:74px;background:var(--ew);color:#fff;box-shadow:0 0 0 7px var(--ewt)}.ewmic .icon{width:30px;height:30px}
+.ewmic.on{background:#C8372D;box-shadow:0 0 0 7px #F6D6D2}.ewmic.txt{width:auto;border-radius:16px;padding:0 18px;font:700 15px Inter,system-ui,sans-serif}
+.ewverdict{font-weight:700;font-size:14px;margin-top:10px;min-height:18px}.ewverdict.ok{color:var(--known)}.ewverdict.close{color:var(--new-b)}.ewverdict.off{color:#C8372D}
+.ewmix{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin-top:12px}.ewmix span{font-size:12px;border-radius:8px;padding:4px 8px;background:#F1EDE3;color:var(--muted)}
+.ewmix span.dn{opacity:.55}.ewmix span.on{background:var(--ewt);color:var(--ew);font-weight:600}.ewmix span.nw{background:#FFF1D6;color:#9A5200;font-weight:600}
+.ewhint{text-align:center}
+.ewchoices{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}.ewchoices .chip{font-size:15px}
+.ewbig{font-family:Newsreader,Georgia,serif;font-size:44px;font-weight:600}
+.ewwords{background:var(--card);border-radius:16px;overflow:hidden;margin-bottom:14px}
+.ewword{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 14px;border-top:1px solid #EFEADB}.ewword:first-child{border-top:0}
+.ewword .tx{flex:1;min-width:0;text-align:left;border:0;background:none;padding:6px 0;font:inherit;color:var(--ink)}.ewword .tx b{font-family:Newsreader,Georgia,serif;font-size:18px;display:block}.ewword .tx span{font-size:12.5px;color:var(--muted)}
+.ewword em{font-style:normal;font:700 10px Inter,system-ui,sans-serif;background:#FFF1D6;color:#9A5200;border-radius:6px;padding:3px 6px}
+.ewword .ewstar{background:none;color:#D9A400}
+#ewBody .btn{margin-top:8px}
 </style>
 </head>
 <body>
@@ -746,6 +793,16 @@ body.notabs .tabbar{display:none}
   <div id="gEr" hidden></div>
   <div id="gPv" hidden></div>
   <div id="gLink" hidden></div>
+</main>
+
+<main class="view hashead" id="ew" hidden>
+  <div class="vhead">
+  <div class="rtop" style="margin-bottom:4px">
+    <button class="iconbtn" id="ewBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 id="ewTitle" style="font-size:24px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Earworms</h2>
+  </div>
+  </div>
+  <div id="ewBody"></div>
 </main>
 
 <main class="view hashead" id="review" hidden>
@@ -1352,6 +1409,7 @@ renderHome();
 <script src="street4.js"></script>
 <script src="street.js"></script>
 <script src="nav.js"></script>
+<script src="earworms.js"></script>
 <script src="offline.js"></script>
 </body>
 </html>
