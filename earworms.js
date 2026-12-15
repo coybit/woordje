@@ -138,7 +138,48 @@ const EW = [
     { id: 'passive', name: 'It gets done', lv: 'B1', g: 'Passive: worden, er wordt, is + participle', r: 'v:now', p: [
       ['Het moet vandaag _ worden.', 'It has to be _ today.', 'gedaan=done; betaald=paid; *ingeleverd=handed in; gerepareerd=repaired; verstuurd=sent; *ondertekend=signed; opgeruimd=tidied up; besteld=ordered'],
       ['Er wordt _.', 'People are _.', 'gedanst=dancing; gelachen=laughing; gekookt=cooking; hard gewerkt=working hard; *gestaakt=on strike~staken: to go on strike; gezongen=singing; *aan de weg gewerkt=working on the road; veel gepraat=talking a lot'],
-      ['Mijn fiets is _.', 'My bike has been _.', 'gestolen=stolen; gerepareerd=repaired; verkocht=sold; *weggesleept=towed away; gevonden=found; *in beslag genomen=impounded; schoongemaakt=cleaned; opgehaald=picked up']] }] }
+      ['Mijn fiets is _.', 'My bike has been _.', 'gestolen=stolen; gerepareerd=repaired; verkocht=sold; *weggesleept=towed away; gevonden=found; *in beslag genomen=impounded; schoongemaakt=cleaned; opgehaald=picked up']] }] },
+
+  { t: 'Building blocks', s: [
+    { id: 'split', name: 'Pick you up', lv: 'A2', g: 'Split verbs: ophalen → ik haal je op → opgehaald', r: 'o:9', p: [
+      ['Ik _1 je morgen _2.', "I'll _1 you _2 tomorrow.", 'haal/op=pick/up; bel/terug=call/back; maak/wakker=wake/up; zet/af=drop/off~afzetten: drop someone off; laat/binnen=let/in; breng/terug=bring/back; *zoek/op=look/up~opzoeken: drop in on someone'],
+      ['Ik heb het al _.', "I've already _.", 'opgehaald=picked it up; opgeruimd=tidied it up; opgeschreven=written it down; aangezet=switched it on; uitgezet=switched it off; *uitgezocht=sorted it out~uitzoeken: figure out; *ingevuld=filled it in~invullen: fill in a form; teruggebracht=brought it back'],
+      ['Ik kijk erg naar _ uit.', "I'm really looking forward to _.", 'het weekend=the weekend; de zomer=summer; je bezoek=your visit; onze vakantie=our holiday; het feest=the party; *de bruiloft=the wedding; *mijn pensioen=my retirement']] },
+    { id: 'erop', name: 'On it, about it', lv: 'A2', g: 'er + preposition: erop, ernaar, ermee, erover', r: 'e:prep', p: [
+      ['Ik ben er _.', "I'm _ it.", 'blij mee=happy with; trots op=proud of; bang voor=scared of; boos over=angry about; tevreden mee=satisfied with; *gek op=crazy about; *klaar mee=fed up with; klaar voor=ready for'],
+      ['Ik heb er geen _.', 'I _ it.', "zin in=don't feel like; tijd voor=have no time for; probleem mee=have no problem with; last van=am not bothered by; spijt van=don't regret; *verstand van=know nothing about~verstand: understanding"],
+      ['Kun je _?', 'Can you _?', 'er even naar kijken=take a look at it; erop letten=keep an eye on it; erover nadenken=think about it; ermee stoppen=stop doing it; erom lachen=laugh about it; *eraan wennen=get used to it; *ermee leven=live with it']] },
+    { id: 'swap', name: 'Tomorrow I will…', lv: 'A2', g: 'Start with time or place: the verb stays second', r: 'o:1', p: [
+      ['_ ga ik naar de markt.', "_ I'm going to the market.", 'Morgen=tomorrow; Vandaag=today; Zaterdag=on Saturday; Straks=later; Na het werk=after work; Misschien=maybe; *Overmorgen=the day after tomorrow; Elke week=every week'],
+      ['Gisteren _.', 'Yesterday _.', 'was ik moe=I was tired; heb ik gekookt=I cooked; ben ik thuisgebleven=I stayed home; regende het=it rained; zag ik je broer=I saw your brother; werkte ik thuis=I worked from home; *had ik een sollicitatiegesprek=I had a job interview'],
+      ['Dat _ ik al.', 'I already _ that.', 'weet=know; heb=have; dacht=thought; zag=saw; hoorde=heard; *snap=get~snappen: to get, understand; *vermoedde=suspected']] },
+    { id: 'hoeven', name: 'No need to…', lv: 'A2', g: 'hoeven niet te, geen … te: the opposite of moeten', r: 'o:7', p: [
+      ['Ik hoef vandaag niet te _.', "I don't have to _ today.", 'werken=work; koken=cook; rijden=drive; studeren=study; betalen=pay; wachten=wait; *sporten=work out; *strijken=iron'],
+      ['Je hoeft geen _ mee te nemen.', "You don't need to bring _.", 'eten=any food; geld=any money; jas=a coat; cadeau=a present; stoelen=chairs; *handdoeken=towels; *slaapzak=a sleeping bag'],
+      ['Hoef je morgen _?', 'Do you have to _ tomorrow?', 'te werken=work; naar school=go to school; vroeg op=get up early; naar kantoor=go to the office; te koken=cook; *naar de tandarts=go to the dentist; *op te passen=babysit~oppassen: babysit']] },
+    { id: 'laten', name: 'Have it done', lv: 'B1', g: 'laten + infinitive: have something done, let someone', r: 'o:7', p: [
+      ['Ik laat mijn _.', "I'm having my _.", 'haar knippen=hair cut; fiets repareren=bike repaired; auto wassen=car washed; ogen testen=eyes tested; *jas stomen=coat dry-cleaned; *huis schilderen=house painted; tanden nakijken=teeth checked'],
+      ['Laat me even _.', 'Let me just _.', 'kijken=have a look; nadenken=think; helpen=help you; raden=guess; iets proberen=try something; betalen=pay; *uitpraten=finish~uitpraten: finish what you are saying'],
+      ['Kun je het me laten _?', 'Can you _?', "weten=let me know; zien=show me; horen=let me hear it; proeven=let me taste it; lezen=let me read it; *proberen=let me try it"]] },
+    { id: 'twoverbs', name: 'I always wanted to…', lv: 'B1', g: 'Two verbs in the past: heb willen doen, heb niet kunnen komen', r: 'o:8', p: [
+      ['Ik heb het altijd al willen _.', "I've always wanted to _ it.", 'proberen=try; zien=see; leren=learn; doen=do; vragen=ask; lezen=read; *bezoeken=visit'],
+      ['Ik heb niet kunnen _.', "I wasn't able to _.", 'slapen=sleep; komen=come; bellen=call; werken=work; betalen=pay; eten=eat; *inloggen=log in; *parkeren=park'],
+      ['We hebben het moeten _.', 'We had to _.', 'betalen=pay for it; verkopen=sell it; doen=do it; repareren=repair it; opgeven=give it up; *afzeggen=call it off~afzeggen: cancel; *uitstellen=put it off~uitstellen: postpone']] },
+    { id: 'zijnheb', name: 'I went, I did', lv: 'A2', g: 'Perfect with zijn (moving, changing, staying) or hebben', r: 'o:6', p: [
+      ['Ik ben gisteren _.', 'Yesterday I _.', 'thuisgebleven=stayed home; vroeg vertrokken=left early; gevallen=fell; laat thuisgekomen=got home late; naar Gent gefietst=cycled to Ghent; gestopt met roken=quit smoking; *verhuisd=moved house; *ziek geworden=got ill'],
+      ['Hoe laat ben je _?', 'What time did you _?', 'aangekomen=arrive; vertrokken=leave; opgestaan=get up; thuisgekomen=get home; begonnen=start; gaan slapen=go to bed; *weggegaan=head off'],
+      ['We hebben _ en zijn toen naar huis gegaan.', 'We _ and then went home.', 'gegeten=ate; gedanst=danced; gezwommen=swam; gewandeld=went for a walk; koffie gedronken=had coffee; gewinkeld=went shopping; *afgerekend=settled the bill']] },
+    { id: 'vowels', name: 'Understood, drank', lv: 'B1', g: 'Vowel shifts: ij → e (begrepen), i → o (gedronken)', r: 't', p: [
+      ['Ik heb het nooit _.', "I've never _ it.", 'begrepen=understood; gekregen=got; geschreven=written; bewezen=proved~bewijzen: prove; *vergeleken=compared; *vermeden=avoided~vermijden: avoid'],
+      ['Wie heeft _?', 'Who _?', 'gewonnen=won; mijn koffie gedronken=drank my coffee; de sleutels gevonden=found the keys; dit liedje gezongen=sang this song; *het hardst gezwommen=swam the fastest; *de wijn ingeschonken=poured the wine~inschenken: to pour']] },
+    { id: 'diedat', name: 'The one that…', lv: 'B1', g: 'die for de words and plurals, dat for het words; verb goes last', r: 'o:15', p: [
+      ['Dat is de man die _.', "That's the man who _.", 'hier woont=lives here; me geholpen heeft=helped me; altijd zingt=always sings; mijn fiets gerepareerd heeft=fixed my bike; de bakkerij heeft=owns the bakery; *naast ons woont=lives next door; *op de markt staat=has a stall at the market'],
+      ['Dit is het boek dat _.', 'This is the book _.', "ik gekocht heb=I bought; ik nu lees=I'm reading now; je me gaf=you gave me; iedereen leest=everyone is reading; mijn vader schreef=my father wrote; *ik al jaren zoek=I've been looking for for years; *net uitgekomen is=that just came out"],
+      ['Waar is _1 _2 ik gisteren gekocht heb?', 'Where is _1 _2 I bought yesterday?', 'de jas/die=the coat/that; het brood/dat=the bread/that; de kaas/die=the cheese/that; het boek/dat=the book/that; het cadeau/dat=the present/that; de lamp/die=the lamp/that; *het tijdschrift/dat=the magazine/that']] },
+    { id: 'toenals', name: 'When: toen or als', lv: 'B1', g: 'toen = one time in the past; als = whenever, or in the future', r: 'o:12', p: [
+      ['Toen ik binnenkwam, _.', 'When I came in, _.', 'was iedereen stil=everyone was quiet; rook het naar koffie=it smelled of coffee; stond het eten klaar=dinner was ready; ging de telefoon=the phone rang; zag ik het meteen=I saw it right away; *sliep de kat op de bank=the cat was asleep on the sofa; *was er niemand thuis=nobody was home'],
+      ['Als het regent, _.', 'When it rains, _.', 'blijf ik thuis=I stay home; neem ik de bus=I take the bus; lees ik een boek=I read a book; pak ik een paraplu=I grab an umbrella; kijken we een film=we watch a film; *wordt het druk in de trein=the train gets busy; *wordt de hond gek=the dog goes crazy'],
+      ['Bel me als je _.', 'Call me when you _.', 'thuis bent=are home; klaar bent=are done; er bent=are there; tijd hebt=have time; wakker bent=are awake; *het weet=know; *geland bent=have landed']] }] }
 ];
 
 /* ---- Parsing ---- */
