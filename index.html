@@ -348,6 +348,7 @@ h4.ersub{margin:16px 0 4px;font-size:14px;font-weight:700;display:flex;flex-wrap
 .stnote{color:var(--muted);font-size:13px}
 .stcard .nvsrc{margin-top:4px}
 .tico.plw{background:#FFE3A8;flex:none}
+.tico.ewl{background:#DDD3FB;color:#4B33B8;flex:none}
 #plwords .phtools .chip{white-space:nowrap}
 .plwtag{display:inline-block;vertical-align:middle;font-family:Inter,system-ui,sans-serif;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#7A5200;background:#FFE3A8;border-radius:6px;padding:1px 6px}
 .strude{display:inline-block;vertical-align:middle;font-family:Inter,system-ui,sans-serif;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#9B2C1F;background:#F9DCD6;border-radius:6px;padding:1px 6px}
@@ -596,58 +597,6 @@ body.notabs .tabbar{display:none}
     <button class="tdq" id="tdSaved"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8z"/></svg>Saved</button>
   </div>
   <div id="tdProgress"></div>
-  <h2 class="hsect">More</h2>
-  <div class="hgroup" id="tdMore"></div>
-</main>
-
-<main class="view hub" id="ewhub" hidden>
-  <div class="hubhead"><h1>Earworms</h1></div>
-  <div id="ewhBody"></div>
-</main>
-
-<main class="view hub" id="talk" hidden>
-  <div class="hubhead"><h1>Street talk</h1><p class="grule" style="margin:4px 0 0">Slang, sayings and the way people really talk.</p></div>
-  <div class="hgroup">
-    <button class="hrow" id="btnStreet"><span class="tico st"><svg class="icon" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 20V9l6-5 6 5v11"/><path d="M10 20v-5h4v5"/></svg></span><span class="tw"><b>Slang &amp; sayings</b><span><span id="stCountHome">1,000+</span> slang words and sayings, literal and real meaning</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-    <button class="hrow" id="btnNative"><span class="tico nat"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg></span><span class="tw"><b>Talk like a local</b><span>Reactions, maar/hoor/even, irony and diminutives</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-  </div>
-  <h2 class="hsect">Practise</h2>
-  <div class="hgroup" id="talkPr"></div>
-</main>
-
-<main class="view hub" id="wordhub" hidden>
-  <div class="hubhead"><h1>Words</h1><p class="grule" style="margin:4px 0 0">New words and everyday phrases, from your playlist, the phrasebook and your scans.</p></div>
-  <div class="hgroup">
-    <button class="hrow" id="btnPlaylist"><span class="tico plw"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h11M4 11h11M4 16h7"/><path d="M18 18V6l3 1.5"/><circle cx="16" cy="18" r="2"/></svg></span><span class="tw"><b>Playlist words</b><span><span id="plwCountHome">0</span> new words from your daily Dutch playlist</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-    <button class="hrow" id="btnPhrases"><span class="tico phr"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="tw"><b>Everyday phrases</b><span><span id="phCountHome">1,000+</span> phrases for daily life</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-  </div>
-  <h2 class="hsect">Practise</h2>
-  <div class="hgroup" id="wordPr"></div>
-  <h2 class="hsect">Read</h2>
-  <section class="today scan" aria-labelledby="tScan">
-    <span class="tico scan"><svg class="icon" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
-    <div class="tw"><h2 id="tScan">Scan a text</h2><p>Photograph Dutch text, then tap any word.</p></div>
-    <div class="scanbtns"><button class="btn primary sm" id="btnCamera">Photo</button><button class="linkbtn" id="btnUpload">Upload</button></div>
-  </section>
-  <input type="file" id="inCamera" accept="image/*" capture="environment" hidden>
-  <input type="file" id="inUpload" accept="image/*" hidden>
-  <div class="sect"><span>Recent scans</span><button class="linkbtn" id="toWords">Saved words</button></div>
-  <div class="stack" id="scanList"></div>
-  <div class="offline" id="offBox" hidden><span id="offStatus"></span><button class="linkbtn" id="offBtn" hidden>Download scanner</button></div>
-</main>
-
-<main class="view hub" id="gramhub" hidden>
-  <div class="hubhead"><h1>Grammar</h1><p class="grule" style="margin:4px 0 0">How Dutch works, one topic at a time.</p></div>
-  <h2 class="hsect">Topics</h2>
-  <div class="hgroup" id="gramTopics"></div>
-    <button class="hrow" id="btnGrammar" hidden><span class="tico gram"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h6M4 12h10M4 18h6"/><path d="M14 6h6M18 18h2"/></svg></span><span class="tw"><b>How Dutch works</b><span>Word order, pronouns, er, the passive, little words</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-  <h2 class="hsect">Verbs</h2>
-  <div class="hgroup">
-    <button class="hrow" id="btnVerbs"><span class="tico verbs"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h16"/><path d="M17 10l3 2-3 2"/></svg></span><span class="tw"><b>Verbs</b><span>250 verbs in four tenses</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-    <button class="hrow" id="libTenses"><span class="tico verbs"><svg class="icon" viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8"/></svg></span><span class="tw"><b>Tenses &amp; passive</b><span>Every tense on one screen, with zijn or hebben</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-  </div>
-  <h2 class="hsect">Quizzes</h2>
-  <div class="hgroup" id="gramQz"></div>
 </main>
 
 <main class="view hub" id="learn" hidden>
@@ -672,15 +621,46 @@ body.notabs .tabbar{display:none}
 </main>
 
 <main class="view hub" id="library" hidden>
-  <div class="hubhead"><h1>Search</h1></div>
+  <div class="hubhead"><h1>Library</h1></div>
   <input id="libQ" class="libq" type="search" placeholder="Search everything: lekker, er, zou, fiets…" aria-label="Search the whole app" autocomplete="off">
   <div class="chips" id="libReg" hidden></div>
   <div id="libRes" hidden></div>
   <div id="libMain">
-  <h2 class="hsect">Lessons</h2>
+  <h2 class="hsect">Earworms</h2>
+  <div class="hgroup">
+    <button class="hrow" id="libEw"><span class="tico ewl"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span><span class="tw"><b>Earworms</b><span id="ewCountLib">Say a sentence pattern until it sticks</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <h2 class="hsect">Street talk</h2>
+  <div class="hgroup">
+    <button class="hrow" id="btnStreet"><span class="tico st"><svg class="icon" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 20V9l6-5 6 5v11"/><path d="M10 20v-5h4v5"/></svg></span><span class="tw"><b>Slang &amp; sayings</b><span><span id="stCountHome">1,000+</span> slang words and sayings, literal and real meaning</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <h2 class="hsect">Words</h2>
+  <div class="hgroup">
+    <button class="hrow" id="btnPhrases"><span class="tico phr"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="tw"><b>Everyday phrases</b><span><span id="phCountHome">1,000+</span> phrases for daily life</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="hrow" id="btnNative"><span class="tico nat"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg></span><span class="tw"><b>Sound natural</b><span>Reactions, maar/hoor/even, irony and practice</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="hrow" id="btnPlaylist"><span class="tico plw"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h11M4 11h11M4 16h7"/><path d="M18 18V6l3 1.5"/><circle cx="16" cy="18" r="2"/></svg></span><span class="tw"><b>Playlist words</b><span><span id="plwCountHome">0</span> new words from your daily Dutch playlist</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <h2 class="hsect">Grammar</h2>
+  <div class="hgroup">
+    <button class="hrow" id="btnGrammar"><span class="tico gram"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h6M4 12h10M4 18h6"/><path d="M14 6h6M18 18h2"/></svg></span><span class="tw"><b>How Dutch works</b><span>Word order, pronouns, er, the passive, little words</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="hrow" id="libTenses"><span class="tico verbs"><svg class="icon" viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8"/></svg></span><span class="tw"><b>Tenses &amp; passive</b><span>Every tense on one screen, with zijn or hebben</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="hrow" id="btnVerbs"><span class="tico verbs"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h16"/><path d="M17 10l3 2-3 2"/></svg></span><span class="tw"><b>Verbs</b><span>250 verbs in four tenses</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <h2 class="hsect">Speaking lessons</h2>
   <div class="hgroup">
     <button class="hrow" id="btnMt"><span class="tico mt"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="tw"><b>Sentence builder</b><span>120 lessons, A1 to B2: build sentences out loud</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
+  <h2 class="hsect">Read</h2>
+  <section class="today scan" aria-labelledby="tScan">
+    <span class="tico scan"><svg class="icon" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+    <div class="tw"><h2 id="tScan">Scan a text</h2><p>Photograph Dutch text, then tap any word.</p></div>
+    <div class="scanbtns"><button class="btn primary sm" id="btnCamera">Photo</button><button class="linkbtn" id="btnUpload">Upload</button></div>
+  </section>
+  <input type="file" id="inCamera" accept="image/*" capture="environment" hidden>
+  <input type="file" id="inUpload" accept="image/*" hidden>
+  <div class="sect"><span>Recent scans</span><button class="linkbtn" id="toWords">Saved words</button></div>
+  <div class="stack" id="scanList"></div>
+  <div class="offline" id="offBox" hidden><span id="offStatus"></span><button class="linkbtn" id="offBtn" hidden>Download scanner</button></div>
   </div>
 </main>
 
@@ -801,7 +781,7 @@ body.notabs .tabbar{display:none}
   <div class="nvhead" id="nvHead">
     <div class="rtop" style="margin-bottom:8px">
       <button class="iconbtn" id="nvBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <h2 style="font-size:26px">Talk like a local</h2>
+      <h2 style="font-size:26px">Sound natural</h2>
     </div>
     <div class="seg" id="nvTabs">
       <button class="learning" data-t="exp" aria-pressed="true">Expressions</button>
@@ -1033,10 +1013,10 @@ body.notabs .tabbar{display:none}
 <nav class="tabbar" id="tabbar" aria-label="Main">
   <div class="in">
     <button data-tab="home"><span class="ti"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></span>Today</button>
-    <button data-tab="ewhub"><span class="ti"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span>Earworms</button>
-    <button data-tab="talk"><span class="ti"><svg class="icon" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 20V9l6-5 6 5v11"/><path d="M10 20v-5h4v5"/></svg></span>Street talk</button>
-    <button data-tab="wordhub"><span class="ti"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span>Words</button>
-    <button data-tab="gramhub"><span class="ti"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h6M4 12h10M4 18h6"/><path d="M14 6h6M18 18h2"/></svg></span>Grammar</button>
+    <button data-tab="learn"><span class="ti"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V6a2 2 0 0 1 2-2h12v13H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h12"/><path d="M9 8h5"/></svg></span>Learn</button>
+    <button data-tab="practice"><span class="ti"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/></svg></span>Practice</button>
+    <button data-tab="library"><span class="ti"><svg class="icon" viewBox="0 0 24 24"><path d="M5 4v16M10 4v16M15 4.5l4 15"/></svg></span>Library</button>
+    <button data-tab="me"><span class="ti"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Me</button>
   </div>
 </nav>
 <script src="vendor/tesseract/tesseract.min.js"></script>
