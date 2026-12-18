@@ -348,6 +348,7 @@ h4.ersub{margin:16px 0 4px;font-size:14px;font-weight:700;display:flex;flex-wrap
 .stnote{color:var(--muted);font-size:13px}
 .stcard .nvsrc{margin-top:4px}
 .tico.plw{background:#FFE3A8;flex:none}
+.tico.ewl{background:#DDD3FB;color:#4B33B8;flex:none}
 #plwords .phtools .chip{white-space:nowrap}
 .plwtag{display:inline-block;vertical-align:middle;font-family:Inter,system-ui,sans-serif;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#7A5200;background:#FFE3A8;border-radius:6px;padding:1px 6px}
 .strude{display:inline-block;vertical-align:middle;font-family:Inter,system-ui,sans-serif;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#9B2C1F;background:#F9DCD6;border-radius:6px;padding:1px 6px}
@@ -625,20 +626,27 @@ body.notabs .tabbar{display:none}
   <div class="chips" id="libReg" hidden></div>
   <div id="libRes" hidden></div>
   <div id="libMain">
-  <h2 class="hsect">Phrases</h2>
+  <h2 class="hsect">Earworms</h2>
+  <div class="hgroup">
+    <button class="hrow" id="libEw"><span class="tico ewl"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span><span class="tw"><b>Earworms</b><span id="ewCountLib">Say a sentence pattern until it sticks</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <h2 class="hsect">Street talk</h2>
+  <div class="hgroup">
+    <button class="hrow" id="btnStreet"><span class="tico st"><svg class="icon" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 20V9l6-5 6 5v11"/><path d="M10 20v-5h4v5"/></svg></span><span class="tw"><b>Slang &amp; sayings</b><span><span id="stCountHome">1,000+</span> slang words and sayings, literal and real meaning</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <h2 class="hsect">Words</h2>
   <div class="hgroup">
     <button class="hrow" id="btnPhrases"><span class="tico phr"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="tw"><b>Everyday phrases</b><span><span id="phCountHome">1,000+</span> phrases for daily life</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="btnNative"><span class="tico nat"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg></span><span class="tw"><b>Sound natural</b><span>Reactions, maar/hoor/even, irony and practice</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-    <button class="hrow" id="btnStreet"><span class="tico st"><svg class="icon" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 20V9l6-5 6 5v11"/><path d="M10 20v-5h4v5"/></svg></span><span class="tw"><b>Slang &amp; sayings</b><span><span id="stCountHome">1,000+</span> slang words and sayings, literal and real meaning</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="btnPlaylist"><span class="tico plw"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h11M4 11h11M4 16h7"/><path d="M18 18V6l3 1.5"/><circle cx="16" cy="18" r="2"/></svg></span><span class="tw"><b>Playlist words</b><span><span id="plwCountHome">0</span> new words from your daily Dutch playlist</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <h2 class="hsect">Grammar</h2>
   <div class="hgroup">
     <button class="hrow" id="btnGrammar"><span class="tico gram"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h6M4 12h10M4 18h6"/><path d="M14 6h6M18 18h2"/></svg></span><span class="tw"><b>How Dutch works</b><span>Word order, pronouns, er, the passive, little words</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-    <button class="hrow" id="btnVerbs"><span class="tico verbs"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h16"/><path d="M17 10l3 2-3 2"/></svg></span><span class="tw"><b>Verbs</b><span>250 verbs in four tenses</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="libTenses"><span class="tico verbs"><svg class="icon" viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8"/></svg></span><span class="tw"><b>Tenses &amp; passive</b><span>Every tense on one screen, with zijn or hebben</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="hrow" id="btnVerbs"><span class="tico verbs"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h16"/><path d="M17 10l3 2-3 2"/></svg></span><span class="tw"><b>Verbs</b><span>250 verbs in four tenses</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
-  <h2 class="hsect">Lessons</h2>
+  <h2 class="hsect">Speaking lessons</h2>
   <div class="hgroup">
     <button class="hrow" id="btnMt"><span class="tico mt"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="tw"><b>Sentence builder</b><span>120 lessons, A1 to B2: build sentences out loud</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>

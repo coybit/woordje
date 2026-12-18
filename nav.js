@@ -86,7 +86,7 @@ function navRender(id) {
   if (id === 'home') renderToday();
   else if (id === 'learn') renderLearn();
   else if (id === 'practice') renderPractice();
-  else if (id === 'library') { renderHome(); }
+  else if (id === 'library') { renderHome(); if (typeof EW_SECS !== 'undefined') { const t = ewTotals(); $('#ewCountLib').textContent = EW_SECS.length + ' sections · ' + t.stuck + ' of ' + t.pats + ' patterns stuck'; } }
   else if (id === 'me') renderMe();
   else if (id === 'unit' && navUnit != null) renderUnit(navUnit);
   else if (id === 'saved') renderSaved();
@@ -463,6 +463,7 @@ function libSearch() {
 }
 $('#libQ').oninput = () => { clearTimeout(libT); libLimit = 40; libT = setTimeout(libSearch, 120); };
 $('#libTenses').onclick = () => navOpen(() => openRef('t'));
+$('#libEw').onclick = () => navOpen(() => openEw());
 
 /* ---- Me and Saved ---- */
 function renderMe() {
