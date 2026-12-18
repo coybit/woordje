@@ -1,0 +1,111 @@
+/* Playlist words: new words and idioms from the Daily Dutch playlist, one block per day.
+   Line format: Dutch|English|word or idiom|where it came from. "## YYYY-MM-DD|Title" starts a day.
+   The daily playlist job adds a new day block at the end of this list, just above the closing backtick. */
+window.PLAYLIST_PARTS = window.PLAYLIST_PARTS || [];
+window.PLAYLIST_PARTS.push(`
+## 2026-12-14|Maandag 14 december
+dakloos|homeless|word|Video: Journaal in Makkelijke Taal – meer mensen dakloos, AI neemt banen over, koningspaar in Qatar
+de baan|the job|word|Video: Journaal in Makkelijke Taal – meer mensen dakloos, AI neemt banen over, koningspaar in Qatar
+het staatsbezoek|state visit|word|Video: Journaal in Makkelijke Taal – meer mensen dakloos, AI neemt banen over, koningspaar in Qatar
+lekker|tasty / nice|word|Video: Albert Heijn kerstcommercial 2026: Kerst, lekker voor elkaar
+voor elkaar|for each other|word|Video: Albert Heijn kerstcommercial 2026: Kerst, lekker voor elkaar
+het kerstdiner|Christmas dinner|word|Video: Albert Heijn kerstcommercial 2026: Kerst, lekker voor elkaar
+het cadeau|present|word|Video: 200+ cadeau-ideeën – de ultieme kerst wishlist (Vlogmas 2026)
+het verlanglijstje|wish list|word|Video: 200+ cadeau-ideeën – de ultieme kerst wishlist (Vlogmas 2026)
+de feestdagen|the holidays|word|Video: 200+ cadeau-ideeën – de ultieme kerst wishlist (Vlogmas 2026)
+de kerncentrale|nuclear plant|word|Podcast: Spijkers met Koppen – Blauwe smurrie met loden ballen
+de roof|robbery|word|Podcast: Spijkers met Koppen – Blauwe smurrie met loden ballen
+eenzaamheid|loneliness|word|Podcast: Spijkers met Koppen – Blauwe smurrie met loden ballen
+roze|pink|word|Song: Flaire – Roze
+mijn ogen sluiten|to close my eyes|word|Song: Flaire – Roze
+lijp|crazy (slang)|word|Song: Flaire – Roze
+het antwoord|the answer|word|TV: De grote Top 2000 quiz
+de vraag|the question|word|TV: De grote Top 2000 quiz
+raden|to guess|word|TV: De grote Top 2000 quiz
+
+## 2026-12-15|Dinsdag 15 december
+overleden|passed away|word|Video: NOS Journaal – Jeroen Overbeek overleden (9-12-2026)
+de nieuwslezer|newsreader|word|Video: NOS Journaal – Jeroen Overbeek overleden (9-12-2026)
+het afscheid|farewell|word|Video: NOS Journaal – Jeroen Overbeek overleden (9-12-2026)
+de reclame|advert|word|Video: STER – Kerstreclame Première 2026 (6-12-2026)
+gezellig|cosy|word|Video: STER – Kerstreclame Première 2026 (6-12-2026)
+de feestdagen|the holidays|word|Video: STER – Kerstreclame Première 2026 (6-12-2026)
+de Kamer|parliament (Tweede Kamer)|word|Video: Opnieuw harde discussies in de Kamer: moet Jetten over links of over rechts?
+links / rechts|left / right|word|Video: Opnieuw harde discussies in de Kamer: moet Jetten over links of over rechts?
+de meerderheid|majority|word|Video: Opnieuw harde discussies in de Kamer: moet Jetten over links of over rechts?
+de verdachte|suspect|word|Podcast: Lang verhaal kort – Wat we weten over het megaproces Overasselt
+de rechtszaak|trial|word|Podcast: Lang verhaal kort – Wat we weten over het megaproces Overasselt
+de beveiliger|security guard|word|Podcast: Lang verhaal kort – Wat we weten over het megaproces Overasselt
+de bubbels|bubbles (champagne)|word|Song: Robert van Hemert & Donnie – Moët Dat Nou
+moet dat nou?|is that really necessary?|word|Song: Robert van Hemert & Donnie – Moët Dat Nou
+het feestje|the party|word|Song: Robert van Hemert & Donnie – Moët Dat Nou
+de kerststal|nativity scene|word|TV: De kerststal van Nederland (live uit Venlo)
+de herder|shepherd|word|TV: De kerststal van Nederland (live uit Venlo)
+de verteller|narrator|word|TV: De kerststal van Nederland (live uit Venlo)
+
+## 2026-12-16|Woensdag 16 december
+stemmen|to vote|word|Video: Jeugdjournaal – Zo ziet de Top 2000 eruit als alleen kinderen mogen stemmen
+de lijst|the list|word|Video: Jeugdjournaal – Zo ziet de Top 2000 eruit als alleen kinderen mogen stemmen
+het liedje|the song|word|Video: Jeugdjournaal – Zo ziet de Top 2000 eruit als alleen kinderen mogen stemmen
+het vuurwerkverbod|fireworks ban|word|Video: EenVandaag – Hoe realistisch is het landelijke vuurwerkverbod?
+de jaarwisseling|New Year’s Eve|word|Video: EenVandaag – Hoe realistisch is het landelijke vuurwerkverbod?
+handhaven|to enforce|word|Video: EenVandaag – Hoe realistisch is het landelijke vuurwerkverbod?
+de grens|the border|word|Video: Negeren Nederlanders massaal het vuurwerkverbod? ‘Half Nederland komt hierheen’
+afsteken|to set off (fireworks)|word|Video: Negeren Nederlanders massaal het vuurwerkverbod? ‘Half Nederland komt hierheen’
+toch|anyway / still|word|Video: Negeren Nederlanders massaal het vuurwerkverbod? ‘Half Nederland komt hierheen’
+de belasting|tax|word|Podcast: Met het Oog op Morgen – Legoland-netwerk, AfD opent aanval op publieke omroep en kunstfluiter doet kerstconcerten
+het spaargeld|savings|word|Podcast: Met het Oog op Morgen – Legoland-netwerk, AfD opent aanval op publieke omroep en kunstfluiter doet kerstconcerten
+de Eerste Kamer|the Senate|word|Podcast: Met het Oog op Morgen – Legoland-netwerk, AfD opent aanval op publieke omroep en kunstfluiter doet kerstconcerten
+de avond|the evening|word|Song: Boudewijn de Groot – Avond
+samen|together|word|Song: Boudewijn de Groot – Avond
+thuis|at home|word|Song: Boudewijn de Groot – Avond
+de vraag|the question|word|TV: De grote Top 2000 quiz
+het antwoord|the answer|word|TV: De grote Top 2000 quiz
+winnen|to win|word|TV: De grote Top 2000 quiz
+
+## 2026-12-17|Donderdag 17 december
+de uitkering|benefit payment|word|Video: Journaal in Makkelijke Taal – Meeste mensen steken geen vuurwerk af, lange wachttijd keuring WIA-uitkering, kerstkoor Tweede Kamer
+wachten|to wait|word|Video: Journaal in Makkelijke Taal – Meeste mensen steken geen vuurwerk af, lange wachttijd keuring WIA-uitkering, kerstkoor Tweede Kamer
+het koor|the choir|word|Video: Journaal in Makkelijke Taal – Meeste mensen steken geen vuurwerk af, lange wachttijd keuring WIA-uitkering, kerstkoor Tweede Kamer
+het verzorgingshuis|care home|word|Video: Jumbo kerstreclame 2026 – Kerst wordt een feestje (met Rob Kemps en Willeke Alberti)
+de oma|grandma|word|Video: Jumbo kerstreclame 2026 – Kerst wordt een feestje (met Rob Kemps en Willeke Alberti)
+meezingen|to sing along|word|Video: Jumbo kerstreclame 2026 – Kerst wordt een feestje (met Rob Kemps en Willeke Alberti)
+uitleveren|to extradite|word|Video: Nederland voert druk op Sierra Leone op, maar ‘president Bio heeft groot belang dat Bolle Jos daar blijft’
+de ruil|the swap|word|Video: Nederland voert druk op Sierra Leone op, maar ‘president Bio heeft groot belang dat Bolle Jos daar blijft’
+de druk|the pressure|word|Video: Nederland voert druk op Sierra Leone op, maar ‘president Bio heeft groot belang dat Bolle Jos daar blijft’
+de kinderopvang|childcare|word|Podcast: Dit is de Dag – Vlag uit vanwege nieuwe kinderopvangplannen?
+de toeslag|allowance / benefit|word|Podcast: Dit is de Dag – Vlag uit vanwege nieuwe kinderopvangplannen?
+terugbetalen|to pay back|word|Podcast: Dit is de Dag – Vlag uit vanwege nieuwe kinderopvangplannen?
+de pijn|the pain|word|Song: Suzan & Freek – Pijnstiller
+er zijn voor iemand|to be there for someone|word|Song: Suzan & Freek – Pijnstiller
+samen|together|word|Song: Suzan & Freek – Pijnstiller
+de schuld|the debt|word|TV: Schuldenvrij (laatste aflevering)
+afbetalen|to pay off|word|TV: Schuldenvrij (laatste aflevering)
+de wijk|the neighbourhood|word|TV: Schuldenvrij (laatste aflevering)
+
+## 2026-12-18|Vrijdag 18 december
+het Glazen Huis|the Glass House|word|Video: Arnhem is gaststad voor 3FM Serious Request 2026
+het goede doel|the charity|word|Video: Arnhem is gaststad voor 3FM Serious Request 2026
+de brandwond|the burn (injury)|word|Video: Arnhem is gaststad voor 3FM Serious Request 2026
+de pech|bad luck / breakdown|word|Video: ANWB Kerstcommercial 2026 – Soms is pech het mooiste dat je kan overkomen
+het asiel|animal shelter|word|Video: ANWB Kerstcommercial 2026 – Soms is pech het mooiste dat je kan overkomen
+overkomen|to happen to (someone)|word|Video: ANWB Kerstcommercial 2026 – Soms is pech het mooiste dat je kan overkomen
+de ministerraad|cabinet meeting|word|Video: LIVE: Persconferentie minister-president Rob Jetten na de ministerraad van 11 december 2026
+de begroting|the budget|word|Video: LIVE: Persconferentie minister-president Rob Jetten na de ministerraad van 11 december 2026
+de kerncentrale|nuclear power plant|word|Video: LIVE: Persconferentie minister-president Rob Jetten na de ministerraad van 11 december 2026
+de kroegquiz|pub quiz|word|Podcast: De Dag – Spelen met 2026
+samenvatten|to sum up|word|Podcast: De Dag – Spelen met 2026
+het jaaroverzicht|review of the year|word|Podcast: De Dag – Spelen met 2026
+zij|she|word|Song: André Hazes – Zij gelooft in mij
+geloven in|to believe in|word|Song: André Hazes – Zij gelooft in mij
+mij|me|word|Song: André Hazes – Zij gelooft in mij
+de cabaretier|comedian (cabaret performer)|word|TV: Ongekend grappig: 60 jaar Cameretten
+het optreden|the performance|word|TV: Ongekend grappig: 60 jaar Cameretten
+zenuwachtig|nervous|word|TV: Ongekend grappig: 60 jaar Cameretten
+een plaatje aanvragen|to request a song|idiom|Serious Request
+pech hebben|to be unlucky|idiom|ANWB-reclame
+pech onderweg|a breakdown on the road|idiom|ANWB-reclame
+kip zonder kop|headless chicken: acting in panic|idiom|Persconferentie Jetten
+uit de put|out of a low, sad period (lit. out of the well)|idiom|Wat Je Niet Leert
+de kroeg|the pub (informal)|idiom|De Dag – Spelen met 2026
+`);
