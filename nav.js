@@ -1,9 +1,9 @@
 'use strict';
-/* Navigation: five tabs (Today, Learn, Practice, Library, Me), a level-based course built from the existing
+/* Navigation: five tabs (Today, Earworms, Street talk, Words, Grammar); Course, Practice, Search and Me open from Today, a level-based course built from the existing
    lessons, grammar and phrases, one practice hub, one search, one saved list, weak spots and a daily streak.
    Every older screen is still used; this file only decides how you get there and where Back goes. */
 
-const HUBS = ['home', 'learn', 'practice', 'library', 'me'];
+const HUBS = ['home', 'ewhub', 'talk', 'wordhub', 'gramhub', 'learn', 'practice', 'library', 'me'];
 const LEVELS = ['A1', 'A2', 'B1', 'B2'];
 const LEVEL_INFO = {
   A1: 'Beginner: short sentences, the basics, first everyday phrases.',
@@ -86,7 +86,10 @@ function navRender(id) {
   if (id === 'home') renderToday();
   else if (id === 'learn') renderLearn();
   else if (id === 'practice') renderPractice();
-  else if (id === 'library') { renderHome(); if (typeof EW_SECS !== 'undefined') { const t = ewTotals(); $('#ewCountLib').textContent = EW_SECS.length + ' sections · ' + t.stuck + ' of ' + t.pats + ' patterns stuck'; } }
+  else if (id === 'ewhub') ewHome($('#ewhBody'));
+  else if (id === 'talk') renderTalk();
+  else if (id === 'wordhub') renderWordHub();
+  else if (id === 'gramhub') renderGramHub();
   else if (id === 'me') renderMe();
   else if (id === 'unit' && navUnit != null) renderUnit(navUnit);
   else if (id === 'saved') renderSaved();
@@ -267,9 +270,14 @@ function renderToday() {
   const s = mtEl('div', 'sect'); s.append(mtEl('span', null, 'Your progress')); const lk = mtEl('button', 'linkbtn', 'See course'); lk.onclick = () => navGo('learn'); s.append(lk);
   const card = mtEl('div', 'gcard'); card.append(levelBars());
   pr.append(s, card);
+  const more = $('#tdMore'); more.textContent = '';
+  more.append(hubRow('Course', 'Sentence builder lessons, A1 to B2, unit by unit', () => navOpen(() => navGo('learn')), I.mic, 'mt'));
+  more.append(hubRow('Practice', 'Speaking, hands-free listening and mixed quizzes', () => navOpen(() => navGo('practice')), I.rv, 'rv'));
+  more.append(hubRow('Search', 'Find any word, phrase, grammar card or lesson', () => $('#tdSearch').onclick(), null));
+  more.append(hubRow('Me', 'Level, streak, saved items and settings', () => navOpen(() => navGo('me')), null));
   updateDue();
 }
-$('#tdScan').onclick = () => $('#btnCamera').click();
+$('#tdScan').onclick = () => { navGo('wordhub'); $('#btnCamera').click(); };
 $('#tdSearch').onclick = () => { navGo('library'); $('#libQ').focus(); };
 $('#tdSaved').onclick = () => navOpen(() => show('saved'));
 
@@ -392,6 +400,29 @@ function renderPractice() {
   box.append(fc);
 }
 
+/* ---- Section hubs: Street talk, Words, Grammar ---- */
+function renderTalk() {
+  const pr = $('#talkPr'); pr.textContent = '';
+  pr.append(hubRow('Slang flashcards', 'Hide the meaning, test yourself', () => navOpen(() => { $('#btnStreet').click(); if (!stState.test) $('#stTest').click(); }), I.card, 'st'));
+  pr.append(hubRow('What would you say?', 'Real situations: react like a local', () => navOpen(() => { $('#btnNative').onclick(); $('#nvQ').value = ''; nvTab('pr'); nvPrStart('sit'); }), I.chat, 'nat'));
+}
+function renderWordHub() {
+  const pr = $('#wordPr'); pr.textContent = '';
+  pr.append(hubRow('Playlist word flashcards', 'Hide the English, test yourself', () => navOpen(() => { $('#btnPlaylist').click(); if ($('#plwTest').getAttribute('aria-pressed') !== 'true') $('#plwTest').click(); }), I.card, 'plw'));
+  pr.append(hubRow('Phrase flashcards', 'Hide the English, test yourself', () => navOpen(() => { $('#btnPhrases').click(); if (!phState.test) $('#phTest').click(); }), I.card, 'phr'));
+  renderHome();
+}
+const G_TOPICS = [['order', 'Word order', 'Where the verb goes, main and side clauses'], ['pron', 'Pronouns', 'ik, mij, mijn, zich…'], ['er', 'Er', 'There is, there, of them, with it'], ['pv', 'Passive', 'wordt gemaakt, is gemaakt, door'], ['link', 'Little and linking words', 'al, nog, even, gewoon, omdat, want…']];
+function renderGramHub() {
+  const tp = $('#gramTopics'); tp.textContent = '';
+  for (const [id, t, s] of G_TOPICS) tp.append(hubRow(t, s, () => navOpen(() => openGrammar(id)), null));
+  const qz = $('#gramQz'); qz.textContent = '';
+  qz.append(hubRow('Er · all four jobs', 'There is, there, of them, with it', () => navOpen(() => startPool('er')), null));
+  qz.append(hubRow('Passive', 'wordt gemaakt, is gemaakt, door, er wordt…', () => navOpen(() => startPool('pv')), null));
+  qz.append(hubRow('Linking words', 'omdat, want, daarom, als, zou…', () => navOpen(() => startPool('link')), null));
+  qz.append(hubRow('Little words', 'al, nog, bijna, even, gewoon…', () => navOpen(() => startPool('little')), null));
+}
+
 /* ---- Library: one search across everything ---- */
 let libIdx = null, libReg = 'All', libLimit = 40, libT = 0;
 function libIndex() {
@@ -463,7 +494,6 @@ function libSearch() {
 }
 $('#libQ').oninput = () => { clearTimeout(libT); libLimit = 40; libT = setTimeout(libSearch, 120); };
 $('#libTenses').onclick = () => navOpen(() => openRef('t'));
-$('#libEw').onclick = () => navOpen(() => openEw());
 
 /* ---- Me and Saved ---- */
 function renderMe() {
@@ -484,7 +514,7 @@ function renderSaved() {
   const box = $('#svBody'); box.textContent = '';
   const n = savedCount();
   const top = mtEl('div', 'gcard');
-  top.append(mtEl('p', 'grule', n ? 'Everything you star, in one place. Saved items are added to your daily review first.' : 'Nothing saved yet. Tap the ☆ next to any phrase, in Everyday phrases, Sound natural, Slang & sayings or search.'));
+  top.append(mtEl('p', 'grule', n ? 'Everything you star, in one place. Saved items are added to your daily review first.' : 'Nothing saved yet. Tap the ☆ next to any phrase, in Everyday phrases, Talk like a local, Slang & sayings or search.'));
   if (n) { const b = mtEl('button', 'btn primary', 'Review now'); b.onclick = () => navOpen(() => $('#btnReview').click()); top.append(b); }
   box.append(top);
   const group = (title, items) => {
@@ -494,7 +524,7 @@ function renderSaved() {
   };
   const phM = new Map(PHRASES.map(p => [p.nl, p])), nvM = new Map(nvIndex().map(x => [x.nl, x])), stM = new Map(STREET.map(x => [x.nl, x]));
   group('Everyday phrases', [...phSaved].filter(k => phM.has(k)).map(k => ({ reg: 'Everyday', nl: k, en: phM.get(k).en, sub: phM.get(k).cat })));
-  group('Sound natural', [...nvStars].filter(k => nvM.has(k)).map(k => ({ reg: 'Natural', nl: k, en: nvM.get(k).en, sub: nvM.get(k).src })));
+  group('Talk like a local', [...nvStars].filter(k => nvM.has(k)).map(k => ({ reg: 'Natural', nl: k, en: nvM.get(k).en, sub: nvM.get(k).src })));
   if (typeof ewSavedMap !== 'undefined') group('Earworms', Object.keys(ewSavedMap).map(k => ({ reg: 'Earworm', nl: k, en: ewSavedMap[k], sub: 'Earworms' })));
   group('Slang & sayings', [...stSaved].filter(k => stM.has(k)).map(k => ({ reg: 'Slang', nl: k, en: stM.get(k).fig, sub: stM.get(k).cat })));
   box.append(mtEl('div', 'svh', 'Words from your scans'));

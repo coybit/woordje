@@ -232,10 +232,10 @@ const RELOAD = '<svg class="icon" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-
 function ewBody() { const b = $('#ewBody'); b.textContent = ''; window.scrollTo(0, 0); return b; }
 function ewTitle(t) { $('#ewTitle').textContent = t; }
 
-function openEw(id) { ewStopRec(); show('ew'); if (id) ewSection(id); else ewHome(); }
-function ewHome() {
-  ew.step = 'home'; ewTitle('Earworms');
-  const box = ewBody(), t = ewTotals();
+function openEw(id) { ewStopRec(); if (!id) return navGo('ewhub'); show('ew'); ewSection(id); }
+function ewHome(box) {
+  if (!box) { ewStopRec(); return show('home'); }
+  box.textContent = ''; const t = ewTotals();
   box.append(mtEl('p', 'grule', 'Say a sentence pattern until its rhythm sticks. The blank changes every round, so new words arrive inside a sentence you already know. Tap a blank to see what it means.'));
   const st = mtEl('div', 'mestats');
   for (const [n, l] of [[t.stuck + ' / ' + t.pats, 'patterns stuck'], [t.words, 'new words met'], [(window.streak ? streak() : 0) || '–', 'day streak']]) { const d = mtEl('div', 'mestat'); d.append(mtEl('b', null, String(n)), mtEl('span', null, l)); st.append(d); }
@@ -251,7 +251,7 @@ function ewHome() {
       const dots = mtEl('span', 'ewdots'); s.pats.forEach(p => dots.append(mtEl('i', ewProg[p.key] && ewProg[p.key].stuck ? 'f' : null)));
       tw.append(nm, mtEl('small', null, s.g), dots);
       b.append(mtEl('span', 'ewnum', String(num)), tw); b.insertAdjacentHTML('beforeend', CHEV);
-      b.onclick = () => ewSection(s.id); box.append(b);
+      b.onclick = () => navOpen(() => openEw(s.id)); box.append(b);
     }
   }
 }
@@ -414,7 +414,6 @@ function ewDone() {
 }
 $('#ewBack').onclick = () => {
   ewStopRec();
-  if (ew.step === 'home') show('home');
-  else if (ew.step === 'sec') ewHome();
+  if (ew.step === 'home' || ew.step === 'sec') show('home');
   else ewSection(ew.sec.id);
 };
