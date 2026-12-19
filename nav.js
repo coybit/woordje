@@ -3,7 +3,7 @@
    lessons, grammar and phrases, one practice hub, one search, one saved list, weak spots and a daily streak.
    Every older screen is still used; this file only decides how you get there and where Back goes. */
 
-const HUBS = ['home', 'me'];
+const HUBS = ['home', 'readHub', 'me'];
 const LEVELS = ['A1', 'A2', 'B1', 'B2'];
 const LEVEL_INFO = {
   A1: 'Beginner: short sentences, the basics, first everyday phrases.',
@@ -247,10 +247,8 @@ const CATS = {
 function openPractice(p) { if (p) { coursePath = p; lsSet('woordje.path', p); } navReturn = 'home'; show('cat'); navReturn = 'cat'; window.scrollTo(0, 0); }
 function openExplore() { navReturn = 'home'; show('explore'); navReturn = 'explore'; window.scrollTo(0, 0); }
 document.querySelectorAll('[data-subback]').forEach(b => { b.onclick = () => navGo('home'); });
-$('#readHub [data-subback]').onclick = () => openExplore();
 $('#libPractice').onclick = () => openPractice();
 $('#libExplore').onclick = openExplore;
-$('#libRead').onclick = () => { show('readHub'); navReturn = 'readHub'; window.scrollTo(0, 0); };
 function libTiles() {
   let d = 0, n = 0; for (const k of ['s', 'w', 'g']) { const st = pathStats(k); d += st.d; n += st.n; }
   $('#libPracticeSub').textContent = 'The course: sentences, words and grammar · ' + d + ' / ' + n + ' lessons done';
