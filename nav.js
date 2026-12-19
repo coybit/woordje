@@ -1,9 +1,9 @@
 'use strict';
-/* Navigation: five tabs (Today, Learn, Practice, Library, Me), a level-based course built from the existing
+/* Navigation: two tabs. Library (view id 'home') holds today's cards, the course, practice and all content; Me, a level-based course built from the existing
    lessons, grammar and phrases, one practice hub, one search, one saved list, weak spots and a daily streak.
    Every older screen is still used; this file only decides how you get there and where Back goes. */
 
-const HUBS = ['home', 'learn', 'practice', 'library', 'me'];
+const HUBS = ['home', 'me'];
 const LEVELS = ['A1', 'A2', 'B1', 'B2'];
 const LEVEL_INFO = {
   A1: 'Beginner: short sentences, the basics, first everyday phrases.',
@@ -83,15 +83,12 @@ function navGo(hub) { navReturn = hub; navTab = hub; show(hub); }
 function navOpen(fn) { const from = curView(); navReturn = from; fn(); if (curView() !== from && !HUBS.includes(curView())) navReturn = from; }
 function navMark() { document.querySelectorAll('#tabbar button').forEach(b => { if (b.dataset.tab === navTab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }); }
 function navRender(id) {
-  if (id === 'home') renderToday();
-  else if (id === 'learn') renderLearn();
-  else if (id === 'practice') renderPractice();
-  else if (id === 'library') { renderHome(); if (typeof EW_SECS !== 'undefined') { const t = ewTotals(); $('#ewCountLib').textContent = EW_SECS.length + ' sections · ' + t.stuck + ' of ' + t.pats + ' patterns stuck'; } }
+  if (id === 'home') { renderToday(); renderLearn(); renderPractice(); renderHome(); if (typeof EW_SECS !== 'undefined') { const t = ewTotals(); $('#ewCountLib').textContent = EW_SECS.length + ' sections · ' + t.stuck + ' of ' + t.pats + ' patterns stuck'; } }
   else if (id === 'me') renderMe();
   else if (id === 'unit' && navUnit != null) renderUnit(navUnit);
   else if (id === 'saved') renderSaved();
 }
-$('#tabbar').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.tab === 'library' && navTab === 'library') { $('#libQ').value = ''; libSearch(); } navGo(b.dataset.tab); };
+$('#tabbar').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.tab === 'home' && navTab === 'home') { $('#libQ').value = ''; libSearch(); } navGo(b.dataset.tab); };
 
 /* ---- Opening things ---- */
 function openLesson(i) { show('mt'); mtOpen(i); mtS.fromNav = true; }
@@ -264,13 +261,13 @@ function renderToday() {
   }
   $('#tdSaved').lastChild.textContent = savedCount() ? 'Saved · ' + savedCount() : 'Saved';
   const pr = $('#tdProgress'); pr.textContent = '';
-  const s = mtEl('div', 'sect'); s.append(mtEl('span', null, 'Your progress')); const lk = mtEl('button', 'linkbtn', 'See course'); lk.onclick = () => navGo('learn'); s.append(lk);
+  const s = mtEl('div', 'sect'); s.append(mtEl('span', null, 'Your progress')); const lk = mtEl('button', 'linkbtn', 'See course'); lk.onclick = toCourse; s.append(lk);
   const card = mtEl('div', 'gcard'); card.append(levelBars());
   pr.append(s, card);
   updateDue();
 }
 $('#tdScan').onclick = () => $('#btnCamera').click();
-$('#tdSearch').onclick = () => { navGo('library'); $('#libQ').focus(); };
+function toCourse() { navGo('home'); requestAnimationFrame(() => $('#secCourse').scrollIntoView({ block: 'start' })); }
 $('#tdSaved').onclick = () => navOpen(() => show('saved'));
 
 /* ---- Learn ---- */
@@ -282,7 +279,6 @@ function renderLearn() {
   const box = $('#lnBody'); box.textContent = '';
   box.append(mtEl('p', 'grule', LEVEL_INFO[lv]));
   const next = allDone() ? -1 : mtNext();
-  if (next >= 0 && unitOf(next).lv === lv) box.append(continueCard(true));
   for (const u of UNITS.filter(x => x.lv === lv)) {
     const d = unitDone(u), tot = u.e - u.s, now = next >= u.s && next < u.e;
     const c = mtEl('button', 'ucard' + (d === tot ? ' done' : now ? ' now' : ''));
@@ -331,7 +327,7 @@ function renderUnit(i) {
   box.append(q);
   if (i + 1 < UNITS.length) { const nx = mtEl('button', 'btn', 'Next: ' + UNITS[i + 1].n + ' · ' + UNITS[i + 1].name); nx.style.marginTop = '18px'; nx.onclick = () => openUnit(i + 1); box.append(nx); }
 }
-$('#unBack').onclick = () => navGo('learn');
+$('#unBack').onclick = toCourse;
 
 /* ---- Practice ---- */
 const I = {
@@ -343,24 +339,6 @@ const I = {
 };
 function renderPractice() {
   const box = $('#prBody'); box.textContent = '';
-  if (typeof EW_SECS !== 'undefined') {
-    const t = ewTotals(), ew = mtEl('button', 'ewtile'); const ic = mtEl('span', 'tico'); ic.innerHTML = EW_ICON;
-    const tw = mtEl('span', 'tw'); tw.append(mtEl('h2', null, 'Earworms'), mtEl('p', null, 'Say a sentence pattern until it sticks. The blank changes every round, so you learn new words too.'), mtEl('small', null, EW_SECS.length + ' sections · ' + t.stuck + ' of ' + t.pats + ' patterns stuck'));
-    ew.append(ic, tw); ew.onclick = () => navOpen(() => openEw()); box.append(ew);
-  }
-  const c = srsCounts();
-  const rv = mtEl('section', 'today'); rv.style.marginTop = '14px';
-  const ri = mtEl('span', 'tico rv'); ri.innerHTML = I.rv;
-  const rt = mtEl('div', 'tw'); rt.append(mtEl('h2', null, 'Daily review'), mtEl('p', null, c.total ? c.due + ' due · ' + c.fresh + ' new. Your saved items come first.' : 'All done for today.'));
-  const rb = mtEl('button', 'btn primary sm', c.total ? 'Start' : 'Open'); rb.onclick = () => navOpen(() => $('#btnReview').click());
-  rv.append(ri, rt, rb); box.append(rv);
-  const grid = mtEl('div', 'prgrid'); grid.style.marginTop = '10px';
-  const tile = (t, s, fn, dis) => { const b = mtEl('button', 'prtile'); b.append(mtEl('b', null, t), mtEl('span', null, s)); b.disabled = !!dis; b.onclick = () => navOpen(fn); grid.append(b); };
-  const wl = weakList().length;
-  tile('5-minute mix', '10 questions at ' + userLevel(), startMix);
-  tile('Weak spots', wl ? wl + ' to fix' : 'Nothing missed yet', startWeak, !wl);
-  box.append(grid);
-
   box.append(mtEl('h2', 'hsect', 'Speak'));
   const sp = mtEl('div', 'hgroup');
   const doneN = MT.filter((_, i) => lessonDone(i)).length;
@@ -503,4 +481,4 @@ function renderSaved() {
 $('#svBack').onclick = () => show('home');
 
 /* ---- Start ---- */
-navMark(); renderToday();
+navMark(); navRender('home');
