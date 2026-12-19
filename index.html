@@ -605,23 +605,41 @@ body.notabs .tabbar{display:none}
   <div class="chips" id="libReg" hidden></div>
   <div id="libRes" hidden></div>
   <div id="libMain">
-  <h2 class="hsect" id="secLearn">Learn</h2>
   <div id="tdContinue"></div>
-  <section class="today" aria-labelledby="tToday">
+  <section class="today" style="margin-top:10px" aria-labelledby="tToday">
     <span class="tico rv"><svg class="icon" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></span>
     <div class="tw"><h2 id="tToday">Daily review</h2><p id="dueLine">Phrases you are learning, spaced out so they stick.</p></div>
     <button class="btn primary sm" id="btnReview">Start <span class="dueb" id="dueBadge" hidden></span></button>
   </section>
-  <div class="hgroup" id="tdCards" style="margin-top:10px"></div>
-  <h3 class="lnsub" id="secCourse">Course <small>Three paths. Pick one, learn each lesson, practise it (answer freely, hints if stuck) and mark it done.</small></h3>
-  <div class="seg" id="lnPaths" style="margin:0 0 10px"></div>
+  <div class="hgroup" style="margin-top:14px">
+    <button class="hrow cattile" id="libPractice"><span class="tico mt"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/></svg></span><span class="tw"><b>Practice</b><span id="libPracticeSub">The course: sentences, words and grammar</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="hrow cattile" id="libExplore"><span class="tico phr"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span class="tw"><b>Explore by yourself</b><span id="libExploreSub">Earworms, phrasebook, slang, grammar, verbs, scan a text</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  </div>
+</main>
+
+<main class="view hashead" id="cat" hidden>
+  <div class="vhead"><div class="rtop" style="margin-bottom:8px"><button class="iconbtn" data-subback aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 style="font-size:26px" id="catTitle">Practice</h2></div></div>
+  <div class="seg" id="lnPaths" style="margin:0 0 8px"></div>
+  <p class="grule" id="catIntro" style="margin:0 2px 4px"></p>
+  <h2 class="hsect" style="margin-top:12px">Lessons</h2>
   <div class="seg" id="lnLevels" style="margin:0 0 10px"></div>
   <div id="lnBody"></div>
-  <h3 class="lnsub">More practice</h3>
-  <div id="prBody"></div>
-  <h2 class="hsect">Earworms</h2>
+  <div id="catMore"></div>
+</main>
+
+
+
+
+
+<main class="view hashead" id="explore" hidden>
+  <div class="vhead"><div class="rtop" style="margin-bottom:8px"><button class="iconbtn" data-subback aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 style="font-size:26px">Explore by yourself</h2></div></div>
+  <p class="grule" style="margin:0 2px 4px">Everything to browse at your own pace. No lessons, no scores.</p>
+  <h2 class="hsect">Sentences</h2>
   <div class="hgroup">
     <button class="hrow" id="libEw"><span class="tico ewl"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span><span class="tw"><b>Earworms</b><span id="ewCountLib">Say a sentence pattern until it sticks</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="hrow" id="btnMt"><span class="tico mt"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="tw"><b>Sentence builder</b><span>120 lessons, A1 to B2: build sentences out loud</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="hrow" id="libRead"><span class="tico scan"><svg class="icon" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span class="tw"><b>Scan &amp; read</b><span>Photograph a Dutch text, then tap any word</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <h2 class="hsect">Words</h2>
   <div class="hgroup">
@@ -635,11 +653,10 @@ body.notabs .tabbar{display:none}
     <button class="hrow" id="libTenses"><span class="tico verbs"><svg class="icon" viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8"/></svg></span><span class="tw"><b>Tenses &amp; passive</b><span>Every tense on one screen, with zijn or hebben</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="btnVerbs"><span class="tico verbs"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h16"/><path d="M17 10l3 2-3 2"/></svg></span><span class="tw"><b>Verbs</b><span>250 verbs in four tenses</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
-  <h2 class="hsect">Speaking lessons</h2>
-  <div class="hgroup">
-    <button class="hrow" id="btnMt"><span class="tico mt"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="tw"><b>Sentence builder</b><span>120 lessons, A1 to B2: build sentences out loud</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-  </div>
-  <h2 class="hsect">Read</h2>
+</main>
+
+<main class="view hashead" id="readHub" hidden>
+  <div class="vhead"><div class="rtop" style="margin-bottom:8px"><button class="iconbtn" data-subback aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 style="font-size:26px">Scan &amp; read</h2></div></div>
   <section class="today scan" aria-labelledby="tScan">
     <span class="tico scan"><svg class="icon" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
     <div class="tw"><h2 id="tScan">Scan a text</h2><p>Photograph Dutch text, then tap any word.</p></div>
@@ -650,7 +667,6 @@ body.notabs .tabbar{display:none}
   <div class="sect"><span>Recent scans</span><button class="linkbtn" id="toWords">Saved words</button></div>
   <div class="stack" id="scanList"></div>
   <div class="offline" id="offBox" hidden><span id="offStatus"></span><button class="linkbtn" id="offBtn" hidden>Download scanner</button></div>
-  </div>
 </main>
 
 <main class="view hub" id="me" hidden>

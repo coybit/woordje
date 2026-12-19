@@ -83,7 +83,9 @@ function navGo(hub) { navReturn = hub; navTab = hub; show(hub); }
 function navOpen(fn) { const from = curView(); navReturn = from; fn(); if (curView() !== from && !HUBS.includes(curView())) navReturn = from; }
 function navMark() { document.querySelectorAll('#tabbar button').forEach(b => { if (b.dataset.tab === navTab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }); }
 function navRender(id) {
-  if (id === 'home') { renderToday(); renderLearn(); renderPractice(); renderHome(); if (typeof EW_SECS !== 'undefined') { const t = ewTotals(); $('#ewCountLib').textContent = EW_SECS.length + ' sections · ' + t.stuck + ' of ' + t.pats + ' patterns stuck'; } }
+  if (id === 'home') { renderToday(); libTiles(); if (typeof EW_SECS !== 'undefined') { const t = ewTotals(); $('#ewCountLib').textContent = EW_SECS.length + ' sections · ' + t.stuck + ' of ' + t.pats + ' patterns stuck'; } }
+  else if (id === 'cat') renderCat();
+  else if (id === 'readHub') renderHome();
   else if (id === 'me') renderMe();
   else if (id === 'unit') { if (navLesson) renderPathLesson(); else if (navUnit != null) renderUnit(navUnit); }
   else if (id === 'saved') renderSaved();
@@ -232,19 +234,36 @@ function renderToday() {
   $('#tdEyebrow').textContent = new Date().toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
   $('#tdSub').textContent = 'Level ' + userLevel() + (st ? ' · 🔥 ' + st + (st === 1 ? ' day' : ' days') + ' in a row' : ' · Do one thing today to start a streak');
   const cont = $('#tdContinue'); cont.textContent = ''; cont.append(continueCard());
-  const cards = $('#tdCards'); cards.textContent = '';
-  const mixIco = '<svg class="icon" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>';
-  cards.append(hubRow('5-minute mix', '10 quick questions at ' + userLevel() + ': er, word order, little words' + (LEVELS.indexOf(userLevel()) ? ', passive' : ''), () => navOpen(startMix), mixIco, 'mt'));
-  const wl = weakList().length;
-  if (wl) cards.append(hubRow('Weak spots', wl + (wl === 1 ? ' question' : ' questions') + ' you missed before. Get them right to clear them', () => navOpen(startWeak), '<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>', 'gram'));
-  const pi = dayPick();
-  if (pi >= 0) {
-    const pu = unitOf(pi), row = hubRow(MT[pi].t, 'Lesson of the day' + (lessonDone(pi) ? ' (review)' : '') + ' · ' + pu.lv + ' · ' + pu.name, () => navOpen(() => openLesson(pi)), I.mic, 'phr');
-    cards.append(row);
-  }
   updateDue();
 }
-function toCourse() { navGo('home'); requestAnimationFrame(() => $('#secCourse').scrollIntoView({ block: 'start' })); }
+function toCourse() { openPractice(); }
+/* Library has two parts. Practice: the course in three paths (Sentences, Words, Grammar) with its drills.
+   Explore by yourself: everything to browse. Back from either goes to Library; Back from deeper goes to them. */
+const CATS = {
+  s: { t: 'Sentences', intro: 'Build sentences out loud, one lesson at a time.' },
+  w: { t: 'Words', intro: 'Phrases, everyday reactions and slang, one topic per lesson.' },
+  g: { t: 'Grammar', intro: 'How Dutch works, one idea per lesson: read it, then practise it.' }
+};
+function openPractice(p) { if (p) { coursePath = p; lsSet('woordje.path', p); } navReturn = 'home'; show('cat'); navReturn = 'cat'; window.scrollTo(0, 0); }
+function openExplore() { navReturn = 'home'; show('explore'); navReturn = 'explore'; window.scrollTo(0, 0); }
+document.querySelectorAll('[data-subback]').forEach(b => { b.onclick = () => navGo('home'); });
+$('#readHub [data-subback]').onclick = () => openExplore();
+$('#libPractice').onclick = () => openPractice();
+$('#libExplore').onclick = openExplore;
+$('#libRead').onclick = () => { show('readHub'); navReturn = 'readHub'; window.scrollTo(0, 0); };
+function libTiles() {
+  let d = 0, n = 0; for (const k of ['s', 'w', 'g']) { const st = pathStats(k); d += st.d; n += st.n; }
+  $('#libPracticeSub').textContent = 'The course: sentences, words and grammar · ' + d + ' / ' + n + ' lessons done';
+}
+function renderCat() {
+  const ps = $('#lnPaths'); ps.textContent = '';
+  for (const k of ['s', 'w', 'g']) {
+    const st = pathStats(k), b = mtEl('button', 'learning', CATS[k].t); b.append(mtEl('small', null, st.d + ' / ' + st.n + ' done'));
+    b.setAttribute('aria-pressed', k === coursePath); b.onclick = () => { coursePath = k; lsSet('woordje.path', k); renderCat(); }; ps.append(b);
+  }
+  $('#catIntro').textContent = CATS[coursePath].intro;
+  renderLearn(); renderCatMore(coursePath);
+}
 
 /* ---- Learn ---- */
 let learnLv = null, navUnit = null;
@@ -311,11 +330,6 @@ function renderPathLesson() {
 }
 let coursePath = lsGet('woordje.path', 's');
 function renderLearn() {
-  const ps = $('#lnPaths'); ps.textContent = '';
-  for (const [k, label] of [['s', 'Sentences'], ['w', 'Words'], ['g', 'Grammar']]) {
-    const st = pathStats(k), b = mtEl('button', 'learning', label); b.append(mtEl('small', null, st.d + ' / ' + st.n + ' done'));
-    b.setAttribute('aria-pressed', k === coursePath); b.onclick = () => { coursePath = k; lsSet('woordje.path', k); renderLearn(); }; ps.append(b);
-  }
   $('#lnLevels').hidden = coursePath !== 's';
   if (coursePath !== 's') return renderPathList(coursePath);
   const lv = learnLv || userLevel();
@@ -337,8 +351,7 @@ function renderLearn() {
 }
 function renderPathList(p) {
   const box = $('#lnBody'); box.textContent = '';
-  box.append(mtEl('p', 'grule', p === 'w' ? 'Phrases, everyday reactions and slang, one topic per lesson.' : 'How Dutch works, one idea per lesson. Read it, then practise it.'));
-  coursePaths()[p].forEach((g, gi) => {
+    coursePaths()[p].forEach((g, gi) => {
     const d = g.items.filter(L => cIsDone(L.k)).length;
     const det = mtEl('details', 'lnmore'); const sm = mtEl('summary', null, g.name + ' '); sm.append(mtEl('small', null, d + ' / ' + g.items.length)); det.append(sm);
     if (navLesson && navLesson[0] === p && navLesson[1] === gi) det.open = true;
@@ -398,32 +411,38 @@ const I = {
   ear: '<svg class="icon" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>',
   card: '<svg class="icon" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h6M7 14h10"/></svg>'
 };
-function renderPractice() {
-  const box = $('#prBody'); box.textContent = '';
-  const sp = mtEl('div', 'hgroup');
-  const doneN = MT.filter((_, i) => lessonDone(i)).length;
-  sp.append(hubRow('Sentence review', doneN ? '15 sentences from lessons you did' : 'Finish a lesson first', () => { if (!doneN) return toast('Finish a lesson first.'); navOpen(() => { show('mt'); mtReview(); mtS.fromNav = true; }); }, I.rv, 'mt'));
-  sp.append(hubRow('Hands-free listening', 'English, pause, Dutch. For walks and commutes', () => navOpen(() => { openLesson(mtNext()); mtListen(); }), I.ear, 'phr'));
-  sp.append(hubRow('What would you say?', 'Real situations: react like a local', () => navOpen(() => { $('#btnNative').onclick(); $('#nvQ').value = ''; nvTab('pr'); nvPrStart('sit'); }), I.chat, 'nat'));
-  sp.append(hubRow('Phrase flashcards', 'Hide the English, test yourself', () => navOpen(() => { $('#btnPhrases').click(); if (!phState.test) $('#phTest').click(); }), I.card, 'phr'));
-  sp.append(hubRow('Slang flashcards', 'Hide the meaning, test yourself', () => navOpen(() => { stOpen(); if (!stState.test) $('#stTest').click(); }), I.card, 'st'));
-  sp.append(hubRow('Verb forms', 'Present, past and perfect of 250 verbs', () => navOpen(() => $('#btnVerbs').onclick()), I.rv, 'verbs'));
-  box.append(sp);
-
-  const more = mtEl('details', 'lnmore'); more.append(mtEl('summary', null, 'Grammar quizzes'));
-  const gr = mtEl('div', 'hgroup');
-  gr.append(hubRow('Er · all four jobs', 'There is, there, of them, with it', () => navOpen(() => startPool('er')), null));
-  gr.append(hubRow('Passive', 'wordt gemaakt, is gemaakt, door, er wordt…', () => navOpen(() => startPool('pv')), null));
-  gr.append(hubRow('Linking words', 'omdat, want, daarom, als, zou…', () => navOpen(() => startPool('link')), null));
-  gr.append(hubRow('Little words', 'al, nog, bijna, even, gewoon…', () => navOpen(() => startPool('little')), null));
-  more.append(gr);
-  const jobs = mtEl('div', 'chips'); jobs.style.margin = '10px 0 0';
-  for (const j of ER_JOBS) { const b = mtEl('button', 'chip', 'Er job ' + j.n + ': ' + j.name); b.onclick = () => navOpen(() => startPool('er:' + j.id)); jobs.append(b); }
-  more.append(jobs);
-  const steps = mtEl('div', 'chips'); steps.style.margin = '8px 0 0';
-  for (const s of PV_STEPS) { const b = mtEl('button', 'chip', 'Passive ' + s.n + ': ' + s.name); b.onclick = () => navOpen(() => startPool('pv:' + s.id)); steps.append(b); }
-  more.append(steps);
-  box.append(more);
+function renderCatMore(p) {
+  const box = $('#catMore'); box.textContent = '';
+  const group = (title, rows) => { box.append(mtEl('h2', 'hsect', title)); const g = mtEl('div', 'hgroup'); rows.filter(Boolean).forEach(r => g.append(r)); box.append(g); return g; };
+  if (p === 's') {
+    const doneN = MT.filter((_, i) => lessonDone(i)).length, pi = dayPick();
+    group('Drills', [
+      pi >= 0 ? hubRow(MT[pi].t, 'Lesson of the day' + (lessonDone(pi) ? ' (review)' : '') + ' · ' + unitOf(pi).lv + ' · ' + unitOf(pi).name, () => navOpen(() => openLesson(pi)), I.mic, 'phr') : null,
+      hubRow('Earworms', 'Say a sentence pattern until it sticks', () => navOpen(() => openEw()), EW_ICON, 'ewl'),
+      hubRow('Sentence review', doneN ? '15 sentences from lessons you did' : 'Finish a lesson first', () => { if (!doneN) return toast('Finish a lesson first.'); navOpen(() => { show('mt'); mtReview(); mtS.fromNav = true; }); }, I.rv, 'mt'),
+      hubRow('Hands-free listening', 'English, pause, Dutch. For walks and commutes', () => navOpen(() => { openLesson(mtNext()); mtListen(); }), I.ear, 'phr'),
+      hubRow('What would you say?', 'Real situations: react like a local', () => navOpen(() => { $('#btnNative').onclick(); $('#nvQ').value = ''; nvTab('pr'); nvPrStart('sit'); }), I.chat, 'nat')
+    ]);
+  } else if (p === 'w') {
+    group('Drills', [
+      hubRow('Phrase flashcards', 'Hide the English, test yourself', () => navOpen(() => { $('#btnPhrases').click(); if (!phState.test) $('#phTest').click(); }), I.card, 'phr'),
+      hubRow('Slang flashcards', 'Hide the meaning, test yourself', () => navOpen(() => { stOpen(); if (!stState.test) $('#stTest').click(); }), I.card, 'st')
+    ]);
+  } else {
+    const wl = weakList().length;
+    group('Drills', [
+      hubRow('5-minute mix', '10 quick questions at ' + userLevel() + ': er, word order, little words' + (LEVELS.indexOf(userLevel()) ? ', passive' : ''), () => navOpen(startMix), '<svg class="icon" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>', 'mt'),
+      wl ? hubRow('Weak spots', wl + (wl === 1 ? ' question' : ' questions') + ' you missed before', () => navOpen(startWeak), null) : null,
+      hubRow('Verb forms', 'Present, past and perfect of 250 verbs', () => navOpen(() => $('#btnVerbs').onclick()), I.rv, 'verbs')
+    ]);
+    const more = mtEl('details', 'lnmore'); more.append(mtEl('summary', null, 'Quiz one topic'));
+    const gr = mtEl('div', 'hgroup');
+    gr.append(hubRow('Er · all four jobs', 'There is, there, of them, with it', () => navOpen(() => startPool('er')), null));
+    gr.append(hubRow('Passive', 'wordt gemaakt, is gemaakt, door, er wordt…', () => navOpen(() => startPool('pv')), null));
+    gr.append(hubRow('Linking words', 'omdat, want, daarom, als, zou…', () => navOpen(() => startPool('link')), null));
+    gr.append(hubRow('Little words', 'al, nog, bijna, even, gewoon…', () => navOpen(() => startPool('little')), null));
+    more.append(gr); box.append(more);
+  }
 }
 
 /* ---- Library: one search across everything ---- */
