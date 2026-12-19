@@ -85,7 +85,7 @@ function navMark() { document.querySelectorAll('#tabbar button').forEach(b => { 
 function navRender(id) {
   if (id === 'home') { renderToday(); renderLearn(); renderPractice(); renderHome(); if (typeof EW_SECS !== 'undefined') { const t = ewTotals(); $('#ewCountLib').textContent = EW_SECS.length + ' sections · ' + t.stuck + ' of ' + t.pats + ' patterns stuck'; } }
   else if (id === 'me') renderMe();
-  else if (id === 'unit' && navUnit != null) renderUnit(navUnit);
+  else if (id === 'unit') { if (navLesson) renderPathLesson(); else if (navUnit != null) renderUnit(navUnit); }
   else if (id === 'saved') renderSaved();
 }
 $('#tabbar').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.tab === 'home' && navTab === 'home') { $('#libQ').value = ''; libSearch(); } navGo(b.dataset.tab); };
@@ -152,10 +152,10 @@ function qMake(pool, n) {
   const pick = lkShuf([...by(x => x.u).slice(0, 3), ...by(x => x.g).slice(0, 4), ...by(x => !x.u && !x.g && !x.start).slice(0, 3), ...by(x => x.start).slice(0, 3)]);
   return pick.slice(0, n || 10);
 }
-function pqStart(make, title) {
+function pqStart(make, title, doneKey) {
   const list = make(); if (!list.length) return toast('Nothing to practise here yet.');
   show('pq'); $('#pqTitle').textContent = title;
-  Object.assign(lkQ, { lesson: null, host: $('#pqBody'), er: true, erJob: '', q: list, i: 0, right: 0, again: () => pqStart(make, title), onBack: () => show('home') });
+  Object.assign(lkQ, { lesson: null, doneKey: doneKey || null, host: $('#pqBody'), er: true, erJob: '', q: list, i: 0, right: 0, again: () => pqStart(make, title, doneKey), onBack: () => show('home') });
   lkAsk();
 }
 $('#pqBack').onclick = () => show('home');
@@ -248,7 +248,76 @@ function toCourse() { navGo('home'); requestAnimationFrame(() => $('#secCourse')
 
 /* ---- Learn ---- */
 let learnLv = null, navUnit = null;
+/* ---- Course paths: Sentences (the speaking lessons), Words and Grammar. Every lesson: learn, practise, mark done ---- */
+let cDone = lsGet('woordje.done', {}), navLesson = null;
+const cIsDone = (k) => k.startsWith('s:') ? lessonDone(+k.slice(2)) : !!cDone[k];
+window.cSetDone = function (k, on) {
+  if (k.startsWith('s:')) { const i = +k.slice(2); if (on) mtProg[i] = Object.assign({}, mtProg[i], { done: 1, at: Date.now() }); else if (mtProg[i]) delete mtProg[i].done; lsSet('woordje.mt', mtProg); }
+  else { if (on) cDone[k] = Date.now(); else delete cDone[k]; lsSet('woordje.done', cDone); }
+  if (on) dayMark();
+};
+window.cDoneBtn = function (k, after) {
+  const on = cIsDone(k), b = mtEl('button', 'btn cdone' + (on ? ' on' : ''), on ? '✓ Done · tap to undo' : 'Mark as done');
+  b.onclick = () => { cSetDone(k, !cIsDone(k)); toast(cIsDone(k) ? 'Marked as done.' : 'Marked as not done.'); after(); };
+  return b;
+};
+let cPaths = null;
+function coursePaths() {
+  if (cPaths) return cPaths;
+  const W = [], G = [];
+  W.push({ name: 'Everyday phrases', items: PH_CATS.map(c => ({ k: 'w:ph:' + c.name, t: c.name, sub: c.n + ' phrases', ref: 'ph:' + c.name, pool: () => PHRASES.filter(p => p.cat === c.name).map(p => ({ en: p.en, nl: p.nl })) })) });
+  W.push({ name: 'Sound natural', items: NATIVE_EXP.map(c => ({ k: 'w:nv:' + c.t, t: c.t, sub: 'Everyday reactions', ref: 'nv:' + c.t, pool: () => nvIndex().filter(x => x.src === c.t && x.en).map(x => ({ en: x.en, nl: nvClean(x.nl) })) })) });
+  W.push({ name: 'Slang & sayings', items: ST_CATS.map(c => ({ k: 'w:st:' + c.name, t: c.name, sub: c.n + ' expressions', ref: 'st:' + c.name, pool: () => STREET.filter(p => p.cat === c.name && !(stState.clean && p.rude)).map(p => ({ en: p.fig, nl: p.nl })) })) });
+  G.push({ name: 'Word order', items: ORDER.map((o, i) => ({ k: 'g:o:' + i, t: o.t, lv: LV_ORDER[i], ref: 'o:' + i })) });
+  G.push({ name: 'Pronouns', items: [{ k: 'g:p', t: 'Pronouns: ik, mij, mijn, zich…', ref: 'p' }] });
+  G.push({ name: 'Er', items: ER_JOBS.map(j => ({ k: 'g:e:' + j.id, t: 'Job ' + j.n + ': ' + j.name, lv: j.lv, sub: j.gist, ref: 'e:' + j.id, quiz: 'er:' + j.id })) });
+  G.push({ name: 'Passive', items: PV_STEPS.map(s => ({ k: 'g:v:' + s.id, t: 'Step ' + s.n + ': ' + s.name, lv: s.lv, sub: s.gist, ref: 'v:' + s.id, quiz: 'pv:' + s.id })) });
+  G.push({ name: 'Linking words', items: LINK.map((c, i) => ({ k: 'g:k:' + i, t: c.t, lv: c.lv, ref: 'k:' + i, quiz: 'link' })) });
+  G.push({ name: 'Little words', items: LITTLE.map((c, i) => ({ k: 'g:l:' + i, t: c.t, lv: c.lv, ref: 'l:' + i, quiz: 'little' })) });
+  G.push({ name: 'Verbs and tenses', items: [{ k: 'g:t', t: 'Tenses and the passive', ref: 't' }, { k: 'g:vb', t: 'Verb forms: 250 verbs', sub: 'Present, past and perfect', learn: () => $('#btnVerbs').onclick() }] });
+  cPaths = { w: W, g: G }; return cPaths;
+}
+function wordQs(pool) {
+  return lkShuf(pool.slice()).slice(0, 10).map(x => ({ en: x.en, ok: x.nl, o: lkShuf(pool.filter(y => y.nl !== x.nl)).slice(0, 3).map(y => y.nl) }));
+}
+function pathStats(p) {
+  if (p === 's') { const d = MT.filter((_, i) => lessonDone(i)).length; return { d, n: MT.length }; }
+  let d = 0, n = 0; for (const g of coursePaths()[p]) for (const L of g.items) { n++; if (cIsDone(L.k)) d++; }
+  return { d, n };
+}
+function openPathLesson(p, gi, ii) { navUnit = null; navLesson = [p, gi, ii]; show('unit'); renderPathLesson(); window.scrollTo(0, 0); }
+function renderPathLesson() {
+  const [p, gi, ii] = navLesson, grp = coursePaths()[p][gi], L = grp.items[ii], box = $('#unBody'); box.textContent = '';
+  $('#unTitle').textContent = grp.name;
+  const head = mtEl('div', 'gcard'); const t = mtEl('h3', null, L.t); if (L.lv) t.append(lvlTag(L.lv)); head.append(t);
+  head.append(mtEl('p', 'grule', (p === 'w' ? 'Words' : 'Grammar') + ' · lesson ' + (ii + 1) + ' of ' + grp.items.length + (L.sub ? ' · ' + L.sub : '')));
+  box.append(head);
+  const step = (n, title) => { const s = mtEl('div', 'ustep'); s.append(mtEl('span', 'n', String(n)), mtEl('b', null, title)); box.append(s); };
+  step(1, 'Learn');
+  const l = mtEl('div', 'ulist');
+  l.append(uLink(p === 'w' ? 'Read and listen' : 'Read the explanation', p === 'w' ? 'Tap a phrase to hear it' : 'With examples you can hear', () => navOpen(() => L.learn ? L.learn() : openRef(L.ref))));
+  box.append(l);
+  const make = p === 'w' ? () => wordQs(L.pool()) : L.quiz ? () => qMake(qPool(L.quiz), 10) : null;
+  if (make && make().length) {
+    step(2, 'Practise');
+    const q = mtEl('div', 'ulist');
+    q.append(uLink('Practise this lesson', 'Answer freely. Stuck? Tap Hint. Score 70% and it is marked done', () => navOpen(() => pqStart(make, L.t, L.k))));
+    box.append(q);
+  }
+  box.append(cDoneBtn(L.k, renderPathLesson));
+  let nx = null;
+  if (ii + 1 < grp.items.length) nx = [gi, ii + 1]; else if (gi + 1 < coursePaths()[p].length) nx = [gi + 1, 0];
+  if (nx) { const N = coursePaths()[p][nx[0]].items[nx[1]]; const b = mtEl('button', 'btn primary', 'Next: ' + N.t); b.style.marginTop = '10px'; b.onclick = () => openPathLesson(p, nx[0], nx[1]); box.append(b); }
+}
+let coursePath = lsGet('woordje.path', 's');
 function renderLearn() {
+  const ps = $('#lnPaths'); ps.textContent = '';
+  for (const [k, label] of [['s', 'Sentences'], ['w', 'Words'], ['g', 'Grammar']]) {
+    const st = pathStats(k), b = mtEl('button', 'learning', label); b.append(mtEl('small', null, st.d + ' / ' + st.n + ' done'));
+    b.setAttribute('aria-pressed', k === coursePath); b.onclick = () => { coursePath = k; lsSet('woordje.path', k); renderLearn(); }; ps.append(b);
+  }
+  $('#lnLevels').hidden = coursePath !== 's';
+  if (coursePath !== 's') return renderPathList(coursePath);
   const lv = learnLv || userLevel();
   const seg = $('#lnLevels'); seg.textContent = '';
   const lst = levelStats(); for (const l of LEVELS) { const st = lst.find(x => x.l === l); const b = mtEl('button', 'learning', l + (st.done ? ' · ' + Math.round(100 * st.done / st.tot) + '%' : '')); b.setAttribute('aria-pressed', l === lv); b.onclick = () => { learnLv = l; renderLearn(); }; seg.append(b); }
@@ -266,7 +335,23 @@ function renderLearn() {
     box.append(c);
   }
 }
-function openUnit(i) { navUnit = i; show('unit'); renderUnit(i); }
+function renderPathList(p) {
+  const box = $('#lnBody'); box.textContent = '';
+  box.append(mtEl('p', 'grule', p === 'w' ? 'Phrases, everyday reactions and slang, one topic per lesson.' : 'How Dutch works, one idea per lesson. Read it, then practise it.'));
+  coursePaths()[p].forEach((g, gi) => {
+    const d = g.items.filter(L => cIsDone(L.k)).length;
+    const det = mtEl('details', 'lnmore'); const sm = mtEl('summary', null, g.name + ' '); sm.append(mtEl('small', null, d + ' / ' + g.items.length)); det.append(sm);
+    if (navLesson && navLesson[0] === p && navLesson[1] === gi) det.open = true;
+    const ls = mtEl('div', 'ulist');
+    g.items.forEach((L, ii) => {
+      const on = cIsDone(L.k), row = mtEl('button', 'mtrow' + (on ? ' done' : ''));
+      const tx = mtEl('span', 'mttx'); const tb = mtEl('b', null, L.t); if (L.lv) tb.append(lvlTag(L.lv)); tx.append(tb); if (L.sub) tx.append(mtEl('small', null, L.sub));
+      row.append(mtEl('span', 'mtn', on ? '✓' : String(ii + 1)), tx); row.onclick = () => navOpen(() => openPathLesson(p, gi, ii)); ls.append(row);
+    });
+    det.append(ls); box.append(det);
+  });
+}
+function openUnit(i) { navLesson = null; navUnit = i; show('unit'); renderUnit(i); }
 function renderUnit(i) {
   const u = UNITS[i], box = $('#unBody'); box.textContent = '';
   $('#unTitle').textContent = u.n;

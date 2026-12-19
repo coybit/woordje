@@ -381,7 +381,7 @@ const LKQ = [
 const lkQ = { q: [], i: 0, right: 0 };
 const lkShuf = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function lkStart(mode, job) {
-  lkQ.host = null; lkQ.again = null; lkQ.lesson = null;
+  lkQ.host = null; lkQ.again = null; lkQ.lesson = null; lkQ.doneKey = null;
   lkQ.pv = mode === 'pv'; lkQ.er = mode === 'er' || lkQ.pv; lkQ.erJob = lkQ.er ? job || '' : '';
   const pool = lkQ.pv ? PVQ.filter(x => !lkQ.erJob || x.j === lkQ.erJob) : lkQ.er ? ERQ.filter(x => !lkQ.erJob || x.j === lkQ.erJob) : LKQ.filter(x => (x.s === 'l') === (lkSub === 'little'));
   const by = (f) => lkShuf(pool.filter(f));
@@ -458,7 +458,7 @@ function lkAsk() {
     fb.append(mtEl('div', 'mtverdict ' + (good ? 'ok' : 'off'), good ? (hinted ? '✓ Correct, with a hint.' : '✓ Correct.') : '✗ Not quite.'));
     const row = mtEl('div', 'gtop'); row.append(mtEl('div', 'mtnl', full), mtSpk(full)); row.firstChild.style.flex = '1';
     fb.append(row); if (it.u) fb.append(mtEl('div', 'gen', it.en));
-    fb.append(mtEl('p', 'grule', it.why));
+    if (it.why) fb.append(mtEl('p', 'grule', it.why));
     const nx = mtEl('button', 'btn primary', L || lkQ.i + 1 < lkQ.q.length ? 'Next' : 'See score'); nx.onclick = () => { if (L) return L.next(good && !hinted); lkQ.i++; lkAsk(); };
     fb.append(nx); speakQuiet(full);
   };
@@ -501,7 +501,7 @@ function lkAsk() {
     actions.append(qHints(hintArea, [() => mtEl('div', 'qhint', 'Next word: "' + it.ok[0].split(' ')[0] + '" · ' + it.w.length + ' words to place'), () => qTiles(it.w, check, it.start)], (n) => hinted = n));
   } else {
     card.append(mtEl('div', 'mten', it.en));
-    card.ans = qAnswer('Type it in Dutch', (v) => finish(qSame(v, it.ok), it.ok));
+    card.ans = qAnswer('Type it in Dutch', (v) => finish(mtAlts(it.ok).some(a => qSame(v, a)), it.ok));
     const choices = () => {
       const opts = mtEl('div'); opts.style.cssText = 'display:flex;flex-direction:column;gap:8px';
       for (const o of lkShuf([it.ok, ...it.o])) {
@@ -535,6 +535,7 @@ function lkDone() {
     mtEl('p', 'grule', r === n ? 'Perfect! Lekker bezig.' : r >= n * 0.7 ? 'Goed zo! Check the cards for the ones you missed.' : 'Keep going: look at the coloured patterns once more, then try again.'));
   const again = mtEl('button', 'btn primary', 'New quiz'); again.onclick = () => lkQ.again ? lkQ.again() : lkStart(lkQ.pv ? 'pv' : lkQ.er ? 'er' : '', lkQ.erJob);
   const back = mtEl('button', 'btn', lkQ.host ? 'Back' : lkQ.pv ? 'Back to the passive' : lkQ.er ? 'Back to er' : lkSub === 'little' ? 'Back to little words' : 'Back to linking words'); back.onclick = lkBack;
+  if (lkQ.doneKey && r >= n * 0.7 && window.cSetDone) { cSetDone(lkQ.doneKey, true); c.append(mtEl('p', 'mtverdict ok', '✓ Lesson marked as done.')); }
   c.append(again, back); box.append(c);
   if (r >= n * 0.7) cheer(c);
 }

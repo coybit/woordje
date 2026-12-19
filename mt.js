@@ -238,6 +238,7 @@ function mtOpen(i) {
   const start = mtEl('button', 'btn primary', 'Start speaking'); start.onclick = () => mtStart();
   const listen = mtEl('button', 'btn', 'Listen hands-free'); listen.onclick = () => mtListen();
   card.append(start, listen, mtEl('p', 'grule mtsmall', 'Hands-free plays the English, pauses so you can answer aloud, then plays the Dutch. Good for walking or commuting.'));
+  if (window.cDoneBtn) card.append(cDoneBtn('s:' + i, () => mtOpen(i)));
   box.append(card);
 }
 
