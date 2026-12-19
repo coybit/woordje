@@ -84,7 +84,7 @@ function navOpen(fn) { const from = curView(); navReturn = from; fn(); if (curVi
 function navMark() { document.querySelectorAll('#tabbar button').forEach(b => { if (b.dataset.tab === navTab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }); }
 function navRender(id) {
   if (id === 'home') { renderToday(); renderPracticeHome(); }
-  else if (id === 'explore') { if (typeof EW_SECS !== 'undefined') { const t = ewTotals(); $('#ewCountLib').textContent = EW_SECS.length + ' sections · ' + t.stuck + ' of ' + t.pats + ' patterns stuck'; } }
+  else if (id === 'explore') { if (typeof EW_SECS !== 'undefined') { const t = ewTotals(); $('#ewCountLib').textContent = 'Listen and repeat one pattern while the words change · ' + EW_SECS.length + ' sections, ' + t.stuck + ' of ' + t.pats + ' patterns stuck'; } }
   else if (id === 'cat') renderCat();
   else if (id === 'readHub') renderHome();
   else if (id === 'me') renderMe();
