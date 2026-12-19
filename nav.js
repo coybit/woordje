@@ -225,18 +225,6 @@ function dayPick(reroll) {
   if (saved.day !== today && saved.i != null) hist.push(saved.i);
   lsSet('woordje.pick', { day: today, i, hist: hist.slice(-6) }); return i;
 }
-function pickCard(reroll) {
-  const i = dayPick(reroll), sec = mtEl('section', 'today'); sec.id = 'tdPick';
-  if (i < 0) return sec;
-  const u = unitOf(i), ic = mtEl('span', 'tico phr');
-  ic.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/></svg>';
-  const tw = mtEl('div', 'tw'); const h = mtEl('h2', null, MT[i].t); h.append(lvlTag(u.lv));
-  const ag = mtEl('button', 'linkbtn', 'Another'); ag.style.cssText = 'align-self:flex-start;margin-top:2px';
-  ag.onclick = () => { const c = pickCard(true); sec.replaceWith(c); };
-  tw.append(mtEl('div', 'eyebrow', 'Lesson of the day' + (lessonDone(i) ? ' · review' : '')), h, mtEl('p', null, u.n + ' · ' + u.name), ag);
-  const go = mtEl('button', 'btn primary sm', 'Start'); go.onclick = () => navOpen(() => openLesson(i));
-  sec.append(ic, tw, go); return sec;
-}
 function renderToday() {
   const h = new Date().getHours();
   $('#tdHello').textContent = h < 12 ? 'Goedemorgen!' : h < 18 ? 'Goedemiddag!' : 'Goedenavond!';
@@ -245,37 +233,25 @@ function renderToday() {
   $('#tdSub').textContent = 'Level ' + userLevel() + (st ? ' · 🔥 ' + st + (st === 1 ? ' day' : ' days') + ' in a row' : ' · Do one thing today to start a streak');
   const cont = $('#tdContinue'); cont.textContent = ''; cont.append(continueCard());
   const cards = $('#tdCards'); cards.textContent = '';
-  cards.append(pickCard());
-  const mix = mtEl('section', 'today');
-  const mi = mtEl('span', 'tico mt'); mi.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>';
-  const mt = mtEl('div', 'tw'); mt.append(mtEl('h2', null, '5-minute mix'), mtEl('p', null, '10 quick questions at ' + userLevel() + ': er, word order, little words' + (LEVELS.indexOf(userLevel()) ? ', passive.' : '.')));
-  const mb = mtEl('button', 'btn primary sm', 'Go'); mb.onclick = () => navOpen(startMix);
-  mix.append(mi, mt, mb); cards.append(mix);
+  const mixIco = '<svg class="icon" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>';
+  cards.append(hubRow('5-minute mix', '10 quick questions at ' + userLevel() + ': er, word order, little words' + (LEVELS.indexOf(userLevel()) ? ', passive' : ''), () => navOpen(startMix), mixIco, 'mt'));
   const wl = weakList().length;
-  if (wl) {
-    const w = mtEl('section', 'today');
-    const wi = mtEl('span', 'tico gram'); wi.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>';
-    const wt = mtEl('div', 'tw'); wt.append(mtEl('h2', null, 'Weak spots'), mtEl('p', null, wl + (wl === 1 ? ' question' : ' questions') + ' you missed before. Get them right to clear them.'));
-    const wb = mtEl('button', 'btn sm', 'Fix'); wb.onclick = () => navOpen(startWeak);
-    w.append(wi, wt, wb); cards.append(w);
+  if (wl) cards.append(hubRow('Weak spots', wl + (wl === 1 ? ' question' : ' questions') + ' you missed before. Get them right to clear them', () => navOpen(startWeak), '<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>', 'gram'));
+  const pi = dayPick();
+  if (pi >= 0) {
+    const pu = unitOf(pi), row = hubRow(MT[pi].t, 'Lesson of the day' + (lessonDone(pi) ? ' (review)' : '') + ' · ' + pu.lv + ' · ' + pu.name, () => navOpen(() => openLesson(pi)), I.mic, 'phr');
+    cards.append(row);
   }
-  $('#tdSaved').lastChild.textContent = savedCount() ? 'Saved · ' + savedCount() : 'Saved';
-  const pr = $('#tdProgress'); pr.textContent = '';
-  const s = mtEl('div', 'sect'); s.append(mtEl('span', null, 'Your progress')); const lk = mtEl('button', 'linkbtn', 'See course'); lk.onclick = toCourse; s.append(lk);
-  const card = mtEl('div', 'gcard'); card.append(levelBars());
-  pr.append(s, card);
   updateDue();
 }
-$('#tdScan').onclick = () => $('#btnCamera').click();
 function toCourse() { navGo('home'); requestAnimationFrame(() => $('#secCourse').scrollIntoView({ block: 'start' })); }
-$('#tdSaved').onclick = () => navOpen(() => show('saved'));
 
 /* ---- Learn ---- */
 let learnLv = null, navUnit = null;
 function renderLearn() {
   const lv = learnLv || userLevel();
   const seg = $('#lnLevels'); seg.textContent = '';
-  for (const l of LEVELS) { const b = mtEl('button', 'learning', l); b.setAttribute('aria-pressed', l === lv); b.onclick = () => { learnLv = l; renderLearn(); }; seg.append(b); }
+  const lst = levelStats(); for (const l of LEVELS) { const st = lst.find(x => x.l === l); const b = mtEl('button', 'learning', l + (st.done ? ' · ' + Math.round(100 * st.done / st.tot) + '%' : '')); b.setAttribute('aria-pressed', l === lv); b.onclick = () => { learnLv = l; renderLearn(); }; seg.append(b); }
   const box = $('#lnBody'); box.textContent = '';
   box.append(mtEl('p', 'grule', LEVEL_INFO[lv]));
   const next = allDone() ? -1 : mtNext();
@@ -339,35 +315,30 @@ const I = {
 };
 function renderPractice() {
   const box = $('#prBody'); box.textContent = '';
-  box.append(mtEl('h2', 'hsect', 'Speak'));
   const sp = mtEl('div', 'hgroup');
   const doneN = MT.filter((_, i) => lessonDone(i)).length;
-  sp.append(hubRow('Next lesson', allDone() ? 'All lessons done' : MT[mtNext()].t + ' · ' + unitOf(mtNext()).n, () => navOpen(() => openLesson(mtNext())), I.mic, 'mt'));
   sp.append(hubRow('Sentence review', doneN ? '15 sentences from lessons you did' : 'Finish a lesson first', () => { if (!doneN) return toast('Finish a lesson first.'); navOpen(() => { show('mt'); mtReview(); mtS.fromNav = true; }); }, I.rv, 'mt'));
   sp.append(hubRow('Hands-free listening', 'English, pause, Dutch. For walks and commutes', () => navOpen(() => { openLesson(mtNext()); mtListen(); }), I.ear, 'phr'));
   sp.append(hubRow('What would you say?', 'Real situations: react like a local', () => navOpen(() => { $('#btnNative').onclick(); $('#nvQ').value = ''; nvTab('pr'); nvPrStart('sit'); }), I.chat, 'nat'));
+  sp.append(hubRow('Phrase flashcards', 'Hide the English, test yourself', () => navOpen(() => { $('#btnPhrases').click(); if (!phState.test) $('#phTest').click(); }), I.card, 'phr'));
+  sp.append(hubRow('Slang flashcards', 'Hide the meaning, test yourself', () => navOpen(() => { stOpen(); if (!stState.test) $('#stTest').click(); }), I.card, 'st'));
+  sp.append(hubRow('Verb forms', 'Present, past and perfect of 250 verbs', () => navOpen(() => $('#btnVerbs').onclick()), I.rv, 'verbs'));
   box.append(sp);
 
-  box.append(mtEl('h2', 'hsect', 'Grammar quizzes'));
+  const more = mtEl('details', 'lnmore'); more.append(mtEl('summary', null, 'Grammar quizzes'));
   const gr = mtEl('div', 'hgroup');
   gr.append(hubRow('Er · all four jobs', 'There is, there, of them, with it', () => navOpen(() => startPool('er')), null));
   gr.append(hubRow('Passive', 'wordt gemaakt, is gemaakt, door, er wordt…', () => navOpen(() => startPool('pv')), null));
   gr.append(hubRow('Linking words', 'omdat, want, daarom, als, zou…', () => navOpen(() => startPool('link')), null));
   gr.append(hubRow('Little words', 'al, nog, bijna, even, gewoon…', () => navOpen(() => startPool('little')), null));
-  gr.append(hubRow('Verb forms', 'Present, past and perfect of 250 verbs', () => navOpen(() => $('#btnVerbs').onclick()), null));
-  box.append(gr);
+  more.append(gr);
   const jobs = mtEl('div', 'chips'); jobs.style.margin = '10px 0 0';
   for (const j of ER_JOBS) { const b = mtEl('button', 'chip', 'Er job ' + j.n + ': ' + j.name); b.onclick = () => navOpen(() => startPool('er:' + j.id)); jobs.append(b); }
-  box.append(jobs);
+  more.append(jobs);
   const steps = mtEl('div', 'chips'); steps.style.margin = '8px 0 0';
   for (const s of PV_STEPS) { const b = mtEl('button', 'chip', 'Passive ' + s.n + ': ' + s.name); b.onclick = () => navOpen(() => startPool('pv:' + s.id)); steps.append(b); }
-  box.append(steps);
-
-  box.append(mtEl('h2', 'hsect', 'Flashcards'));
-  const fc = mtEl('div', 'hgroup');
-  fc.append(hubRow('Everyday phrases', 'Hide the English, test yourself', () => navOpen(() => { $('#btnPhrases').click(); if (!phState.test) $('#phTest').click(); }), I.card, 'phr'));
-  fc.append(hubRow('Slang & sayings', 'Hide the meaning, test yourself', () => navOpen(() => { stOpen(); if (!stState.test) $('#stTest').click(); }), I.card, 'st'));
-  box.append(fc);
+  more.append(steps);
+  box.append(more);
 }
 
 /* ---- Library: one search across everything ---- */
