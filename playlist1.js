@@ -108,4 +108,29 @@ pech onderweg|a breakdown on the road|idiom|ANWB-reclame
 kip zonder kop|headless chicken: acting in panic|idiom|Persconferentie Jetten
 uit de put|out of a low, sad period (lit. out of the well)|idiom|Wat Je Niet Leert
 de kroeg|the pub (informal)|idiom|De Dag – Spelen met 2026
+## 2026-12-19|Zaterdag 19 december
+de stroomstoring|power cut|word|Video: Journaal in Makkelijke Taal – Grote stroomstoring Overijssel, nieuwe premier Israël, veel kijkers bij landing bijzonder vliegtuig
+de premier|prime minister|word|Video: Journaal in Makkelijke Taal – Grote stroomstoring Overijssel, nieuwe premier Israël, veel kijkers bij landing bijzonder vliegtuig
+landen|to land|word|Video: Journaal in Makkelijke Taal – Grote stroomstoring Overijssel, nieuwe premier Israël, veel kijkers bij landing bijzonder vliegtuig
+het liefdesverdriet|heartbreak|word|Video: Kruidvat Kerstreclame 2026
+uitmaken|to break up|word|Video: Kruidvat Kerstreclame 2026
+de feestdagen|the holidays|word|Video: Kruidvat Kerstreclame 2026
+opgesloten|locked in|word|Video: Arnhem, we zijn los! 3FM Serious Request 2026 is begonnen
+de brandwonden|burns|word|Video: Arnhem, we zijn los! 3FM Serious Request 2026 is begonnen
+de tussenstand|the interim total|word|Video: Arnhem, we zijn los! 3FM Serious Request 2026 is begonnen
+de prijzenoorlog|price war|word|Podcast: Prijzenoorlog in de supermarkt: pakje stroopwafels kost nog maar 28 cent
+de boodschappen|groceries|word|Podcast: Prijzenoorlog in de supermarkt: pakje stroopwafels kost nog maar 28 cent
+de concurrentie|competition|word|Podcast: Prijzenoorlog in de supermarkt: pakje stroopwafels kost nog maar 28 cent
+ik|I|word|Song: Doe Maar – Doris Day
+jij|you|word|Song: Doe Maar – Doris Day
+niet|not|word|Song: Doe Maar – Doris Day
+de voorstelling|the (theatre) show|word|TV: Pieter Derks: Ja, leuk
+de boormachine|power drill|word|TV: Pieter Derks: Ja, leuk
+het noodpakket|emergency kit|word|TV: Pieter Derks: Ja, leuk
+het uitmaken|to break up (with someone)|idiom|Kruidvat-kerstreclame
+we zijn los!|we're off! / here we go!|idiom|Serious Request
+spotgoedkoop|dirt cheap|idiom|de Volkskrant Elke Dag
+op een rijtje zetten|to list / sort out the facts|idiom|NOS Jeugdjournaal
+doe maar gewoon, dan doe je al gek genoeg|just act normal, that's crazy enough|idiom|Doe Maar – Doris Day
+ja, leuk|oh, great… (often sarcastic)|idiom|Pieter Derks: Ja, leuk
 `);
