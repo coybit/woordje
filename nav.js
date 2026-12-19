@@ -3,7 +3,7 @@
    lessons, grammar and phrases, one practice hub, one search, one saved list, weak spots and a daily streak.
    Every older screen is still used; this file only decides how you get there and where Back goes. */
 
-const HUBS = ['home', 'readHub', 'me'];
+const HUBS = ['home', 'explore', 'readHub'];
 const LEVELS = ['A1', 'A2', 'B1', 'B2'];
 const LEVEL_INFO = {
   A1: 'Beginner: short sentences, the basics, first everyday phrases.',
@@ -83,14 +83,15 @@ function navGo(hub) { navReturn = hub; navTab = hub; show(hub); }
 function navOpen(fn) { const from = curView(); navReturn = from; fn(); if (curView() !== from && !HUBS.includes(curView())) navReturn = from; }
 function navMark() { document.querySelectorAll('#tabbar button').forEach(b => { if (b.dataset.tab === navTab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }); }
 function navRender(id) {
-  if (id === 'home') { renderToday(); libTiles(); if (typeof EW_SECS !== 'undefined') { const t = ewTotals(); $('#ewCountLib').textContent = EW_SECS.length + ' sections · ' + t.stuck + ' of ' + t.pats + ' patterns stuck'; } }
+  if (id === 'home') { renderToday(); renderPracticeHome(); }
+  else if (id === 'explore') { if (typeof EW_SECS !== 'undefined') { const t = ewTotals(); $('#ewCountLib').textContent = EW_SECS.length + ' sections · ' + t.stuck + ' of ' + t.pats + ' patterns stuck'; } }
   else if (id === 'cat') renderCat();
   else if (id === 'readHub') renderHome();
   else if (id === 'me') renderMe();
   else if (id === 'unit') { if (navLesson) renderPathLesson(); else if (navUnit != null) renderUnit(navUnit); }
   else if (id === 'saved') renderSaved();
 }
-$('#tabbar').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.tab === 'home' && navTab === 'home') { $('#libQ').value = ''; libSearch(); } navGo(b.dataset.tab); };
+$('#tabbar').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.tab === 'explore' && navTab === 'explore') { $('#libQ').value = ''; libSearch(); } navGo(b.dataset.tab); };
 
 /* ---- Opening things ---- */
 function openLesson(i) { show('mt'); mtOpen(i); mtS.fromNav = true; }
@@ -236,7 +237,7 @@ function renderToday() {
   const cont = $('#tdContinue'); cont.textContent = ''; cont.append(continueCard());
   updateDue();
 }
-function toCourse() { openPractice(); }
+function toCourse() { navGo('explore'); }
 /* Library has two parts. Practice: the course in three paths (Sentences, Words, Grammar) with its drills.
    Explore by yourself: everything to browse. Back from either goes to Library; Back from deeper goes to them. */
 const CATS = {
@@ -247,12 +248,7 @@ const CATS = {
 function openPractice(p) { if (p) { coursePath = p; lsSet('woordje.path', p); } navReturn = 'home'; show('cat'); navReturn = 'cat'; window.scrollTo(0, 0); }
 function openExplore() { navReturn = 'home'; show('explore'); navReturn = 'explore'; window.scrollTo(0, 0); }
 document.querySelectorAll('[data-subback]').forEach(b => { b.onclick = () => navGo('home'); });
-$('#libPractice').onclick = () => openPractice();
-$('#libExplore').onclick = openExplore;
-function libTiles() {
-  let d = 0, n = 0; for (const k of ['s', 'w', 'g']) { const st = pathStats(k); d += st.d; n += st.n; }
-  $('#libPracticeSub').textContent = 'The course: sentences, words and grammar · ' + d + ' / ' + n + ' lessons done';
-}
+$('#exReview').onclick = () => navOpen(() => $('#btnReview').click());
 function renderCat() {
   const ps = $('#lnPaths'); ps.textContent = '';
   for (const k of ['s', 'w', 'g']) {
@@ -554,4 +550,129 @@ function renderSaved() {
 $('#svBack').onclick = () => show('home');
 
 /* ---- Start ---- */
+
+/* ==== Practice: three courses of English → Dutch items, in sessions of 10.
+   Each item: make it in your head (then say whether you knew it), or build it from word tiles (checked).
+   Anything missed goes on the "Couldn't answer" list until you get it right. ==== */
+const PR_META = {
+  w: { t: 'Words', sub: 'Grow your vocabulary: your playlist words first, then the phrasebook.' },
+  s: { t: 'Sentences', sub: 'Whole sentences from the 120 speaking lessons, in course order.' },
+  g: { t: 'Grammar', sub: 'Example sentences for er, the passive, linking words and little words, A1 to B2.' }
+};
+const PR_SEEN = lsGet('woordje.prSeen', {}); let prFlags = lsGet('woordje.prFlags', {});
+const prSave = () => { lsSet('woordje.prSeen', PR_SEEN); lsSet('woordje.prFlags', prFlags); };
+let prItems = null, prMap = null;
+function prCourses() {
+  if (prItems) return prItems;
+  const uniq = (arr) => { const seen = new Set(); return arr.filter(x => x.nl && x.en && !seen.has(x.k) && seen.add(x.k)); };
+  const W = uniq(PLW.map(x => ({ k: 'w:' + x.nl, en: x.en, nl: x.nl, src: 'Playlist' }))
+    .concat(PHRASES.map(x => ({ k: 'w:' + x.nl, en: x.en, nl: x.nl, src: x.cat }))));
+  const S = [];
+  MT.forEach((L, li) => L.steps.forEach(([en, nl, note], j) => S.push({ k: 's:' + li + ':' + j, en, nl: mtAlts(nl)[0], alts: mtAlts(nl), why: note, src: 'Lesson ' + (li + 1) })));
+  const lvIx = (l) => Math.max(0, LEVELS.indexOf(l || 'A2'));
+  const G0 = [];
+  const add = (it, lv, src) => {
+    const nl = it.g ? it.g.replace('___', it.ok) : it.start ? it.start + ' ' + it.ok[0] + '.' : it.u ? it.u : it.ok;
+    if (typeof nl === 'string' && it.en) G0.push({ k: 'g:' + nl, en: it.en, nl, why: it.why, src, lv: lvIx(lv) });
+  };
+  ERQ.forEach(x => add(x, ER_LV[x.j], 'Er'));
+  PVQ.forEach(x => add(x, PV_LV[x.j], 'Passive'));
+  LKQ.forEach(x => add(x, x.lv, x.s === 'l' ? 'Little words' : 'Linking words'));
+  const G = uniq(G0.sort((a, b) => a.lv - b.lv));
+  prItems = { w: W, s: uniq(S), g: G };
+  prMap = new Map(); for (const k in prItems) for (const it of prItems[k]) prMap.set(it.k, it);
+  return prItems;
+}
+function renderPracticeHome() {
+  const box = $('#prCourses'); box.textContent = '';
+  const C = prCourses();
+  for (const k of ['w', 's', 'g']) {
+    const list = C[k], done = list.filter(x => PR_SEEN[x.k]).length;
+    const c = mtEl('section', 'prc');
+    c.append(mtEl('h2', null, PR_META[k].t), mtEl('p', null, PR_META[k].sub), progBar(done, list.length, done.toLocaleString('en') + ' / ' + list.length.toLocaleString('en')));
+    const b = mtEl('button', 'btn primary', done ? 'Continue · next 10' : 'Start · first 10'); b.onclick = () => navOpen(() => prStart(k));
+    const bt = mtEl('div', 'btns'); bt.append(b); c.append(bt); box.append(c);
+  }
+  const nf = Object.keys(prFlags).filter(k => prMap.has(k)).length;
+  const f = mtEl('section', 'prc');
+  f.append(mtEl('h2', null, "Couldn't answer"), mtEl('p', null, nf ? nf + (nf === 1 ? ' item' : ' items') + ' to come back to. Get one right and it leaves the list.' : 'Empty for now. Anything you miss lands here.'));
+  if (nf) { const b = mtEl('button', 'btn', 'Open the list (' + nf + ')'); b.onclick = () => navOpen(prList); const bt = mtEl('div', 'btns'); bt.append(b); f.append(bt); }
+  box.append(f);
+}
+const pr = { list: [], i: 0, right: 0, missed: 0, course: 'w' };
+function prStart(k) {
+  const C = prCourses()[k];
+  let list = C.filter(x => !PR_SEEN[x.k]).slice(0, 10);
+  if (!list.length) list = lkShuf(C.slice()).slice(0, 10);
+  prRun(k, list, PR_META[k].t);
+}
+function prRun(k, list, title) { Object.assign(pr, { course: k, list, i: 0, right: 0, missed: 0 }); show('drill'); $('#drTitle').textContent = title; prStep(); }
+const prWords = (nl) => nl.split(' ').filter(Boolean);
+function prStep() {
+  const box = $('#drBody'); box.textContent = ''; window.scrollTo(0, 0);
+  if (pr.i >= pr.list.length) return prDone();
+  const it = pr.list[pr.i];
+  box.append(progBar(pr.i, pr.list.length));
+  const card = mtEl('div', 'vcard mtcard');
+  card.append(mtEl('div', 'eyebrow', 'Say it in Dutch · ' + it.src), mtEl('div', 'mten', it.en));
+  const area = mtEl('div'); area.style.cssText = 'display:flex;flex-direction:column;gap:10px';
+  const row = mtEl('div', 'vrow mtbtns');
+  const head = mtEl('button', 'btn', 'In my head'); head.onclick = () => { row.remove(); hint.remove(); prReveal(card, it, null); };
+  row.append(head);
+  const ws = prWords(it.nl);
+  if (ws.length > 1) {
+    const build = mtEl('button', 'btn primary', 'Build it');
+    build.onclick = () => { row.remove(); hint.remove(); area.append(qTiles(ws, (ans) => prReveal(card, it, (it.alts || [it.nl]).some(a => qSame(ans, a))))); };
+    row.append(build);
+  } else head.className = 'btn primary';
+  const hint = mtEl('p', 'grule mtsmall', ws.length > 1 ? 'Make it in your head, or build it from the words.' : 'Think of the Dutch, then check.');
+  card.append(hint, row, area); box.append(card);
+}
+function prReveal(card, it, good) {
+  const fb = mtEl('div'); fb.style.cssText = 'display:flex;flex-direction:column;gap:10px;margin-top:6px';
+  if (good != null) fb.append(mtEl('div', 'mtverdict ' + (good ? 'ok' : 'off'), good ? '✓ Right.' : "✗ Not quite. It's on your list now."));
+  const r = mtEl('div', 'gtop'); r.append(mtEl('div', 'mtnl', it.nl), mtSpk(it.nl)); r.firstChild.style.flex = '1'; fb.append(r);
+  if (it.alts && it.alts.length > 1) fb.append(mtEl('div', 'gen', 'Also right: ' + it.alts.slice(1).join(' · ')));
+  if (it.why) fb.append(mtEl('p', 'gtip', it.why));
+  const row = mtEl('div', 'vrow mtbtns');
+  if (good == null) {
+    const no = mtEl('button', 'btn', "✗ Didn't know"), yes = mtEl('button', 'btn primary', '✓ I knew it');
+    no.onclick = () => prMark(it, false); yes.onclick = () => prMark(it, true); row.append(no, yes);
+  } else { const nx = mtEl('button', 'btn primary', 'Next'); nx.onclick = () => prMark(it, good); row.append(nx); }
+  fb.append(row); card.append(fb); speakQuiet(it.nl);
+  requestAnimationFrame(() => row.scrollIntoView({ block: 'nearest' }));
+}
+function prMark(it, good) {
+  PR_SEEN[it.k] = 1;
+  if (good) { pr.right++; delete prFlags[it.k]; } else { pr.missed++; prFlags[it.k] = Date.now(); }
+  prSave(); dayMark(); pr.i++; prStep();
+}
+function prDone() {
+  const box = $('#drBody'); box.textContent = '';
+  const c = mtEl('div', 'vcard mtcard'), f = pr.course === 'f';
+  c.append(mtEl('div', 'eyebrow', 'Session done'), mtEl('div', 'mten', pr.right + ' / ' + pr.list.length),
+    mtEl('p', 'grule', pr.missed ? pr.missed + (pr.missed === 1 ? ' item is' : ' items are') + " on your Couldn't answer list." : 'Nothing missed. Lekker bezig!'));
+  const again = mtEl('button', 'btn primary', f ? 'Back to the list' : 'Next 10'); again.onclick = () => f ? prList() : prStart(pr.course);
+  const back = mtEl('button', 'btn', 'Done for now'); back.onclick = () => navGo('home');
+  c.append(again, back); box.append(c); if (pr.right === pr.list.length) cheer(c);
+}
+function prList() {
+  prCourses(); show('drill'); $('#drTitle').textContent = "Couldn't answer";
+  const box = $('#drBody'); box.textContent = ''; window.scrollTo(0, 0);
+  const items = Object.keys(prFlags).sort((a, b) => prFlags[b] - prFlags[a]).map(k => prMap.get(k)).filter(Boolean);
+  if (!items.length) { box.append(mtEl('div', 'empty', 'Nothing here. Anything you miss lands on this list.')); return; }
+  const go = mtEl('button', 'btn primary', 'Practise these (' + Math.min(items.length, 10) + ')');
+  go.onclick = () => prRun('f', lkShuf(items.slice()).slice(0, 10), "Couldn't answer");
+  box.append(mtEl('p', 'grule', items.length + ' to come back to, newest first. Get one right and it leaves the list.'), go);
+  const ls = mtEl('div', 'drlist');
+  for (const it of items) {
+    const row = mtEl('div', 'drrow'), tx = mtEl('div', 'tx'); tx.append(mtEl('b', null, it.en), mtEl('small', null, it.nl));
+    const rm = mtEl('button', 'phbtn', '✕'); rm.setAttribute('aria-label', 'Remove from the list');
+    rm.onclick = () => { delete prFlags[it.k]; prSave(); row.remove(); };
+    row.append(tx, mtSpk(it.nl), rm); ls.append(row);
+  }
+  box.append(ls);
+}
+$('#drBack').onclick = () => navGo('home');
+
 navMark(); navRender('home');

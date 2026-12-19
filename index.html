@@ -323,6 +323,11 @@ h4.ersub{margin:16px 0 4px;font-size:14px;font-weight:700;display:flex;flex-wrap
 .mtverdict.close{color:var(--new-b)}
 .mtverdict.off{color:#C8372D}
 .mtbtns .btn{flex:1}
+.prc{background:var(--card);border-radius:18px;padding:16px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px}
+.prc h2{margin:0;font-family:Newsreader,serif;font-size:24px}.prc p{margin:0;font-size:14px;color:var(--muted);line-height:1.35}
+.prc .btns{display:flex;gap:10px;align-items:center}.prc .btn{flex:1}
+.drlist{display:flex;flex-direction:column;gap:8px;margin:10px 0}.drrow{background:var(--card);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.drrow .tx{flex:1;min-width:0}.drrow .tx b{display:block;font-size:16px}.drrow .tx small{color:var(--muted);font-size:13px}
 #lnPaths button{font-size:13px;padding:0 4px;line-height:1.15}#lnPaths small{display:block;font-weight:500;color:var(--muted);font-size:11px}
 .cdone{margin-top:10px}.cdone.on{border-color:var(--known);background:#E3F2E8}
 details.lnmore .ulist{margin-top:8px;display:flex;flex-direction:column;gap:8px}details.lnmore>summary small{font-weight:600;color:var(--muted)}
@@ -601,20 +606,15 @@ body.notabs .tabbar{display:none}
     <h1 id="tdHello">Hallo!</h1>
     <p class="tdsub" id="tdSub"></p>
   </div>
-  <input id="libQ" class="libq" type="search" placeholder="Search everything: lekker, er, zou, fiets…" aria-label="Search the whole app" autocomplete="off">
-  <div class="chips" id="libReg" hidden></div>
-  <div id="libRes" hidden></div>
-  <div id="libMain">
+  <h2 class="hsect">Practise today</h2>
+  <div id="prCourses"></div>
+  <div hidden>
   <div id="tdContinue"></div>
   <section class="today" style="margin-top:10px" aria-labelledby="tToday">
     <span class="tico rv"><svg class="icon" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></span>
     <div class="tw"><h2 id="tToday">Daily review</h2><p id="dueLine">Phrases you are learning, spaced out so they stick.</p></div>
     <button class="btn primary sm" id="btnReview">Start <span class="dueb" id="dueBadge" hidden></span></button>
   </section>
-  <div class="hgroup" style="margin-top:14px">
-    <button class="hrow cattile" id="libPractice"><span class="tico mt"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/></svg></span><span class="tw"><b>Practice</b><span id="libPracticeSub">The course: sentences, words and grammar</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-    <button class="hrow cattile" id="libExplore"><span class="tico phr"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span class="tw"><b>Explore by yourself</b><span id="libExploreSub">Earworms, phrasebook, slang, grammar, verbs</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-  </div>
   </div>
 </main>
 
@@ -632,19 +632,22 @@ body.notabs .tabbar{display:none}
 
 
 
-<main class="view hashead" id="explore" hidden>
-  <div class="vhead"><div class="rtop" style="margin-bottom:8px"><button class="iconbtn" data-subback aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 style="font-size:26px">Explore by yourself</h2></div></div>
-  <p class="grule" style="margin:0 2px 4px">Everything to browse at your own pace. No lessons, no scores.</p>
-  <h2 class="hsect">Sentences</h2>
-  <div class="hgroup">
-    <button class="hrow" id="libEw"><span class="tico ewl"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span><span class="tw"><b>Earworms</b><span id="ewCountLib">Say a sentence pattern until it sticks</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-    <button class="hrow" id="btnMt"><span class="tico mt"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="tw"><b>Sentence builder</b><span>120 lessons, A1 to B2: build sentences out loud</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-  </div>
+<main class="view hub" id="explore" hidden>
+  <div class="hubhead"><h1>Explore</h1></div>
+  <input id="libQ" class="libq" type="search" placeholder="Search everything: lekker, er, zou, fiets…" aria-label="Search the whole app" autocomplete="off">
+  <div class="chips" id="libReg" hidden></div>
+  <div id="libRes" hidden></div>
+  <div id="libMain">
   <h2 class="hsect">Words</h2>
   <div class="hgroup">
     <button class="hrow" id="btnPhrases"><span class="tico phr"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="tw"><b>Everyday phrases</b><span><span id="phCountHome">1,000+</span> phrases for daily life</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="btnNative"><span class="tico nat"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg></span><span class="tw"><b>Sound natural</b><span>Reactions, little words, slang and sayings</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="btnPlaylist"><span class="tico plw"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h11M4 11h11M4 16h7"/><path d="M18 18V6l3 1.5"/><circle cx="16" cy="18" r="2"/></svg></span><span class="tw"><b>Playlist words</b><span><span id="plwCountHome">0</span> new words from your daily Dutch playlist</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <h2 class="hsect">Sentences</h2>
+  <div class="hgroup">
+    <button class="hrow" id="libEw"><span class="tico ewl"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span><span class="tw"><b>Earworms</b><span id="ewCountLib">Say a sentence pattern until it sticks</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="hrow" id="btnMt"><span class="tico mt"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="tw"><b>Sentence builder</b><span>120 lessons, A1 to B2: build sentences out loud</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <h2 class="hsect">Grammar</h2>
   <div class="hgroup">
@@ -652,6 +655,19 @@ body.notabs .tabbar{display:none}
     <button class="hrow" id="libTenses"><span class="tico verbs"><svg class="icon" viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8"/></svg></span><span class="tw"><b>Tenses &amp; passive</b><span>Every tense on one screen, with zijn or hebben</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="btnVerbs"><span class="tico verbs"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h16"/><path d="M17 10l3 2-3 2"/></svg></span><span class="tw"><b>Verbs</b><span>250 verbs in four tenses</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
+  <h2 class="hsect">You</h2>
+  <div class="hgroup">
+    <button class="hrow" id="meSaved"><span class="tico rv"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8z"/></svg></span><span class="tw"><b>Saved</b><span id="meSavedN">Everything you starred</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="hrow" id="btnVoice"><span class="tico phr"><svg class="icon" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></span><span class="tw"><b>Voice settings</b><span id="voiceHome">Try the natural Dutch voice</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="hrow" id="toPrivacy"><span class="tico gram"><svg class="icon" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="tw"><b>Privacy</b><span>What stays on your device</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="hrow" id="exReview"><span class="tico rv"><svg class="icon" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></span><span class="tw"><b>Flashcard review</b><span>Spaced review of phrases you saved or are learning</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  </div>
+</main>
+
+<main class="view hashead" id="drill" hidden>
+  <div class="vhead"><div class="rtop" style="margin-bottom:8px"><button class="iconbtn" id="drBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 style="font-size:26px" id="drTitle">Practice</h2></div></div>
+  <div id="drBody"></div>
 </main>
 
 <main class="view hub" id="readHub" hidden>
@@ -671,12 +687,8 @@ body.notabs .tabbar{display:none}
 <main class="view hub" id="me" hidden>
   <div class="hubhead"><h1>Me</h1></div>
   <div id="meBody"></div>
-  <h2 class="hsect">Saved &amp; settings</h2>
   <div class="hgroup">
-    <button class="hrow" id="meSaved"><span class="tico rv"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8z"/></svg></span><span class="tw"><b>Saved</b><span id="meSavedN">Everything you starred</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-    <button class="hrow" id="btnVoice"><span class="tico phr"><svg class="icon" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></span><span class="tw"><b>Voice settings</b><span id="voiceHome">Try the natural Dutch voice</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="meReview"><span class="tico phr"><svg class="icon" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></span><span class="tw"><b>Review settings</b><span>New phrases per day, direction, typing, topics</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-    <button class="hrow" id="toPrivacy"><span class="tico gram"><svg class="icon" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="tw"><b>Privacy</b><span>What stays on your device</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <button id="toVoice" hidden></button>
 </main>
@@ -1012,9 +1024,9 @@ body.notabs .tabbar{display:none}
 
 <nav class="tabbar" id="tabbar" aria-label="Main">
   <div class="in">
-    <button data-tab="home"><span class="ti"><svg class="icon" viewBox="0 0 24 24"><path d="M5 4v16M10 4v16M15 4.5l4 15"/></svg></span>Library</button>
+    <button data-tab="home"><span class="ti"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/></svg></span>Practice</button>
+    <button data-tab="explore"><span class="ti"><svg class="icon" viewBox="0 0 24 24"><path d="M5 4v16M10 4v16M15 4.5l4 15"/></svg></span>Explore</button>
     <button data-tab="readHub"><span class="ti"><svg class="icon" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></span>Scan</button>
-    <button data-tab="me"><span class="ti"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Me</button>
   </div>
 </nav>
 <script src="vendor/tesseract/tesseract.min.js"></script>
