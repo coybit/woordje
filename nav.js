@@ -155,7 +155,7 @@ function qMake(pool, n) {
 function pqStart(make, title) {
   const list = make(); if (!list.length) return toast('Nothing to practise here yet.');
   show('pq'); $('#pqTitle').textContent = title;
-  Object.assign(lkQ, { host: $('#pqBody'), er: true, erJob: '', q: list, i: 0, right: 0, again: () => pqStart(make, title), onBack: () => show('home') });
+  Object.assign(lkQ, { lesson: null, host: $('#pqBody'), er: true, erJob: '', q: list, i: 0, right: 0, again: () => pqStart(make, title), onBack: () => show('home') });
   lkAsk();
 }
 $('#pqBack').onclick = () => show('home');

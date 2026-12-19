@@ -265,15 +265,21 @@ function mtStep() {
   const card = mtEl('div', 'vcard mtcard');
   card.append(mtEl('div', 'eyebrow', 'Say it in Dutch'), mtEl('div', 'mten', en));
   const heard = mtEl('div', 'mtheard'); heard.setAttribute('aria-live', 'polite');
-  card.append(mtEl('p', 'grule mtsmall', 'Take your time. Think it out, then say it out loud.'));
+  card.append(mtEl('p', 'grule mtsmall', 'Say it out loud or type it. Stuck? Tap Hint.'));
   if (SR) {
     const mic = mtEl('button', 'mtmic'); mic.innerHTML = MIC + '<span>Tap and speak</span>'; mic.setAttribute('aria-label', 'Speak your answer');
     mic.onclick = () => mtListenAnswer(mic, heard);
     card.append(mic);
   }
   card.append(heard);
-  const show = mtEl('button', SR ? 'btn' : 'btn primary', 'Show answer'); show.onclick = () => mtReveal(null);
-  card.append(show);
+  const nl = mtAlts(mtS.steps[j][1])[0];
+  mtS.hinted = 0;
+  card.append(qAnswer('Type it in Dutch', (v) => mtReveal([v])));
+  const hints = mtEl('div'); hints.style.cssText = 'display:flex;flex-direction:column;gap:10px'; card.append(hints);
+  const row = mtEl('div', 'vrow mtbtns');
+  const show = mtEl('button', 'btn', 'Show answer'); show.onclick = () => mtReveal(null);
+  row.append(qHints(hints, [() => qPattern(nl), () => qTiles(nl.split(' '), (v) => mtReveal([v]))], (n) => mtS.hinted = n), show);
+  card.append(row);
   box.append(card);
 }
 
@@ -332,7 +338,7 @@ function mtReveal(spoken) {
   if (others.length) card.append(mtEl('div', 'gen', 'Also right: ' + others.join(' · ')));
   if (g) {
     const v = mtEl('div', 'mtverdict ' + g.level);
-    v.textContent = g.level === 'ok' ? '✓ Spot on.' : g.level === 'close' ? 'Almost there.' : 'Not quite. Compare with the answer.';
+    v.textContent = g.level === 'ok' ? (mtS.hinted ? '✓ Right, with a hint.' : '✓ Spot on.') : g.level === 'close' ? 'Almost there.' : 'Not quite. Compare with the answer.';
     const you = mtEl('div', 'gen', 'You said: ');
     const want = new Set(mtWords(main));
     for (const w of g.said.split(/\s+/)) { const x = mtWords(w)[0]; you.append(mtEl('span', x && !want.has(x) ? 'mtextra' : null, w), document.createTextNode(' ')); }

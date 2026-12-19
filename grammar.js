@@ -381,7 +381,7 @@ const LKQ = [
 const lkQ = { q: [], i: 0, right: 0 };
 const lkShuf = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function lkStart(mode, job) {
-  lkQ.host = null; lkQ.again = null;
+  lkQ.host = null; lkQ.again = null; lkQ.lesson = null;
   lkQ.pv = mode === 'pv'; lkQ.er = mode === 'er' || lkQ.pv; lkQ.erJob = lkQ.er ? job || '' : '';
   const pool = lkQ.pv ? PVQ.filter(x => !lkQ.erJob || x.j === lkQ.erJob) : lkQ.er ? ERQ.filter(x => !lkQ.erJob || x.j === lkQ.erJob) : LKQ.filter(x => (x.s === 'l') === (lkSub === 'little'));
   const by = (f) => lkShuf(pool.filter(f));
@@ -396,23 +396,70 @@ function lkStart(mode, job) {
 }
 const lkBox = () => lkQ.host || (lkQ.pv ? $('#gPv') : lkQ.er ? $('#gEr') : $('#gLink'));
 const lkBack = () => lkQ.host ? lkQ.onBack() : lkQ.pv ? renderPv(lkQ.erJob) : lkQ.er ? renderEr(lkQ.erJob) : renderLink();
+/* ---- Shared question pieces: answer freely (type), or climb a hint ladder ---- */
+function qAnswer(ph, onCheck) {
+  const row = mtEl('form', 'qrow'); const inp = mtEl('input', 'qin');
+  Object.assign(inp, { type: 'text', placeholder: ph, autocomplete: 'off', spellcheck: false }); inp.setAttribute('autocapitalize', 'off'); inp.setAttribute('aria-label', ph); inp.lang = 'nl';
+  const go = mtEl('button', 'btn primary', 'Check'); go.type = 'submit';
+  row.append(inp, go);
+  row.onsubmit = (e) => { e.preventDefault(); const v = inp.value.trim(); if (!v) return inp.focus(); inp.disabled = go.disabled = true; onCheck(v); };
+  row.lock = () => { inp.disabled = go.disabled = true; };
+  return row;
+}
+/* steps: functions that each return the next hint (a node). onUse(n) runs after each one. */
+function qHints(area, steps, onUse) {
+  let n = 0; const b = mtEl('button', 'btn', 'Hint'); b.type = 'button';
+  b.onclick = () => { const node = steps[n](); if (node) area.append(node); n++; if (onUse) onUse(n); if (n >= steps.length) b.remove(); else b.textContent = 'More help'; };
+  return b;
+}
+function qPattern(sentence) {
+  const ws = sentence.split(' ');
+  const pat = ws.map((w, i) => i === 0 ? w : w.replace(/[^\s.,!?;:…"]+/g, '___')).join(' ');
+  return mtEl('div', 'qhint', 'Starts with "' + ws[0].replace(/[.,!?]$/, '') + '" · ' + ws.length + (ws.length === 1 ? ' word: ' : ' words: ') + pat);
+}
+/* Word tiles: tap the words in order. onDone(answer) when every tile is placed. */
+function qTiles(words, onDone, start) {
+  const wrap = mtEl('div', 'qhint qtiles'); wrap.append(mtEl('div', null, 'Build it from these words:'));
+  const line = mtEl('div', 'blocks'); line.style.cssText = 'min-height:44px;align-items:center;border-bottom:2px dashed #CFC8B6;padding-bottom:6px';
+  if (start) { const sb = mtEl('span', 'blk rX'); sb.append(mtEl('span', 'w', start)); line.append(sb); }
+  const pool = mtEl('div', 'blocks'); pool.style.gap = '8px';
+  let order = lkShuf(words); for (let k = 0; k < 5 && words.length > 1 && order.join(' ') === words.join(' '); k++) order = lkShuf(words);
+  const picked = [];
+  for (const w of order) {
+    const b = mtEl('button', 'chip', w); b.type = 'button'; b.style.fontSize = '16px';
+    b.onclick = () => {
+      if (b.parentNode === pool) { line.append(b); picked.push(b); if (picked.length === words.length) { line.querySelectorAll('button').forEach(x => x.disabled = true); pool.remove(); onDone(picked.map(x => x.textContent).join(' ')); } }
+      else if (!b.disabled) { pool.append(b); picked.splice(picked.indexOf(b), 1); }
+    };
+    pool.append(b);
+  }
+  wrap.append(line, pool, mtEl('small', 'grule', 'Tap a placed word to take it back.'));
+  return wrap;
+}
+const qSame = (a, b) => mtWords(a).join(' ') === mtWords(b).join(' ');
+
 function lkAsk() {
   const box = lkBox(); box.textContent = ''; window.scrollTo(0, 0);
   if (lkQ.i >= lkQ.q.length) return lkDone();
   const it = lkQ.q[lkQ.i];
   const card = mtEl('div', 'vcard mtcard');
-  const kind = it.p ? it.p : it.u ? 'What does er do here?' : it.g ? (it.s === 'l' || lkQ.er ? 'Pick the right word' : 'Pick the linking word') : it.start ? 'Put the words in order' : 'Which word order is right?';
-  card.append(mtEl('div', 'eyebrow', kind + ' · ' + (lkQ.i + 1) + ' / ' + lkQ.q.length));
+  const L = lkQ.lesson; if (L && L.pre) L.pre(box);
+  const kind = it.p ? it.p : it.u ? 'What does er do here?' : it.g ? 'Fill the gap' : it.start ? 'Finish the sentence' : 'Write it in Dutch';
+  card.append(mtEl('div', 'eyebrow', L ? 'Grammar check · ' + kind : kind + ' · ' + (lkQ.i + 1) + ' / ' + lkQ.q.length));
+  let hinted = 0, done = false;
+  const hintArea = mtEl('div'); hintArea.style.cssText = 'display:flex;flex-direction:column;gap:10px';
+  const actions = mtEl('div', 'vrow mtbtns');
   const fb = mtEl('div'); fb.style.cssText = 'display:flex;flex-direction:column;gap:10px';
   const finish = (good, full) => {
+    if (done) return; done = true; actions.remove(); if (card.ans) card.ans.lock();
     if (good) lkQ.right++;
-    if (window.weakMark) weakMark(it, good);
+    if (window.weakMark) weakMark(it, good && !hinted);
     fb.textContent = '';
-    fb.append(mtEl('div', 'mtverdict ' + (good ? 'ok' : 'off'), good ? '✓ Correct.' : '✗ Not quite.'));
+    fb.append(mtEl('div', 'mtverdict ' + (good ? 'ok' : 'off'), good ? (hinted ? '✓ Correct, with a hint.' : '✓ Correct.') : '✗ Not quite.'));
     const row = mtEl('div', 'gtop'); row.append(mtEl('div', 'mtnl', full), mtSpk(full)); row.firstChild.style.flex = '1';
     fb.append(row); if (it.u) fb.append(mtEl('div', 'gen', it.en));
     fb.append(mtEl('p', 'grule', it.why));
-    const nx = mtEl('button', 'btn primary', lkQ.i + 1 < lkQ.q.length ? 'Next' : 'See score'); nx.onclick = () => { lkQ.i++; lkAsk(); };
+    const nx = mtEl('button', 'btn primary', L || lkQ.i + 1 < lkQ.q.length ? 'Next' : 'See score'); nx.onclick = () => { if (L) return L.next(good && !hinted); lkQ.i++; lkAsk(); };
     fb.append(nx); speakQuiet(full);
   };
   if (it.u) {
@@ -430,56 +477,55 @@ function lkAsk() {
     card.append(opts);
   } else if (it.g) {
     card.append(mtEl('div', 'mten', it.g), mtEl('div', 'gen', it.en));
-    const opts = mtEl('div'); opts.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px';
-    for (const o of lkShuf([it.ok, ...it.o])) {
-      const b = mtEl('button', 'chip', o); b.style.fontSize = '16px';
-      b.onclick = () => {
-        opts.querySelectorAll('button').forEach(x => { x.disabled = true; if (x.textContent === it.ok) x.setAttribute('aria-pressed', 'true'); });
-        if (o !== it.ok) b.style.cssText += ';border-color:#C8372D;color:#C8372D;text-decoration:line-through';
-        finish(o === it.ok, it.g.replace('___', it.ok));
-      };
-      opts.append(b);
-    }
-    card.append(opts);
+    card.ans = qAnswer('Type the missing word', (v) => finish(normA(v) === normA(it.ok), it.g.replace('___', it.ok)));
+    const choices = () => {
+      const opts = mtEl('div'); opts.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px';
+      for (const o of lkShuf([it.ok, ...it.o])) {
+        const b = mtEl('button', 'chip', o); b.style.fontSize = '16px';
+        b.onclick = () => {
+          opts.querySelectorAll('button').forEach(x => { x.disabled = true; if (x.textContent === it.ok) x.setAttribute('aria-pressed', 'true'); });
+          if (o !== it.ok) b.style.cssText += ';border-color:#C8372D;color:#C8372D;text-decoration:line-through';
+          finish(o === it.ok, it.g.replace('___', it.ok));
+        };
+        opts.append(b);
+      }
+      const w = mtEl('div', 'qhint'); w.append(mtEl('div', null, 'Pick one:'), opts); return w;
+    };
+    actions.append(qHints(hintArea, [() => mtEl('div', 'qhint', 'Starts with "' + it.ok[0] + '" · ' + it.ok.length + ' letters'), choices], (n) => hinted = n));
   } else if (it.start) {
     card.append(mtEl('div', 'mten', it.en));
-    const line = mtEl('div', 'blocks'); line.style.cssText = 'min-height:44px;align-items:center;border-bottom:2px dashed #CFC8B6;padding-bottom:6px';
-    const startB = mtEl('span', 'blk rX'); startB.append(mtEl('span', 'w', it.start)); line.append(startB);
-    const pool = mtEl('div', 'blocks'); pool.style.gap = '8px';
-    let order = lkShuf(it.w); while (it.w.length > 1 && it.ok.includes(order.join(' '))) order = lkShuf(it.w);
-    const picked = [];
-    const check = () => {
-      if (picked.length < it.w.length) return;
-      const ans = picked.map(b => b.textContent).join(' '); const good = it.ok.includes(ans);
-      line.querySelectorAll('button').forEach(b => b.disabled = true);
-      if (!good) line.style.borderColor = '#C8372D';
-      finish(good, it.start + ' ' + it.ok[0] + '.');
-    };
-    for (const w of order) {
-      const b = mtEl('button', 'chip', w); b.style.fontSize = '16px';
-      b.onclick = () => {
-        if (b.parentNode === pool) { line.append(b); picked.push(b); check(); }
-        else if (!b.disabled) { pool.append(b); picked.splice(picked.indexOf(b), 1); }
-      };
-      pool.append(b);
-    }
-    card.append(line, pool, mtEl('p', 'grule mtsmall', 'Tap the words in order. Tap a placed word to take it back.'));
+    const full = it.start + ' ' + it.ok[0] + '.';
+    const check = (rest) => finish(it.ok.some(o => qSame(rest, o)), full);
+    card.append(mtEl('div', 'gen', 'Start with: ' + it.start + ' …'));
+    card.ans = qAnswer('Type the rest of the sentence', (v) => check(v.replace(new RegExp('^' + it.start.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*', 'i'), '')));
+    actions.append(qHints(hintArea, [() => mtEl('div', 'qhint', 'Next word: "' + it.ok[0].split(' ')[0] + '" · ' + it.w.length + ' words to place'), () => qTiles(it.w, check, it.start)], (n) => hinted = n));
   } else {
     card.append(mtEl('div', 'mten', it.en));
-    const opts = mtEl('div'); opts.style.cssText = 'display:flex;flex-direction:column;gap:8px';
-    for (const o of lkShuf([it.ok, ...it.o])) {
-      const b = mtEl('button', 'btn', o); b.style.cssText = 'justify-content:flex-start;text-align:left;font-family:Newsreader,Georgia,serif;font-size:17px;min-height:48px;padding:8px 14px';
-      b.onclick = () => {
-        opts.querySelectorAll('button').forEach(x => { x.disabled = true; if (x.textContent === it.ok) x.style.cssText += ';border-color:var(--known);background:#E3F2E8'; });
-        if (o !== it.ok) b.style.cssText += ';border-color:#C8372D;text-decoration:line-through';
-        finish(o === it.ok, it.ok);
-      };
-      opts.append(b);
-    }
-    card.append(opts);
+    card.ans = qAnswer('Type it in Dutch', (v) => finish(qSame(v, it.ok), it.ok));
+    const choices = () => {
+      const opts = mtEl('div'); opts.style.cssText = 'display:flex;flex-direction:column;gap:8px';
+      for (const o of lkShuf([it.ok, ...it.o])) {
+        const b = mtEl('button', 'btn', o); b.style.cssText = 'justify-content:flex-start;text-align:left;font-family:Newsreader,Georgia,serif;font-size:17px;min-height:48px;padding:8px 14px';
+        b.onclick = () => {
+          opts.querySelectorAll('button').forEach(x => { x.disabled = true; if (x.textContent === it.ok) x.style.cssText += ';border-color:var(--known);background:#E3F2E8'; });
+          if (o !== it.ok) b.style.cssText += ';border-color:#C8372D;text-decoration:line-through';
+          finish(o === it.ok, it.ok);
+        };
+        opts.append(b);
+      }
+      const w = mtEl('div', 'qhint'); w.append(mtEl('div', null, 'Which one is right?'), opts); return w;
+    };
+    actions.append(qHints(hintArea, [() => qPattern(it.ok), choices], (n) => hinted = n));
+  }
+  if (card.ans) card.append(card.ans);
+  card.append(hintArea);
+  if (card.ans) {
+    const giveUp = mtEl('button', 'btn', 'Show answer'); giveUp.type = 'button';
+    giveUp.onclick = () => { hinted = Math.max(hinted, 1); finish(false, it.g ? it.g.replace('___', it.ok) : it.start ? it.start + ' ' + it.ok[0] + '.' : it.ok); };
+    actions.append(giveUp); card.append(actions);
   }
   const quit = mtEl('button', 'linkbtn', 'Stop quiz'); quit.onclick = lkBack;
-  card.append(fb, quit); box.append(card);
+  card.append(fb); if (!L) card.append(quit); box.append(card);
 }
 function lkDone() {
   const box = lkBox(); box.textContent = '';
