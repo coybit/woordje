@@ -159,6 +159,8 @@ function nvTab(t) {
   $('#nvFind').hidden = !q;
   $('#nvDim').hidden = !!q || t !== 'dim'; $('#nvExp').hidden = !!q || t !== 'exp'; $('#nvJump').hidden = true;
   $('#nvPr').hidden = !!q || t !== 'pr'; $('#nvStar').hidden = !!q || t !== 'star';
+  $('#nvSlang').hidden = !!q || t !== 'slang'; $('#stHead').hidden = t !== 'slang'; $('#nvQ').hidden = t === 'slang';
+  if (t === 'slang' && !q) { stChips(); stList(); }
   if (t === 'star' && !q) nvStarRender();
   if (t === 'pr' && !q && !nvP.q.length) nvPrHome();
 }

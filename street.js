@@ -74,9 +74,8 @@ function stList() {
   if (total > ST_LIMIT) { const m = document.createElement('div'); m.className = 'empty'; m.textContent = 'Showing the first ' + ST_LIMIT + '. Search or pick a category to narrow down.'; list.appendChild(m); }
 }
 
-$('#stCountHome').textContent = STREET.length.toLocaleString('en');
-$('#btnStreet').onclick = () => { show('street'); stChips(); stList(); };
-$('#stBack').onclick = () => show('home');
+/* Slang lives in a tab of the Sound natural screen. */
+function stOpen() { $('#btnNative').onclick(); $('#nvQ').value = ''; nvTab('slang'); window.scrollTo(0, 0); }
 $('#stSearch').oninput = (e) => { stState.term = e.target.value; stChips(); stList(); };
 $('#stClean').setAttribute('aria-pressed', stState.clean);
 $('#stClean').onclick = () => { stState.clean = !stState.clean; lsSet('woordje.streetClean', stState.clean); $('#stClean').setAttribute('aria-pressed', stState.clean); stList(); };

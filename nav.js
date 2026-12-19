@@ -133,7 +133,7 @@ function openRef(r) {
   else if (k === 'ph') { phState.cat = a; phState.term = ''; const q = $('#phSearch'); if (q) q.value = ''; show('phrases'); phChips(); phList(); }
   else if (k === 'nv') { $('#btnNative').onclick(); $('#nvQ').value = ''; nvTab('exp'); scrollToTitle('#nvExp', a, true); }
   else if (k === 'ew') openEw(a);
-  else if (k === 'st') { stState.cat = a; stState.term = ''; show('street'); stChips(); stList(); }
+  else if (k === 'st') { stState.cat = a; stState.term = ''; $('#stSearch').value = ''; stOpen(); }
 }
 
 /* ---- Quizzes inside Practice ---- */
@@ -388,7 +388,7 @@ function renderPractice() {
   box.append(mtEl('h2', 'hsect', 'Flashcards'));
   const fc = mtEl('div', 'hgroup');
   fc.append(hubRow('Everyday phrases', 'Hide the English, test yourself', () => navOpen(() => { $('#btnPhrases').click(); if (!phState.test) $('#phTest').click(); }), I.card, 'phr'));
-  fc.append(hubRow('Slang & sayings', 'Hide the meaning, test yourself', () => navOpen(() => { $('#btnStreet').click(); if (!stState.test) $('#stTest').click(); }), I.card, 'st'));
+  fc.append(hubRow('Slang & sayings', 'Hide the meaning, test yourself', () => navOpen(() => { stOpen(); if (!stState.test) $('#stTest').click(); }), I.card, 'st'));
   box.append(fc);
 }
 
