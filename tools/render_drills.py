@@ -44,7 +44,7 @@ def render(t, nl, en):
     add(silence(0.5))
     # Intro is English; words in {braces} are spoken by the Dutch voice.
     for i, seg in enumerate(re.split(r'[{}]', t['intro'])):
-        if seg.strip(): add(say(nl if i % 2 else en, seg.strip(), T['nl_length'] if i % 2 else T['en_length'])); add(silence(0.15))
+        if re.search(r'\w', seg): add(say(nl if i % 2 else en, seg.strip(), T['nl_length'] if i % 2 else T['en_length'])); add(silence(0.15))
     if t['intro']: add(silence(T['after_intro']))
     for e, d, new in t['items']:
         start = pos

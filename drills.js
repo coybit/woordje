@@ -33,6 +33,89 @@ My neighbours don't complain, but I'm annoyed by their dog.|Mijn buren klagen ni
 We actually don't earn enough, and the rent goes up every year.|We verdienen eigenlijk niet genoeg, en de huur wordt elk jaar hoger.
 Why don't you look for a cheaper apartment, or do you like it here?|Waarom zoek je geen goedkoper appartement, of vind je het hier leuk?
 I actually don't have time for it, but I'm doing it anyway.|Ik heb er eigenlijk geen tijd voor, maar ik doe het toch.
+## timefirst|Time first, verb second|Start with a time or place, the verb stays second|A2
+> Track two. Time first, verb second. When a sentence starts with a time word or another phrase, the verb still comes second, so the person moves behind the verb. {Morgen werk ik thuis.} After {en}, {maar} and {want}, nothing changes.
+Tomorrow I'm working at home.|Morgen werk ik thuis.
+Today I don't have time.|Vandaag heb ik geen tijd.
+Sometimes we eat outside.|Soms eten we buiten.
+On Saturday I'm going to the market.|Op zaterdag ga ik naar de markt.
+Now I understand it.|Nu begrijp ik het.
+Unfortunately the train is late again.|Helaas is de trein weer te laat.
++ the meeting|de vergadering
+This afternoon I have a meeting.|Vanmiddag heb ik een vergadering.
+After the meeting we're going for a drink.|Na de vergadering gaan we iets drinken.
+On Mondays the meeting is always too long.|Op maandag is de vergadering altijd te lang.
++ now and then|af en toe
+Now and then I work at home.|Af en toe werk ik thuis.
+Now and then she complains about her boss.|Af en toe klaagt ze over haar baas.
++ soon|binnenkort
+Soon we're moving.|Binnenkort verhuizen we.
+Soon the rent is going up again.|Binnenkort gaat de huur weer omhoog.
++ in the evening|'s avonds
+In the evening I'm too tired.|'s Avonds ben ik te moe.
++ by now|inmiddels
+By now I know the way.|Inmiddels ken ik de weg.
+By now he earns more than his father.|Inmiddels verdient hij meer dan zijn vader.
+In the morning I'm annoyed by the noise, but in the evening it's quiet.|'s Ochtends erger ik me aan het lawaai, maar 's avonds is het rustig.
+Tonight I'm cooking, and tomorrow you cook.|Vanavond kook ik, en morgen kook jij.
+On Fridays I actually never have meetings, so then I work at home.|Op vrijdag heb ik eigenlijk nooit vergaderingen, dus dan werk ik thuis.
+Next year we're looking for a bigger house, because by now the apartment is too small.|Volgend jaar zoeken we een groter huis, want het appartement is inmiddels te klein.
+Soon we have a meeting about the rent, and then everyone complains again.|Binnenkort hebben we een vergadering over de huur, en dan klaagt iedereen weer.
+
+## questions|Question words|Who, what, where, how often, which, and waar… over|A2
+> Track three. Question words. The question word comes first, then the verb, then the person. {Waar woon je?} At the end, you'll learn a very Dutch trick: {waar} at the start and the little word at the end. {Waar wacht je op?}
+Who is that?|Wie is dat?
+Where do you work?|Waar werk je?
+When does the meeting start?|Wanneer begint de vergadering?
+How often do you work at home?|Hoe vaak werk je thuis?
+How long have you lived here?|Hoe lang woon je hier al?
+Which bike is yours?|Welke fiets is van jou?
++ the neighbourhood|de buurt
+Do you live in this neighbourhood?|Woon je in deze buurt?
+Which neighbourhood do you live in?|In welke buurt woon je?
++ the reason|de reden
+What is the reason for the meeting?|Wat is de reden voor de vergadering?
++ to arrange|regelen
+Who arranges that?|Wie regelt dat?
+How do you arrange that with your boss?|Hoe regel je dat met je baas?
+What kind of work do you do?|Wat voor werk doe je?
++ how do you like it|hoe bevalt het
+How do you like your new job?|Hoe bevalt je nieuwe baan?
+How do you like the neighbourhood?|Hoe bevalt de buurt?
+What are you waiting for?|Waar wacht je op?
+What are you complaining about?|Waar klaag je over?
+What are you annoyed by?|Waar erger je je aan?
+How much do you earn, and how much rent do you pay?|Hoeveel verdien je, en hoeveel huur betaal je?
+How long have you been waiting, and why don't you call?|Hoe lang wacht je al, en waarom bel je niet?
+Why does nobody arrange that, and who actually pays for it?|Waarom regelt niemand dat, en wie betaalt er eigenlijk voor?
+
+## future|Going to and will|Gaan and zullen with the verb at the end|A2
+> Track four. Going to and will. For plans, Dutch uses {gaan} with the second verb at the end. {Ik ga koken.} {Zullen} is for promises and suggestions. {Zullen we gaan?}
+I'm going to cook.|Ik ga koken.
+I'm going to cook tonight.|Ik ga vanavond koken.
+What are you going to do tomorrow?|Wat ga je morgen doen?
+We're going to eat outside.|We gaan buiten eten.
+Shall we go?|Zullen we gaan?
+Shall we eat something?|Zullen we iets eten?
+I'll call you tomorrow.|Ik zal je morgen bellen.
+I won't forget it.|Ik zal het niet vergeten.
++ to move house|verhuizen
+We're going to move.|We gaan verhuizen.
+When are you going to move?|Wanneer ga je verhuizen?
++ to decide|beslissen
+Who's going to decide that?|Wie gaat dat beslissen?
+Tomorrow we're going to decide.|Morgen gaan we beslissen.
++ finally|eindelijk
+Finally we're going to move.|Eindelijk gaan we verhuizen.
+I'm finally going to look for a new job.|Ik ga eindelijk een nieuwe baan zoeken.
++ the future|de toekomst
+What are you going to do in the future?|Wat ga je in de toekomst doen?
+In the future I'm going to earn more.|In de toekomst ga ik meer verdienen.
+Shall we arrange that tomorrow?|Zullen we dat morgen regelen?
+It'll probably be fine.|Het zal wel goed gaan.
+I'll arrange it, but I'm not going to complain about it.|Ik zal het regelen, maar ik ga er niet over klagen.
+Next month we're finally going to move, because the rent is too high.|Volgende maand gaan we eindelijk verhuizen, want de huur is te hoog.
+Shall we decide tomorrow, or are you going to think about it first?|Zullen we morgen beslissen, of ga je er eerst over nadenken?
 `;
 const DRILLS = DRILLS_SRC.split(/^## /m).slice(1).map(b => {
   const [head, ...lines] = b.trim().split('\n'), [id, name, what, lv] = head.split('|');
