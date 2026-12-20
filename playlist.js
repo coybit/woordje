@@ -21,7 +21,7 @@ const PLW_DAYS = [];
 })();
 
 const plwState = { day: PLW_DAYS.length ? PLW_DAYS[0].id : 'all', term: '', test: false };
-const plwLabel = (id) => { const d = new Date(id + 'T12:00:00'); return isNaN(d) ? id : d.toLocaleDateString('nl-NL', { weekday: 'short', day: 'numeric', month: 'short' }); };
+const plwLabel = (id) => { const d = new Date(id + 'T12:00:00'); if (isNaN(d)) { const x = PLW_DAYS.find(y => y.id === id); return x ? x.title : id; } return d.toLocaleDateString('nl-NL', { weekday: 'short', day: 'numeric', month: 'short' }); };
 
 function plwChips() {
   const box = $('#plwChips'); box.textContent = '';
@@ -31,7 +31,7 @@ function plwChips() {
     b.onclick = () => { plwState.day = id; plwState.term = ''; $('#plwSearch').value = ''; plwChips(); plwList(); window.scrollTo(0, 0); };
     box.appendChild(b);
   };
-  PLW_DAYS.forEach((d, i) => add(d.id, i === 0 ? 'Today · ' + plwLabel(d.id) : plwLabel(d.id), d.n));
+  PLW_DAYS.forEach((d, i) => add(d.id, i === 0 && !isNaN(new Date(d.id + 'T12:00:00')) ? 'Today · ' + plwLabel(d.id) : plwLabel(d.id), d.n));
   add('all', 'All', PLW.length);
   const on = box.querySelector('[aria-pressed=true]'); if (on) box.scrollLeft = Math.max(0, on.offsetLeft - 20);
 }

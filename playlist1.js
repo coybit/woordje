@@ -161,4 +161,38 @@ zich ergens aan houden|to stick to / obey something|idiom|Vuurwerkverbod
 slachtoffers maken|to claim victims|idiom|NRC Vandaag
 vroeger was alles beter|everything was better in the old days|idiom|Wim Sonneveld – Het Dorp
 echt waar?|really?|idiom|Echt Gebeurd
+## 2026-12-20-pop|★ Speciaal: Nederlandse popcultuur
+het koekje|cookie / biscuit|word|Video: Mastermovies – Barry Pooter
+dikke|mate, bro (slang, lit. 'fat one')|word|Video: Mastermovies – Barry Pooter
+zeker|surely / I bet|word|Video: Mastermovies – Barry Pooter
+inspreken|to record (a voice)|word|Video: Hoe is het nu met Mastermovies' Merijn?
+de stem|the voice|word|Video: Hoe is het nu met Mastermovies' Merijn?
+het filmpje|the (short) video|word|Video: Hoe is het nu met Mastermovies' Merijn?
+de oplichter|scammer, con man|word|Video: De meest spraakmakende momenten uit de carrière van Kees van der Spek
+ontmaskeren|to expose, unmask|word|Video: De meest spraakmakende momenten uit de carrière van Kees van der Spek
+de verslaggever|reporter|word|Video: De meest spraakmakende momenten uit de carrière van Kees van der Spek
+gamen|to game|word|New to follow: Lekker spelen
+de kijker|viewer|word|New to follow: Lekker spelen
+de stream|livestream|word|New to follow: Lekker spelen
+even|for a moment / just|word|Song: Frans Bauer – Heb je even voor mij
+meezingen|to sing along|word|Song: Frans Bauer – Heb je even voor mij
+de volkszanger|Dutch folk/schlager singer|word|Song: Frans Bauer – Heb je even voor mij
+het land|the country|word|Song: Lange Frans & Baas B – Het land van
+trots|proud|word|Song: Lange Frans & Baas B – Het land van
+de buurt|the neighbourhood|word|Song: Lange Frans & Baas B – Het land van
+bellen|to call|word|Song: K3 – Teleromeo
+verliefd|in love|word|Song: K3 – Teleromeo
+de telefoon|the phone|word|Song: K3 – Teleromeo
+de vis|the fish|word|Song: K3 – Blub, ik ben een vis
+zwemmen|to swim|word|Song: K3 – Blub, ik ben een vis
+blub|glub (fish/bubble sound)|word|Song: K3 – Blub, ik ben een vis
+het biggetje|piglet|word|Song: K3 – De 3 biggetjes
+de wolf|the wolf|word|Song: K3 – De 3 biggetjes
+blazen|to blow|word|Song: K3 – De 3 biggetjes
+wil je een koekje, dikke?|want a cookie, mate? (Mastermovies catchphrase)|idiom|Mastermovies – Barry Pooter
+krijg je lekker toch niet!|ha, you're not getting it! (teasing)|idiom|Mastermovies – Barry Pooter
+hoe is het nu met…?|whatever happened to…? / how is … doing now?|idiom|AT5
+iemand aanspreken|to approach / confront someone|idiom|Kees van der Spek
+heb je even?|got a minute?|idiom|Frans Bauer – Heb je even voor mij
+als een vis in het water|completely at home (lit. like a fish in water)|idiom|K3 – Blub, ik ben een vis
 `);
