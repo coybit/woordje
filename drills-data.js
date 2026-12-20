@@ -1478,6 +1478,41 @@ Honestly, it looks nicer than it sounds.|Eerlijk gezegd ziet het er mooier uit d
 It smells delicious, but honestly, I'm not hungry.|Het ruikt heerlijk, maar eerlijk gezegd heb ik geen honger.
 The apartment looked great in the photos, but it smelled of cigarettes.|Het appartement zag er op de foto's goed uit, maar het rook naar sigaretten.
 She looks so much like her sister that I always mix them up.|Ze lijkt zo op haar zus dat ik ze altijd door elkaar haal.
+
+## zinin|Feel like, have trouble with|Hebben phrases: zin hebben in, last hebben van, moeite hebben met|B1
+> Track fifty-two. Phrases with {hebben}. Dutch uses {hebben} where English uses other verbs: {Ik heb zin in koffie}, I feel like coffee. {Ik heb het koud}, I'm cold. Many come with a fixed little word.
+= {zin hebben in} + thing: {Ik heb zin in pizza.} {zin hebben om te} + verb: {Ik heb zin om te wandelen.} With {er}: {Ik heb er geen zin in.}
+= {het koud hebben, het warm hebben, het druk hebben}: {Ik heb het druk.} = I'm busy. {honger, dorst, gelijk, geluk, haast hebben}.
+= With a little word: {last hebben van} (be bothered by), {moeite hebben met} (find hard), {behoefte hebben aan} (need), {nodig hebben} (need), {spijt hebben van} (regret).
+I feel like coffee.|Ik heb zin in koffie.
+Do you feel like pizza?|Heb je zin in pizza?
+I don't feel like it.|Ik heb er geen zin in.
+I'm cold.|Ik heb het koud.
+Are you hungry?|Heb je honger?
+I'm in a hurry.|Ik heb haast.
++ to feel like doing|zin hebben om te
+I feel like going for a walk.|Ik heb zin om te wandelen.
+I don't feel like cooking tonight.|Ik heb geen zin om vanavond te koken.
++ to be busy|het druk hebben
+I'm very busy this week.|Ik heb het deze week erg druk.
++ to be bothered by|last hebben van
+I'm bothered by the noise.|Ik heb last van het lawaai.
+Do you have back problems?|Heb je last van je rug?
++ to find something hard|moeite hebben met
+I find the word order hard.|Ik heb moeite met de woordvolgorde.
+I find it hard to get up early.|Ik heb moeite om vroeg op te staan.
++ to need|nodig hebben
+What do you need?|Wat heb je nodig?
+I need help with the move.|Ik heb hulp nodig met de verhuizing.
++ to be lucky|geluk hebben
+We were lucky with the weather.|We hadden geluk met het weer.
++ to need, a need for|behoefte hebben aan
+I need some peace and quiet.|Ik heb behoefte aan rust.
+I really feel like a holiday, but I'm too busy.|Ik heb echt zin in vakantie, maar ik heb het te druk.
+I don't feel like going out tonight, because I'm cold and tired.|Ik heb geen zin om vanavond uit te gaan, want ik heb het koud en ik ben moe.
+We're bothered by the neighbours, who play loud music every evening.|We hebben last van de buren, die elke avond harde muziek draaien.
+I don't need much, but I do need a quiet place to work.|Ik heb niet veel nodig, maar ik heb wel behoefte aan een rustige plek om te werken.
+He still finds it hard to speak Dutch, but he feels like practising every day.|Hij heeft nog steeds moeite met Nederlands spreken, maar hij heeft zin om elke dag te oefenen.
 `;
 const DRILLS = DRILLS_SRC.split(/^## /m).slice(1).map(b => {
   const [head, ...lines] = b.trim().split('\n'), [id, name, what, lv] = head.split('|');
