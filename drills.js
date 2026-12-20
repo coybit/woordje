@@ -435,6 +435,171 @@ I don't understand why the rent keeps getting more expensive.|Ik begrijp niet wa
 I'll find out whether we have to cancel the appointment.|Ik zoek uit of we de afspraak moeten annuleren.
 Nobody could explain what had happened.|Niemand kon uitleggen wat er gebeurd was.
 I wonder whether he remembers that we agreed to meet tomorrow.|Ik vraag me af of hij zich herinnert dat we morgen hebben afgesproken.
+
+## relative|The man who… (relative clauses)|Die, dat, wat, waar and met wie, with the verb at the end|B1
+> Track sixteen. The man who. Who, which and that become {die} for de-words and {dat} for het-words. The verb goes to the end of that part. {De man die hier woont.}
+The man who lives here.|De man die hier woont.
+The man who lives here is a doctor.|De man die hier woont, is dokter.
+The book that I'm reading is good.|Het boek dat ik lees, is goed.
+Is that the train that goes to Utrecht?|Is dat de trein die naar Utrecht gaat?
+The bike that I bought is already broken.|De fiets die ik gekocht heb, is al kapot.
+The child who is crying is tired.|Het kind dat huilt, is moe.
++ the landlord|de huisbaas
+The landlord who called me.|De huisbaas die me belde.
+That's the landlord who wants more rent.|Dat is de huisbaas die meer huur wil.
++ the parcel|het pakketje
+Where is the parcel that I ordered?|Waar is het pakketje dat ik besteld heb?
++ to deliver|bezorgen
+The parcel that they delivered yesterday wasn't mine.|Het pakketje dat ze gisteren bezorgd hebben, was niet van mij.
+Everything that you said is true.|Alles wat je zei, is waar.
+That's something that I don't understand.|Dat is iets wat ik niet begrijp.
+The city where I was born.|De stad waar ik geboren ben.
+The neighbourhood where we live is getting busier and busier.|De buurt waar we wonen, wordt steeds drukker.
++ with whom|met wie
+The colleague I work with.|De collega met wie ik samenwerk.
+The man I spoke to yesterday.|De man met wie ik gisteren gesproken heb.
+The appointment that I had to cancel.|De afspraak die ik moest annuleren.
+The colleagues who complain the most work the least.|De collega's die het meest klagen, werken het minst.
+The landlord who promised to arrange it never called back.|De huisbaas die beloofde het te regelen, heeft nooit teruggebeld.
+The apartment that we saw yesterday is bigger than the house where we live now.|Het appartement dat we gisteren gezien hebben, is groter dan het huis waar we nu wonen.
+
+## er|Er|Er is, ik heb er twee, ik denk erover na|B1
+> Track seventeen. Er. This little word does many jobs. {Er is} means there is. {Ik heb er twee} means I have two of them. And with a little word like {over}: {ik denk erover na}, I'm thinking about it.
+There's a problem.|Er is een probleem.
+There are a lot of people here.|Er zijn hier veel mensen.
+Is there a supermarket nearby?|Is er een supermarkt in de buurt?
+There's no time.|Er is geen tijd.
+I have two of them.|Ik heb er twee.
+I don't have any.|Ik heb er geen.
+I've lived there for years.|Ik woon er al jaren.
++ the solution|de oplossing
+There's a solution.|Er is een oplossing.
+Is there a solution for it?|Is er een oplossing voor?
++ to think about|nadenken over
+I'm thinking about it.|Ik denk erover na.
+Have you thought about it?|Heb je erover nagedacht?
+I don't feel like it.|Ik heb er geen zin in.
+I'm annoyed by it.|Ik erger me eraan.
+What do you think of it?|Wat vind je ervan?
+I don't know anything about it.|Ik weet er niets van.
++ the chance|de kans
+There's a chance that it'll rain tomorrow.|Er is een kans dat het morgen regent.
++ to take into account|rekening houden met
+I didn't take it into account.|Ik heb er geen rekening mee gehouden.
+Did you take the rent into account?|Heb je rekening gehouden met de huur?
+Something happened.|Er is iets gebeurd.
+There were too many people, so we left.|Er waren te veel mensen, dus we zijn weggegaan.
+I've thought about it for a long time, but there's no easy solution.|Ik heb er lang over nagedacht, maar er is geen makkelijke oplossing.
+We didn't take into account that there was a meeting.|We hebben er geen rekening mee gehouden dat er een vergadering was.
+
+## als|If… then|Als, tenzij, voor het geval: real conditions|B1
+> Track eighteen. If, then. {Als} means if, and it sends the verb to the end. If the sentence starts with the {als} part, the next verb comes right after the comma. {Als het regent, blijf ik thuis.}
+If it rains, I'll stay home.|Als het regent, blijf ik thuis.
+I'll stay home if it rains.|Ik blijf thuis als het regent.
+If you want, we can go together.|Als je wilt, kunnen we samen gaan.
+If I'm tired, I don't cook.|Als ik moe ben, kook ik niet.
+If the train is late, I'll take a taxi.|Als de trein te laat is, neem ik een taxi.
+What do you do if you're ill?|Wat doe je als je ziek bent?
++ to hurry up|opschieten
+Hurry up!|Schiet op!
+If you don't hurry up, you'll miss the bus.|Als je niet opschiet, mis je de bus.
++ to work out, to manage|lukken
+Are you managing?|Lukt het?
+If it doesn't work, call me.|Als het niet lukt, bel me dan.
+If it works out, we'll move in the summer.|Als het lukt, verhuizen we in de zomer.
++ unless|tenzij
+I'll come, unless it rains.|Ik kom, tenzij het regent.
+We'll go by bike, unless it's too cold.|We gaan met de fiets, tenzij het te koud is.
++ in case|voor het geval
+Take an umbrella, in case it rains.|Neem een paraplu mee, voor het geval het regent.
+I'm leaving early, in case the train is late.|Ik vertrek vroeg, voor het geval de trein te laat is.
+If you have time, can you do the groceries?|Als je tijd hebt, kun je dan de boodschappen doen?
+If you don't understand it, just ask.|Als je het niet begrijpt, vraag het gewoon.
+If he calls, tell him that I'm not home.|Als hij belt, zeg dan dat ik niet thuis ben.
+If the landlord doesn't arrange it, we'll have to find a solution ourselves.|Als de huisbaas het niet regelt, moeten we zelf een oplossing vinden.
+If it's nice weather tomorrow, we're going to the beach, unless you have to work.|Als het morgen mooi weer is, gaan we naar het strand, tenzij je moet werken.
+If you practise every day, it'll work out, even if it's hard.|Als je elke dag oefent, lukt het wel, zelfs als het moeilijk is.
+
+## zou|Would|Zou plus a verb at the end; als ik… had, zou ik…|B1
+> Track nineteen. Would. {Zou} with a verb at the end means would. {Ik zou dat niet doen.} For situations that aren't real, use {als} with the past, and {zou} in the other half. {Als ik tijd had, zou ik komen.}
+I'd like a coffee.|Ik zou graag een koffie willen.
+I'd like to go to Italy.|Ik zou graag naar Italië gaan.
+Could you help me?|Zou je me kunnen helpen?
+I wouldn't do that.|Ik zou dat niet doen.
+What would you do?|Wat zou jij doen?
+You should go to the doctor.|Je zou naar de dokter moeten gaan.
+If I had time, I would come.|Als ik tijd had, zou ik komen.
+If I had money, I would buy a house.|Als ik geld had, zou ik een huis kopen.
+If I were you, I would stay home.|Als ik jou was, zou ik thuisblijven.
++ to win|winnen
+If I won the lottery, I would stop working.|Als ik de loterij won, zou ik stoppen met werken.
++ suppose|stel dat
+Suppose it rains.|Stel dat het regent.
+Suppose he doesn't come, what would you do then?|Stel dat hij niet komt, wat zou je dan doen?
++ it could be|het zou kunnen
+It could be that he forgot it.|Het zou kunnen dat hij het vergeten is.
+Would you like to come along?|Zou je mee willen komen?
+It would be nice if you came.|Het zou leuk zijn als je kwam.
+If it weren't so expensive, we would move.|Als het niet zo duur was, zouden we verhuizen.
+I would have called you.|Ik zou je gebeld hebben.
+If I had known that, I would have come.|Als ik dat had geweten, zou ik gekomen zijn.
+If the rent were lower, we could save more.|Als de huur lager was, zouden we meer kunnen sparen.
+Suppose you won the lottery, would you still work?|Stel dat je de loterij won, zou je dan nog werken?
+If I had prepared better, the conversation would have gone better.|Als ik me beter had voorbereid, zou het gesprek beter zijn gegaan.
+
+## passive|It is done (passive)|Worden and zijn with the past form: het huis wordt verkocht|B1
+> Track twenty. It is done. The passive uses {worden} with the past form: {het huis wordt verkocht}. In the past it's {werd}, and when it's finished, {is}: {het huis is verkocht}. By someone is {door}.
+The house is being sold.|Het huis wordt verkocht.
+The house has been sold.|Het huis is verkocht.
+Dutch is spoken here.|Hier wordt Nederlands gesproken.
+The bill is paid by my boss.|De rekening wordt door mijn baas betaald.
+The meeting was cancelled.|De vergadering werd geannuleerd.
+The meeting has been cancelled.|De vergadering is geannuleerd.
+Everything has been arranged.|Alles is geregeld.
++ to build|bouwen
+A lot is being built here.|Er wordt hier veel gebouwd.
+When was this house built?|Wanneer is dit huis gebouwd?
++ to repair|repareren
+My bike is being repaired.|Mijn fiets wordt gerepareerd.
+Has the heating been repaired yet?|Is de verwarming al gerepareerd?
++ to send|versturen
+The letter was sent yesterday.|De brief is gisteren verstuurd.
+The parcel hasn't been delivered yet.|Het pakketje is nog niet bezorgd.
+Nothing has been decided yet.|Er is nog niets beslist.
+The appointment has to be cancelled.|De afspraak moet geannuleerd worden.
+Smoking is not allowed here.|Hier mag niet gerookt worden.
+The rent is raised every year.|De huur wordt elk jaar verhoogd.
+The house where I grew up has been sold.|Het huis waar ik ben opgegroeid, is verkocht.
+The landlord says that the heating will be repaired next week.|De huisbaas zegt dat de verwarming volgende week gerepareerd wordt.
+Because a lot is being built here, the neighbourhood is getting busier and busier.|Omdat er hier veel gebouwd wordt, wordt de buurt steeds drukker.
+The heating should have been repaired long ago.|De verwarming had allang gerepareerd moeten worden.
+
+## mix|Everything together (B1 mix)|Long sentences mixing all the structures|B1
+> Track twenty-one. Everything together. Long sentences that mix all the structures. Take your time, and use the rewind button whenever you need it.
++ that's why|daarom
+That's why I'm learning Dutch.|Daarom leer ik Nederlands.
+I live here, that's why I'm learning Dutch.|Ik woon hier, daarom leer ik Nederlands.
++ although|hoewel
+Although it's raining, I'm going for a walk.|Hoewel het regent, ga ik wandelen.
+I'm going for a walk, although it's raining.|Ik ga wandelen, hoewel het regent.
++ besides, moreover|bovendien
+It's too expensive, and besides, I don't have time.|Het is te duur, en bovendien heb ik geen tijd.
++ in the end|uiteindelijk
+In the end we didn't move.|Uiteindelijk zijn we niet verhuisd.
+In the end it worked out.|Uiteindelijk is het gelukt.
+As soon as the heating has been repaired, I'll call you.|Zodra de verwarming gerepareerd is, bel ik je.
+Although he earns more than me, he's always complaining about money.|Hoewel hij meer verdient dan ik, klaagt hij steeds over geld.
+I didn't know that the meeting had been cancelled, that's why I came.|Ik wist niet dat de vergadering geannuleerd was, daarom ben ik gekomen.
+If you had told me that earlier, I wouldn't have hurried.|Als je me dat eerder had verteld, zou ik me niet gehaast hebben.
+The colleague I work with says that he's going to look for a new job.|De collega met wie ik samenwerk, zegt dat hij een nieuwe baan gaat zoeken.
+I wonder whether we should cancel the appointment, because I don't feel well.|Ik vraag me af of we de afspraak moeten annuleren, want ik voel me niet lekker.
+We had agreed to meet at eight, but when I arrived, nobody was there.|We hadden om acht uur afgesproken, maar toen ik aankwam, was er niemand.
+I thought about it for a long time, and in the end I decided to stay.|Ik heb er lang over nagedacht, en uiteindelijk heb ik besloten om te blijven.
+Although the rent keeps going up, we're staying here, because we like the neighbourhood.|Hoewel de huur steeds hoger wordt, blijven we hier, omdat we de buurt leuk vinden.
+Before I moved here, I didn't know that it would be so hard to find a house.|Voordat ik hier kwam wonen, wist ik niet dat het zo moeilijk zou zijn om een huis te vinden.
+It could be that the parcel was delivered to the neighbours, because nobody was home.|Het zou kunnen dat het pakketje bij de buren is bezorgd, omdat er niemand thuis was.
+If I had saved more, I could have bought the house that we saw last year.|Als ik meer had gespaard, had ik het huis kunnen kopen dat we vorig jaar gezien hebben.
+I try to practise every day, because I want to be able to understand what my colleagues say.|Ik probeer elke dag te oefenen, omdat ik wil kunnen verstaan wat mijn collega's zeggen.
 `;
 const DRILLS = DRILLS_SRC.split(/^## /m).slice(1).map(b => {
   const [head, ...lines] = b.trim().split('\n'), [id, name, what, lv] = head.split('|');
