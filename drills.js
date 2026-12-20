@@ -137,6 +137,8 @@ const AD_SVG = {
   pause: '<svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>',
   prev: '<svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg>',
   next: '<svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg>',
+  back10: '<svg viewBox="0 0 24 24" class="ad10"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="16.2" text-anchor="middle">10</text></svg>',
+  fwd10: '<svg viewBox="0 0 24 24" class="ad10"><path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/><text x="12" y="16.2" text-anchor="middle">10</text></svg>',
 };
 
 function openDrills() { show('drills'); adHome(); }
@@ -177,7 +179,9 @@ function adOpen(id) {
   const pv = adEl('button'); pv.innerHTML = AD_SVG.prev; pv.setAttribute('aria-label', 'Previous sentence'); pv.onclick = () => adSkip(-1);
   ad.play = adEl('button', 'adplay'); ad.play.onclick = adToggle;
   const nx = adEl('button'); nx.innerHTML = AD_SVG.next; nx.setAttribute('aria-label', 'Next sentence'); nx.onclick = () => adSkip(1);
-  ctl.append(pv, ad.play, nx);
+  const b10 = adEl('button'); b10.innerHTML = AD_SVG.back10; b10.setAttribute('aria-label', 'Back 10 seconds'); b10.onclick = () => adJump(-10);
+  const f10 = adEl('button'); f10.innerHTML = AD_SVG.fwd10; f10.setAttribute('aria-label', 'Forward 10 seconds'); f10.onclick = () => adJump(10);
+  ctl.append(pv, b10, ad.play, f10, nx);
   const det = adEl('details', 'adlist'); det.append(adEl('summary', null, 'All sentences'));
   ad.lis = t.items.map((it, k) => { const b = adEl('button', 'adli'); b.append(document.createTextNode(it.w ? 'New word: ' + it.en : it.en), adEl('i', null, it.nl)); if (it.w) b.style.fontWeight = '600'; b.onclick = () => adSeek(k); det.append(b); return b; });
   box.append(card, ad.bar, tm, ctl, det);
@@ -186,7 +190,7 @@ function adOpen(id) {
   if ('mediaSession' in navigator) {
     navigator.mediaSession.metadata = new MediaMetadata({ title: t.name, artist: 'Woordje audio drills', album: 'Dutch sentence structures', artwork: [{ src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }] });
     const h = { play: () => adA.play(), pause: () => adA.pause(), previoustrack: () => adSkip(-1), nexttrack: () => adSkip(1),
-      seekbackward: () => { adA.currentTime = Math.max(0, adA.currentTime - 10); }, seekforward: () => { adA.currentTime = Math.min(a.dur, adA.currentTime + 10); } };
+      seekbackward: () => adJump(-10), seekforward: () => adJump(10) };
     for (const k in h) try { navigator.mediaSession.setActionHandler(k, h[k]); } catch {}
   }
 }
@@ -214,6 +218,7 @@ function adSkip(d) {
   if (d < 0 && i >= 0 && adA.currentTime - ad.a.cues[i][0] > 2) return adSeek(i);
   adSeek(i + d);
 }
+function adJump(d) { adA.currentTime = Math.max(0, Math.min(ad.a.dur - 0.5, adA.currentTime + d)); adTick(); }
 function adStop() { try { adA.pause(); } catch {} }
 adA.ontimeupdate = adTick;
 adA.onplay = adA.onpause = adIcon;
