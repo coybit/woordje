@@ -208,6 +208,93 @@ As a child I was always afraid of dogs.|Als kind was ik altijd bang voor honden.
 We used to live in a small village, and back then everything was quiet.|Vroeger woonden we in een klein dorp, en toen was alles rustig.
 He came late, said nothing, and went home.|Hij kwam te laat, zei niets en ging naar huis.
 It was busy, the train was late, and I was annoyed by everything.|Het was druk, de trein was te laat, en ik ergerde me aan alles.
+
+## modals|Want, can, must, may|Willen, kunnen, moeten, mogen with the verb at the end|A2
+> Track eight. Want, can, must, may. With {willen, kunnen, moeten} and {mogen}, the second verb goes to the very end. {Ik wil vanavond koken.}
+I want to cook.|Ik wil koken.
+I want to cook tonight.|Ik wil vanavond koken.
+Can you help me?|Kun je me helpen?
+I can't come tomorrow.|Ik kan morgen niet komen.
+I have to work tomorrow.|Ik moet morgen werken.
+May I ask something?|Mag ik iets vragen?
+What do you want to drink?|Wat wil je drinken?
++ to park|parkeren
+You're not allowed to park here.|Je mag hier niet parkeren.
+Where can I park?|Waar kan ik parkeren?
++ the appointment|de afspraak
+I have to make an appointment.|Ik moet een afspraak maken.
+Can I make an appointment for tomorrow?|Kan ik een afspraak maken voor morgen?
++ to cancel|annuleren
+I want to cancel the appointment.|Ik wil de afspraak annuleren.
+Can you cancel the meeting?|Kun je de vergadering annuleren?
++ on time|op tijd
+You have to be on time.|Je moet op tijd zijn.
+Tomorrow I have to be on time.|Morgen moet ik op tijd zijn.
+Can I pay the bill later?|Kan ik de rekening later betalen?
+I wanted to call you, but I couldn't find your number.|Ik wilde je bellen, maar ik kon je nummer niet vinden.
+We wanted to move, but we couldn't find a house.|We wilden verhuizen, maar we konden geen huis vinden.
+I had to work yesterday.|Ik heb gisteren moeten werken.
+I have to cancel the appointment, because I can't be on time.|Ik moet de afspraak annuleren, want ik kan niet op tijd zijn.
+Can you arrange it, or do I have to call the boss myself?|Kun jij het regelen, of moet ik zelf de baas bellen?
+You're not allowed to park here, and you have to pay the bill today.|Je mag hier niet parkeren, en je moet de rekening vandaag betalen.
+
+## hoeven|Don't have to, try to, in order to|Hoeven, proberen te, vergeten te, om te|A2
+> Track nine. Don't have to, try to, in order to. {Hoeven} means need to. It comes with {niet} or {geen}, and with {te}. {Je hoeft niet te komen.} {Proberen te}, {vergeten te} and {om te} also put {te} in front of the last verb.
+You don't have to come.|Je hoeft niet te komen.
+You don't have to pay.|Je hoeft niet te betalen.
+I don't have to work tomorrow.|Ik hoef morgen niet te werken.
+I'm trying to understand it.|Ik probeer het te begrijpen.
+Try to be on time.|Probeer op tijd te zijn.
+I forgot to call you.|Ik ben vergeten je te bellen.
++ to practise|oefenen
+I try to practise every day.|Ik probeer elke dag te oefenen.
+I listen to this to practise Dutch.|Ik luister hiernaar om Nederlands te oefenen.
++ to save money|sparen
+We're saving to buy a house.|We sparen om een huis te kopen.
+It's hard to save.|Het is moeilijk om te sparen.
++ to plan to|van plan zijn
+I'm planning to move.|Ik ben van plan om te verhuizen.
+What are you planning tonight?|Wat ben je vanavond van plan?
++ worth it|de moeite waard
+It's worth it.|Het is de moeite waard.
+It's worth trying.|Het is de moeite waard om het te proberen.
+You don't have to cancel the appointment.|Je hoeft de afspraak niet te annuleren.
+We don't need to arrange anything.|We hoeven niets te regelen.
+I forgot to pay the bill.|Ik ben vergeten de rekening te betalen.
+It started to rain.|Het begon te regenen.
+I'm trying to save, but the rent is too high.|Ik probeer te sparen, maar de huur is te hoog.
+You don't have to complain, it's worth it.|Je hoeft niet te klagen, het is de moeite waard.
+He's trying to earn more money to save for a house.|Hij probeert meer geld te verdienen om voor een huis te sparen.
+I'm planning to practise more, to speak better Dutch at work.|Ik ben van plan om meer te oefenen, om op mijn werk beter Nederlands te spreken.
+
+## split|Split verbs|Separable verbs: ik sta op, ik moet opstaan, opgestaan|A2
+> Track ten. Split verbs. Many Dutch verbs come apart. In a simple sentence the small front part jumps to the end: {opstaan}, {ik sta vroeg op}. When the verb is at the end, it stays together: {ik moet vroeg opstaan}. In the past, {ge} goes in the middle: {opgestaan}.
+I get up at seven.|Ik sta om zeven uur op.
+Tomorrow I get up early.|Morgen sta ik vroeg op.
+I have to get up early.|Ik moet vroeg opstaan.
+I got up at six.|Ik ben om zes uur opgestaan.
+Are you coming along?|Kom je mee?
+I want to come along.|Ik wil meekomen.
++ to arrive|aankomen
+When does the train arrive?|Hoe laat komt de trein aan?
+We arrived late.|We zijn laat aangekomen.
++ to tidy up|opruimen
+I'm tidying up the kitchen.|Ik ruim de keuken op.
+Did you tidy up your room?|Heb je je kamer opgeruimd?
+I don't feel like tidying up.|Ik heb geen zin om op te ruimen.
++ to agree to meet|afspreken
+Shall we meet tomorrow?|Zullen we morgen afspreken?
+We've agreed to meet at eight.|We hebben om acht uur afgesproken.
+Where are we meeting?|Waar spreken we af?
++ to spend money|uitgeven
+I spend too much money.|Ik geef te veel geld uit.
+How much did you spend?|Hoeveel heb je uitgegeven?
+I try not to spend too much.|Ik probeer niet te veel uit te geven.
+She looks tired.|Ze ziet er moe uit.
+We arrived too late, and the meeting had already started.|We kwamen te laat aan, en de vergadering was al begonnen.
+Yesterday I spent too much, so today I have to save.|Gisteren heb ik te veel uitgegeven, dus vandaag moet ik sparen.
+I'm planning to tidy up tonight, but I don't feel like it.|Ik ben van plan om vanavond op te ruimen, maar ik heb er geen zin in.
+We had agreed to meet at the station, but he didn't come along.|We hadden op het station afgesproken, maar hij is niet meegekomen.
 `;
 const DRILLS = DRILLS_SRC.split(/^## /m).slice(1).map(b => {
   const [head, ...lines] = b.trim().split('\n'), [id, name, what, lv] = head.split('|');
