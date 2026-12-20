@@ -326,8 +326,8 @@ h4.ersub{margin:16px 0 4px;font-size:14px;font-weight:700;display:flex;flex-wrap
 .prc{background:var(--card);border-radius:18px;padding:16px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px}
 .prc h2{margin:0;font-family:Newsreader,serif;font-size:24px}.prc p{margin:0;font-size:14px;color:var(--muted);line-height:1.35}
 .prc .btns{display:flex;gap:10px;align-items:center}.prc .btn{flex:1}
-.drlist{display:flex;flex-direction:column;gap:8px;margin:10px 0}.drrow{background:var(--card);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px}
-.drrow .tx{flex:1;min-width:0}.drrow .tx b{display:block;font-size:16px}.drrow .tx small{color:var(--muted);font-size:13px}
+.adlist{display:flex;flex-direction:column;gap:8px;margin:10px 0}.adrow{background:var(--card);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.adrow .tx{flex:1;min-width:0}.adrow .tx b{display:block;font-size:16px}.adrow .tx small{color:var(--muted);font-size:13px}
 #lnPaths button{font-size:13px;padding:0 4px;line-height:1.15}#lnPaths small{display:block;font-weight:500;color:var(--muted);font-size:11px}
 .cdone{margin-top:10px}.cdone.on{border-color:var(--known);background:#E3F2E8}
 details.lnmore .ulist{margin-top:8px;display:flex;flex-direction:column;gap:8px}details.lnmore>summary small{font-weight:600;color:var(--muted)}
@@ -540,6 +540,24 @@ body.notabs .tabbar{display:none}
 .mestat b{display:block;font-family:Newsreader,Georgia,serif;font-size:28px;line-height:1.1}
 .mestat span{font-size:12px;color:var(--muted)}
 
+/* Audio drills */
+.adrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:var(--card);border-radius:16px;padding:12px;margin-bottom:6px;color:var(--ink);font:inherit}
+.adrow.soon{opacity:.55;cursor:default}
+.adrow .tw{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.adrow .tw b{font-family:Newsreader,Georgia,serif;font-size:18px;font-weight:600}.adrow small{font-size:12.5px;color:var(--muted);line-height:1.35}
+.adnum{width:34px;height:34px;border-radius:10px;background:var(--ewt);color:var(--ew);font-weight:700;font-size:14px;display:grid;place-items:center;flex:none}.adnum.ok{background:#DDF1E4;color:var(--known)}
+.adcard{background:var(--card);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.aden{font-family:Newsreader,Georgia,serif;font-size:24px;font-weight:600;line-height:1.3;min-height:1.3em}
+.adnl{font-family:Newsreader,Georgia,serif;font-size:24px;font-weight:600;line-height:1.3;color:var(--ew);min-height:1.3em}
+.adst{font-size:13px;color:var(--muted);min-height:1.2em}
+.adbar{width:100%;accent-color:var(--ew);margin:14px 0 2px}
+.adtime{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.adctl{display:flex;justify-content:center;align-items:center;gap:22px;margin:12px 0 6px}
+.adctl button{border:0;background:transparent;color:var(--ink);width:52px;height:52px;border-radius:50%;display:grid;place-items:center}
+.adctl button svg{width:28px;height:28px;fill:currentColor;stroke:none}
+.adctl .adplay{width:72px;height:72px;background:var(--ew);color:#fff}.adctl .adplay svg{width:34px;height:34px}
+.adlist{margin-top:14px}.adlist summary{font-size:14px;font-weight:600;cursor:pointer;padding:8px 2px}
+.adli{display:block;width:100%;text-align:left;border:0;background:transparent;border-radius:12px;padding:9px 10px;font:inherit;color:var(--ink);font-size:14px;line-height:1.35}
+.adli i{display:block;font-style:normal;color:var(--muted);font-size:13px}.adli.on{background:var(--ewt)}
 /* Earworms */
 :root{--ew:#6B4FD8;--ewt:#ECE6FF}
 .ewtile{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:linear-gradient(135deg,#6B4FD8,#8E6CF0);color:#fff;border-radius:18px;padding:16px;margin-top:14px;font:inherit}
@@ -647,9 +665,10 @@ body.notabs .tabbar{display:none}
     <button class="hrow" id="btnPlaylist"><span class="tico plw"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h11M4 11h11M4 16h7"/><path d="M18 18V6l3 1.5"/><circle cx="16" cy="18" r="2"/></svg></span><span class="tw"><b>Playlist words</b><span><span id="plwCountHome">0</span> new words from your daily Dutch playlist, newest day first</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <h2 class="hsect">Sentences</h2>
-  <p class="grule" style="margin:-2px 2px 8px">Earworms trains your ear by repeating a pattern. Sentence builder makes you put sentences together yourself.</p>
+  <p class="grule" style="margin:-2px 2px 8px">Earworms trains your ear by repeating a pattern. Audio drills are hands-free tracks for walks. Sentence builder makes you put sentences together yourself.</p>
   <div class="hgroup">
     <button class="hrow" id="libEw"><span class="tico ewl"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span><span class="tw"><b>Earworms</b><span id="ewCountLib">Listen and repeat one pattern while the words change, until it sticks</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="hrow" id="libDrills"><span class="tico ewl"><svg class="icon" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span><span class="tw"><b>Audio drills</b><span>For walks: hear English, say the Dutch in your head, then hear the answer</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="btnMt"><span class="tico mt"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="tw"><b>Sentence builder</b><span>120 lessons: see an English sentence, build the Dutch yourself, out loud</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <h2 class="hsect">Grammar</h2>
@@ -835,6 +854,17 @@ body.notabs .tabbar{display:none}
   <div id="gEr" hidden></div>
   <div id="gPv" hidden></div>
   <div id="gLink" hidden></div>
+</main>
+
+<main class="view hashead" id="drills" hidden>
+  <div class="vhead">
+  <div class="rtop" style="margin-bottom:4px">
+    <button class="iconbtn" id="adBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 id="adTitle" style="font-size:24px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Audio drills</h2>
+  </div>
+  </div>
+  <div id="adBody"></div>
+  <audio id="adAudio" preload="metadata"></audio>
 </main>
 
 <main class="view hashead" id="ew" hidden>
@@ -1452,6 +1482,8 @@ renderHome();
 <script src="playlist.js"></script>
 <script src="nav.js"></script>
 <script src="earworms.js"></script>
+<script src="drills.js"></script>
+<script src="drills-audio.js"></script>
 <script src="offline.js"></script>
 </body>
 </html>

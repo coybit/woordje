@@ -1,9 +1,9 @@
 /* Woordje service worker: app shell works offline; the OCR engine and Dutch data are cached on demand. */
-const VERSION = 'v56';
+const VERSION = 'v57';
 const SHELL = 'woordje-shell-' + VERSION;
 const OCR = 'woordje-ocr-v1';           // big, rarely changing files (kept across shell versions)
 const FONTS = 'woordje-fonts-v1';
-const SHELL_FILES = ['./', 'index.html', 'verbs.js', 'phrases1.js', 'phrases2.js', 'phrases3.js', 'phrases4.js', 'phrases5.js', 'piper.js', 'phrases.js', 'review.js', 'grammar.js', 'mt.js', 'mt2.js', 'mt3.js', 'mt4.js', 'mt5.js', 'mt6.js', 'mt7.js', 'tenses.js', 'er.js', 'passive.js', 'native.js', 'street1.js', 'street2.js', 'street3.js', 'street4.js', 'street.js', 'playlist1.js', 'playlist.js', 'nav.js', 'earworms.js', 'offline.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png'];
+const SHELL_FILES = ['./', 'index.html', 'verbs.js', 'phrases1.js', 'phrases2.js', 'phrases3.js', 'phrases4.js', 'phrases5.js', 'piper.js', 'phrases.js', 'review.js', 'grammar.js', 'mt.js', 'mt2.js', 'mt3.js', 'mt4.js', 'mt5.js', 'mt6.js', 'mt7.js', 'tenses.js', 'er.js', 'passive.js', 'native.js', 'street1.js', 'street2.js', 'street3.js', 'street4.js', 'street.js', 'playlist1.js', 'playlist.js', 'nav.js', 'earworms.js', 'drills.js', 'drills-audio.js', 'offline.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png'];
 const OCR_FILES = ['vendor/tesseract/tesseract.min.js', 'vendor/tesseract/worker.min.js', 'vendor/tesseract/tesseract-core-lstm.wasm.js', 'vendor/tesseract/tesseract-core-simd-lstm.wasm.js', 'vendor/tesseract/lang/nld.traineddata.gz'];
 
 self.addEventListener('install', (e) => {
@@ -30,6 +30,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request; if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin === location.origin) {
+    if (url.pathname.includes('/audio/')) return;                                                                 // let the browser stream audio (range requests)
     if (url.pathname.includes('/vendor/tesseract/')) { e.respondWith(cacheFirst(req, OCR)); return; }          // large and immutable
     e.respondWith(networkFirst(req, SHELL)); return;                                                              // always try for the newest, fall back offline
   }
