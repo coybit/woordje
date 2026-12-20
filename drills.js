@@ -295,6 +295,146 @@ We arrived too late, and the meeting had already started.|We kwamen te laat aan,
 Yesterday I spent too much, so today I have to save.|Gisteren heb ik te veel uitgegeven, dus vandaag moet ik sparen.
 I'm planning to tidy up tonight, but I don't feel like it.|Ik ben van plan om vanavond op te ruimen, maar ik heb er geen zin in.
 We had agreed to meet at the station, but he didn't come along.|We hadden op het station afgesproken, maar hij is niet meegekomen.
+
+## reflexive|Myself, yourself (reflexive verbs)|Zich verbs: ik voel me, je vergist je, we haasten ons|A2
+> Track eleven. Reflexive verbs. Some Dutch verbs need a little word for yourself: {me, je, zich, ons}. {Ik voel me goed.} You already know one: {ik erger me}.
+I feel good.|Ik voel me goed.
+How do you feel?|Hoe voel je je?
+She doesn't feel well.|Ze voelt zich niet lekker.
+We're annoyed by the noise.|We ergeren ons aan het lawaai.
+I'm bored.|Ik verveel me.
++ to hurry|zich haasten
+I have to hurry.|Ik moet me haasten.
+Why are you hurrying?|Waarom haast je je?
++ to be mistaken|zich vergissen
+Sorry, I was mistaken.|Sorry, ik vergiste me.
+You're mistaken, the meeting is tomorrow.|Je vergist je, de vergadering is morgen.
++ to remember|zich herinneren
+I don't remember it.|Ik herinner het me niet.
+Do you still remember his name?|Herinner je je zijn naam nog?
++ to prepare for|zich voorbereiden op
+I'm preparing for the meeting.|Ik bereid me voor op de vergadering.
+Did you prepare for the conversation?|Heb je je voorbereid op het gesprek?
+Yesterday I felt tired.|Gisteren voelde ik me moe.
+You don't have to hurry.|Je hoeft je niet te haasten.
+We hurried, but we missed the train.|We haastten ons, maar we hebben de trein gemist.
+I have to prepare well, because the conversation is important.|Ik moet me goed voorbereiden, want het gesprek is belangrijk.
+I'm bored at work, and I'm annoyed by my colleagues.|Ik verveel me op mijn werk, en ik erger me aan mijn collega's.
+Yesterday he didn't feel well, so he went home.|Gisteren voelde hij zich niet lekker, dus hij is naar huis gegaan.
+Maybe I'm mistaken, but I remember it differently.|Misschien vergis ik me, maar ik herinner het me anders.
+
+## compare|Bigger, best, as… as (comparisons)|Groter dan, het grootst, net zo… als, steeds duurder|A2
+> Track twelve. Comparisons. Add {er} for more: {groter}. Add {st} for most: {het grootst}. Then use {dan}: {groter dan}. And {net zo groot als} means as big as.
+This house is bigger.|Dit huis is groter.
+This house is bigger than our house.|Dit huis is groter dan ons huis.
+Utrecht is smaller than Amsterdam.|Utrecht is kleiner dan Amsterdam.
+Which bike is the cheapest?|Welke fiets is het goedkoopst?
+That's the best restaurant in the city.|Dat is het beste restaurant van de stad.
+Today it's better than yesterday.|Vandaag is het beter dan gisteren.
+I prefer to cycle.|Ik fiets liever.
+What do you like best?|Wat vind je het leukst?
++ as… as|net zo… als
+She's as tall as her brother.|Ze is net zo lang als haar broer.
+The train is not as fast as the car.|De trein is niet zo snel als de auto.
++ cosy, a nice atmosphere|gezellig
+This café is cosier.|Dit café is gezelliger.
+It was the cosiest evening of the year.|Het was de gezelligste avond van het jaar.
++ the difference|het verschil
+What's the difference?|Wat is het verschil?
+The difference isn't that big.|Het verschil is niet zo groot.
++ more and more|steeds
+The rent is getting more and more expensive.|De huur wordt steeds duurder.
+It's getting busier and busier.|Het wordt steeds drukker.
++ about, roughly|ongeveer
+It's about twice as expensive.|Het is ongeveer twee keer zo duur.
+He earns as much as his boss, but he works less.|Hij verdient net zoveel als zijn baas, maar hij werkt minder.
+The new neighbourhood is quieter, but the rent is about twice as high.|De nieuwe buurt is rustiger, maar de huur is ongeveer twee keer zo hoog.
+It's getting busier and busier in the city, and everything is getting more expensive.|Het wordt steeds drukker in de stad, en alles wordt duurder.
+The more you practise, the better you speak.|Hoe meer je oefent, hoe beter je spreekt.
+
+## because|Because, that, whether|Omdat, dat, of send the verb to the end; want doesn't|B1
+> Track thirteen. Because, that, whether. After {omdat}, {dat} and {of}, the verb goes to the very end. {Ik blijf thuis, omdat ik moe ben.} But after {want}, the order stays normal. {Want ik ben moe.}
+I'm staying home because I'm tired.|Ik blijf thuis omdat ik moe ben.
+I think that he's right.|Ik denk dat hij gelijk heeft.
+I know that you're busy.|Ik weet dat je het druk hebt.
+She says that she has no time.|Ze zegt dat ze geen tijd heeft.
+I don't know if he's coming.|Ik weet niet of hij komt.
+I'm learning Dutch because I live here.|Ik leer Nederlands omdat ik hier woon.
+Same sentence, now with want.|Ik leer Nederlands, want ik woon hier.
++ sure|zeker
+Are you sure that the meeting is today?|Weet je zeker dat de vergadering vandaag is?
+I'm not sure if he's coming along.|Ik weet niet zeker of hij meekomt.
++ satisfied, happy with|tevreden
+I'm glad that you're satisfied.|Ik ben blij dat je tevreden bent.
+I don't think that the boss is satisfied.|Ik denk niet dat de baas tevreden is.
++ clear|duidelijk
+It's clear that he doesn't want to.|Het is duidelijk dat hij niet wil.
+Is it clear that we have to cancel the meeting?|Is het duidelijk dat we de vergadering moeten annuleren?
+I think that she has already left.|Ik denk dat ze al vertrokken is.
+He said that he couldn't come.|Hij zei dat hij niet kon komen.
+I'm calling because I want to make an appointment.|Ik bel omdat ik een afspraak wil maken.
+I hope that it doesn't rain tomorrow.|Ik hoop dat het morgen niet regent.
+We're moving because the rent is getting more and more expensive.|We verhuizen omdat de huur steeds duurder wordt.
+I don't know if I'm getting up early tomorrow.|Ik weet niet of ik morgen vroeg opsta.
+Because I was ill, I stayed at home.|Omdat ik ziek was, ben ik thuis gebleven.
+She says that she's satisfied, but I think that she's annoyed by her colleagues.|Ze zegt dat ze tevreden is, maar ik denk dat ze zich aan haar collega's ergert.
+I'm not sure if he understood that we had agreed to meet at eight.|Ik weet niet zeker of hij begrepen heeft dat we om acht uur hadden afgesproken.
+
+## when|When, before, after, while|Toen, als, voordat, nadat, terwijl, zodra, tot|B1
+> Track fourteen. When, before, after, while. These words also send the verb to the end: {voordat, nadat, terwijl}. For one moment in the past, when is {toen}. If the sentence starts with that part, the main verb comes right after the comma. {Toen ik thuiskwam, was het donker.}
+When I came home, it was dark.|Toen ik thuiskwam, was het donker.
+Before I go to work, I drink coffee.|Voordat ik naar mijn werk ga, drink ik koffie.
+While he cooks, I tidy up.|Terwijl hij kookt, ruim ik op.
+When I was young, I lived in a village.|Toen ik jong was, woonde ik in een dorp.
+When it rains, I take the train.|Als het regent, neem ik de trein.
+After we had eaten, we went for a walk.|Nadat we gegeten hadden, gingen we wandelen.
++ the groceries|de boodschappen
+I'm doing the groceries.|Ik doe de boodschappen.
+Before I go home, I do the groceries.|Voordat ik naar huis ga, doe ik de boodschappen.
++ immediately|meteen
+Call me right away.|Bel me meteen.
+When he heard it, he left immediately.|Toen hij het hoorde, vertrok hij meteen.
++ as soon as|zodra
+As soon as I'm home, I'll call you.|Zodra ik thuis ben, bel ik je.
+Call me as soon as you arrive.|Bel me zodra je aankomt.
++ until|tot
+Wait until I'm back.|Wacht tot ik terug ben.
+I'll stay until the meeting is over.|Ik blijf tot de vergadering afgelopen is.
+While I was waiting, I read the newspaper.|Terwijl ik wachtte, las ik de krant.
+When we arrived, the train had already left.|Toen we aankwamen, was de trein al vertrokken.
+I always listen to Dutch while I'm walking.|Ik luister altijd naar Nederlands terwijl ik wandel.
+Call the doctor before you cancel the appointment.|Bel de dokter voordat je de afspraak annuleert.
+As soon as we've saved enough, we're going to move.|Zodra we genoeg gespaard hebben, gaan we verhuizen.
+When I got up this morning, I immediately felt that I was ill.|Toen ik vanochtend opstond, voelde ik meteen dat ik ziek was.
+After he had paid the bill, he left without saying anything.|Nadat hij de rekening had betaald, vertrok hij zonder iets te zeggen.
+
+## indirect|I wonder where… (indirect questions)|A question inside a sentence: the verb goes to the end|B1
+> Track fifteen. Indirect questions. When you put a question inside a sentence, the verb goes to the end. {Waar woont hij?} becomes {Ik weet niet waar hij woont.}
+I don't know where he lives.|Ik weet niet waar hij woont.
+Do you know where the station is?|Weet je waar het station is?
+I don't know what he wants.|Ik weet niet wat hij wil.
+Can you tell me what time it is?|Kun je me zeggen hoe laat het is?
+I don't know when the train arrives.|Ik weet niet wanneer de trein aankomt.
++ no idea|geen idee
+I have no idea where he is.|Ik heb geen idee waar hij is.
+No idea how much it costs.|Geen idee hoeveel het kost.
++ to wonder|zich afvragen
+I wonder why he's always late.|Ik vraag me af waarom hij altijd te laat is.
+I wonder if it's worth it.|Ik vraag me af of het de moeite waard is.
++ to find out|uitzoeken
+I'm going to find out how it works.|Ik ga uitzoeken hoe het werkt.
+Can you find out when the meeting starts?|Kun je uitzoeken wanneer de vergadering begint?
++ to explain|uitleggen
+Can you explain how that works?|Kun je uitleggen hoe dat werkt?
+He explained why he couldn't come.|Hij legde uit waarom hij niet kon komen.
+Do you remember where we parked?|Weet je nog waar we geparkeerd hebben?
+Ask him what he wants to drink.|Vraag hem wat hij wil drinken.
+I wonder how much he earns.|Ik vraag me af hoeveel hij verdient.
+Do you know which neighbourhood is the cheapest?|Weet je welke buurt het goedkoopst is?
+I don't understand why the rent keeps getting more expensive.|Ik begrijp niet waarom de huur steeds duurder wordt.
+I'll find out whether we have to cancel the appointment.|Ik zoek uit of we de afspraak moeten annuleren.
+Nobody could explain what had happened.|Niemand kon uitleggen wat er gebeurd was.
+I wonder whether he remembers that we agreed to meet tomorrow.|Ik vraag me af of hij zich herinnert dat we morgen hebben afgesproken.
 `;
 const DRILLS = DRILLS_SRC.split(/^## /m).slice(1).map(b => {
   const [head, ...lines] = b.trim().split('\n'), [id, name, what, lv] = head.split('|');
