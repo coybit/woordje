@@ -669,6 +669,778 @@ Before I moved here, I didn't know that it would be so hard to find a house.|Voo
 It could be that the parcel was delivered to the neighbours, because nobody was home.|Het zou kunnen dat het pakketje bij de buren is bezorgd, omdat er niemand thuis was.
 If I had saved more, I could have bought the house that we saw last year.|Als ik meer had gespaard, had ik het huis kunnen kopen dat we vorig jaar gezien hebben.
 I try to practise every day, because I want to be able to understand what my colleagues say.|Ik probeer elke dag te oefenen, omdat ik wil kunnen verstaan wat mijn collega's zeggen.
+
+## objpron|Him, her, it (object pronouns)|Me, je, hem, haar, het, ons, ze, and two pronouns together|B1
+> Track twenty-two. Him, her, it. Object pronouns are {me, je, hem, haar, het, ons} and {ze}. They come right after the verb: {Ik zie hem morgen.} When there are two, {het} comes first: {Ik geef het hem.}
+= Object pronouns: {me/mij, je/jou, hem, haar, het, ons, jullie, ze/hen}. Use {mij} and {jou} for emphasis.
+= For things: a de-word becomes {hem}, a het-word becomes {het}: {De sleutel? Ik heb hem.} {Het boek? Ik heb het niet.}
+= Two pronouns: {het} first: {Ik stuur het je.} {Kun je het me laten zien?}
+I'll see him tomorrow.|Ik zie hem morgen.
+Do you know her?|Ken je haar?
+Can you help us?|Kun je ons helpen?
+I'll call you tonight.|Ik bel je vanavond.
+I don't understand them.|Ik begrijp ze niet.
++ the key|de sleutel
+The key? I have it.|De sleutel? Ik heb hem.
+I can't find the key anywhere.|Ik kan de sleutel nergens vinden.
+Have you seen the book? I don't have it.|Heb je het boek gezien? Ik heb het niet.
++ to borrow|lenen
+Can I borrow your bike?|Mag ik je fiets lenen?
+I borrowed it from my neighbour.|Ik heb hem van mijn buurman geleend.
++ to give back|teruggeven
+I'll give the bike back tomorrow.|Ik geef de fiets morgen terug.
+Give it to me.|Geef het me.
+I'll send it to you.|Ik stuur het je.
++ to show|laten zien
+Can you show it to me?|Kun je het me laten zien?
+I showed them the house.|Ik heb ze het huis laten zien.
+Did you give it back to him?|Heb je het hem teruggegeven?
+I asked her, but she didn't answer me.|Ik heb het haar gevraagd, maar ze heeft me geen antwoord gegeven.
+Can you send it to us as soon as you have it?|Kun je het ons sturen zodra je het hebt?
+My neighbour lent me his bike, but I haven't given it back yet.|Mijn buurman heeft me zijn fiets geleend, maar ik heb hem nog niet teruggegeven.
+The key? I gave it to him yesterday, but he says he doesn't have it.|De sleutel? Die heb ik hem gisteren gegeven, maar hij zegt dat hij hem niet heeft.
+
+## tmp|When, how, where (word order)|Time, then manner, then place|B1
+> Track twenty-three. When, how, where. After the verb, the usual order is time, then manner, then place. {Ik ga morgen met de trein naar Utrecht.}
+= Order after the verb: {time}, then {manner}, then {place}. When, how, where.
+= {Niet} goes before the manner and the place: {Ik ga morgen niet met de auto naar mijn werk.}
+= Put the time first for emphasis, and the verb still comes second: {Morgen ga ik met de trein naar Utrecht.}
+= With a modal, Dutch often drops {gaan}: {Ik moet morgen naar de dokter.}
+I'm going to Utrecht tomorrow.|Ik ga morgen naar Utrecht.
+I'm going by train.|Ik ga met de trein.
+I'm going to Utrecht by train tomorrow.|Ik ga morgen met de trein naar Utrecht.
+We work at home on Fridays.|We werken op vrijdag thuis.
+She cycles to work every day.|Ze fietst elke dag naar haar werk.
++ together|samen
+We often eat together at home.|We eten vaak samen thuis.
+We're having dinner together in town tonight.|We eten vanavond samen in de stad.
++ on foot|lopend
+I go to the station on foot.|Ik ga lopend naar het station.
+Tomorrow I'm walking to the market.|Morgen ga ik lopend naar de markt.
++ just quickly|even snel
+I'm just quickly going to the supermarket.|Ik ga even snel naar de supermarkt.
++ alone|alleen
+He always travels alone.|Hij reist altijd alleen.
+Last year he travelled alone to Spain by bus.|Vorig jaar is hij alleen met de bus naar Spanje gereisd.
+I'm not going to work by car tomorrow.|Ik ga morgen niet met de auto naar mijn werk.
+Did you go to the meeting by bike yesterday?|Ben je gisteren met de fiets naar de vergadering gegaan?
+Tomorrow morning I have to go to the doctor alone, because my partner is working.|Ik moet morgenochtend alleen naar de dokter, want mijn partner werkt.
+Usually I walk to work, but when it rains I take the bus.|Meestal loop ik naar mijn werk, maar als het regent, neem ik de bus.
+On Saturday I'll quickly cycle to the market, and then we'll eat together at home.|Op zaterdag ga ik even snel met de fiets naar de markt, en dan eten we samen thuis.
+
+## requests|Do this, please (requests)|Imperatives with even and maar, polite questions|B1
+> Track twenty-four. Requests. For a command, use just the stem of the verb: {Kom binnen.} To sound friendly, add {even} or {maar}: {Wacht even.} Or ask a question: {Kun je me even helpen?} With {u}, it's very polite.
+= Imperative = the stem, for everyone: {kom, ga, doe, wacht}.
+= Soften it with {even, maar, eens}: {Kijk maar.} {Wacht even.}
+= Polite questions: {Kun je...? Wil je...? Zou je... kunnen?} With {u}: {Kunt u...?}
+= Negative: {Vergeet het niet.} {Maak je geen zorgen.}
+Come in.|Kom binnen.
+Wait a moment.|Wacht even.
+Don't forget it.|Vergeet het niet.
+Sit down.|Ga zitten.
+Go ahead and have a look.|Kijk maar.
+Can you help me for a moment?|Kun je me even helpen?
+Could you close the door?|Zou je de deur kunnen dichtdoen?
++ to pass, to hand|aangeven
+Can you pass me the salt?|Kun je me het zout even aangeven?
++ louder|harder
+Could you speak a bit louder?|Zou u iets harder kunnen praten?
+Could you speak a bit more slowly?|Kunt u wat langzamer praten?
++ to fill in|invullen
+Just fill in this form.|Vul dit formulier maar in.
+Where do I have to fill that in?|Waar moet ik dat invullen?
++ to sign|tekenen
+Sign here, please.|Teken hier maar.
+Don't worry.|Maak je geen zorgen.
+Take your time.|Neem de tijd.
+Let me know.|Laat het me weten.
+Let me know as soon as you know more.|Laat het me weten zodra je meer weet.
+Would you mind filling this in and signing it?|Zou u dit willen invullen en tekenen?
+Wait a moment, I'll just check whether the doctor has time.|Wacht even, ik kijk even of de dokter tijd heeft.
+Don't forget to take the key, and call me if you can't find it.|Vergeet niet de sleutel mee te nemen, en bel me als je hem niet kunt vinden.
+
+## possess|Mine, yours (possessives)|Mijn, jouw, ons, onze, hun, van mij, die van haar|B1
+> Track twenty-five. Mine and yours. {Mijn, jouw, zijn, haar, ons} or {onze, jullie, hun}. {Ons} is for het-words, {onze} for de-words. Mine is {van mij}.
+= {mijn, je/jouw, zijn, haar, ons/onze, jullie, hun}: {ons huis} (het), {onze buurt} (de).
+= Mine, yours: {van mij, van jou, van hem, van ons}: {Die fiets is van mij.} Also {de mijne, de onze}.
+= Someone else's: {die van haar} (de-word) or {dat van hen} (het-word): {Ons appartement is kleiner dan dat van hen.}
+This is my bike.|Dit is mijn fiets.
+Is that your bike?|Is dat jouw fiets?
+That's not mine.|Dat is niet van mij.
+Our house is small.|Ons huis is klein.
+Our neighbourhood is quiet.|Onze buurt is rustig.
+Their children are already grown up.|Hun kinderen zijn al groot.
++ the bag|de tas
+Whose bag is this?|Van wie is deze tas?
+Is this bag yours?|Is deze tas van jou?
++ the coat|de jas
+I can't find my coat.|Ik kan mijn jas niet vinden.
+Isn't that your coat?|Is dat niet jouw jas?
++ the friend, female|de vriendin
+My friend's brother lives here.|De broer van mijn vriendin woont hier.
+Is this your coat or your friend's?|Is dit jouw jas of die van je vriendin?
++ the opinion|de mening
+That's my opinion, not hers.|Dat is mijn mening, niet die van haar.
+Everyone has their own opinion.|Iedereen heeft zijn eigen mening.
+Their landlord is nicer than ours.|Hun huisbaas is aardiger dan de onze.
+Our apartment is smaller than theirs, but our rent is higher.|Ons appartement is kleiner dan dat van hen, maar onze huur is hoger.
+My colleague borrowed my bike, and now he can't find his key.|Mijn collega heeft mijn fiets geleend, en nu kan hij zijn sleutel niet vinden.
+
+## never|Not yet, never, nobody|Nog niet, niet meer, nooit, niemand, nergens|B1
+> Track twenty-six. Not, never, nobody. Besides {niet} and {geen}, Dutch has {nooit, niemand, niets} and {nergens}. And two useful pairs: {nog niet} means not yet, and {niet meer} means not anymore.
+= {nog niet} not yet, {niet meer} not anymore, {nog nooit} never (ever), {geen ... meer} no more.
+= {niemand} nobody, {niets} or {niks} nothing, {nergens} nowhere, {nooit} never.
+= {ook niet} not either: {Ik ook niet.} {helemaal niet} not at all. {niet eens} not even. {nauwelijks} hardly.
+I don't know yet.|Ik weet het nog niet.
+He doesn't live here anymore.|Hij woont hier niet meer.
+I've never been there.|Ik ben er nog nooit geweest.
+Nobody knows.|Niemand weet het.
+I don't see anything.|Ik zie niets.
+Me neither.|Ik ook niet.
++ nowhere|nergens
+I can't find it anywhere.|Ik kan het nergens vinden.
+You can't park anywhere here.|Je kunt hier nergens parkeren.
++ not at all|helemaal niet
+I don't understand it at all.|Ik begrijp het helemaal niet.
+That's not true at all.|Dat is helemaal niet waar.
++ hardly|nauwelijks
+I hardly slept.|Ik heb nauwelijks geslapen.
+We hardly have time.|We hebben nauwelijks tijd.
++ not even|niet eens
+He didn't even call.|Hij heeft niet eens gebeld.
+She hasn't even paid the bill yet.|Ze heeft de rekening nog niet eens betaald.
+Nobody told me anything.|Niemand heeft me iets verteld.
+I don't have a car anymore, and I've never had a bike.|Ik heb geen auto meer, en ik heb nog nooit een fiets gehad.
+He hardly earns anything, but he never complains.|Hij verdient bijna niets, maar hij klaagt nooit.
+I've looked everywhere, but I can't find my key anywhere.|Ik heb overal gezocht, maar ik kan mijn sleutel nergens vinden.
+We haven't decided anything yet, because nobody has time.|We hebben nog niets besloten, omdat niemand tijd heeft.
+
+## prepverbs|Waiting for, thinking of|Verbs with a fixed little word: wachten op, denken aan|B1
+> Track twenty-seven. Verbs with a fixed little word. Dutch says {wachten op}, {denken aan}, {houden van}, {zorgen voor}. Learn them as one piece.
+= Common pairs: {wachten op, denken aan, houden van, zorgen voor, kijken naar, luisteren naar, afhangen van, trots zijn op, bezig zijn met, wennen aan}.
+= For a thing, use {er} + the little word: {Ik wacht erop.} {Ik denk eraan.} In a sentence they split: {Ik wacht er al weken op.}
+= Questions: {Waar denk je aan?} For a person: {Op wie wacht je?}
+I'm waiting for the bus.|Ik wacht op de bus.
+I'm thinking of you.|Ik denk aan jou.
+I love music.|Ik hou van muziek.
+I'm listening to the radio.|Ik luister naar de radio.
+What are you looking at?|Waar kijk je naar?
++ to take care of|zorgen voor
+Who takes care of the dog?|Wie zorgt voor de hond?
+She takes care of her mother.|Ze zorgt voor haar moeder.
++ to depend on|afhangen van
+It depends on the weather.|Het hangt af van het weer.
+That depends on the rent.|Dat hangt af van de huur.
++ proud of|trots op
+I'm proud of you.|Ik ben trots op je.
++ to be busy with|bezig zijn met
+What are you busy with?|Waar ben je mee bezig?
+I'm busy with the move.|Ik ben bezig met de verhuizing.
++ used to|gewend aan
+Are you used to the neighbourhood yet?|Ben je al gewend aan de buurt?
+Remember!|Denk eraan!
+I've been waiting for it for weeks.|Ik wacht er al weken op.
+Whether we move depends on whether we find a house.|Of we verhuizen, hangt ervan af of we een huis vinden.
+I'm proud of my son, because he takes good care of his little sister.|Ik ben trots op mijn zoon, omdat hij goed voor zijn zusje zorgt.
+I'm still not used to the noise, but I don't think about it anymore.|Ik ben nog steeds niet aan het lawaai gewend, maar ik denk er niet meer aan.
+We've been busy with it for months, and now we're waiting for an answer from the landlord.|We zijn er al maanden mee bezig, en nu wachten we op een antwoord van de huisbaas.
+
+## pastperf|Had done (past perfect)|Had or was with the past form: ik had al gegeten|B1
+> Track twenty-eight. Had done. For something that happened before another moment in the past, use {had} or {was} with the past form. {Ik had al gegeten.} {Hij was al vertrokken.}
+= {had/hadden} + past form, or {was/waren} for the zijn-verbs: {De trein was al vertrokken.}
+= Often with {al} (already), {nog nooit} (never before), {toen} and {nadat}.
+= In unreal conditions: {Als je me had gewaarschuwd, was ik niet gekomen.}
+I had already eaten.|Ik had al gegeten.
+He had already left.|Hij was al vertrokken.
+We had never seen that before.|We hadden dat nog nooit gezien.
+She had forgotten it.|Ze was het vergeten.
+Had you already paid?|Had je al betaald?
+When I arrived, the meeting had already started.|Toen ik aankwam, was de vergadering al begonnen.
++ to change|veranderen
++ to recognise|herkennen
+I didn't recognise him, because he had changed a lot.|Ik herkende hem niet, want hij was erg veranderd.
++ before, earlier|eerder
+I had been there before.|Ik was er al eerder geweest.
++ to tell|vertellen
+Nobody had told me.|Niemand had het me verteld.
+He told me that he had found a new job.|Hij vertelde me dat hij een nieuwe baan had gevonden.
++ to warn|waarschuwen
+I had warned you!|Ik had je gewaarschuwd!
+After we had tidied up, we went to bed.|Nadat we hadden opgeruimd, gingen we naar bed.
+I saw that I had forgotten my key.|Ik zag dat ik mijn sleutel vergeten was.
+She had promised to come, but she had forgotten.|Ze had beloofd te komen, maar ze was het vergeten.
+If you had warned me, I wouldn't have come.|Als je me had gewaarschuwd, was ik niet gekomen.
+When we got home, we saw that someone had been in the house.|Toen we thuiskwamen, zagen we dat er iemand in huis was geweest.
+
+## shouldhave|Should have, could have|Had + two verbs at the end: ik had het moeten doen|B1
+> Track twenty-nine. Should have, could have. Dutch says it with {had} and two verbs at the end. {Ik had het moeten doen.} I should have done it. {Je had het kunnen vragen.} You could have asked.
+= {had ... moeten} = should have: {Ik had eerder moeten vertrekken.}
+= {had ... kunnen} = could have. {had ... willen} = would have liked to: {Ik had graag willen komen.}
+= The perfect of a modal also uses two infinitives: {Ik heb niet kunnen slapen.} {We hebben lang moeten wachten.}
+I should have done it.|Ik had het moeten doen.
+You could have asked.|Je had het kunnen vragen.
+I couldn't sleep.|Ik heb niet kunnen slapen.
+We had to wait a long time.|We hebben lang moeten wachten.
+I should have left earlier.|Ik had eerder moeten vertrekken.
+You shouldn't have said that.|Dat had je niet moeten zeggen.
++ to prevent|voorkomen
+We could have prevented that.|Dat hadden we kunnen voorkomen.
++ to check|controleren
+I should have checked it.|Ik had het moeten controleren.
++ the mistake|de fout
+Everyone makes mistakes.|Iedereen maakt fouten.
+You could have told me about the mistake.|Je had me over de fout kunnen vertellen.
++ a pity|jammer
+It's a pity you couldn't come.|Jammer dat je niet kon komen.
+I would have liked to come, but I had to work.|Ik had graag willen komen, maar ik moest werken.
+We should have booked earlier.|We hadden eerder moeten reserveren.
+You should have checked the bill before you paid.|Je had de rekening moeten controleren voordat je betaalde.
+If I had known, I could have prevented it.|Als ik het had geweten, had ik het kunnen voorkomen.
+We couldn't find a house, so we had to stay longer.|We hebben geen huis kunnen vinden, dus we hebben langer moeten blijven.
+
+## busy|I'm doing it right now|Aan het + verb, and zitten te, staan te, liggen te|B1
+> Track thirty. Doing it right now. Dutch says {ik ben aan het koken} for I'm cooking right now. And with sitting, standing or lying: {ik zit te lezen}, {hij staat te wachten}.
+= {zijn + aan het + infinitive}: {Ik ben aan het werken.} The object goes before {aan het}: {Ik ben de keuken aan het schoonmaken.}
+= {zitten, staan, liggen, lopen + te + infinitive}: {Ze zit te lezen.} {De kinderen liggen te slapen.}
+= Past: {Ik was aan het koken toen je belde.}
+I'm cooking.|Ik ben aan het koken.
+I'm working right now.|Ik ben aan het werken.
+It's raining.|Het is aan het regenen.
+She's sitting reading.|Ze zit te lezen.
+He's waiting at the station.|Hij staat op het station te wachten.
+The children are sleeping.|De kinderen liggen te slapen.
++ to clean|schoonmaken
+I'm cleaning the kitchen.|Ik ben de keuken aan het schoonmaken.
++ to paint|schilderen
+We're painting the house.|We zijn het huis aan het schilderen.
++ to fix|maken
+He's fixing his bike.|Hij is zijn fiets aan het maken.
++ to chat|kletsen
+They're standing chatting in the kitchen.|Ze staan in de keuken te kletsen.
+I was cooking when you called.|Ik was aan het koken toen je belde.
+He sat watching TV the whole evening.|Hij zat de hele avond tv te kijken.
+What were you doing when it happened?|Wat was je aan het doen toen het gebeurde?
+I've been standing here waiting for an hour.|Ik sta hier al een uur te wachten.
+Don't call now, I'm cleaning the house and the children are sleeping.|Bel nu niet, ik ben het huis aan het schoonmaken en de kinderen liggen te slapen.
+While we were painting the kitchen, the neighbours stood chatting outside.|Terwijl we de keuken aan het schilderen waren, stonden de buren buiten te kletsen.
+
+## laten|Have it done (laten)|Laten: let me, let's, have something repaired|B1
+> Track thirty-one. Laten. {Laten} means to let, or to have something done. {Ik laat mijn fiets repareren.} I'm having my bike repaired. {Laat me even denken.} Let me think.
+= {laten + infinitive} at the end: {Ik laat morgen mijn haar knippen.}
+= {Laat me ...} = let me. {Laten we ...} = let's: {Laten we gaan.}
+= Perfect: {Ik heb mijn fiets laten repareren.} (two infinitives). Also {laten vallen} (drop), {laten zien} (show), {laten weten} (let know).
+Let me think.|Laat me even denken.
+Let's go.|Laten we gaan.
+Let's eat something.|Laten we iets eten.
+I'm having my bike repaired.|Ik laat mijn fiets repareren.
++ to cut hair|knippen
+I'm getting my hair cut tomorrow.|Ik laat morgen mijn haar knippen.
++ to drop|laten vallen
+I dropped my phone.|Ik heb mijn telefoon laten vallen.
+Careful, don't drop it.|Pas op, laat het niet vallen.
++ to keep someone waiting|laten wachten
+Sorry for keeping you waiting.|Sorry dat ik je heb laten wachten.
++ to have a look at, to check|nakijken
+I'm having the heating checked.|Ik laat de verwarming nakijken.
+Did you have the bike repaired?|Heb je de fiets laten repareren?
+Let me pay.|Laat mij maar betalen.
+Show me.|Laat eens zien.
+Let me know if you need help.|Laat het me weten als je hulp nodig hebt.
+He let me use his car.|Hij liet me zijn auto gebruiken.
+We had the kitchen painted, because we didn't have time.|We hebben de keuken laten schilderen, want we hadden geen tijd.
+Let's not wait until the landlord arranges it.|Laten we niet wachten tot de huisbaas het regelt.
+I'll have the heating checked before it gets cold.|Ik laat de verwarming nakijken voordat het koud wordt.
+She dropped the key, and now we can't find it anywhere.|Ze heeft de sleutel laten vallen, en nu kunnen we hem nergens vinden.
+
+## adjend|A big house, the big house|Adjective endings: een groot huis, het grote huis|B1
+> Track thirty-two. Adjective endings. Before a noun, an adjective usually gets an {e}: {de grote stad}. Only with {een}, or nothing, before a het-word, there's no {e}: {een groot huis}.
+= Add {-e}: {de oude fiets, het oude huis, oude huizen, een oude fiets}.
+= No {-e}: {een} + het-word: {een groot huis}; a het-word with no article: {vers brood}. And after the noun: {het huis is groot}.
+= Spelling changes: {groot, grote}; {wit, witte}; {lief, lieve}; {duur, dure}.
+a big city|een grote stad
+a big house|een groot huis
+the big house|het grote huis
+I have a new bike.|Ik heb een nieuwe fiets.
+We have a small garden.|We hebben een kleine tuin.
+That's a nice restaurant.|Dat is een leuk restaurant.
++ the view|het uitzicht
+The apartment has a beautiful view.|Het appartement heeft een mooi uitzicht.
++ the city centre|het centrum
+We live in the old centre.|We wonen in het oude centrum.
++ light, bright|licht
+We're looking for a light apartment.|We zoeken een licht appartement.
+The light apartment is more expensive than the dark one.|Het lichte appartement is duurder dan het donkere.
++ second-hand|tweedehands
+I bought a second-hand bike.|Ik heb een tweedehands fiets gekocht.
+Do you have fresh bread?|Heeft u vers brood?
+Those are expensive shoes.|Dat zijn dure schoenen.
+The new neighbours have a big black dog.|De nieuwe buren hebben een grote zwarte hond.
+We have a small kitchen, but a big living room.|We hebben een kleine keuken, maar een grote woonkamer.
+I'm looking for a cheap, quiet apartment with a beautiful view.|Ik zoek een goedkoop, rustig appartement met een mooi uitzicht.
+The old house in the centre was too dark, so we bought a light apartment outside the city.|Het oude huis in het centrum was te donker, dus we hebben een licht appartement buiten de stad gekocht.
+
+## elkaar|Each other, myself (elkaar, zelf)|Elkaar for each other, zelf for doing it yourself|B1
+> Track thirty-three. Each other and self. {Elkaar} means each other: {We zien elkaar morgen.} {Zelf} means myself or yourself, for emphasis: {Ik doe het zelf.}
+= {elkaar} = each other: {We kennen elkaar al lang.} With a little word: {met elkaar, naast elkaar}.
+= {zelf} = in person, without help: {Ik heb het zelf gemaakt.} That's different from the reflexive {zich}.
+= {zelfs}, with an s, means even: {zelfs als het regent}.
+We'll see each other tomorrow.|We zien elkaar morgen.
+They know each other.|Ze kennen elkaar.
+I'll do it myself.|Ik doe het zelf.
+Did you make it yourself?|Heb je het zelf gemaakt?
++ to help each other|elkaar helpen
+Neighbours help each other here.|Buren helpen elkaar hier.
++ next to each other|naast elkaar
+We live next to each other.|We wonen naast elkaar.
+We sat next to each other.|We zaten naast elkaar.
++ to run into|tegenkomen
+We ran into each other at the market.|We kwamen elkaar tegen op de markt.
++ separately|apart
+We'll pay separately.|We betalen apart.
+The landlord came himself.|De huisbaas kwam zelf.
+I repaired my bike myself.|Ik heb mijn fiets zelf gerepareerd.
+How long have you known each other?|Hoe lang kennen jullie elkaar al?
+We talk to each other every day.|We praten elke dag met elkaar.
+We don't always understand each other.|We begrijpen elkaar niet altijd.
+I ran into my old colleague, but we didn't recognise each other.|Ik kwam mijn oude collega tegen, maar we herkenden elkaar niet.
+We could have helped each other, if we had talked to each other earlier.|We hadden elkaar kunnen helpen, als we eerder met elkaar hadden gepraat.
+He always says he does everything himself, but his neighbours help him every week.|Hij zegt altijd dat hij alles zelf doet, maar zijn buren helpen hem elke week.
+
+## pairs|Both, either, not only|Zowel… als, niet alleen… maar ook, of… of, hoe… hoe|B1
+> Track thirty-four. Word pairs. {Zowel ... als} means both and. {Niet alleen ... maar ook} means not only, but also. {Of ... of} means either or. And {hoe ... hoe} means the more, the better.
+= {zowel ... als} = both ... and: {zowel mijn broer als mijn zus}.
+= {niet alleen ... maar ook}: {Het is niet alleen duur, maar ook klein.}
+= {of ... of} = either ... or. {noch ... noch} = neither ... nor (formal).
+= {hoe ... hoe} = the ... the: {Hoe eerder, hoe beter.} The verb goes to the end of the first part and right after the second {hoe}-part.
+Both my brother and my sister live here.|Zowel mijn broer als mijn zus wonen hier.
+It's not only expensive, but also small.|Het is niet alleen duur, maar ook klein.
+Either we go now, or we stay at home.|Of we gaan nu, of we blijven thuis.
+The sooner, the better.|Hoe eerder, hoe beter.
++ both, the two of us|allebei
+We both work.|We werken allebei.
+I like them both.|Ik vind ze allebei leuk.
++ neither ... nor|noch ... noch
+He speaks neither French nor German.|Hij spreekt noch Frans noch Duits.
++ instead of|in plaats van
+Let's walk instead of taking the bus.|Laten we lopen in plaats van de bus te nemen.
++ except|behalve
+Everyone came, except my brother.|Iedereen kwam, behalve mijn broer.
+He's not only my colleague, but also my neighbour.|Hij is niet alleen mijn collega, maar ook mijn buurman.
+Both the kitchen and the bathroom have to be painted.|Zowel de keuken als de badkamer moeten geschilderd worden.
+The longer I live here, the better I speak Dutch.|Hoe langer ik hier woon, hoe beter ik Nederlands spreek.
+Either you call the landlord, or I'll do it myself.|Of jij belt de huisbaas, of ik doe het zelf.
+We both work at home, except on Fridays.|We werken allebei thuis, behalve op vrijdag.
+Instead of complaining, we should look for a solution.|In plaats van te klagen, zouden we een oplossing moeten zoeken.
+The apartment is not only cheaper, it also has a nicer view.|Het appartement is niet alleen goedkoper, maar het heeft ook een mooier uitzicht.
+
+## zodat|So that, which is why|Zodat, waardoor and dus|B1
+> Track thirty-five. So that. {Zodat} means so that, and sends the verb to the end. {Waardoor} means which caused, or because of which. And {dus} means so, with normal order.
+= {zodat} = so that, verb at the end: {Ik vertrek vroeg, zodat ik op tijd ben.}
+= {waardoor} = because of which: {De trein had vertraging, waardoor ik te laat was.}
+= {dus} = so, normal order: {Ik was moe, dus ik ging slapen.}
+= Use {om te} when it's the same person, {zodat} when it's someone else: {Ik bel hem, zodat hij het weet.}
+I'm leaving early so that I'm on time.|Ik vertrek vroeg, zodat ik op tijd ben.
+I'll call him so that he knows.|Ik bel hem, zodat hij het weet.
+Speak slowly so that everyone understands you.|Praat langzaam, zodat iedereen je begrijpt.
+I was tired, so I went to sleep.|Ik was moe, dus ik ging slapen.
++ the delay|de vertraging
+The train was delayed, which made me late.|De trein had vertraging, waardoor ik te laat was.
++ the traffic jam|de file
+There was a traffic jam, which is why we missed the start.|Er was een file, waardoor we het begin hebben gemist.
++ to save time|tijd besparen
+I work at home so that I save time.|Ik werk thuis, zodat ik tijd bespaar.
++ to remember, to keep in mind|onthouden
+Write it down so that you remember it.|Schrijf het op, zodat je het onthoudt.
+Remind me, so that I don't forget.|Herinner me eraan, zodat ik het niet vergeet.
+We saved for years so that we could buy a house.|We hebben jarenlang gespaard, zodat we een huis konden kopen.
+I had forgotten my key, which meant I had to wait outside.|Ik was mijn sleutel vergeten, waardoor ik buiten moest wachten.
+The landlord repaired the heating, so that we're not cold anymore.|De huisbaas heeft de verwarming gerepareerd, zodat we het niet meer koud hebben.
+There was a long traffic jam, so we arrived late, which meant the meeting had already started.|Er was een lange file, dus we kwamen te laat aan, waardoor de vergadering al begonnen was.
+
+## toch|Still, anyway, despite|Toch, ondanks and hoewel|B1
+> Track thirty-six. Still and despite. {Toch} means still, or anyway: {Het regent, maar ik ga toch.} {Ondanks} means despite: {ondanks de regen}. And {hoewel}, although, sends the verb to the end.
+= {toch} = still, anyway: {Het is duur, maar we doen het toch.} At the start, the verb follows: {Toch denk ik ...}
+= {ondanks} + a noun: {ondanks de regen}. With a whole clause, use {hoewel}.
+= In a question, {toch} asks for agreement: {Je komt toch?} = You're coming, aren't you?
+It's raining, but I'm going anyway.|Het regent, maar ik ga toch.
+It's expensive, but we're doing it anyway.|Het is duur, maar we doen het toch.
+You're coming, aren't you?|Je komt toch?
+You know him, don't you?|Je kent hem toch?
+Despite the rain, we went for a walk.|Ondanks de regen zijn we gaan wandelen.
+Although I was tired, I couldn't sleep.|Hoewel ik moe was, kon ik niet slapen.
++ the warning|de waarschuwing
+Despite the warning, he went anyway.|Ondanks de waarschuwing ging hij toch.
++ the price|de prijs
+Despite the price, we bought it.|Ondanks de prijs hebben we het gekocht.
++ annoying|vervelend
+It's annoying, but it's not a problem.|Het is vervelend, maar het is geen probleem.
++ in spite of everything|ondanks alles
+In spite of everything, it was a nice day.|Ondanks alles was het een leuke dag.
+I had warned him, but he did it anyway.|Ik had hem gewaarschuwd, maar hij deed het toch.
+Still, I think we should try it.|Toch denk ik dat we het moeten proberen.
+Despite the high price, the apartment was sold within a week.|Ondanks de hoge prijs was het appartement binnen een week verkocht.
+It's annoying that the train is delayed again, but I'll still be on time.|Het is vervelend dat de trein weer vertraging heeft, maar ik ben toch op tijd.
+Although nobody had warned us, we still arrived on time, despite the traffic jam.|Hoewel niemand ons had gewaarschuwd, kwamen we ondanks de file toch op tijd aan.
+
+## reported|He said that… (reported speech)|Zeggen dat, vragen of, vragen om te|B1
+> Track thirty-seven. Reported speech. To pass on what someone said, use {zeggen dat} or {vragen of}, and the verb goes to the end. Like in English, the tense moves back: {Ik ben moe} becomes {hij zei dat hij moe was}.
+= {zeggen dat, vertellen dat, schrijven dat, antwoorden dat} + verb at the end.
+= Questions: {vragen of} for yes or no, {vragen waar, wanneer, hoe} for the rest: {Ze vroeg of ik kwam.}
+= Requests: {vragen om te}: {Mijn baas vroeg me om morgen te werken.}
+He says he's tired.|Hij zegt dat hij moe is.
+He said he was tired.|Hij zei dat hij moe was.
+She asked if I was coming.|Ze vroeg of ik kwam.
+They asked where we lived.|Ze vroegen waar we woonden.
++ to answer|antwoorden
+I answered that I didn't know.|Ik antwoordde dat ik het niet wist.
++ to claim|beweren
+He claims he paid the bill.|Hij beweert dat hij de rekening heeft betaald.
++ to ask to|vragen om
+My boss asked me to work tomorrow.|Mijn baas vroeg me om morgen te werken.
++ the message|het bericht
+She sent a message that she's coming later.|Ze stuurde een bericht dat ze later komt.
++ apparently|blijkbaar
+Apparently he's going to move.|Blijkbaar gaat hij verhuizen.
+The landlord wrote that the rent will be raised.|De huisbaas schreef dat de huur verhoogd wordt.
+She asked me whether I could help her.|Ze vroeg me of ik haar kon helpen.
+The doctor asked how long I had been ill.|De dokter vroeg hoe lang ik al ziek was.
+He claims that nobody had told him.|Hij beweert dat niemand het hem had verteld.
+I asked him why he hadn't answered my message.|Ik vroeg hem waarom hij mijn bericht niet had beantwoord.
+My neighbour asked whether we wanted to come to dinner on Saturday.|Mijn buurvrouw vroeg of we zaterdag wilden komen eten.
+Apparently the landlord had said that the heating would be repaired, but nobody came.|Blijkbaar had de huisbaas gezegd dat de verwarming gerepareerd zou worden, maar er kwam niemand.
+
+## wishes|If only, I wish|Had ik maar, was het maar, ik wou dat|B1
+> Track thirty-eight. Wishes and regrets. {Had ik maar meer tijd} means if only I had more time. {Was het maar zomer}, if only it were summer. And {ik wou dat} means I wish that.
+= Verb first + {maar}: {Had ik maar meer tijd.} {Was het maar zomer.}
+= {Ik wou dat} + past tense: {Ik wou dat ik het wist.} ({wou} is spoken Dutch for {wilde}.)
+= Regrets about the past: {Had ik dat maar eerder geweten.} {Ik had beter thuis kunnen blijven.} {Ik heb er spijt van.}
+If only I had more time.|Had ik maar meer tijd.
+If only it were summer.|Was het maar zomer.
+I wish I knew.|Ik wou dat ik het wist.
+I wish you were here.|Ik wou dat je hier was.
+If only I had known that earlier.|Had ik dat maar eerder geweten.
+I'd have been better off staying at home.|Ik had beter thuis kunnen blijven.
++ the holiday|de vakantie
+If only it were the holidays.|Was het maar vakantie.
++ to regret|spijt hebben van
+I regret it.|Ik heb er spijt van.
+Do you regret that you moved?|Heb je er spijt van dat je verhuisd bent?
++ luckily|gelukkig
+Luckily it worked out.|Gelukkig is het gelukt.
++ hopefully|hopelijk
+Hopefully it'll be nice weather tomorrow.|Hopelijk is het morgen mooi weer.
+If only I had listened to you.|Had ik maar naar je geluisterd.
+I wish I could speak better Dutch.|Ik wou dat ik beter Nederlands kon spreken.
+I wish the neighbours weren't so loud.|Ik wou dat de buren niet zo luidruchtig waren.
+If only I had checked the bill, then I wouldn't have paid too much.|Had ik de rekening maar gecontroleerd, dan had ik niet te veel betaald.
+I don't regret that we moved, but I wish the rent were lower.|Ik heb er geen spijt van dat we verhuisd zijn, maar ik wou dat de huur lager was.
+Hopefully you'll find a house soon, because I wish you lived closer.|Hopelijk vind je snel een huis, want ik wou dat je dichterbij woonde.
+
+## guess|Probably, must be (guessing)|Zal wel, moet, kan, zou, waarschijnlijk, vast|B1
+> Track thirty-nine. Guessing. {Zal wel} means probably: {Hij zal wel moe zijn.} {Moet} can mean must be: {Dat moet duur zijn.} And {zou} can mean reportedly: {Het huis zou verkocht zijn.}
+= {zal wel} + infinitive = probably: {Het zal wel meevallen.}
+= {moet} = must be, a sure guess: {Dat moet je broer zijn.} In the past: {Hij moet het vergeten zijn.}
+= {zou} = reportedly: {Het huis zou verkocht zijn.} {kan} = might: {Dat kan kloppen.}
+= {misschien} maybe, {waarschijnlijk} probably, {vast} surely.
+He'll probably be tired.|Hij zal wel moe zijn.
+That must be expensive.|Dat moet duur zijn.
+That must be your brother.|Dat moet je broer zijn.
+Maybe he's ill.|Misschien is hij ziek.
++ probably|waarschijnlijk
+He's probably at work.|Hij is waarschijnlijk op zijn werk.
++ surely, definitely|vast
+She'll definitely come.|Ze komt vast wel.
++ to be not as bad as expected|meevallen
+It probably won't be that bad.|Het zal wel meevallen.
+The exam wasn't as bad as I thought.|Het examen viel mee.
++ to be right, to add up|kloppen
+That might be right.|Dat kan kloppen.
+That's not right.|Dat klopt niet.
+He must have forgotten it.|Hij moet het vergeten zijn.
+They must have left already.|Ze moeten al vertrokken zijn.
+The house has reportedly been sold.|Het huis zou verkocht zijn.
+He's not answering, he's probably asleep.|Hij neemt niet op, hij zal wel slapen.
+The bill can't be right, it's twice as high as last month.|De rekening kan niet kloppen, hij is twee keer zo hoog als vorige maand.
+It's probably a mistake, but it might be that the rent has been raised.|Het is waarschijnlijk een fout, maar het kan zijn dat de huur verhoogd is.
+She's not here yet, she must have missed the train, or she's stuck in a traffic jam.|Ze is er nog niet, ze moet de trein gemist hebben, of ze staat in de file.
+
+## opinion|In my opinion|Ik vind dat, volgens mij, het lijkt me, het eens zijn|B1
+> Track forty. Giving your opinion. {Ik vind dat}, with the verb at the end. {Volgens mij} means I think, or in my view. And {het lijkt me} means it seems to me.
+= {Ik vind dat ...} for opinions; {Ik denk dat ...} for guesses. Both send the verb to the end.
+= {Volgens mij} is followed by the verb: {Volgens mij klopt dat niet.}
+= {Dat lijkt me leuk.} {Ik ben het met je eens.} {Daar ben ik het niet mee eens.} {Het maakt me niet uit.}
+I think it's too expensive.|Ik vind het te duur.
+I think he's right.|Ik vind dat hij gelijk heeft.
+In my view that's not right.|Volgens mij klopt dat niet.
+What do you think of the new apartment?|Wat vind je van het nieuwe appartement?
++ to agree|het eens zijn
+I agree with you.|Ik ben het met je eens.
+I don't agree with that.|Daar ben ik het niet mee eens.
+Do you agree?|Ben je het ermee eens?
++ it seems to me|het lijkt me
+That sounds fun to me.|Dat lijkt me leuk.
+That seems difficult to me.|Dat lijkt me moeilijk.
++ to be right|gelijk hebben
+You're right.|Je hebt gelijk.
++ honestly|eerlijk gezegd
+Honestly, I don't like it.|Eerlijk gezegd vind ik het niet leuk.
++ it doesn't matter to me|het maakt me niet uit
+It doesn't matter to me.|Het maakt me niet uit.
+I think we should wait.|Ik vind dat we moeten wachten.
+Honestly, I think the landlord is right.|Eerlijk gezegd vind ik dat de huisbaas gelijk heeft.
+In my view it's better to look for a house outside the city.|Volgens mij is het beter om buiten de stad een huis te zoeken.
+It doesn't matter to me where we live, as long as it's quiet.|Het maakt me niet uit waar we wonen, zolang het maar rustig is.
+I don't agree that everything is getting more expensive, but you're right about the rent.|Ik ben het er niet mee eens dat alles duurder wordt, maar wat de huur betreft heb je gelijk.
+
+## story|Telling a story|Perfect to start, simple past for the details, eerst, toen, daarna|B1
+> Track forty-one. Telling a story. Dutch stories often start with the perfect: {Ik heb gisteren mijn sleutel verloren.} Then the details come in the simple past: {Ik stond bij de bus, en opeens ...}
+= Open with the perfect for the main fact, then continue in the simple past for the details.
+= Linking words: {eerst, toen, daarna, opeens, uiteindelijk}. The verb comes right after them: {Toen belde ik mijn buurman.}
+= {kwijt zijn} = to have lost: {Ik ben mijn telefoon kwijt.}
++ to lose|verliezen
+I lost my key yesterday.|Ik heb gisteren mijn sleutel verloren.
++ first|eerst
+First I went to the supermarket.|Eerst ging ik naar de supermarkt.
++ after that|daarna
+After that I went home.|Daarna ging ik naar huis.
++ gone, lost|kwijt
+Then I saw that my key was gone.|Toen zag ik dat mijn sleutel kwijt was.
+I've lost my phone.|Ik ben mijn telefoon kwijt.
++ suddenly|opeens
+Suddenly it started to rain.|Opeens begon het te regenen.
+I called my neighbour, but he wasn't home.|Ik belde mijn buurman, maar hij was niet thuis.
+So I had to wait outside for an hour.|Dus ik moest een uur buiten wachten.
+In the end my partner came home with the other key.|Uiteindelijk kwam mijn partner thuis met de andere sleutel.
+Guess what happened yesterday!|Raad eens wat er gisteren gebeurd is!
+We were sitting outside, and suddenly a big dog came up to us.|We zaten buiten, en opeens kwam er een grote hond naar ons toe.
+First nobody knew whose dog it was, but then a woman came who was looking for it.|Eerst wist niemand van wie de hond was, maar daarna kwam er een vrouw die hem zocht.
+She said the dog had run away while she was doing the groceries.|Ze zei dat de hond was weggelopen terwijl ze boodschappen aan het doen was.
+In the end everything turned out fine, but I'd had quite a fright.|Uiteindelijk is alles goed gekomen, maar ik was best geschrokken.
+
+## formal|Polite and formal (u)|U, uw, and formal phrases for calls and offices|B1
+> Track forty-two. Formal Dutch. With strangers, officials and older people, use {u}. The verb is the same as for {jij}, usually with a {t}: {u bent, u heeft, u kunt}.
+= {u} + verb with {t}: {u woont, u bent, u heeft, u kunt, u wilt}. Your is {uw}.
+= Polite starters: {Mag ik u iets vragen? Kunt u mij helpen? Wilt u even plaatsnemen?}
+= On the phone: {Met wie spreek ik? Kan ik meneer Jansen spreken? Ik bel over ...}
+Can you help me?|Kunt u mij helpen?
+May I ask you something?|Mag ik u iets vragen?
+Where do you live?|Waar woont u?
+Do you have a moment?|Heeft u even tijd?
+What's your name?|Wat is uw naam?
++ to speak to|spreken
+Who am I speaking to?|Met wie spreek ik?
+Could I speak to Mr Jansen?|Kan ik meneer Jansen spreken?
+I'm calling about the rent.|Ik bel over de huur.
++ the municipality|de gemeente
+I have an appointment at the municipality.|Ik heb een afspraak bij de gemeente.
++ the desk, the counter|het loket
+Which desk do I need?|Naar welk loket moet ik?
++ the passport|het paspoort
+Did you bring your passport?|Heeft u uw paspoort meegenomen?
+Would you take a seat for a moment?|Wilt u even plaatsnemen?
+Could you spell that?|Kunt u dat spellen?
+I'm calling about the bill that I received last week.|Ik bel over de rekening die ik vorige week heb ontvangen.
+Could you tell me what I need to bring to the appointment?|Kunt u me vertellen wat ik moet meenemen naar de afspraak?
+I'd like to make an appointment, because I've moved and I have to register my new address.|Ik wil graag een afspraak maken, want ik ben verhuisd en ik moet mijn nieuwe adres doorgeven.
+Excuse me, could you tell me whether this is the right desk, or do I have to go upstairs?|Pardon, kunt u me zeggen of dit het juiste loket is, of moet ik naar boven?
+
+## clusters|Verb clusters|Several verbs at the end: heb ... horen komen, blijven wachten|B1
+> Track forty-three. Verb clusters. Dutch can stack several verbs at the end: {omdat ik het wil kunnen lezen}. Listen for the order: the conjugated verb usually comes first in the stack, the main verb last.
+= In a sub-clause, all verbs gather at the end: {..., omdat ik het wil kunnen lezen.}
+= With {zien, horen, laten, blijven, gaan, leren} the perfect uses an infinitive: {Ik heb hem horen komen.} {We zijn lang blijven wachten.}
+= {blijven} + infinitive = keep doing or stay: {Hij blijft maar praten.} {We bleven zitten.}
+I have to go to work tomorrow.|Ik moet morgen gaan werken.
+I heard him come.|Ik hoorde hem komen.
+I saw her leave.|Ik zag haar vertrekken.
++ to keep doing, to stay|blijven
+He keeps on talking.|Hij blijft maar praten.
+We stayed sitting.|We bleven zitten.
+I want to be able to read it.|Ik wil het kunnen lezen.
+because I want to be able to read it|omdat ik het wil kunnen lezen
+I heard him come in.|Ik heb hem binnen horen komen.
+I didn't hear the neighbours come home.|Ik heb de buren niet thuis horen komen.
++ to learn to|leren
+I want to learn to cook.|Ik wil leren koken.
+We waited for a long time.|We zijn lang blijven wachten.
+She says she couldn't come.|Ze zegt dat ze niet heeft kunnen komen.
+I think I'll go to sleep early.|Ik denk dat ik vroeg ga slapen.
+I hope I'll be able to start next month.|Ik hoop dat ik volgende maand kan beginnen.
+He doesn't know whether he'll have to work tomorrow.|Hij weet niet of hij morgen zal moeten werken.
+I'm sorry I couldn't call you yesterday, because I had to stay late at work.|Het spijt me dat ik je gisteren niet heb kunnen bellen, want ik moest lang op mijn werk blijven.
+
+## waarin|With which, about which|Waar + preposition in relative clauses: waarin, waarover, met wie|B1
+> Track forty-four. With which, about which. With a preposition, Dutch uses {waar} plus the preposition: {het huis waarin ik woon}, the house I live in. For people, it's the preposition plus {wie}: {de vrouw met wie ik werk}.
+= Things: {waar} + preposition: {waarin, waarover, waarmee, waarvoor}: {het onderwerp waarover we praten}.
+= In speech it's often split: {de bus waar ik op wacht}.
+= People: preposition + {wie}: {de man aan wie ik het gaf}. Also {de reden waarom}, {het moment waarop}, {de manier waarop}.
+the house I live in|het huis waarin ik woon
+the pen I write with|de pen waarmee ik schrijf
+the bus I'm waiting for|de bus waar ik op wacht
+the woman I work with|de vrouw met wie ik werk
+the man I gave it to|de man aan wie ik het gaf
++ the topic|het onderwerp
+That's the topic I want to talk about.|Dat is het onderwerp waarover ik wil praten.
++ the reason why|de reden waarom
+That's the reason why I'm calling.|Dat is de reden waarom ik bel.
++ the moment when|het moment waarop
+That was the moment when I understood it.|Dat was het moment waarop ik het begreep.
++ the way in which|de manier waarop
+I don't like the way he talks.|Ik vind de manier waarop hij praat niet leuk.
+The company I work for is moving.|Het bedrijf waarvoor ik werk, gaat verhuizen.
+The friends I went on holiday with live in Utrecht.|De vrienden met wie ik op vakantie ben geweest, wonen in Utrecht.
+The problem I told you about has been solved.|Het probleem waarover ik je vertelde, is opgelost.
+I don't understand the reason why the rent was raised.|Ik begrijp de reden niet waarom de huur verhoogd is.
+The neighbourhood I grew up in has changed a lot since then.|De buurt waarin ik ben opgegroeid, is sindsdien erg veranderd.
+The way the landlord solved the problem was better than I had expected.|De manier waarop de huisbaas het probleem heeft opgelost, was beter dan ik had verwacht.
+
+## erwordt|It is said that (er wordt)|Er wordt, er worden: impersonal passive|B1
+> Track forty-five. Impersonal sentences. {Er wordt gezegd dat} means people say that. {Er wordt aangebeld} means someone's ringing the bell. Dutch uses {er} with the passive when it doesn't matter who does it.
+= {Er wordt / er werd} + past form: {Er wordt hier hard gewerkt.} {Er werd veel gelachen.}
+= Plural: {Er worden veel huizen gebouwd.}
+= {Er wordt gezegd dat ...} = people say that. {Men zegt dat ...} is more formal.
+Someone's ringing the doorbell.|Er wordt aangebeld.
+People say it's going to rain.|Er wordt gezegd dat het gaat regenen.
+A lot of houses are being built.|Er worden veel huizen gebouwd.
+There was a lot of laughter.|Er werd veel gelachen.
++ to discuss|bespreken
+That will be discussed tomorrow.|Dat wordt morgen besproken.
+What was discussed at the meeting?|Wat is er op de vergadering besproken?
++ to expect|verwachten
+Rain is expected tomorrow.|Er wordt morgen regen verwacht.
++ to steal|stelen
+My bike has been stolen.|Mijn fiets is gestolen.
+A lot of bikes are stolen here.|Er worden hier veel fietsen gestolen.
+People work hard here.|Er wordt hier hard gewerkt.
++ to report|melden
+Has it been reported to the police?|Is het bij de politie gemeld?
++ to go ahead|doorgaan
+It's been decided that the meeting won't go ahead.|Er is besloten dat de vergadering niet doorgaat.
+At the meeting there were a lot of complaints about the noise.|Op de vergadering werd veel over het lawaai geklaagd.
+People say the landlord wants to sell the building.|Er wordt gezegd dat de huisbaas het gebouw wil verkopen.
+Because a lot of bikes are stolen here, I always lock mine twice.|Omdat er hier veel fietsen gestolen worden, zet ik de mijne altijd twee keer op slot.
+More houses are expected to be built next year, but nobody knows where.|Er wordt verwacht dat er volgend jaar meer huizen gebouwd worden, maar niemand weet waar.
+
+## linking|Otherwise, by the way (linking words)|Anders, daardoor, trouwens, echter, ondertussen, verder|B1
+> Track forty-six. Linking words. {Anders} means otherwise. {Daardoor} means because of that. {Trouwens} means by the way. At the start of a sentence they count as the first piece, so the verb comes right after them.
+= {Anders kom ik te laat.} {Daardoor was ik te laat.} The verb comes next.
+= {anders} otherwise, {daardoor} because of that, {daarom} that's why, {trouwens} by the way, {echter} however (formal), {ondertussen} meanwhile, {verder} apart from that.
+= Compare: {omdat} (verb at the end), {want} (normal order), {daarom} (verb next).
+Hurry up, otherwise we'll be late.|Schiet op, anders komen we te laat.
+Take a coat, otherwise you'll be cold.|Neem een jas mee, anders heb je het koud.
++ because of that|daardoor
+The train was delayed. Because of that, I was late.|De trein had vertraging. Daardoor was ik te laat.
++ by the way|trouwens
+By the way, did you call the landlord?|Heb je trouwens de huisbaas gebeld?
+I'm not coming tomorrow, by the way.|Ik kom morgen trouwens niet.
++ however|echter
+The apartment is nice. However, it's too expensive.|Het appartement is mooi. Het is echter te duur.
++ meanwhile|ondertussen
+Meanwhile I'll make coffee.|Ondertussen zet ik koffie.
++ apart from that|verder
+Apart from that, everything's fine.|Verder gaat alles goed.
+I was ill, that's why I didn't come.|Ik was ziek, daarom kwam ik niet.
+I didn't come because I was ill.|Ik kwam niet, omdat ik ziek was.
+Same sentence, now with want.|Ik kwam niet, want ik was ziek.
+Call me before you leave, otherwise I won't know when you're coming.|Bel me voordat je vertrekt, anders weet ik niet wanneer je komt.
+It rained all day. Because of that, the market was quiet, but apart from that it was a nice day.|Het regende de hele dag. Daardoor was het rustig op de markt, maar verder was het een leuke dag.
+By the way, while you were tidying up, the landlord called. Meanwhile I've already answered him.|Trouwens, terwijl je aan het opruimen was, belde de huisbaas. Ondertussen heb ik hem al geantwoord.
+
+## work|At work|Office Dutch: navragen, uitstellen, het lukt me niet om|B1
+> Track forty-seven. At work. Practical sentences for the office, using the structures you already know.
+= {Ik zal het even navragen} = I'll check. {Ik kom erop terug} = I'll get back to you on it.
+= {Zou je ... kunnen?} is the polite way to ask a colleague.
+= {Het lukt me niet om ... te ...} = I can't manage to ...: {Het lukt me niet om het vandaag af te maken.}
++ the deadline|de deadline
+When is the deadline?|Wanneer is de deadline?
+I won't make the deadline.|Ik haal de deadline niet.
++ to check, to ask around|navragen
+I'll check.|Ik zal het even navragen.
++ to get back to|terugkomen op
+I'll get back to you on it.|Ik kom erop terug.
++ the overview|het overzicht
+Could you send me an overview?|Zou je me een overzicht kunnen sturen?
++ to postpone|uitstellen
+Can we postpone the meeting?|Kunnen we de vergadering uitstellen?
+The meeting has been postponed until next week.|De vergadering is uitgesteld tot volgende week.
++ to finish|afmaken
+I can't manage to finish it today.|Het lukt me niet om het vandaag af te maken.
+Who's responsible for this?|Wie is hiervoor verantwoordelijk?
+Could you check whether the client has already paid?|Zou je kunnen navragen of de klant al heeft betaald?
+I'll get back to you on it as soon as I've spoken to my manager.|Ik kom erop terug zodra ik mijn manager heb gesproken.
+If we postpone the deadline, we'll have more time to check everything.|Als we de deadline uitstellen, hebben we meer tijd om alles te controleren.
+I've been working on the overview all morning, but I can't manage to finish it before the meeting.|Ik ben de hele ochtend met het overzicht bezig geweest, maar het lukt me niet om het voor de vergadering af te maken.
+
+## feelings|How you feel|Blij dat, boos op, zich zorgen maken, zich verheugen op|B1
+> Track forty-eight. Feelings. Dutch often uses {vinden} or {zijn} for feelings: {Ik vind het jammer.} {Ik ben blij dat je er bent.} Some feelings are reflexive: {Ik maak me zorgen.}
+= {Ik vind het leuk, jammer, spannend, eng.}
+= {blij, boos, verdrietig, zenuwachtig}: {Ik ben boos op hem.} {Ik ben zenuwachtig voor het gesprek.}
+= Reflexive: {zich zorgen maken om} worry about, {zich verheugen op} look forward to.
+I'm happy that you're here.|Ik ben blij dat je er bent.
+What a pity.|Wat jammer.
++ exciting, tense|spannend
+I find it exciting.|Ik vind het spannend.
++ nervous|zenuwachtig
+I'm nervous about the conversation.|Ik ben zenuwachtig voor het gesprek.
++ angry|boos
+Are you angry with me?|Ben je boos op me?
++ to worry|zich zorgen maken
+I'm worried about my mother.|Ik maak me zorgen om mijn moeder.
++ to look forward to|zich verheugen op
+I'm looking forward to the holiday.|Ik verheug me op de vakantie.
++ sad|verdrietig
+She was sad because her dog had died.|Ze was verdrietig omdat haar hond dood was gegaan.
+I'm not angry, but I'm disappointed.|Ik ben niet boos, maar ik ben teleurgesteld.
+We're looking forward to seeing you again.|We verheugen ons erop om je weer te zien.
+I'm worried that we won't find a house in time.|Ik maak me zorgen dat we niet op tijd een huis vinden.
+I was so nervous that I couldn't sleep the night before the conversation.|Ik was zo zenuwachtig dat ik de nacht voor het gesprek niet kon slapen.
+It's a pity that you're moving, but I'm happy that you've finally found something.|Ik vind het jammer dat je verhuist, maar ik ben blij dat je eindelijk iets hebt gevonden.
+
+## since|Since, ago, for|Al + present, geleden, sinds, over, de laatste tijd|B1
+> Track forty-nine. Since, ago and for. {Geleden} means ago: {twee jaar geleden}. For something that's still going on, Dutch uses the present with {al}: {Ik woon hier al drie jaar.} And {sinds} means since.
+= {al} + present for something still going on: {Ik woon hier al drie jaar.} = I have lived here for three years.
+= {geleden} = ago, after the time: {drie dagen geleden}. {sinds} = since: {sinds januari}, {sinds ik hier woon}.
+= {over} = in, from now: {over een week}. {de laatste tijd} = lately. {vanaf nu} = from now on.
+I've lived here for three years.|Ik woon hier al drie jaar.
+I moved two years ago.|Ik ben twee jaar geleden verhuisd.
++ since|sinds
+I've been working here since January.|Ik werk hier sinds januari.
+Since I've lived here, I cycle everywhere.|Sinds ik hier woon, fiets ik overal naartoe.
++ in, from now|over
+I'll be back in a week.|Over een week ben ik terug.
+The train leaves in ten minutes.|De trein vertrekt over tien minuten.
+How long have you been learning Dutch?|Hoe lang leer je al Nederlands?
+I've been waiting for twenty minutes.|Ik wacht al twintig minuten.
++ recently|onlangs
+I ran into him recently.|Ik ben hem onlangs tegengekomen.
++ lately|de laatste tijd
+Lately it's been very busy at work.|Het is de laatste tijd erg druk op mijn werk.
++ from now on|vanaf nu
+From now on I'll practise every day.|Vanaf nu oefen ik elke dag.
+A month ago I understood nothing, but now I can follow almost everything.|Een maand geleden begreep ik niets, maar nu kan ik bijna alles volgen.
+We've known each other since we were children.|We kennen elkaar al sinds we kinderen waren.
+The heating has been broken for two weeks, and the landlord still hasn't called back.|De verwarming is al twee weken kapot, en de huisbaas heeft nog steeds niet teruggebeld.
+Lately I've been worried, because we have to move in three months and we still haven't found anything.|De laatste tijd maak ik me zorgen, want over drie maanden moeten we verhuizen en we hebben nog steeds niets gevonden.
+
+## final|The final mix|Long, natural B1 sentences with everything together|B1
+> Track fifty. The final mix. Long, natural sentences with everything you've practised. Take your time, and use the rewind button whenever you need it.
+= This track mixes: relative clauses, past conditionals, {laten}, {zodat}, {had ... moeten}, indirect questions, impersonal passive and {al} + present.
++ as far as I know|voor zover ik weet
+As far as I know, the meeting has been postponed.|Voor zover ik weet, is de vergadering uitgesteld.
++ in any case|in ieder geval
+I'll call you tomorrow in any case.|Ik bel je in ieder geval morgen.
++ relieved|opgelucht
+I was relieved that it had worked out.|Ik was opgelucht dat het gelukt was.
+As far as I know, he's lived there since last year, but I've never visited him.|Voor zover ik weet, woont hij daar sinds vorig jaar, maar ik heb hem nog nooit bezocht.
+If I had known the shop was closed, I would have gone tomorrow instead of today.|Als ik had geweten dat de winkel dicht was, was ik morgen gegaan in plaats van vandaag.
+The neighbour I told you about has offered to help us with the move.|De buurman over wie ik je vertelde, heeft aangeboden om ons met de verhuizing te helpen.
+Although we had warned him several times, he kept parking his car in front of our door.|Hoewel we hem meerdere keren hadden gewaarschuwd, bleef hij zijn auto voor onze deur parkeren.
+I'm having the heating checked tomorrow, so that we won't be cold when the guests come.|Ik laat morgen de verwarming nakijken, zodat we het niet koud hebben als de gasten komen.
+We should have looked for a house earlier, because now there's hardly anything left.|We hadden eerder een huis moeten zoeken, want nu is er bijna niets meer over.
+I wonder whether it would be better to rent first, instead of buying something straight away.|Ik vraag me af of het beter zou zijn om eerst te huren, in plaats van meteen iets te kopen.
+People say a lot of new houses are being built here, but as far as I know nothing has been decided yet.|Er wordt gezegd dat hier veel nieuwe huizen gebouwd worden, maar voor zover ik weet is er nog niets besloten.
+In any case, I'm relieved that the landlord finally agreed, even though it took months.|Ik ben in ieder geval opgelucht dat de huisbaas eindelijk akkoord is gegaan, ook al heeft het maanden geduurd.
+When I came to the Netherlands, I couldn't say anything, but now I can explain to my colleagues what I think.|Toen ik naar Nederland kwam, kon ik niets zeggen, maar nu kan ik mijn collega's uitleggen wat ik vind.
+Thank you for listening. Keep practising, and you'll see that it gets easier and easier.|Bedankt voor het luisteren. Blijf oefenen, en je zult zien dat het steeds makkelijker wordt.
 `;
 const DRILLS = DRILLS_SRC.split(/^## /m).slice(1).map(b => {
   const [head, ...lines] = b.trim().split('\n'), [id, name, what, lv] = head.split('|');

@@ -10,7 +10,7 @@ from piper import PiperVoice, SynthesisConfig
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VOICES = os.environ.get('VOICES_DIR', '/tmp/voices')
-NL_VOICE, EN_VOICE = 'nl_NL-pim-medium', 'en_US-lessac-medium'
+NL_VOICE, EN_VOICE = 'nl_NL-pim-medium', 'en_US-lessac-high'
 SR = 22050
 # Timing (seconds). Thinking pause = THINK_BASE + THINK_PER_WORD * words in the Dutch answer.
 T = dict(after_intro=2.0, think_base=3.0, think_per_word=0.6, between_answers=1.2, after_item=2.5, nl_length=1.1, en_length=1.0)
