@@ -1441,6 +1441,43 @@ People say a lot of new houses are being built here, but as far as I know nothin
 In any case, I'm relieved that the landlord finally agreed, even though it took months.|Ik ben in ieder geval opgelucht dat de huisbaas eindelijk akkoord is gegaan, ook al heeft het maanden geduurd.
 When I came to the Netherlands, I couldn't say anything, but now I can explain to my colleagues what I think.|Toen ik naar Nederland kwam, kon ik niets zeggen, maar nu kan ik mijn collega's uitleggen wat ik vind.
 Thank you for listening. Keep practising, and you'll see that it gets easier and easier.|Bedankt voor het luisteren. Blijf oefenen, en je zult zien dat het steeds makkelijker wordt.
+
+## lookslike|Looks like, sounds like|Eruitzien, klinken, ruiken naar, smaken, lijken op, het lijkt alsof|B1
+> Track fifty-one. Looks like, sounds like. Dutch uses {eruitzien} for looks, {klinken} for sounds, {ruiken} for smells, {smaken} for tastes, and {lijken} for seems. Of a thing is {naar}: {Het ruikt naar koffie.}
+= {er ... uitzien} = to look: {Je ziet er moe uit.} Looks like = {eruitzien als}: {Het ziet eruit als een oude school.}
+= {klinken} = to sound: {Dat klinkt goed.} {Het klinkt als een goed plan.} {Het klinkt alsof ...}
+= {ruiken naar, smaken naar} = smell of, taste of: {Het ruikt naar koffie.} {Het smaakt heerlijk.}
+= {lijken} = to seem: {Het lijkt me een goed idee.} {lijken op} = to look like a person: {Hij lijkt op zijn vader.} {Het lijkt alsof ...} sends the verb to the end.
+= Careful: {heerlijk} (lovely, delicious) and {eerlijk} (honest).
+You look tired.|Je ziet er moe uit.
+That sounds good.|Dat klinkt goed.
+It smells good in here.|Het ruikt hier lekker.
+That tastes delicious.|Dat smaakt heerlijk.
++ to look, appearance|eruitzien
+What does the new apartment look like?|Hoe ziet het nieuwe appartement eruit?
+It looks like an old school.|Het ziet eruit als een oude school.
+You look great!|Je ziet er goed uit!
++ to sound|klinken
+That sounds like a good plan.|Dat klinkt als een goed plan.
+His Dutch sounds almost perfect.|Zijn Nederlands klinkt bijna perfect.
++ to smell of|ruiken naar
+It smells of coffee.|Het ruikt naar koffie.
+The kitchen smells of fresh bread.|De keuken ruikt naar vers brood.
++ to taste of|smaken naar
+The soup doesn't taste of anything.|De soep smaakt nergens naar.
++ to look like a person|lijken op
+He looks like his father.|Hij lijkt op zijn vader.
+Who do you look like?|Op wie lijk jij?
++ it seems as if|het lijkt alsof
+It seems as if nobody is home.|Het lijkt alsof er niemand thuis is.
+That seems like a good idea to me.|Het lijkt me een goed idee.
+It feels like a dream.|Het voelt als een droom.
+It looks like it's going to rain.|Het ziet ernaar uit dat het gaat regenen.
+It sounds as if the neighbours are having a party again.|Het klinkt alsof de buren weer een feestje hebben.
+Honestly, it looks nicer than it sounds.|Eerlijk gezegd ziet het er mooier uit dan het klinkt.
+It smells delicious, but honestly, I'm not hungry.|Het ruikt heerlijk, maar eerlijk gezegd heb ik geen honger.
+The apartment looked great in the photos, but it smelled of cigarettes.|Het appartement zag er op de foto's goed uit, maar het rook naar sigaretten.
+She looks so much like her sister that I always mix them up.|Ze lijkt zo op haar zus dat ik ze altijd door elkaar haal.
 `;
 const DRILLS = DRILLS_SRC.split(/^## /m).slice(1).map(b => {
   const [head, ...lines] = b.trim().split('\n'), [id, name, what, lv] = head.split('|');
