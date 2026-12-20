@@ -133,4 +133,32 @@ spotgoedkoop|dirt cheap|idiom|de Volkskrant Elke Dag
 op een rijtje zetten|to list / sort out the facts|idiom|NOS Jeugdjournaal
 doe maar gewoon, dan doe je al gek genoeg|just act normal, that's crazy enough|idiom|Doe Maar – Doris Day
 ja, leuk|oh, great… (often sarcastic)|idiom|Pieter Derks: Ja, leuk
+## 2026-12-20|Zondag 20 december
+staken|to go on strike|word|Video: Journaal in Makkelijke Taal – Schoonmakers staken, minder pakketten uit China, Zaanstad wil geen grote auto's
+het pakket|parcel|word|Video: Journaal in Makkelijke Taal – Schoonmakers staken, minder pakketten uit China, Zaanstad wil geen grote auto's
+de gemeente|the municipality|word|Video: Journaal in Makkelijke Taal – Schoonmakers staken, minder pakketten uit China, Zaanstad wil geen grote auto's
+de kerstmarkt|Christmas market|word|Video: Is deze KERSTMARKT in DEN HAAG het geld waard?
+duur|expensive|word|Video: Is deze KERSTMARKT in DEN HAAG het geld waard?
+het kraampje|market stall|word|Video: Is deze KERSTMARKT in DEN HAAG het geld waard?
+het vuurwerkverbod|fireworks ban|word|Video: Gaan Nederlanders zich houden aan VUURWERKVERBOD?
+afsteken|to set off (fireworks)|word|Video: Gaan Nederlanders zich houden aan VUURWERKVERBOD?
+de grens|the border|word|Video: Gaan Nederlanders zich houden aan VUURWERKVERBOD?
+het asbest|asbestos|word|Podcast: Hoe asbest nog altijd slachtoffers maakt
+het slachtoffer|victim|word|Podcast: Hoe asbest nog altijd slachtoffers maakt
+verboden|banned|word|Podcast: Hoe asbest nog altijd slachtoffers maakt
+het verhaal|story|word|New to follow: Echt Gebeurd
+waargebeurd|true (really happened)|word|New to follow: Echt Gebeurd
+het dagboek|diary|word|New to follow: Echt Gebeurd
+het dorp|the village|word|Song: Wim Sonneveld – Het Dorp
+vroeger|in the past|word|Song: Wim Sonneveld – Het Dorp
+het huis|the house|word|Song: Wim Sonneveld – Het Dorp
+de geest|ghost / spirit|word|TV: Scrooge Live
+gierig|stingy|word|TV: Scrooge Live
+de armoede|poverty|word|TV: Scrooge Live
+het werk neerleggen|to go on strike (lit. put the work down)|idiom|Journaal in Makkelijke Taal
+is het het geld waard?|is it worth the money?|idiom|Kerstmarkt Den Haag
+zich ergens aan houden|to stick to / obey something|idiom|Vuurwerkverbod
+slachtoffers maken|to claim victims|idiom|NRC Vandaag
+vroeger was alles beter|everything was better in the old days|idiom|Wim Sonneveld – Het Dorp
+echt waar?|really?|idiom|Echt Gebeurd
 `);
