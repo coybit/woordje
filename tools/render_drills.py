@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render each audio drill in drills.js to audio/drills/<id>.mp3 and write cue times to drills-audio.js.
+"""Render each audio drill in drills-data.js to audio/drills/<id>.mp3 and write cue times to drills-audio.js.
 
 Needs: pip install piper-tts, ffmpeg, and Piper voices in VOICES_DIR (default /tmp/voices):
   nl_NL-pim-medium.onnx(.json) and en_US-lessac-medium.onnx(.json) from huggingface.co/rhasspy/piper-voices.
@@ -16,7 +16,7 @@ SR = 22050
 T = dict(after_intro=2.0, think_base=3.0, think_per_word=0.6, between_answers=1.2, after_item=2.5, nl_length=1.1, en_length=1.0)
 
 def parse():
-    src = open(os.path.join(ROOT, 'drills.js'), encoding='utf-8').read()
+    src = open(os.path.join(ROOT, 'drills-data.js'), encoding='utf-8').read()
     body = re.search(r'DRILLS_SRC = `(.*?)`;', src, re.S).group(1)
     tracks = []
     for block in re.split(r'^## ', body, flags=re.M)[1:]:
