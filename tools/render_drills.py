@@ -23,7 +23,7 @@ def parse():
         head, *lines = block.strip().split('\n')
         tid, name, what, lv = head.split('|')
         intro = ' '.join(l[1:].strip() for l in lines if l.startswith('>'))
-        items = [tuple(x.strip() for x in l.split('|')[:2]) for l in lines if '|' in l]
+        items = [(*[x.strip() for x in l.lstrip('+').split('|')[:2]], l.startswith('+')) for l in lines if '|' in l]
         tracks.append(dict(id=tid, name=name, intro=intro, items=items))
     return tracks
 
@@ -46,10 +46,13 @@ def render(t, nl, en):
     for i, seg in enumerate(re.split(r'[{}]', t['intro'])):
         if seg.strip(): add(say(nl if i % 2 else en, seg.strip(), T['nl_length'] if i % 2 else T['en_length'])); add(silence(0.15))
     if t['intro']: add(silence(T['after_intro']))
-    for e, d in t['items']:
+    for e, d, new in t['items']:
         start = pos
-        add(say(en, e, T['en_length']))
-        add(silence(T['think_base'] + T['think_per_word'] * len(d.split())))
+        if new:  # new word: no thinking pause, just hear it
+            add(say(en, 'New word. ' + e + '.', T['en_length'])); add(silence(0.6))
+        else:
+            add(say(en, e, T['en_length']))
+            add(silence(T['think_base'] + T['think_per_word'] * len(d.split())))
         ans = pos
         a = say(nl, d, T['nl_length']); add(a); add(silence(T['between_answers'])); add(a)
         add(silence(T['after_item']))

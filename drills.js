@@ -1,36 +1,47 @@
 /* Audio drills: hands-free tracks for walking. Each item is an English prompt, a silent pause to say the Dutch in your
    head, then the Dutch answer twice. Tracks follow sentence structures step by step, not topics.
    Data: '## id|title|what it practises|level', then '> spoken intro (English; {words in braces} are said by the Dutch voice)', then 'English|Dutch' lines.
+   A line '+ english|dutch' introduces a new word (no thinking pause); later sentences should use it.
    To add a track: add a block here, run `python3 tools/render_drills.py`, commit drills.js, drills-audio.js and audio/drills/. */
 const DRILLS_SRC = `
 ## basics|Basic sentences|Verb in second place, questions, niet and geen|A2
-> Track one. Basic sentences. In Dutch the verb comes second. To ask a question, put the verb first. {Niet} goes near the end, and {geen} goes in front of a noun. You'll hear an English sentence. Say it in Dutch in your head, then listen to the answer.
-I work.|Ik werk.
-I work today.|Ik werk vandaag.
-I don't work today.|Ik werk vandaag niet.
-Do you work tomorrow?|Werk je morgen?
-Where do you live?|Waar woon je?
-We live in Utrecht.|We wonen in Utrecht.
-She speaks Dutch quite well.|Ze spreekt vrij goed Nederlands.
-He doesn't understand it.|Hij begrijpt het niet.
-Do you understand me?|Begrijp je me?
-I don't drink coffee.|Ik drink geen koffie.
-I don't have time today.|Ik heb vandaag geen tijd.
-What are you doing tonight?|Wat doe je vanavond?
-Why don't you eat meat?|Waarom eet je geen vlees?
-The train is late again.|De trein is weer te laat.
-Do you know him?|Ken je hem?
-I don't know him very well.|Ik ken hem niet zo goed.
-We're looking for a bigger house.|We zoeken een groter huis.
+> Track one. Basic sentences. In Dutch the verb comes second. To ask a question, put the verb first. {Niet} goes near the end, and {geen} goes in front of a noun. You'll hear an English sentence. Say it in Dutch in your head, then listen to the answer. The sentences get harder as we go, and you'll learn a few new words on the way.
+I work at home today.|Ik werk vandaag thuis.
+Do you work on Fridays?|Werk je op vrijdag?
+I don't drink coffee anymore.|Ik drink geen koffie meer.
+I don't understand the question.|Ik begrijp de vraag niet.
+She doesn't call me often.|Ze belt me niet vaak.
+Why don't you have a bike?|Waarom heb je geen fiets?
++ the rent|de huur
+The rent is too high.|De huur is te hoog.
+How much rent do you pay?|Hoeveel huur betaal je?
+We pay too much rent for this small apartment.|We betalen te veel huur voor dit kleine appartement.
++ to complain|klagen
+Everyone complains about the rent.|Iedereen klaagt over de huur.
+Why do you always complain?|Waarom klaag je altijd?
+I don't complain, but it's expensive.|Ik klaag niet, maar het is duur.
++ actually|eigenlijk
+I don't actually know him.|Ik ken hem eigenlijk niet.
+What do you actually do for work?|Wat doe je eigenlijk voor werk?
++ to earn|verdienen
+He earns more than me, but he works less.|Hij verdient meer dan ik, maar hij werkt minder.
+Do you earn enough for the rent?|Verdien je genoeg voor de huur?
++ to be annoyed by|zich ergeren aan
+I'm annoyed by the noise.|Ik erger me aan het lawaai.
+Are you annoyed by your neighbours?|Erger jij je aan je buren?
+My neighbours don't complain, but I'm annoyed by their dog.|Mijn buren klagen niet, maar ik erger me aan hun hond.
+We actually don't earn enough, and the rent goes up every year.|We verdienen eigenlijk niet genoeg, en de huur wordt elk jaar hoger.
+Why don't you look for a cheaper apartment, or do you like it here?|Waarom zoek je geen goedkoper appartement, of vind je het hier leuk?
+I actually don't have time for it, but I'm doing it anyway.|Ik heb er eigenlijk geen tijd voor, maar ik doe het toch.
 `;
 const DRILLS = DRILLS_SRC.split(/^## /m).slice(1).map(b => {
   const [head, ...lines] = b.trim().split('\n'), [id, name, what, lv] = head.split('|');
   const intro = lines.filter(l => l.startsWith('>')).map(l => l.slice(1).trim()).join(' ').replace(/[{}]/g, '');
-  const items = lines.filter(l => l.includes('|')).map(l => { const [en, nl] = l.split('|'); return { en: en.trim(), nl: nl.trim() }; });
+  const items = lines.filter(l => l.includes('|')).map(l => { const w = l.startsWith('+'), [en, nl] = l.replace(/^\+/, '').split('|'); return { en: en.trim(), nl: nl.trim(), w }; });
   return { id, name, what, lv, intro, items };
 });
 // Structures still to come, shown greyed out so the path is visible.
-const DRILLS_NEXT = ['Time first, verb second', 'What you did (perfect tense)', 'Want, can, must', 'Split verbs', 'Because, that, whether', 'If… then', 'Would'];
+const DRILLS_NEXT = ['Time first, verb second', 'Question words', 'Going to and will (gaan, zullen)', 'What you did (perfect with hebben)', 'Where you went (perfect with zijn)', 'How it was (simple past)', 'Want, can, must, may', 'Don\'t have to, try to, in order to', 'Split verbs', 'Myself, yourself (reflexive verbs)', 'Bigger, best, as… as (comparisons)', 'Because, that, whether', 'When, before, after, while', 'I wonder where… (indirect questions)', 'The man who… (relative clauses)', 'Er', 'If… then', 'Would', 'It is done (passive)', 'Everything together (B1 mix)'].filter(n => !DRILLS.some(t => t.name === n));
 
 /* ---- Player: one pre-rendered MP3 per track, so it keeps playing with the screen locked. ---- */
 const ad = { t: null, i: -1 };
@@ -73,7 +84,7 @@ function adOpen(id) {
   $('#adTitle').textContent = t.name;
   const box = $('#adBody'); box.textContent = '';
   const card = adEl('div', 'adcard');
-  ad.prog = adEl('div', 'eyebrow', t.lv + ' · ' + t.items.length + ' sentences · ' + adFmt(a.dur));
+  ad.prog = adEl('div', 'eyebrow', t.lv + ' · ' + t.items.filter(x => !x.w).length + ' sentences · ' + adFmt(a.dur));
   ad.en = adEl('div', 'aden', t.what); ad.st = adEl('div', 'adst', 'Tap play to start.'); ad.nl = adEl('div', 'adnl');
   card.append(ad.prog, ad.en, ad.st, ad.nl);
   ad.bar = adEl('input', 'adbar'); Object.assign(ad.bar, { type: 'range', min: 0, max: a.dur, step: 0.1, value: 0 }); ad.bar.setAttribute('aria-label', 'Position');
@@ -85,7 +96,7 @@ function adOpen(id) {
   const nx = adEl('button'); nx.innerHTML = AD_SVG.next; nx.setAttribute('aria-label', 'Next sentence'); nx.onclick = () => adSkip(1);
   ctl.append(pv, ad.play, nx);
   const det = adEl('details', 'adlist'); det.append(adEl('summary', null, 'All sentences'));
-  ad.lis = t.items.map((it, k) => { const b = adEl('button', 'adli'); b.append(document.createTextNode((k + 1) + '. ' + it.en), adEl('i', null, it.nl)); b.onclick = () => adSeek(k); det.append(b); return b; });
+  ad.lis = t.items.map((it, k) => { const b = adEl('button', 'adli'); b.append(document.createTextNode(it.w ? 'New word: ' + it.en : it.en), adEl('i', null, it.nl)); if (it.w) b.style.fontWeight = '600'; b.onclick = () => adSeek(k); det.append(b); return b; });
   box.append(card, ad.bar, tm, ctl, det);
   if (!adA.src.endsWith(a.file)) adA.src = a.file;
   adA.currentTime = 0; adIcon(); adTick();
@@ -105,9 +116,9 @@ function adTick() {
   if (i < 0) { ad.en.textContent = ad.t.what; ad.nl.textContent = ''; ad.st.textContent = time > 0.3 ? 'Introduction' : 'Tap play to start.'; }
   else {
     const it = ad.t.items[i], ans = time >= ad.a.cues[i][1] - 0.05;
-    ad.prog.textContent = 'Sentence ' + (i + 1) + ' of ' + ad.t.items.length;
-    ad.en.textContent = it.en; ad.nl.textContent = ans ? it.nl : '';
-    ad.st.textContent = ans ? '' : 'Your turn: say it in Dutch…';
+    ad.prog.textContent = it.w ? 'New word' : 'Sentence ' + (ad.t.items.slice(0, i + 1).filter(x => !x.w).length) + ' of ' + ad.t.items.filter(x => !x.w).length;
+    ad.en.textContent = it.en; ad.nl.textContent = ans || it.w ? it.nl : '';
+    ad.st.textContent = ans || it.w ? '' : 'Your turn: say it in Dutch…';
   }
   if (i !== ad.i) { ad.lis.forEach((b, k) => b.classList.toggle('on', k === i)); ad.i = i; }
 }
