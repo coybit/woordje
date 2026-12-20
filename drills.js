@@ -116,6 +116,98 @@ It'll probably be fine.|Het zal wel goed gaan.
 I'll arrange it, but I'm not going to complain about it.|Ik zal het regelen, maar ik ga er niet over klagen.
 Next month we're finally going to move, because the rent is too high.|Volgende maand gaan we eindelijk verhuizen, want de huur is te hoog.
 Shall we decide tomorrow, or are you going to think about it first?|Zullen we morgen beslissen, of ga je er eerst over nadenken?
+
+## perfect|What you did|Perfect tense with hebben, past form at the end|A2
+> Track five. What you did. To talk about the past, Dutch usually uses {hebben} with the past form at the end. {Ik heb gewerkt.} Most past forms start with {ge}, but many common verbs are irregular, so just listen and copy.
+I worked.|Ik heb gewerkt.
+I worked at home yesterday.|Ik heb gisteren thuis gewerkt.
+What did you do this weekend?|Wat heb je dit weekend gedaan?
+Did you sleep well?|Heb je goed geslapen?
+I didn't sleep well.|Ik heb niet goed geslapen.
+We ate outside.|We hebben buiten gegeten.
+She bought a new bike.|Ze heeft een nieuwe fiets gekocht.
+I've never seen that.|Dat heb ik nog nooit gezien.
++ to meet|ontmoeten
+Where did you meet him?|Waar heb je hem ontmoet?
+I met her at work.|Ik heb haar op mijn werk ontmoet.
++ the bill|de rekening
+Who paid the bill?|Wie heeft de rekening betaald?
+I haven't paid the bill yet.|Ik heb de rekening nog niet betaald.
++ the conversation|het gesprek
+We had a good conversation.|We hebben een goed gesprek gehad.
+After the conversation I called my boss.|Na het gesprek heb ik mijn baas gebeld.
++ to promise|beloven
+You promised!|Je hebt het beloofd!
+What did you promise him?|Wat heb je hem beloofd?
+Did you actually arrange it?|Heb je het eigenlijk geregeld?
+Why did you complain about the meeting?|Waarom heb je over de vergadering geklaagd?
+We've already decided.|We hebben het al beslist.
+I've never paid such a high bill.|Ik heb nog nooit zo'n hoge rekening betaald.
+Last year he earned a lot, but he paid too much rent.|Vorig jaar heeft hij veel verdiend, maar hij heeft te veel huur betaald.
+Yesterday I had a long conversation with the neighbours, but they didn't understand me.|Gisteren heb ik een lang gesprek met de buren gehad, maar ze hebben me niet begrepen.
+Have you finally decided, or haven't you thought about it yet?|Heb je eindelijk beslist, of heb je er nog niet over nagedacht?
+
+## perfectzijn|Where you went|Perfect tense with zijn: going, changing, staying|A2
+> Track six. Where you went. Some verbs use {zijn} instead of {hebben}: going from one place to another, changing, and staying. {Ik ben naar huis gegaan.} {Hij is ziek geworden.}
+I went home.|Ik ben naar huis gegaan.
+We went to Utrecht yesterday.|We zijn gisteren naar Utrecht gegaan.
+When did you come?|Wanneer ben je gekomen?
+She stayed at home.|Ze is thuis gebleven.
+He got ill.|Hij is ziek geworden.
+Where have you been?|Waar ben je geweest?
+They moved last year.|Ze zijn vorig jaar verhuisd.
++ to leave|vertrekken
+The train has already left.|De trein is al vertrokken.
+When did you leave?|Wanneer ben je vertrokken?
++ to happen|gebeuren
+What happened?|Wat is er gebeurd?
+It happened yesterday.|Het is gisteren gebeurd.
++ to forget|vergeten
+I forgot it.|Ik ben het vergeten.
+Did you forget the meeting?|Ben je de vergadering vergeten?
++ to get lost|verdwalen
+We got lost.|We zijn verdwaald.
+Did you get lost again?|Ben je weer verdwaald?
++ to grow up|opgroeien
+Where did you grow up?|Waar ben je opgegroeid?
+I grew up in a small village.|Ik ben in een klein dorp opgegroeid.
+We went by bike, but we got lost.|We zijn met de fiets gegaan, maar we zijn verdwaald.
+What happened after the meeting?|Wat is er na de vergadering gebeurd?
+He left early, because he got ill.|Hij is vroeg vertrokken, want hij is ziek geworden.
+We moved last year, and by now the rent has gone up again.|We zijn vorig jaar verhuisd, en inmiddels is de huur weer omhoog gegaan.
+I grew up here, but I've never been to that neighbourhood.|Ik ben hier opgegroeid, maar ik ben nog nooit in die buurt geweest.
+We left too late, we got lost, and we missed the train.|We zijn te laat vertrokken, we zijn verdwaald en we hebben de trein gemist.
+
+## imperfect|How it was|Simple past: was, had, ging, woonde, werkte|A2
+> Track seven. How it was. For stories and descriptions, Dutch uses the simple past. Regular verbs add {de} or {te}: {ik woonde, ik werkte}. Common verbs are irregular: {was, had, ging, kwam}.
+I was tired.|Ik was moe.
+We were at home.|We waren thuis.
+I had no time.|Ik had geen tijd.
+Yesterday it was cold.|Gisteren was het koud.
+She lived in Utrecht.|Ze woonde in Utrecht.
+He worked at home.|Hij werkte thuis.
+I went by train.|Ik ging met de trein.
+What did he say?|Wat zei hij?
+I didn't know that.|Dat wist ik niet.
+I already thought so.|Dat dacht ik al.
++ in the past, used to|vroeger
+I used to live here.|Vroeger woonde ik hier.
+We used to have a dog.|Vroeger hadden we een hond.
+The rent used to be lower.|Vroeger was de huur lager.
++ back then|toen
+Back then I was very young.|Toen was ik heel jong.
+Back then we had no money.|Toen hadden we geen geld.
++ afraid|bang
+I was afraid.|Ik was bang.
+Were you afraid of the dog?|Was je bang voor de hond?
++ busy, crowded|druk
+It was very busy in town.|Het was heel druk in de stad.
+I wanted to call you, but I couldn't.|Ik wilde je bellen, maar ik kon niet.
+I had to work, so I couldn't come.|Ik moest werken, dus ik kon niet komen.
+As a child I was always afraid of dogs.|Als kind was ik altijd bang voor honden.
+We used to live in a small village, and back then everything was quiet.|Vroeger woonden we in een klein dorp, en toen was alles rustig.
+He came late, said nothing, and went home.|Hij kwam te laat, zei niets en ging naar huis.
+It was busy, the train was late, and I was annoyed by everything.|Het was druk, de trein was te laat, en ik ergerde me aan alles.
 `;
 const DRILLS = DRILLS_SRC.split(/^## /m).slice(1).map(b => {
   const [head, ...lines] = b.trim().split('\n'), [id, name, what, lv] = head.split('|');
@@ -123,8 +215,8 @@ const DRILLS = DRILLS_SRC.split(/^## /m).slice(1).map(b => {
   const items = lines.filter(l => l.includes('|')).map(l => { const w = l.startsWith('+'), [en, nl] = l.replace(/^\+/, '').split('|'); return { en: en.trim(), nl: nl.trim(), w }; });
   return { id, name, what, lv, intro, items };
 });
-// Structures still to come, shown greyed out so the path is visible.
-const DRILLS_NEXT = ['Time first, verb second', 'Question words', 'Going to and will (gaan, zullen)', 'What you did (perfect with hebben)', 'Where you went (perfect with zijn)', 'How it was (simple past)', 'Want, can, must, may', 'Don\'t have to, try to, in order to', 'Split verbs', 'Myself, yourself (reflexive verbs)', 'Bigger, best, as… as (comparisons)', 'Because, that, whether', 'When, before, after, while', 'I wonder where… (indirect questions)', 'The man who… (relative clauses)', 'Er', 'If… then', 'Would', 'It is done (passive)', 'Everything together (B1 mix)'].filter(n => !DRILLS.some(t => t.name === n));
+// Planned tracks 2-21 in order, shown greyed out so the path is visible.
+const DRILLS_NEXT = ['Time first, verb second', 'Question words', 'Going to and will (gaan, zullen)', 'What you did (perfect with hebben)', 'Where you went (perfect with zijn)', 'How it was (simple past)', 'Want, can, must, may', 'Don\'t have to, try to, in order to', 'Split verbs', 'Myself, yourself (reflexive verbs)', 'Bigger, best, as… as (comparisons)', 'Because, that, whether', 'When, before, after, while', 'I wonder where… (indirect questions)', 'The man who… (relative clauses)', 'Er', 'If… then', 'Would', 'It is done (passive)', 'Everything together (B1 mix)'].slice(DRILLS.length - 1);  // the full plan after track 1, minus what's done
 
 /* ---- Player: one pre-rendered MP3 per track, so it keeps playing with the screen locked. ---- */
 const ad = { t: null, i: -1 };
