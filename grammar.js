@@ -296,7 +296,12 @@ const LITTLE = [
     pat: 'Nou:L|S:S|V:V|…:X',
     w: [['nou', 'well… (to start)'], ['nu / nou', 'now (time)'], ['kom nou', 'oh come on!'], ['nou ja', 'oh well, anyway'], ['nou nou', 'well well / easy now'], ['nou en?', 'so what?'], ['krijg nou wat', 'well I never!'], ['nou, lekker dan!', 'oh great (sarcastic)'], ['nou eenmaal', "that's just how it is"], ['nou eens', 'for once (impatient)']],
     ex: [['Nou:L|ik:S|weet:V|het:O|niet:N', "Well, I don't know."], ['Nou:L|dat:S|valt:V|mee:E', "Well, that's not so bad."], ['Wat:X|doe:V|je:S|nou:L', 'What on earth are you doing?'], ['Ben:V|je:S|nou:L|helemaal:L|gek:X|geworden:E', 'Have you gone completely mad?'], ['Kom:V|nou:L', 'Oh come on!'], ['Nou:L|ja:X|het:S|is:V|niet:N|anders:X', "Oh well, it can't be helped."], ['Krijg:V|nou:L|wat:O', 'Well I never!'], ['Nou:L|lekker:X|dan:L', 'Oh, great. (sarcastic)'], ['Zo:X|is:V|het:S|nou:L|eenmaal:L', "That's just the way it is."], ['Doe:V|nou:L|eens:L|normaal:X', 'Will you just act normal for once!'], ['De trein:S|vertrekt:V|nu:T', 'The train is leaving now.']],
-    tip: 'For clock time, write and say nu: "nou" as plain "now" is casual speech. "Nou!" on its own can also mean "Absolutely!" (Was het leuk? Nou!). In a particle stack it comes before eens: Doe nou eens normaal, Kom nou eens kijken.' }
+    tip: 'For clock time, write and say nu: "nou" as plain "now" is casual speech. "Nou!" on its own can also mean "Absolutely!" (Was het leuk? Nou!). In a particle stack it comes before eens: Doe nou eens normaal, Kom nou eens kijken.' },
+  { k: 5, badge: 'Senses', t: 'Looks like, sounds like: eruitzien, klinken, lijken', r: 'With just an adjective, no extra word: Je ziet er moe uit, Dat klinkt goed. With a noun you need a small word, and it is not always als: smaken and ruiken take naar, and lijken (resemble) takes op.',
+    pat: 'S:S|V:V|er:X|adjective:X|uit:E',
+    w: [['er … uitzien', 'to look (+ adjective)'], ['eruitzien als', 'to look like (+ noun)'], ['Hoe ziet … eruit?', 'What does … look like?'], ['klinken (als)', 'to sound (like)'], ['ruiken (naar)', 'to smell (of)'], ['smaken (naar)', 'to taste (of)'], ['voelen (als)', 'to feel (like): things'], ['zich voelen', 'to feel: people'], ['lijken op', 'to look like, resemble (a person)'], ['lijken', 'to seem'], ['het lijkt erop dat', 'it looks like (that)…'], ['het lijkt wel …', "it's just like …"]],
+    ex: [['Je:S|ziet:V|er:X|moe:X|uit:E', 'You look tired.'], ['Het:S|ziet:V|eruit:X|als:L|een villa:X', 'It looks like a mansion.'], ['Hoe:X|ziet:V|hij:S|eruit:X', 'What does he look like?'], ['Dat:S|klinkt:V|goed:X', 'That sounds good.'], ['Dat:S|klinkt:V|als:L|een plan:X', 'That sounds like a plan.'], ['Het:S|ruikt:V|naar:L|koffie:X', 'It smells of coffee.'], ['Het:S|smaakt:V|naar:L|kip:X', 'It tastes like chicken.'], ['Ik:S|voel:V|me:O|niet:N|lekker:X', "I don't feel well."], ['Ze:S|lijkt:V|op:L|haar moeder:X', 'She looks like her mother.'], ['Het:S|lijkt:V|me:O|een goed idee:X', 'It seems like a good idea to me.'], ['Het:S|lijkt:V|erop:X|dat het gaat regenen:X', "It looks like it's going to rain."]],
+    tip: 'Er … uit splits around the adjective: Je ziet er goed uit. With als it stays together: Het ziet eruit als … For people, feel needs me/je/zich: Ik voel me moe, never "Ik voel moe". Lijken op is about looks or character; lijken alone means seem.' }
 ];
 
 /* ---- Linking words quiz ---- */
@@ -368,6 +373,19 @@ const LKQ = [
   { s: 'l', en: "Unfortunately I can't come.", start: 'Helaas', w: ['kan', 'ik', 'niet', 'komen'], ok: ['kan ik niet komen'], why: 'Helaas first, so the verb comes next, then the subject.' },
   { s: 'l', en: 'Everyone is already here.', start: 'Iedereen', w: ['is', 'er', 'al'], ok: ['is er al'], why: 'Er is a little pronoun, so it comes before al.' },
   { s: 'l', en: "I'm almost done with my homework.", start: 'Ik ben', w: ['bijna', 'klaar', 'met mijn huiswerk'], ok: ['bijna klaar met mijn huiswerk'], why: 'Bijna right before klaar, the word it is about.' },
+  // senses: eruitzien, klinken, lijken
+  { s: 'l', g: 'Je ziet er moe ___.', ok: 'uit', o: ['als', 'op'], en: 'You look tired.', why: 'Er … uitzien = to look. Er and uit split around the adjective.' },
+  { s: 'l', g: 'Hij lijkt ___ zijn vader.', ok: 'op', o: ['als', 'naar'], en: 'He looks like his father.', why: 'Resembling a person: lijken op.' },
+  { s: 'l', g: 'Het ruikt hier ___ verse koffie.', ok: 'naar', o: ['als', 'op'], en: 'It smells of fresh coffee here.', why: 'Ruiken and smaken take naar.' },
+  { s: 'l', g: 'Deze soep smaakt ___ kip.', ok: 'naar', o: ['als', 'op'], en: 'This soup tastes like chicken.', why: 'Smaken naar = taste of / like.' },
+  { s: 'l', g: 'Dat klinkt ___ een goed plan.', ok: 'als', o: ['naar', 'op'], en: 'That sounds like a good plan.', why: 'Klinken + noun takes als.' },
+  { s: 'l', g: 'Ik voel ___ niet zo lekker vandaag.', ok: 'me', o: ['het', 'als'], en: "I don't feel very well today.", why: 'For how a person feels, Dutch adds me / je / zich: ik voel me.' },
+  { s: 'l', g: 'Het ___ erop dat het gaat regenen.', ok: 'lijkt', o: ['ziet', 'klinkt'], en: "It looks like it's going to rain.", why: 'Het lijkt erop dat … = it looks like (that) …' },
+  { s: 'l', g: 'Wat een mooi huis, het ziet ___ als een kasteel!', ok: 'eruit', o: ['er', 'uit'], en: 'What a beautiful house, it looks like a castle!', why: 'With als, er and uit stay together: eruitzien als.' },
+  { s: 'l', en: 'What does your sister look like?', ok: 'Hoe ziet je zus eruit?', o: ['Hoe lijkt je zus?', 'Wat ziet je zus eruit als?'], why: 'Asking about looks: Hoe ziet … eruit?' },
+  { s: 'l', en: 'That sounds great!', ok: 'Dat klinkt geweldig!', o: ['Dat klinkt als geweldig!', 'Dat klinkt naar geweldig!'], why: 'With only an adjective there is no als.' },
+  { s: 'l', en: 'It smells good here.', start: 'Het', w: ['ruikt', 'hier', 'lekker'], ok: ['ruikt hier lekker'], why: 'Verb second, then hier, then the adjective.' },
+  { s: 'l', en: 'You look great!', start: 'Je', w: ['ziet', 'er', 'geweldig', 'uit'], ok: ['ziet er geweldig uit'], why: 'Er and uit wrap around the adjective; uit goes to the end.' },
   // gewoon
   { s: 'l', g: 'Weet je het niet? Vraag het ___ aan de buurvrouw.', ok: 'gewoon', o: ['meestal', 'gewend'], en: "Don't know? Just ask the neighbour.", why: 'Gewoon = just: it makes it sound easy.' },
   { s: 'l', g: 'Het was een ___ dag, er gebeurde niets.', ok: 'gewone', o: ['gewoon', 'gewend'], en: 'It was an ordinary day, nothing happened.', why: 'De dag is a de-word, so the adjective gets -e: een gewone dag.' },

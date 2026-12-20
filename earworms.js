@@ -77,7 +77,13 @@ const EW = [
     { id: 'ask', name: 'How often, how much?', lv: 'A2', g: 'Question words: hoe vaak, hoeveel, wat vind je van', r: 'o:4', p: [
       ['Hoe vaak _?', 'How often do you _?', 'sport je=exercise; ga je naar de sportschool=go to the gym; bel je je moeder=call your mother; kook je=cook; *ga je op vakantie=go on holiday; werk je thuis=work from home; *eet je buiten de deur=eat out; lees je=read'],
       ['Wat vind je van _?', 'What do you think of _?', 'mijn plan=my plan; het weer=the weather; deze jas=this coat; het eten=the food; *de nieuwe collega=the new colleague; Amsterdam=Amsterdam; dat idee=that idea; de film=the film'],
-      ['Hoeveel kost _?', 'How much is _?', 'dit=this; een kaartje=a ticket; een kilo appels=a kilo of apples; de huur=the rent; *een abonnement=a subscription; een koffie=a coffee; *de reparatie=the repair; een fiets=a bike']] }] },
+      ['Hoeveel kost _?', 'How much is _?', 'dit=this; een kaartje=a ticket; een kilo appels=a kilo of apples; de huur=the rent; *een abonnement=a subscription; een koffie=a coffee; *de reparatie=the repair; een fiets=a bike']] },
+    { id: 'seems', name: 'Looks like, sounds like', lv: 'A2', g: 'eruitzien, klinken, ruiken naar, lijken op', r: 'l:8', p: [
+      ['Je ziet er _ uit.', 'You look _.', 'moe=tired; goed=good; blij=happy; ziek=ill; anders=different; geweldig=great; *gestrest=stressed; *uitgerust=well rested'],
+      ['Dat klinkt _.', 'That sounds _.', 'goed=good; leuk=fun; lekker=tasty; raar=weird; spannend=exciting; als een goed plan=like a good plan; *ingewikkeld=complicated; *als een smoesje=like an excuse~smoesje: a lame excuse'],
+      ['Het ruikt naar _.', 'It smells of _.', 'koffie=coffee; vers brood=fresh bread; regen=rain; rook=smoke; vis=fish; de zee=the sea; *knoflook=garlic; *wasverzachter=fabric softener'],
+      ['Hij lijkt op _.', 'He looks like _.', 'zijn vader=his father; zijn moeder=his mother; zijn broer=his brother; een filmster=a film star; mijn neef=my cousin; *zijn opa=his grandpa'],
+      ['Het lijkt erop dat _.', 'It looks like _.', "het gaat regenen=it's going to rain; hij niet komt=he isn't coming; de trein vertraging heeft=the train is delayed; we te laat zijn=we're too late; *het gelukt is=it worked; *iedereen al weg is=everyone has already left"]] }] },
 
   { t: 'Agree and complain', s: [
     { id: 'agree', name: 'Agree or not', lv: 'A2', g: 'het eens zijn met, gelijk hebben', p: [
