@@ -195,4 +195,32 @@ hoe is het nu met…?|whatever happened to…? / how is … doing now?|idiom|AT5
 iemand aanspreken|to approach / confront someone|idiom|Kees van der Spek
 heb je even?|got a minute?|idiom|Frans Bauer – Heb je even voor mij
 als een vis in het water|completely at home (lit. like a fish in water)|idiom|K3 – Blub, ik ben een vis
+## 2026-12-21|Maandag 21 december
+de partij|political party|word|Video: Mona Keijzer heeft haar nieuwe partij Vooruit CVN gelanceerd
+overstappen|to switch (party, train)|word|Video: Mona Keijzer heeft haar nieuwe partij Vooruit CVN gelanceerd
+het Kamerlid|member of parliament|word|Video: Mona Keijzer heeft haar nieuwe partij Vooruit CVN gelanceerd
+de vriendschap|friendship|word|Video: bol Kerst 2026 – Het mooiste cadeau is vriendschap
+het cadeau|present, gift|word|Video: bol Kerst 2026 – Het mooiste cadeau is vriendschap
+het mooiste|the most beautiful / the best|word|Video: bol Kerst 2026 – Het mooiste cadeau is vriendschap
+de naam|the name|word|Video: Mona Keijzer lanceert eigen partij VooruitCVN: 'Waren de andere namen op?'
+op zijn|to be used up / all gone|word|Video: Mona Keijzer lanceert eigen partij VooruitCVN: 'Waren de andere namen op?'
+lanceren|to launch|word|Video: Mona Keijzer lanceert eigen partij VooruitCVN: 'Waren de andere namen op?'
+de sabotage|sabotage|word|Podcast: #83 – James Bond, Legoland en een krabbenmand
+dreigen|to threaten|word|Podcast: #83 – James Bond, Legoland en een krabbenmand
+terugblikken|to look back|word|Podcast: #83 – James Bond, Legoland en een krabbenmand
+hoe werkt het?|how does it work?|word|New to follow: Het Klokhuis
+de fabriek|factory|word|New to follow: Het Klokhuis
+uitleggen|to explain|word|New to follow: Het Klokhuis
+de nacht|the night|word|Song: Guus Meeuwis & Vagant – Het Is Een Nacht... (Levensecht)
+levensecht|true to life|word|Song: Guus Meeuwis & Vagant – Het Is Een Nacht... (Levensecht)
+de film|the film|word|Song: Guus Meeuwis & Vagant – Het Is Een Nacht... (Levensecht)
+de vraag|question|word|TV: Een buitengewoon gesprek
+eerlijk|honest|word|TV: Een buitengewoon gesprek
+buitengewoon|extraordinary|word|TV: Een buitengewoon gesprek
+overstappen naar|to switch to (another party, train)|idiom|RTL Nieuws – Mona Keijzer
+waren de andere namen op?|were the other names already taken?|idiom|Mediaforum NPO Radio 1
+het mooiste cadeau|the best present|idiom|bol Kerst 2026
+terugblikken op|to look back on|idiom|De Stemming
+een zachte g|the soft southern g|idiom|Guus Meeuwis – Het Is Een Nacht
+hoe werkt dat eigenlijk?|how does that actually work?|idiom|Het Klokhuis
 `);
