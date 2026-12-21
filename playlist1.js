@@ -223,4 +223,87 @@ het mooiste cadeau|the best present|idiom|bol Kerst 2026
 terugblikken op|to look back on|idiom|De Stemming
 een zachte g|the soft southern g|idiom|Guus Meeuwis – Het Is Een Nacht
 hoe werkt dat eigenlijk?|how does that actually work?|idiom|Het Klokhuis
+
+## 2026-12-17-klokhuis|📺 Klokhuis: De Europese steur
+de steur|sturgeon|word|Het Klokhuis – De Europese steur
+de trekvis|migratory fish|word|Het Klokhuis – De Europese steur
+de paling|eel|word|Het Klokhuis – De Europese steur
+de bodem|the bottom (of a river or sea)|word|Het Klokhuis – De Europese steur
+het voedsel|food|word|Het Klokhuis – De Europese steur
+volwassen|adult, grown-up|word|Het Klokhuis – De Europese steur
+zich voortplanten|to reproduce|word|Het Klokhuis – De Europese steur
+bedreigd|endangered|word|Het Klokhuis – De Europese steur
+de bedreiging|threat|word|Het Klokhuis – De Europese steur
+zeldzaam|rare|word|Het Klokhuis – De Europese steur
+fokken|to breed (animals)|word|Het Klokhuis – De Europese steur
+het kweekprogramma|breeding programme|word|Het Klokhuis – De Europese steur
+loslaten|to let go, to release|word|Het Klokhuis – De Europese steur
+de dam en de dijk|dam and dike|word|Het Klokhuis – De Europese steur
+de sluis|lock, sluice|word|Het Klokhuis – De Europese steur
+de vervuiling|pollution|word|Het Klokhuis – De Europese steur
+de overbevissing|overfishing|word|Het Klokhuis – De Europese steur
+de schubben|scales (of a fish)|word|Het Klokhuis – De Europese steur
+overleven|to survive|word|Het Klokhuis – De Europese steur
+een fikse boete|a hefty fine|word|Het Klokhuis – De Europese steur
+zielig|pitiful, sad|word|Het Klokhuis – De Europese steur
+zomaar|just like that|word|Het Klokhuis – De Europese steur
+onmiddellijk|immediately|word|Het Klokhuis – De Europese steur
+in de gaten houden|to keep an eye on|idiom|Het Klokhuis – De Europese steur
+iemand de das omdoen|to finish someone off|idiom|Het Klokhuis – De Europese steur
+om het leven komen|to lose your life, to die|idiom|Het Klokhuis – De Europese steur
+
+## 2026-12-16-klokhuis|📺 Klokhuis: Molukse wijken
+de wijk|neighbourhood|word|Het Klokhuis – Molukse wijken
+de eilandengroep|group of islands, archipelago|word|Het Klokhuis – Molukse wijken
+de specerijen|spices|word|Het Klokhuis – Molukse wijken
+de nootmuskaat|nutmeg|word|Het Klokhuis – Molukse wijken
+de handel|trade|word|Het Klokhuis – Molukse wijken
+veroveren|to conquer|word|Het Klokhuis – Molukse wijken
+het geweld|violence|word|Het Klokhuis – Molukse wijken
+de gevangene|prisoner|word|Het Klokhuis – Molukse wijken
+tot slaaf maken|to enslave|word|Het Klokhuis – Molukse wijken
+onafhankelijk|independent|word|Het Klokhuis – Molukse wijken
+de militair|soldier|word|Het Klokhuis – Molukse wijken
+tijdelijk|temporary|word|Het Klokhuis – Molukse wijken
+vluchten|to flee|word|Het Klokhuis – Molukse wijken
+opvangen|to take in (people in need)|word|Het Klokhuis – Molukse wijken
+de generatie|generation|word|Het Klokhuis – Molukse wijken
+de gemeenschap|community|word|Het Klokhuis – Molukse wijken
+het verdriet|grief, sorrow|word|Het Klokhuis – Molukse wijken
+het heimwee|homesickness|word|Het Klokhuis – Molukse wijken
+de gastvrijheid|hospitality|word|Het Klokhuis – Molukse wijken
+het verleden|the past|word|Het Klokhuis – Molukse wijken
+de verantwoordelijkheid|responsibility|word|Het Klokhuis – Molukse wijken
+oprichten|to found, to set up|word|Het Klokhuis – Molukse wijken
+in overvloed|in abundance|idiom|Het Klokhuis – Molukse wijken
+ervan uitgaan dat|to assume that|idiom|Het Klokhuis – Molukse wijken
+alles uit de kast halen|to pull out all the stops|idiom|Het Klokhuis – Molukse wijken
+
+## 2026-12-15-klokhuis|📺 Klokhuis: Zeilen op vrachtschepen
+het schip (de schepen)|ship (ships)|word|Het Klokhuis – Zeilen op vrachtschepen
+varen|to sail, to go by boat|word|Het Klokhuis – Zeilen op vrachtschepen
+het zeil|sail|word|Het Klokhuis – Zeilen op vrachtschepen
+de vleugel|wing|word|Het Klokhuis – Zeilen op vrachtschepen
+de brandstof|fuel|word|Het Klokhuis – Zeilen op vrachtschepen
+de uitstoot|emissions|word|Het Klokhuis – Zeilen op vrachtschepen
+het broeikaseffect|greenhouse effect|word|Het Klokhuis – Zeilen op vrachtschepen
+de waterstof|hydrogen|word|Het Klokhuis – Zeilen op vrachtschepen
+zuinig|economical, fuel-efficient|word|Het Klokhuis – Zeilen op vrachtschepen
+de romp|hull (of a ship)|word|Het Klokhuis – Zeilen op vrachtschepen
+vervoeren|to transport|word|Het Klokhuis – Zeilen op vrachtschepen
+de druk|pressure|word|Het Klokhuis – Zeilen op vrachtschepen
+voornamelijk|mainly|word|Het Klokhuis – Zeilen op vrachtschepen
+behoorlijk|considerably, quite|word|Het Klokhuis – Zeilen op vrachtschepen
+gunstig|favourable|word|Het Klokhuis – Zeilen op vrachtschepen
+de uitvinding|invention|word|Het Klokhuis – Zeilen op vrachtschepen
+ombouwen|to convert, to rebuild|word|Het Klokhuis – Zeilen op vrachtschepen
+het graan|grain|word|Het Klokhuis – Zeilen op vrachtschepen
+het vee|livestock|word|Het Klokhuis – Zeilen op vrachtschepen
+uitgebreid|extensive, in detail|word|Het Klokhuis – Zeilen op vrachtschepen
+de puinhoop|mess, shambles|word|Het Klokhuis – Zeilen op vrachtschepen
+eeuwenlang|for centuries|word|Het Klokhuis – Zeilen op vrachtschepen
+afhankelijk van|depending on|idiom|Het Klokhuis – Zeilen op vrachtschepen
+ten opzichte van|compared to, relative to|idiom|Het Klokhuis – Zeilen op vrachtschepen
+onder de loep nemen|to examine closely|idiom|Het Klokhuis – Zeilen op vrachtschepen
+met z'n tweeën|the two of us/them together|idiom|Het Klokhuis – Zeilen op vrachtschepen
 `);
