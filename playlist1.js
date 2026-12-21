@@ -224,7 +224,40 @@ terugblikken op|to look back on|idiom|De Stemming
 een zachte g|the soft southern g|idiom|Guus Meeuwis – Het Is Een Nacht
 hoe werkt dat eigenlijk?|how does that actually work?|idiom|Het Klokhuis
 
+
+## 2026-12-18-klokhuis|📺 Klokhuis: Brandwonden
+# klokhuis:VPWON_1369886
+de brandwond|burn (injury)|word|Het Klokhuis – Brandwonden
+de huid|skin|word|Het Klokhuis – Brandwonden
+de wond|wound|word|Het Klokhuis – Brandwonden
+genezen|to heal|word|Het Klokhuis – Brandwonden
+het litteken|scar|word|Het Klokhuis – Brandwonden
+ernstig|serious, severe|word|Het Klokhuis – Brandwonden
+beschadigd|damaged|word|Het Klokhuis – Brandwonden
+beschermen|to protect|word|Het Klokhuis – Brandwonden
+herstellen|to repair, to recover|word|Het Klokhuis – Brandwonden
+behandelen|to treat (medically)|word|Het Klokhuis – Brandwonden
+de operatie|operation, surgery|word|Het Klokhuis – Brandwonden
+de cel (de cellen)|cell (cells)|word|Het Klokhuis – Brandwonden
+kweken|to grow, to cultivate|word|Het Klokhuis – Brandwonden
+de pijnstilling|pain relief|word|Het Klokhuis – Brandwonden
+lauw|lukewarm|word|Het Klokhuis – Brandwonden
+afspoelen|to rinse off|word|Het Klokhuis – Brandwonden
+brandbaar|flammable|word|Het Klokhuis – Brandwonden
+levensgevaarlijk|life-threatening|word|Het Klokhuis – Brandwonden
+oppervlakkig|superficial|word|Het Klokhuis – Brandwonden
+het gevaar|danger|word|Het Klokhuis – Brandwonden
+pesten|to bully|word|Het Klokhuis – Brandwonden
+de opmerking|remark, comment|word|Het Klokhuis – Brandwonden
+benieuwd|curious (to know)|word|Het Klokhuis – Brandwonden
+vanzelf|by itself|word|Het Klokhuis – Brandwonden
+voor jezelf opkomen|to stand up for yourself|idiom|Het Klokhuis – Brandwonden
+als het ware|as it were, so to speak|idiom|Het Klokhuis – Brandwonden
+voorkomen is beter dan genezen|prevention is better than cure|idiom|Het Klokhuis – Brandwonden
+ergens terechtkomen|to end up somewhere|idiom|Het Klokhuis – Brandwonden
+nou eenmaal|that's just how it is|idiom|Het Klokhuis – Brandwonden
 ## 2026-12-17-klokhuis|📺 Klokhuis: De Europese steur
+# klokhuis:VPWON_1365746
 de steur|sturgeon|word|Het Klokhuis – De Europese steur
 de trekvis|migratory fish|word|Het Klokhuis – De Europese steur
 de paling|eel|word|Het Klokhuis – De Europese steur
@@ -253,6 +286,7 @@ iemand de das omdoen|to finish someone off|idiom|Het Klokhuis – De Europese st
 om het leven komen|to lose your life, to die|idiom|Het Klokhuis – De Europese steur
 
 ## 2026-12-16-klokhuis|📺 Klokhuis: Molukse wijken
+# klokhuis:VPWON_1355324
 de wijk|neighbourhood|word|Het Klokhuis – Molukse wijken
 de eilandengroep|group of islands, archipelago|word|Het Klokhuis – Molukse wijken
 de specerijen|spices|word|Het Klokhuis – Molukse wijken
@@ -280,6 +314,7 @@ ervan uitgaan dat|to assume that|idiom|Het Klokhuis – Molukse wijken
 alles uit de kast halen|to pull out all the stops|idiom|Het Klokhuis – Molukse wijken
 
 ## 2026-12-15-klokhuis|📺 Klokhuis: Zeilen op vrachtschepen
+# klokhuis:VPWON_1369853
 het schip (de schepen)|ship (ships)|word|Het Klokhuis – Zeilen op vrachtschepen
 varen|to sail, to go by boat|word|Het Klokhuis – Zeilen op vrachtschepen
 het zeil|sail|word|Het Klokhuis – Zeilen op vrachtschepen
