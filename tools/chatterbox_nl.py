@@ -27,7 +27,8 @@ def main():
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
     os.makedirs(CACHE, exist_ok=True)
     if os.environ.get('THREADS'): torch.set_num_threads(int(os.environ['THREADS']))
-    todo = [x for x in lines() if x[0] in os.environ.get('LANGS', 'nl,en').split(',') and not os.path.exists(os.path.join(CACHE, key(*x) + '.wav'))]
+    fl = os.path.join(CACHE, 'failed.txt'); failed = set(open(fl).read().split('\n')) if os.path.exists(fl) else set()
+    todo = [x for x in lines() if f'{x[0]}|{x[1]}' not in failed and x[0] in os.environ.get('LANGS', 'nl,en').split(',') and not os.path.exists(os.path.join(CACHE, key(*x) + '.wav'))]
     # Several workers can share the cache: worker k of n takes every n-th line.
     k, n = map(int, os.environ.get('WORKER', '0/1').split('/')); todo = todo[k::n]
     print(len(todo), 'lines to generate', flush=True)
