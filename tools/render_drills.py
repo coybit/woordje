@@ -13,7 +13,7 @@ VOICES = os.environ.get('VOICES_DIR', '/tmp/voices')
 NL_VOICE, EN_VOICE = 'nl_NL-pim-medium', 'en_US-lessac-high'
 SR = 22050
 # Timing (seconds). Thinking pause = THINK_BASE + THINK_PER_WORD * words in the Dutch answer.
-T = dict(after_intro=2.0, think_base=3.0, think_per_word=0.6, between_answers=1.2, after_item=2.5, nl_length=1.1, en_length=1.0)
+T = dict(after_intro=2.0, think_base=4.5, think_per_word=0.9, between_answers=1.2, after_item=2.5, nl_length=1.2, en_length=1.1, noise=0.75, noise_w=1.0)
 
 def parse():
     src = open(os.path.join(ROOT, 'drills-data.js'), encoding='utf-8').read()
@@ -30,7 +30,7 @@ def parse():
 def load(name): return PiperVoice.load(os.path.join(VOICES, name + '.onnx'))
 
 def say(voice, text, length):
-    audio = np.concatenate([c.audio_float_array for c in voice.synthesize(text, SynthesisConfig(length_scale=length))])
+    audio = np.concatenate([c.audio_float_array for c in voice.synthesize(text, SynthesisConfig(length_scale=length, noise_scale=T['noise'], noise_w_scale=T['noise_w']))])
     assert voice.config.sample_rate == SR
     pk = np.abs(audio).max() or 1
     return audio * (0.85 / pk)
