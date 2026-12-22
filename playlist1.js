@@ -341,4 +341,33 @@ afhankelijk van|depending on|idiom|Het Klokhuis – Zeilen op vrachtschepen
 ten opzichte van|compared to, relative to|idiom|Het Klokhuis – Zeilen op vrachtschepen
 onder de loep nemen|to examine closely|idiom|Het Klokhuis – Zeilen op vrachtschepen
 met z'n tweeën|the two of us/them together|idiom|Het Klokhuis – Zeilen op vrachtschepen
+
+## 2026-12-22|Dinsdag 22 december
+de energierekening|energy bill|word|Video: Journaal in Makkelijke Taal – Twee doden in flat Rotterdam, energierekening soms onduidelijk, mensen hebben last van fietslichten
+onduidelijk|unclear|word|Video: Journaal in Makkelijke Taal – Twee doden in flat Rotterdam, energierekening soms onduidelijk, mensen hebben last van fietslichten
+last hebben van|to be bothered by|word|Video: Journaal in Makkelijke Taal – Twee doden in flat Rotterdam, energierekening soms onduidelijk, mensen hebben last van fietslichten
+afscheid nemen|to say goodbye|word|Video: NOS Journaal – Rob Trip neemt afscheid (18-12-2026)
+de kijker|viewer|word|Video: NOS Journaal – Rob Trip neemt afscheid (18-12-2026)
+met pensioen gaan|to retire|word|Video: NOS Journaal – Rob Trip neemt afscheid (18-12-2026)
+het vuurwerk|fireworks|word|Video: Jongeren zeggen zich niet aan vuurwerkverbod te willen houden
+het verbod|ban|word|Video: Jongeren zeggen zich niet aan vuurwerkverbod te willen houden
+zich houden aan|to stick to (a rule)|word|Video: Jongeren zeggen zich niet aan vuurwerkverbod te willen houden
+de fles|bottle|word|Podcast: De winterselectie: Hoe een fles met dodelijke inhoud in de schappen van Gall & Gall belandde
+de inhoud|contents|word|Podcast: De winterselectie: Hoe een fles met dodelijke inhoud in de schappen van Gall & Gall belandde
+belanden|to end up (somewhere)|word|Podcast: De winterselectie: Hoe een fles met dodelijke inhoud in de schappen van Gall & Gall belandde
+oplossen|to solve|word|New to follow: Aaf en Lies lossen het wel weer op
+de vriendin|(female) friend / girlfriend|word|New to follow: Aaf en Lies lossen het wel weer op
+het probleem|problem|word|New to follow: Aaf en Lies lossen het wel weer op
+de vrede|peace|word|Song: Ruth Jacott – Vrede
+samen|together|word|Song: Ruth Jacott – Vrede
+de wereld|the world|word|Song: Ruth Jacott – Vrede
+de zaal|hall, theatre room|word|TV: Volle zalen: Ruth Jacott
+terugkeren|to return|word|TV: Volle zalen: Ruth Jacott
+het optreden|performance|word|TV: Volle zalen: Ruth Jacott
+ergens last van hebben|to be bothered by something|idiom|Journaal in Makkelijke Taal
+ik wens u het allerbeste|I wish you all the best (polite)|idiom|NOS Journaal – Rob Trip
+je aan de regels houden|to stick to the rules|idiom|NOS Jeugdjournaal
+dat lossen we wel op|we'll sort it out|idiom|Aaf en Lies
+ik heb er vrede mee|I can accept it, I'm at peace with it|idiom|Ruth Jacott – Vrede
+hoge ogen gooien|to do very well (lit. to throw high dice)|idiom|Volle zalen
 `);
