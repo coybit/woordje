@@ -341,10 +341,11 @@ Je kan de pot op|You can go on the pot|Go to hell, forget it
 Stik maar|Just suffocate|Drop dead, see if I care
 Val dood|Fall dead|Drop dead
 Lik m'n reet|Lick my arse|Kiss my arse|Vulgar.
-Hou je bek!|Hold your beak!|Shut up!|Rude.
-Hou je kop!|Hold your head!|Shut up!|Rude.
+Hou je bek!|Hold your beak!|Shut up! Shut your trap!|Very rude, the harshest of the three with bek, kop and mond: bek is an animal's mouth. Said in anger, or as a joke between close friends. Politer: Wees even stil.
+Hou je kop!|Hold your head!|Shut up!|Rude, a small step below hou je bek: kop is an animal's head. Fine only between close friends. Politer: Wees even stil.
 Kop dicht!|Head shut!|Shut up!|Rude.
-Hou je mond|Hold your mouth|Be quiet
+Hou je mond|Hold your mouth|Be quiet, shut up|Milder than bek or kop, but still blunt. Parents say it to children; avoid it with colleagues or strangers.
+Wees even stil|Be briefly quiet|Be quiet for a moment|The neutral way to say it. Politer still, as a question: Kun je even stil zijn?
 Doe niet zo moeilijk|Don't do so difficult|Don't make a fuss
 Doe niet zo kinderachtig|Don't be so childish|Don't be childish
 Zeur niet zo|Don't nag so|Stop whining
