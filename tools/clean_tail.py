@@ -7,7 +7,7 @@ def norm(s): return re.findall(r"[\w']+", s.lower())
 def clean(a, sr, text, lang):
     """Cut the clip right after the last word of `text`. Returns (audio, ok)."""
     global _wm
-    _wm = _wm or WhisperModel('small', device='cpu', compute_type='int8')
+    _wm = _wm or WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=2)
     idx = np.round(np.arange(0, len(a), sr / 16000)).astype(int); idx = idx[idx < len(a)]
     segs, _ = _wm.transcribe(a[idx].astype('float32'), language=lang, word_timestamps=True, initial_prompt=text)
     ws = [w for s in segs for w in s.words]; tw = norm(text)
