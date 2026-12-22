@@ -4,6 +4,8 @@ const ad = { t: null, i: -1 };
 const adA = $('#adAudio');
 const adDone = () => lsGet('woordje.drills', {});
 const adPos = () => lsGet('woordje.drillPos', {});
+const adSent = (it) => !it.w && !it.tip;  // counts as a sentence (not a new word or a spoken tip)
+const adPlain = (s) => s.replace(/[{}]/g, '');
 const adFmt = (s) => { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 const adEl = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const AD_SVG = {
@@ -40,7 +42,7 @@ function adOpen(id) {
   $('#adTitle').textContent = t.name;
   const box = $('#adBody'); box.textContent = '';
   const card = adEl('div', 'adcard');
-  ad.prog = adEl('div', 'eyebrow', 'Track ' + (DRILLS.indexOf(t) + 1) + ' · ' + t.lv + ' · ' + t.items.filter(x => !x.w).length + ' sentences');
+  ad.prog = adEl('div', 'eyebrow', 'Track ' + (DRILLS.indexOf(t) + 1) + ' · ' + t.lv + ' · ' + t.items.filter(adSent).length + ' sentences');
   ad.en = adEl('div', 'aden', t.what); ad.st = adEl('div', 'adst', 'Tap play to start.'); ad.nl = adEl('div', 'adnl');
   card.append(ad.prog, ad.en, ad.st, ad.nl);
   ad.bar = adEl('input', 'adbar'); Object.assign(ad.bar, { type: 'range', min: 0, max: a.dur, step: 0.1, value: 0 }); ad.bar.setAttribute('aria-label', 'Position');
@@ -62,8 +64,11 @@ function adOpen(id) {
     const p = adEl('p'); para.split(/[{}]/).forEach((seg, k) => p.append(k % 2 ? adEl('b', null, seg) : document.createTextNode(seg))); gb.append(p);
   }
   pg.append(gb);
-  const ps = adPanel('All sentences (' + t.items.filter(x => !x.w).length + ')');
-  ad.lis = t.items.map((it, k) => { const b = adEl('button', 'adli'); b.append(document.createTextNode(it.w ? 'New word: ' + it.en : it.en), adEl('i', null, it.nl)); if (it.w) b.style.fontWeight = '600'; b.onclick = () => adSeek(k); ps.append(b); return b; });
+  const ps = adPanel('All sentences (' + t.items.filter(adSent).length + ')');
+  ad.lis = t.items.map((it, k) => { const b = adEl('button', 'adli'); if (it.tip) { b.append(adEl('i', null, 'Tip: ' + adPlain(it.en))); b.style.fontStyle = 'italic'; }
+    else if (it.f) b.append(document.createTextNode(it.nl + ' (say it in English)'), adEl('i', null, it.en));
+    else b.append(document.createTextNode(it.w ? 'New word: ' + it.en : it.en), adEl('i', null, it.nl));
+    if (it.w) b.style.fontWeight = '600'; b.onclick = () => adSeek(k); ps.append(b); return b; });
   box.append(card, ad.bar, tm, ctl, pw, pg, ps);
   if (!adA.src.endsWith(a.file)) adA.src = a.file;
   const p = adPos()[id] || 0, k = adAt(p), start = p > 5 && p < a.dur - 5 ? (k >= 0 ? a.cues[k][0] : 0) : 0;  // resume at the start of that sentence
@@ -91,9 +96,10 @@ function adTick() {
   if (i < 0) { ad.en.textContent = ad.t.what; ad.nl.textContent = ''; if (!adA.paused || time > 0.3) ad.st.textContent = 'Introduction'; }
   else {
     const it = ad.t.items[i], ans = time >= ad.a.cues[i][1] - 0.05;
-    ad.prog.textContent = it.w ? 'New word' : 'Sentence ' + (ad.t.items.slice(0, i + 1).filter(x => !x.w).length) + ' of ' + ad.t.items.filter(x => !x.w).length;
-    ad.en.textContent = it.en; ad.nl.textContent = ans || it.w ? it.nl : '';
-    ad.st.textContent = ans || it.w ? '' : 'Your turn: say it in Dutch…';
+    ad.prog.textContent = it.tip ? 'Tip' : it.w ? 'New word' : 'Sentence ' + (ad.t.items.slice(0, i + 1).filter(adSent).length) + ' of ' + ad.t.items.filter(adSent).length;
+    const q = it.f ? it.nl : adPlain(it.en), a = it.f ? it.en : it.nl;
+    ad.en.textContent = q; ad.nl.textContent = ans || it.w ? a : '';
+    ad.st.textContent = ans || it.w || it.tip ? '' : it.f ? 'Your turn: say it in English…' : 'Your turn: say it in Dutch…';
   }
   if (i !== ad.i) { ad.lis.forEach((b, k) => b.classList.toggle('on', k === i)); ad.i = i; }
   if (!adA.paused && Date.now() - (ad.saved || 0) > 4000) adSave();

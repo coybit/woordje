@@ -3,6 +3,8 @@
    Data: '## id|title|what it practises|level', then '> spoken intro (English; {words in braces} are said by the Dutch voice)', then 'English|Dutch' lines.
    A line '+ english|dutch' introduces a new word (no thinking pause); later sentences should use it.
    Lines '= note' are extra grammar notes shown in the app (not spoken; no '|' in them). {Braces} show in bold.
+   Lines '! tip' are short spoken tips in the middle of a track (no '|'). Lines '< dutch|english' are flipped:
+   you hear the Dutch and say the English.
    To add a track: add a block here, run `python3 tools/render_drills.py`, commit drills-data.js, drills-audio.js and audio/drills/. */
 const DRILLS_SRC = `
 ## basics|Basic sentences|Verb in second place, questions, niet and geen|A2
@@ -1513,11 +1515,63 @@ I don't feel like going out tonight, because I'm cold and tired.|Ik heb geen zin
 We're bothered by the neighbours, who play loud music every evening.|We hebben last van de buren, die elke avond harde muziek draaien.
 I don't need much, but I do need a quiet place to work.|Ik heb niet veel nodig, maar ik heb wel behoefte aan een rustige plek om te werken.
 He still finds it hard to speak Dutch, but he feels like practising every day.|Hij heeft nog steeds moeite met Nederlands spreken, maar hij heeft zin om elke dag te oefenen.
+## softeners|Softeners: even, maar, eens, hoor|Little words that make Dutch friendly instead of bossy|B1
+> Track fifty-three. Softeners. Little words like {even}, {maar}, {eens} and {hoor} make Dutch sound friendly instead of bossy. They have no exact translation, so listen for the tone.
+= {even} = just, for a moment. It makes a request small: {Wacht even.} {Kun je me even helpen?}
+= {maar} (not "but" here) = go ahead, feel free: {Kom maar binnen.} {Ga maar zitten.}
+= {eens} = try it, have a go, some time: {Kijk eens.} {Probeer het eens.} They stack: {Kijk maar eens.}
+= {hoor} at the end reassures: {Het is goed, hoor.} {toch} asks for agreement: {Je komt toch?} {nou} adds impatience: {Zeg het nou.}
+= Soften an opinion with {een beetje}, {eigenlijk}, {misschien} or {zou ... kunnen}.
+Wait.|Wacht.
+Wait a moment.|Wacht even.
+Can you help me?|Kun je me helpen?
+Can you just help me for a sec?|Kun je me even helpen?
+I'll just give you a quick call.|Ik bel je even.
+! {Even} makes a request small. Just for a moment. You'll hear it all day in the Netherlands.
+Come in.|Kom binnen.
+Come on in, go ahead.|Kom maar binnen.
+Go ahead and sit down.|Ga maar zitten.
+Just take one, go ahead.|Neem er maar een.
+! Careful. Here {maar} does not mean but. It means go ahead, feel free.
+Have a look.|Kijk eens.
+Try it some time.|Probeer het eens.
+Why don't you ask your sister?|Vraag het eens aan je zus.
+Go ahead and have a look.|Kijk maar eens.
+It's fine.|Het is goed.
+It's fine, really.|Het is goed, hoor.
+No problem, honestly.|Geen probleem, hoor.
+I'm coming, I'm coming!|Ik kom eraan, hoor!
+! {Hoor} at the end makes a short answer warm. Without it, {het is goed} can sound cold.
+You're coming, aren't you?|Je komt toch?
+That's nice, isn't it?|Dat is toch leuk?
+Come on, just say it.|Zeg het nou maar.
+Come on, what's wrong?|Wat is er nou?
++ actually|eigenlijk
+It's expensive.|Het is duur.
+It's a bit expensive.|Het is een beetje duur.
+It's actually a bit expensive.|Het is eigenlijk een beetje duur.
+Maybe we could leave a bit later.|Misschien kunnen we iets later gaan.
+Could you perhaps close the window?|Zou je misschien het raam dicht kunnen doen?
+! Now the other way round. You hear Dutch, you say the English.
+< Ga maar zitten, hoor.|Go ahead and sit down, really.
+< Kun je even kijken?|Can you just have a look?
+< Het is eigenlijk een beetje laat.|It's actually a bit late.
+! Mixed review. Everything from this track.
+Just wait a moment, I'm coming!|Wacht even, ik kom eraan!
+Go ahead and try it some time.|Probeer het maar eens.
+It doesn't matter, really.|Het maakt niet uit, hoor.
+You're coming tonight, aren't you?|Je komt vanavond toch?
+Could you just help me with my bike?|Kun je me even helpen met mijn fiets?
+I actually don't have much time, but go ahead and ask.|Ik heb eigenlijk niet veel tijd, maar vraag het maar.
 `;
 const DRILLS = DRILLS_SRC.split(/^## /m).slice(1).map(b => {
   const [head, ...lines] = b.trim().split('\n'), [id, name, what, lv] = head.split('|');
   const introRaw = lines.filter(l => l.startsWith('>')).map(l => l.slice(1).trim()).join(' '), intro = introRaw.replace(/[{}]/g, '');
   const notes = lines.filter(l => l.startsWith('=')).map(l => l.slice(1).trim());
-  const items = lines.filter(l => l.includes('|')).map(l => { const w = l.startsWith('+'), [en, nl] = l.replace(/^\+/, '').split('|'); return { en: en.trim(), nl: nl.trim(), w }; });
+  const items = lines.filter(l => l.includes('|') || l.startsWith('!')).map(l => {
+    if (l.startsWith('!')) return { en: l.slice(1).trim(), nl: '', tip: true };
+    if (l.startsWith('<')) { const [nl, en] = l.slice(1).split('|'); return { en: en.trim(), nl: nl.trim(), f: true }; }
+    const w = l.startsWith('+'), [en, nl] = l.replace(/^\+/, '').split('|'); return { en: en.trim(), nl: nl.trim(), w };
+  });
   return { id, name, what, lv, intro, introRaw, notes, items };
 });
