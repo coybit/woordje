@@ -37,7 +37,7 @@ def main():
     m = ChatterboxMultilingualTTS.from_pretrained(device='cpu')
     for i, (lang, text) in enumerate(todo):
         best = None
-        for attempt in range(6):  # the model sometimes trips on very short lines or adds junk: try other seeds
+        for attempt in range(3 if len(text.split()) <= 2 else 4):  # the model sometimes trips on very short lines or adds junk: try other seeds
             torch.manual_seed(int(key(lang, text)[:8], 16) + attempt)
             try: w = m.generate(text, language_id=lang, **({'audio_prompt_path': REF} if REF else {}))
             except Exception as e: print('retry', attempt, text, e, flush=True); continue
