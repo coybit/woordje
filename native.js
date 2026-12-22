@@ -96,7 +96,15 @@ const NATIVE_EXP = [
   { lv: 'B1', t: 'Stack them: maar even … hoor', r: 'Natives stack these words. The order is fixed: maar before even, and hoor at the very end.',
     list: [['Kom maar even kijken.', 'Come and have a look.'], ['Ga maar even zitten hoor.', 'Do sit down for a moment.'], ['Wacht maar even hoor.', "Just wait a moment, it's fine."], ['Doe maar even rustig aan.', 'Just take it easy for a bit.'],
       ['Laat maar even.', 'Leave it for now.'], ['Zeg het maar even.', 'Go on, tell me.'], ['Ik kijk het nog wel even na hoor.', "I'll check it, don't worry."], ['Probeer het maar eens.', 'Go on, give it a try.', 'Eens: like even, softens a suggestion.']],
-    tip: 'Kom maar even, never "kom even maar". Hoor never goes in the middle.' }
+    tip: 'Kom maar even, never "kom even maar". Hoor never goes in the middle.' },
+  { lv: 'A2', nl: [1], t: 'Short pronouns: je, ze, we, me', r: 'Most pronouns have a short form without stress. It is the normal choice in speech, and these four are fine in writing too. Use the full form to stress the person.',
+    table: [['Full → short', 'Example', 'English'], ['jij → je', 'Kom je ook?', 'Are you coming too?'], ['jou → je', 'Ik zie je morgen.', "I'll see you tomorrow."], ['jouw → je', 'Is dit je fiets?', 'Is this your bike?'], ['zij (she) → ze', 'Ze woont in Utrecht.', 'She lives in Utrecht.'], ['zij (they) → ze', 'Ze komen later.', "They're coming later."], ['hen / hun → ze', 'Ik ken ze niet.', "I don't know them."], ['wij → we', 'We gaan naar huis.', "We're going home."], ['mij → me', 'Hij belt me vanavond.', "He's calling me tonight."]],
+    ex: [['Ik bel [je].', "I'll call you. (neutral)"], ['Ik bel [jou], niet Tom.', "I'll call you, not Tom. (stressed)"], ['Ga je met [me] mee?', 'Are you coming with me?'], ['Hebben jullie [je] jas?', 'Do you all have your coats?']],
+    tip: 'U, uw, ons and onze have no short form. Jullie stays jullie, but "your" after it is often je.' },
+  { lv: 'B1', nl: [1], t: "Spoken short forms: ie, 'm, d'r, 't", r: 'You hear these all day, in shows and on the street. In normal writing, use the full form. Learn to recognise them first.',
+    table: [['Full → short', 'Example', 'English'], ['hij → ie', 'Wat doet ie?', "What's he doing?"], ["hem → 'm", "Ik ken 'm goed.", 'I know him well.'], ["haar → d'r", "Ik heb d'r gebeld.", 'I called her.'], ["het → 't", "Ik weet 't niet.", "I don't know."], ["ik → 'k", "'k Heb geen idee.", 'I have no idea.'], ["mijn → m'n", "M'n broer woont hier.", 'My brother lives here.'], ["zijn → z'n", "Z'n auto is kapot.", 'His car has broken down.']],
+    ex: [['Komt [ie] morgen?', 'Is he coming tomorrow?'], ['Ik weet dat [ie] ziek is.', "I know that he's ill."], ['Waar is mijn fiets? Daar staat [ie]!', "Where's my bike? There it is!"]],
+    tip: 'Ie never starts a sentence. It follows the verb or a linking word: Hij komt, but Komt ie? You also see it written as -ie: heeft-ie.' }
 ];
 
 function nvCards(cards, box) {
