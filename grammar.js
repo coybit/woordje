@@ -274,7 +274,7 @@ const LITTLE = [
     tip: 'Best here means "quite, pretty", not "best". Heel is the most common "very" in speech.' },
   { k: 5, badge: 'Who / how many', t: 'Quantity words: allebei, allemaal, iedereen', r: 'Allebei and allemaal usually come after the verb, not at the start of the sentence.',
     pat: 'S:S|V:V|allebei:L|…:X',
-    w: [['allebei', 'both (two)'], ['allemaal', 'all (three or more)'], ['iedereen', 'everyone'], ['niemand', 'no one'], ['alles', 'everything'], ['iets', 'something'], ['niets / niks', 'nothing'], ['veel', 'a lot'], ['weinig', 'little, few'], ['genoeg', 'enough'], ['een paar', 'a few'], ['sommige', 'some']],
+    w: [['allebei', 'both (two)'], ['allemaal', 'all (three or more)'], ['iedereen', 'everyone'], ['niemand', 'no one'], ['alles', 'everything'], ['iets', 'something'], ['niets / niks', 'nothing'], ['veel', 'a lot'], ['weinig', 'little, few'], ['genoeg', 'enough'], ['net zoveel als', 'as much / as many as'], ['evenveel', 'just as much / many'], ['niet zoveel als', 'not as much as'], ['een paar', 'a few'], ['sommige', 'some']],
     ex: [['We:S|gaan:V|allebei:L|mee:E', "We're both coming along."], ['Ik:S|wil:V|ze:O|allebei:L', 'I want them both.'], ['Ze:S|komen:V|allemaal:L', "They're all coming."], ['Iedereen:S|is:V|er:X', 'Everyone is here.'], ['Ik:S|heb:V|niets:L|gezien:E', "I didn't see anything."]],
     tip: 'Iedereen and niemand take a singular verb: iedereen is, niemand weet.' },
   { k: 5, badge: 'Opinion', t: 'Attitude words: misschien, eigenlijk, gelukkig', r: 'Your view on what you say. After the verb, or at the start. At the start the verb comes next and the subject moves behind it.',
@@ -394,6 +394,8 @@ const LKQ = [
   { s: 'l', g: 'Het regent, maar het is ___ niet koud.', ok: 'tenminste', o: ['ongeveer', 'behoorlijk'], en: "It's raining, but at least it isn't cold.", why: 'Tenminste = at least, at any rate: the bright side.' },
   { s: 'l', g: 'Je moet ___ drie keer oefenen.', ok: 'ten minste', o: ['ongeveer', 'tenminste'], en: 'You have to practise at least three times.', why: 'For a minimum amount it is two words: ten minste.' },
   { s: 'l', en: 'Do you happen to have a pen?', ok: 'Heb je toevallig een pen?', o: ['Toevallig je hebt een pen?', 'Heb toevallig je een pen?'], why: 'Toevallig comes after the verb and the subject.' },
+  { s: 'l', g: 'Ik verdien net ___ als mijn zus.', ok: 'zoveel', o: ['veel', 'meer'], en: 'I earn as much as my sister.', why: 'As much as = net zoveel als.' },
+  { s: 'l', g: 'We hebben allebei ___ gewerkt, ieder veertig uur.', ok: 'evenveel', o: ['zoveel', 'ongeveer'], en: 'We both worked the same amount, forty hours each.', why: 'Evenveel = equally much, with no als after it.' },
   // gewoon
   { s: 'l', g: 'Weet je het niet? Vraag het ___ aan de buurvrouw.', ok: 'gewoon', o: ['meestal', 'gewend'], en: "Don't know? Just ask the neighbour.", why: 'Gewoon = just: it makes it sound easy.' },
   { s: 'l', g: 'Het was een ___ dag, er gebeurde niets.', ok: 'gewone', o: ['gewoon', 'gewend'], en: 'It was an ordinary day, nothing happened.', why: 'De dag is a de-word, so the adjective gets -e: een gewone dag.' },
