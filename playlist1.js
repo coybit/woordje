@@ -342,6 +342,39 @@ ten opzichte van|compared to, relative to|idiom|Het Klokhuis – Zeilen op vrach
 onder de loep nemen|to examine closely|idiom|Het Klokhuis – Zeilen op vrachtschepen
 met z'n tweeën|the two of us/them together|idiom|Het Klokhuis – Zeilen op vrachtschepen
 
+## 2026-12-14-klokhuis|📺 Klokhuis: Duiken en populair zijn
+# klokhuis:VPWON_1369818
+de duikplank|diving board|word|Het Klokhuis – Duiken en populair zijn
+duiken (dook, gedoken)|to dive|word|Het Klokhuis – Duiken en populair zijn
+de plons|splash|word|Het Klokhuis – Duiken en populair zijn
+het bommetje|cannonball (jump into water)|word|Het Klokhuis – Duiken en populair zijn
+de buikklapper|belly flop|word|Het Klokhuis – Duiken en populair zijn
+de luchtbel|air bubble|word|Het Klokhuis – Duiken en populair zijn
+de zwembroek|swimming trunks|word|Het Klokhuis – Duiken en populair zijn
+de poging|attempt|word|Het Klokhuis – Duiken en populair zijn
+dapper|brave|word|Het Klokhuis – Duiken en populair zijn
+de wraak|revenge|word|Het Klokhuis – Duiken en populair zijn
+beroemd|famous|word|Het Klokhuis – Duiken en populair zijn
+de jaloezie|jealousy|word|Het Klokhuis – Duiken en populair zijn
+bepalen|to determine, to decide|word|Het Klokhuis – Duiken en populair zijn
+de betekenis|meaning|word|Het Klokhuis – Duiken en populair zijn
+troosten|to comfort|word|Het Klokhuis – Duiken en populair zijn
+de vooruitgang|progress|word|Het Klokhuis – Duiken en populair zijn
+verslechteren|to make worse, to get worse|word|Het Klokhuis – Duiken en populair zijn
+ontsnappen|to escape|word|Het Klokhuis – Duiken en populair zijn
+het deeltje (de deeltjes)|particle (particles)|word|Het Klokhuis – Duiken en populair zijn
+de stof (de stoffen)|substance (substances)|word|Het Klokhuis – Duiken en populair zijn
+vloeibaar|liquid|word|Het Klokhuis – Duiken en populair zijn
+roeren|to stir|word|Het Klokhuis – Duiken en populair zijn
+mengen|to mix|word|Het Klokhuis – Duiken en populair zijn
+verdampen|to evaporate|word|Het Klokhuis – Duiken en populair zijn
+de buitenkant|outside, outer side|word|Het Klokhuis – Duiken en populair zijn
+overeind|upright|word|Het Klokhuis – Duiken en populair zijn
+per ongeluk|by accident|idiom|Het Klokhuis – Duiken en populair zijn
+ergens verstand van hebben|to know a lot about something|idiom|Het Klokhuis – Duiken en populair zijn
+Bekijk het positief|Look on the bright side|idiom|Het Klokhuis – Duiken en populair zijn
+heilig geloven in|to believe firmly in|idiom|Het Klokhuis – Duiken en populair zijn
+
 ## 2026-12-22|Dinsdag 22 december
 de energierekening|energy bill|word|Video: Journaal in Makkelijke Taal – Twee doden in flat Rotterdam, energierekening soms onduidelijk, mensen hebben last van fietslichten
 onduidelijk|unclear|word|Video: Journaal in Makkelijke Taal – Twee doden in flat Rotterdam, energierekening soms onduidelijk, mensen hebben last van fietslichten
