@@ -29,7 +29,10 @@ Sma|Sranan sma, person|A girl, a woman
 Meid|Maid|Girl
 Meisie|Little girl|Girl
 Nep|Fake|Fake|Neppe patta's = fake sneakers.
-Fakka|Sranan fa waka, how are you walking|Hey, what's up?
+Fakka|Sranan fa waka, how are you walking|Hey, what's up?|Also spelled faka. A greeting between friends, mostly young people in the cities. Not for work, or for strangers.
+Fakka man|How are you walking, man|What's up, man?|Same as fakka, with man = mate. You don't need a real answer: Rustig, met jou? or just Fakka! back.
+Fawaka|Sranan fa waka, how are you walking|What's up? How's it going?|The fuller form of fakka: Yo mattie, fawaka?
+Rustig, met jou?|Calm, with you?|All good, you?|A usual reply to fakka. Also: Alles goed, met jou?
 Ewa|Moroccan Arabic, well/so|So, well, okay then|Ewa, wat ga je doen?
 Wahed|Arabic, one|A real, a massive|Wahed auto = a massive car.
 Tantoe|(Straattaal)|Very, extremely|Tantoe lekker = super good.
