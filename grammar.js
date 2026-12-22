@@ -226,6 +226,21 @@ function lkCard(g, box) {
     card.append(grid);
   }
   for (const [d, e] of g.ex) card.append(gExample(d, e));
+  if (g.steps) for (const st of g.steps) {
+    const sec = mtEl('div', 'lkstep'); sec.append(mtEl('h4', null, st.h)); if (st.r) sec.append(mtEl('p', 'grule', st.r));
+    for (const [nl, en, ex, exEn] of st.rows) {
+      const row = mtEl('button', 'lkrow'); row.setAttribute('aria-label', 'Hear ' + ex);
+      const top = mtEl('div', 'lkrtop'); top.append(mtEl('b', null, nl), mtEl('span', null, en));
+      row.append(top, mtEl('div', 'lkrex', ex), mtEl('div', 'lkren', exEn)); row.onclick = () => speakNl(ex); sec.append(row);
+    }
+    for (const w of st.warn || []) sec.append(mtEl('p', 'lkwarn', w));
+    card.append(sec);
+  }
+  if (g.dialog) {
+    const sec = mtEl('div', 'lkstep'); sec.append(mtEl('h4', null, g.dialog.h));
+    for (const [who, nl, en] of g.dialog.lines) { const l = mtEl('button', 'lkdl'); l.append(mtEl('b', null, who), mtEl('span', 'lkdnl', nl), mtEl('span', 'lkren', en)); l.onclick = () => speakNl(nl); sec.append(l); }
+    card.append(sec);
+  }
   if (g.tip) card.append(mtEl('p', 'gtip', g.tip));
   box.append(card);
 }
@@ -297,11 +312,21 @@ const LITTLE = [
     w: [['nou', 'well… (to start)'], ['nu / nou', 'now (time)'], ['kom nou', 'oh come on!'], ['nou ja', 'oh well, anyway'], ['nou nou', 'well well / easy now'], ['nou en?', 'so what?'], ['krijg nou wat', 'well I never!'], ['nou, lekker dan!', 'oh great (sarcastic)'], ['nou eenmaal', "that's just how it is"], ['nou eens', 'for once (impatient)']],
     ex: [['Nou:L|ik:S|weet:V|het:O|niet:N', "Well, I don't know."], ['Nou:L|dat:S|valt:V|mee:E', "Well, that's not so bad."], ['Wat:X|doe:V|je:S|nou:L', 'What on earth are you doing?'], ['Ben:V|je:S|nou:L|helemaal:L|gek:X|geworden:E', 'Have you gone completely mad?'], ['Kom:V|nou:L', 'Oh come on!'], ['Nou:L|ja:X|het:S|is:V|niet:N|anders:X', "Oh well, it can't be helped."], ['Krijg:V|nou:L|wat:O', 'Well I never!'], ['Nou:L|lekker:X|dan:L', 'Oh, great. (sarcastic)'], ['Zo:X|is:V|het:S|nou:L|eenmaal:L', "That's just the way it is."], ['Doe:V|nou:L|eens:L|normaal:X', 'Will you just act normal for once!'], ['De trein:S|vertrekt:V|nu:T', 'The train is leaving now.']],
     tip: 'For clock time, write and say nu: "nou" as plain "now" is casual speech. "Nou!" on its own can also mean "Absolutely!" (Was het leuk? Nou!). In a particle stack it comes before eens: Doe nou eens normaal, Kom nou eens kijken.' },
-  { k: 5, badge: 'Senses', t: 'Looks like, sounds like: eruitzien, klinken, lijken', r: 'With just an adjective, no extra word: Je ziet er moe uit, Dat klinkt goed. With a noun you need a small word, and it is not always als: smaken and ruiken take naar, and lijken (resemble) takes op.',
-    pat: 'S:S|V:V|er:X|adjective:X|uit:E',
-    w: [['er … uitzien', 'to look (+ adjective)'], ['eruitzien als', 'to look like (+ noun)'], ['Hoe ziet … eruit?', 'What does … look like?'], ['klinken (als)', 'to sound (like)'], ['ruiken (naar)', 'to smell (of)'], ['smaken (naar)', 'to taste (of)'], ['voelen (als)', 'to feel (like): things'], ['zich voelen', 'to feel: people'], ['lijken op', 'to look like, resemble (a person)'], ['lijken', 'to seem'], ['het lijkt erop dat', 'it looks like (that)…'], ['het lijkt wel …', "it's just like …"]],
-    ex: [['Je:S|ziet:V|er:X|moe:X|uit:E', 'You look tired.'], ['Het:S|ziet:V|eruit:X|als:L|een villa:X', 'It looks like a mansion.'], ['Hoe:X|ziet:V|hij:S|eruit:X', 'What does he look like?'], ['Dat:S|klinkt:V|goed:X', 'That sounds good.'], ['Dat:S|klinkt:V|als:L|een plan:X', 'That sounds like a plan.'], ['Het:S|ruikt:V|naar:L|koffie:X', 'It smells of coffee.'], ['Het:S|smaakt:V|naar:L|kip:X', 'It tastes like chicken.'], ['Ik:S|voel:V|me:O|niet:N|lekker:X', "I don't feel well."], ['Ze:S|lijkt:V|op:L|haar moeder:X', 'She looks like her mother.'], ['Het:S|lijkt:V|me:O|een goed idee:X', 'It seems like a good idea to me.'], ['Het:S|lijkt:V|erop:X|dat het gaat regenen:X', "It looks like it's going to rain."]],
-    tip: 'Er … uit splits around the adjective: Je ziet er goed uit. With als it stays together: Het ziet eruit als … For people, feel needs me/je/zich: Ik voel me moe, never "Ik voel moe". Lijken op is about looks or character; lijken alone means seem.' }
+  { k: 5, badge: 'Senses', t: 'Looks like, sounds like: eruitzien, klinken, lijken', r: 'Three patterns. With just an adjective you need no extra word. With a noun you add als or naar. For people who look alike, use lijken op. Tap any example to hear it.',
+    w: [],
+    ex: [],
+    steps: [
+      { h: '1. Sense + adjective: no extra word', r: 'How something looks, sounds, smells, tastes or feels: just the adjective.',
+        rows: [['er … uitzien', 'to look', 'Je ziet er moe uit.', 'You look tired.'], ['klinken', 'to sound', 'Dat klinkt goed.', 'That sounds good.'], ['ruiken', 'to smell', 'Het ruikt lekker.', 'It smells nice.'], ['smaken', 'to taste', 'De soep smaakt zout.', 'The soup tastes salty.'], ['voelen', 'to feel (a thing)', 'Die trui voelt zacht.', 'That jumper feels soft.'], ['zich voelen', 'to feel (you)', 'Ik voel me ziek.', 'I feel ill.']],
+        warn: ['Er … uit wraps around the adjective: Je ziet er goed uit.', 'For how you feel, add me / je / zich: Ik voel me goed. Never "ik voel goed".'] },
+      { h: '2. Sense + noun: add a small word', r: 'Smell and taste take naar. Everything else takes als.',
+        rows: [['eruitzien als', 'to look like', 'Het ziet eruit als een kasteel.', 'It looks like a castle.'], ['klinken als', 'to sound like', 'Dat klinkt als een plan.', 'That sounds like a plan.'], ['voelen als', 'to feel like', 'Het voelt als thuis.', 'It feels like home.'], ['ruiken naar', 'to smell of / like', 'Het ruikt naar koffie.', 'It smells of coffee.'], ['smaken naar', 'to taste of / like', 'Het smaakt naar kip.', 'It tastes like chicken.']],
+        warn: ['Before als, er and uit stay together: eruit.'] },
+      { h: '3. Resembles, seems, it looks like…', r: 'For a person who looks like someone, use lijken op, not eruitzien als.',
+        rows: [['lijken op', 'to look like, resemble', 'Ze lijkt op haar moeder.', 'She looks like her mother.'], ['lijken', 'to seem', 'Het lijkt me een goed idee.', 'It seems like a good idea to me.'], ['het lijkt erop dat', 'it looks like (that)', 'Het lijkt erop dat het gaat regenen.', "It looks like it's going to rain."], ['het lijkt wel', "it's just like", 'Het lijkt wel zomer!', "It's just like summer!"]] },
+      { h: 'Asking', rows: [['Hoe ziet … eruit?', 'What does … look like?', 'Hoe ziet hij eruit?', 'What does he look like?'], ['Hoe smaakt het?', 'How does it taste?', 'Hoe smaakt het?', 'How does it taste?'], ['Hoe voel je je?', 'How are you feeling?', 'Hoe voel je je?', 'How are you feeling?'], ['Op wie lijk jij?', 'Who do you look like?', 'Op wie lijk jij?', 'Who do you look like?']] }],
+    dialog: { h: 'Mini conversation', lines: [['A', 'Ik heb pizza gemaakt. Hoe ziet hij eruit?', 'I made pizza. How does it look?'], ['B', 'Hij ziet er heerlijk uit! En hij ruikt naar knoflook.', 'It looks delicious! And it smells of garlic.'], ['A', 'Proef maar. Hoe smaakt het?', 'Go on, taste it. How does it taste?'], ['B', 'Lekker! Het smaakt naar Italië.', 'Tasty! It tastes like Italy.'], ['A', 'Zullen we morgen weer koken?', 'Shall we cook again tomorrow?'], ['B', 'Dat klinkt als een goed plan!', 'That sounds like a good plan!']] },
+    tip: 'The trick: adjective → nothing extra. Noun → als, but naar for smell and taste. Person who looks like someone → lijken op. Test yourself with the quiz at the top of this page.' }
 ];
 
 /* ---- Linking words quiz ---- */

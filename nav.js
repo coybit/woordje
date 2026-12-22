@@ -454,7 +454,7 @@ function libIndex() {
   for (const id in PV_EXTRA) gr.push({ t: PV_EXTRA[id].t, c: 'Passive', r: 'v:' + id, k: 'passive worden ' + (id === 'fixed' ? PV_FIXED : id === 'alt' ? PV_ALT : PV_BECOME).map(e => e.join(' ')).join(' ') });
   gr.push({ t: 'Everyday expressions with er', c: 'Er', r: 'e:fixed', k: 'er ' + ER_FIXED.map(x => x[0].replace(/[\[\]]/g, '')).join(' ') });
   LINK.forEach((x, i) => gr.push({ t: x.t, c: 'Linking words', r: 'k:' + i, k: x.t + ' ' + x.r + ' ' + x.w.map(w => w.join(' ')).join(' ') }));
-  LITTLE.forEach((x, i) => gr.push({ t: x.t, c: 'Little words', r: 'l:' + i, k: x.t + ' ' + x.r + ' ' + x.w.map(w => w.join(' ')).join(' ') }));
+  LITTLE.forEach((x, i) => gr.push({ t: x.t, c: 'Little words', r: 'l:' + i, k: x.t + ' ' + x.r + ' ' + x.w.map(w => w.join(' ')).join(' ') + ' ' + (x.steps || []).map(st => st.rows.map(r => r.join(' ')).join(' ')).join(' ') }));
   gr.push({ t: 'Tenses and the passive', c: 'Verbs · cheat sheet', r: 't', k: 'tenses tense passive present past perfect future would worden zou zal hebben zijn ' + TENSE_SHEET.map(g => g.t).join(' ') });
   if (typeof EW_SECS !== 'undefined') for (const s of EW_SECS) gr.push({ t: 'Earworms: ' + s.name, c: 'Earworms · ' + s.topic, r: 'ew:' + s.id, k: 'earworms pattern rhythm ' + s.name + ' ' + s.g + ' ' + s.pats.map(p => p.nl + ' ' + p.en + ' ' + p.fills.map(f => f.w.join(' ') + ' ' + f.gl.join(' ')).join(' ')).join(' ') });
   MT.forEach((L, i) => ls.push({ t: L.t, c: unitOf(i).n + ' · ' + unitOf(i).name, i, k: L.t + ' ' + L.pieces.map(p => p.join(' ')).join(' ') }));
