@@ -590,7 +590,8 @@ function renderPracticeHome() {
     const list = C[k], done = list.filter(x => PR_SEEN[x.k]).length;
     const c = mtEl('section', 'prc');
     c.append(mtEl('h2', null, PR_META[k].t), mtEl('p', null, PR_META[k].sub), progBar(done, list.length, done.toLocaleString('en') + ' / ' + list.length.toLocaleString('en')));
-    const b = mtEl('button', 'btn primary', done ? 'Continue · next 10' : 'Start · first 10'); b.onclick = () => navOpen(() => prStart(k));
+    const main = k === lsGet('woordje.prLast', 'w');
+    const b = mtEl('button', main ? 'btn primary' : 'btn', done ? 'Continue · next 10' : 'Start · first 10'); b.onclick = () => { lsSet('woordje.prLast', k); navOpen(() => prStart(k)); };
     const bt = mtEl('div', 'btns'); bt.append(b); c.append(bt); box.append(c);
   }
   const nf = Object.keys(prFlags).filter(k => prMap.has(k)).length;
