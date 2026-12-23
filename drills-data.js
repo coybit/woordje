@@ -1563,6 +1563,116 @@ It doesn't matter, really.|Het maakt niet uit, hoor.
 You're coming tonight, aren't you?|Je komt vanavond toch?
 Could you just help me with my bike?|Kun je me even helpen met mijn fiets?
 I actually don't have much time, but go ahead and ask.|Ik heb eigenlijk niet veel tijd, maar vraag het maar.
+## senses|Looks and sounds: sense + adjective|er ... uitzien, klinken, ruiken, smaken, voelen with just an adjective|A2
+> Track fifty-four. Looks and sounds. To say how something looks, sounds, smells, tastes or feels, Dutch uses the verb plus an adjective, with no extra word. Looks is {er uitzien}, and the two parts wrap around the adjective: {je ziet er moe uit}. For how you feel, add a small word: {ik voel me goed}.
+= looks + adjective: {er ... uitzien}. {Er} and {uit} wrap around the adjective: {Je ziet er moe uit.} {Het ziet er lekker uit.}
+= sounds: {klinken}. smells: {ruiken}. tastes: {smaken}. feels (a thing): {voelen}. {Dat klinkt goed.} {Het ruikt lekker.}
+= For how you feel, add {me / je / zich}: {Ik voel me ziek.} {Hoe voel je je?} Never "ik voel ziek".
+= Questions: {Hoe ziet het eruit?} {Hoe smaakt het?} {Hoe voel je je?}
+You look tired.|Je ziet er moe uit.
+You look good.|Je ziet er goed uit.
+It looks tasty.|Het ziet er lekker uit.
+That looks expensive.|Dat ziet er duur uit.
+You look happy today.|Je ziet er vandaag blij uit.
+! The two parts wrap around the adjective. {Je ziet er goed uit.}
+That sounds good.|Dat klinkt goed.
+That sounds fun.|Dat klinkt leuk.
+That sounds strange.|Dat klinkt raar.
+You sound tired.|Je klinkt moe.
+It smells nice.|Het ruikt lekker.
+It smells good here.|Het ruikt hier lekker.
++ salty|zout
+The soup tastes salty.|De soep smaakt zout.
+It tastes good.|Het smaakt goed.
++ soft|zacht
+That jumper feels soft.|Die trui voelt zacht.
+! For how you feel yourself, add a small word. {Ik voel me goed.} Without it, it sounds wrong.
+I feel ill.|Ik voel me ziek.
+I don't feel well.|Ik voel me niet lekker.
+She feels a lot better.|Ze voelt zich een stuk beter.
+How are you feeling?|Hoe voel je je?
+How does it look?|Hoe ziet het eruit?
+How does it taste?|Hoe smaakt het?
+! Now the other way round. You hear Dutch, you say the English.
+< Je ziet er moe uit.|You look tired.
+< Dat klinkt raar.|That sounds strange.
+< Ik voel me niet lekker.|I don't feel well.
+! Mixed review. Everything from this track.
+You look great today!|Je ziet er vandaag geweldig uit!
+The coffee smells nice and tastes good.|De koffie ruikt lekker en smaakt goed.
+That sounds good, but it looks difficult.|Dat klinkt goed, maar het ziet er moeilijk uit.
+I feel tired, but I don't look tired.|Ik voel me moe, maar ik zie er niet moe uit.
+## senseslike|Looks like, smells of: als and naar|Sense verb + noun: eruitzien als, klinken als, voelen als, ruiken naar, smaken naar|A2
+> Track fifty-five. Looks like, smells of. With a noun you need a small word after the verb. Smell and taste take {naar}. Everything else takes {als}. And before {als}, the two parts stay together: {het ziet eruit als een kasteel}.
+= Smell and taste take {naar}: {Het ruikt naar koffie.} {Het smaakt naar kip.}
+= Look, sound and feel take {als}: {Dat klinkt als een plan.} {Het voelt als thuis.}
+= Before {als}, {er} and {uit} stay together: {Het ziet eruit als een kasteel.}
+= Adjective = nothing extra (track fifty-four). Noun = {als} or {naar}.
+It smells of coffee.|Het ruikt naar koffie.
+It smells of fresh bread here.|Het ruikt hier naar vers brood.
++ garlic|knoflook
+Your jacket smells of garlic.|Je jas ruikt naar knoflook.
+It tastes like chicken.|Het smaakt naar kip.
+This tea tastes of lemon.|Deze thee smaakt naar citroen.
+! Smell and taste take {naar}. {Het ruikt naar regen.}
+That sounds like a plan.|Dat klinkt als een plan.
+That sounds like a good idea.|Dat klinkt als een goed idee.
+That sounds like an excuse.|Dat klinkt als een smoesje.
+It feels like home.|Het voelt als thuis.
+It feels like a holiday.|Het voelt als vakantie.
+! Look, sound and feel take {als}. And before als, the two parts become one word: {eruit}.
++ castle|kasteel
+It looks like a castle.|Het ziet eruit als een kasteel.
+It looks like a restaurant.|Het ziet eruit als een restaurant.
+He looks like a film star.|Hij ziet eruit als een filmster.
+What does it look like?|Hoe ziet het eruit?
+What does your house look like?|Hoe ziet jouw huis eruit?
+! Compare. With an adjective, nothing extra. With a noun, you add {als of naar}.
+It smells nice.|Het ruikt lekker.
+It smells of flowers.|Het ruikt naar bloemen.
+That sounds good.|Dat klinkt goed.
+That sounds like music.|Dat klinkt als muziek.
+! Now the other way round. You hear Dutch, you say the English.
+< Het smaakt naar kip.|It tastes like chicken.
+< Dat klinkt als een plan.|That sounds like a plan.
+< Het ziet eruit als een kasteel.|It looks like a castle.
+! Mixed review. Everything from this track.
+The kitchen smells of fresh coffee.|De keuken ruikt naar verse koffie.
+Your new flat looks like a hotel!|Je nieuwe appartement ziet eruit als een hotel!
+A weekend at the sea? That sounds like a good plan.|Een weekend aan zee? Dat klinkt als een goed plan.
+It tastes like chicken, but it's fish.|Het smaakt naar kip, maar het is vis.
+## lijken|Resembles and seems: lijken op, lijken|lijken op, het lijkt me, het lijkt erop dat, het lijkt wel|B1
+> Track fifty-six. Resembles and seems. For a person who looks like someone, Dutch says {lijken op}: {ze lijkt op haar moeder}. On its own, {lijken} is the word for seem, as in {het lijkt me een goed idee.} For it looks like, meaning probably, say {het lijkt erop dat}.
+= Resembles (looks or character): {lijken op}. {Hij lijkt op zijn vader.} {Op wie lijk jij?}
+= Seems: {lijken}. {Het lijkt me een goed idee.} {Dat lijkt me lastig.} {Hij lijkt aardig.}
+= It looks like (that)...: {Het lijkt erop dat het gaat regenen.} The verb goes to the end after {dat}.
+= {Het lijkt wel ...} = it's just like ...: {Het lijkt wel zomer!}
+She looks like her mother.|Ze lijkt op haar moeder.
+He looks like his father.|Hij lijkt op zijn vader.
+You look like your brother.|Je lijkt op je broer.
+Who do you look like?|Op wie lijk jij?
+I don't look like my sister at all.|Ik lijk helemaal niet op mijn zus.
+! For people, say {lijken op}. {Hij ziet eruit als zijn vader} sounds odd.
+He seems nice.|Hij lijkt aardig.
+That seems like a good idea to me.|Dat lijkt me een goed idee.
++ tricky|lastig
+That seems tricky to me.|Dat lijkt me lastig.
+It seems easy, but it isn't.|Het lijkt makkelijk, maar dat is het niet.
+! {Het lijkt erop dat} means it looks like, as in probably. The verb goes to the end.
+It looks like it's going to rain.|Het lijkt erop dat het gaat regenen.
+It looks like he isn't coming.|Het lijkt erop dat hij niet komt.
+It looks like the train is late.|Het lijkt erop dat de trein vertraging heeft.
+It looks like we're too late.|Het lijkt erop dat we te laat zijn.
+It's just like summer!|Het lijkt wel zomer!
+It's like a fairy tale!|Het lijkt wel een sprookje!
+! Now the other way round. You hear Dutch, you say the English.
+< Ze lijkt op haar oma.|She looks like her grandma.
+< Dat lijkt me lastig.|That seems tricky to me.
+< Het lijkt erop dat hij niet komt.|It looks like he isn't coming.
+! Mixed review. Everything from this track.
+Everyone says I look like my father.|Iedereen zegt dat ik op mijn vader lijk.
+It seems like a nice idea to me, but it looks like it's going to rain.|Het lijkt me een leuk idee, maar het lijkt erop dat het gaat regenen.
+Your garden is just like a park!|Je tuin lijkt wel een park!
 `;
 const DRILLS = DRILLS_SRC.split(/^## /m).slice(1).map(b => {
   const [head, ...lines] = b.trim().split('\n'), [id, name, what, lv] = head.split('|');
