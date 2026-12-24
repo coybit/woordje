@@ -225,6 +225,41 @@ een zachte g|the soft southern g|idiom|Guus Meeuwis – Het Is Een Nacht
 hoe werkt dat eigenlijk?|how does that actually work?|idiom|Het Klokhuis
 
 
+## 2026-12-23-klokhuis|📺 Klokhuis: Schilders
+# klokhuis:VPWON_1362705
+de schilder|painter|word|Het Klokhuis – Schilders
+de verf|paint|word|Het Klokhuis – Schilders
+schilderen|to paint|word|Het Klokhuis – Schilders
+de kwast|(paint)brush|word|Het Klokhuis – Schilders
+de laag|layer, coat (of paint)|word|Het Klokhuis – Schilders
+de grondverf|primer, undercoat|word|Het Klokhuis – Schilders
+schuren|to sand (smooth)|word|Het Klokhuis – Schilders
+plamuren|to fill (holes) with filler|word|Het Klokhuis – Schilders
+aflakken|to apply the final coat of paint|word|Het Klokhuis – Schilders
+het kozijn (kozijnen)|window or door frame|word|Het Klokhuis – Schilders
+het houtrot|wood rot|word|Het Klokhuis – Schilders
+verrot|rotten|word|Het Klokhuis – Schilders
+de ondergrond|surface, base (underneath)|word|Het Klokhuis – Schilders
+de dakgoot|gutter (on a roof)|word|Het Klokhuis – Schilders
+behangen|to wallpaper|word|Het Klokhuis – Schilders
+de bescherming|protection|word|Het Klokhuis – Schilders
+het vak|trade, profession; school subject|word|Het Klokhuis – Schilders
+het vakwerk|skilled work, craftsmanship|word|Het Klokhuis – Schilders
+de klus|job, chore|word|Het Klokhuis – Schilders
+de vaardigheid (vaardigheden)|skill|word|Het Klokhuis – Schilders
+beoordelen|to judge, to assess|word|Het Klokhuis – Schilders
+slordig|sloppy, careless|word|Het Klokhuis – Schilders
+strak|neat, smooth; tight|word|Het Klokhuis – Schilders
+opknappen|to do up, to renovate|word|Het Klokhuis – Schilders
+het pand (panden)|building, property|word|Het Klokhuis – Schilders
+de fooi|tip; a tiny amount of money|word|Het Klokhuis – Schilders
+iemand overhoren|to test someone (on their homework)|word|Het Klokhuis – Schilders
+een likje verf|a lick of paint|idiom|Het Klokhuis – Schilders
+het moment van de waarheid|the moment of truth|idiom|Het Klokhuis – Schilders
+aan elkaar gewaagd zijn|to be well matched, equally good|idiom|Het Klokhuis – Schilders
+je het apelazarus schrikken|to get the fright of your life (informal)|idiom|Het Klokhuis – Schilders
+het zit in je genen|it's in your genes|idiom|Het Klokhuis – Schilders
+
 ## 2026-12-18-klokhuis|📺 Klokhuis: Brandwonden
 # klokhuis:VPWON_1369886
 de brandwond|burn (injury)|word|Het Klokhuis – Brandwonden
