@@ -67,8 +67,9 @@ function phList() {
     const tx = document.createElement('div'); tx.className = 'phtx';
     const nl = document.createElement('div'); nl.className = 'phnl'; nl.textContent = p.nl;
     const en = document.createElement('div'); en.className = 'phen' + (phState.test ? ' hide' : ''); en.textContent = p.en;
-    if (phState.test) { en.tabIndex = 0; en.setAttribute('role', 'button'); en.setAttribute('aria-label', 'Show translation'); const rev = () => en.classList.remove('hide'); en.onclick = rev; en.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); rev(); } }; }
-    tx.append(nl, en);
+    const hk = hookEl(p.nl); if (hk) hk.hidden = phState.test;
+    if (phState.test) { en.tabIndex = 0; en.setAttribute('role', 'button'); en.setAttribute('aria-label', 'Show translation'); const rev = () => { en.classList.remove('hide'); if (hk) hk.hidden = false; }; en.onclick = rev; en.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); rev(); } }; }
+    tx.append(nl, en); if (hk) tx.append(hk);
     const sp = document.createElement('button'); sp.className = 'phbtn'; sp.setAttribute('aria-label', 'Hear ' + p.nl);
     sp.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>'; sp.onclick = () => speakNl(p.nl);
     const st = document.createElement('button'); st.className = 'phbtn star'; const on = phSaved.has(p.nl);

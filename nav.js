@@ -635,6 +635,7 @@ function prReveal(card, it, good) {
   const r = mtEl('div', 'gtop'); r.append(mtEl('div', 'mtnl', it.nl), mtSpk(it.nl)); r.firstChild.style.flex = '1'; fb.append(r);
   if (it.alts && it.alts.length > 1) fb.append(mtEl('div', 'gen', 'Also right: ' + it.alts.slice(1).join(' · ')));
   if (it.why) fb.append(mtEl('p', 'gtip', it.why));
+  const hk = it.k.startsWith('w:') && hookEl(it.nl); if (hk) fb.append(hk);
   const row = mtEl('div', 'vrow mtbtns');
   if (good == null) {
     const no = mtEl('button', 'btn', "✗ Didn't know"), yes = mtEl('button', 'btn primary', '✓ I knew it');
