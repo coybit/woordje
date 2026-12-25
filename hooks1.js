@@ -369,4 +369,102 @@ terugkeren|"keren" is to turn a corner: turn back
 ik wens u het allerbeste|"I wish you the all-best"
 je aan de regels houden,regel,regels|a rule
 hoge ogen gooien|"ogen" are the eyes on the dice: high ones
+handboogschieten|a hand bow + shooting
+boog,bogen|a bow
+pijl,pijlen|🏹 a pile of arrows
+schieten|shoot
+pees,pezen|the piece of string you pull
+snaar,snaren|the strings under a snare drum
+richten|aim it right
+doel,doelen|win the duel: hit the target
+jacht|a yacht was first a fast ship for hunting pirates
+jagen|🐆 a jaguar hunts
+prooi|prey
+vijand|a fiend
+wapen|weapon
+gevecht|"vecht" is fight: they fought
+leger,legers|a legion
+ruiter,ruiters|rider
+deelnemer,deelnemers|"deel" + "nemen": one who takes part
+winnaar|=
+wedstrijd,wedstrijden|you bet (wed) on who wins the strife
+vereniging|"een" is one: many become one
+hulpmiddel,hulpmiddelen|help + middle: the means that helps
+uitdaging|"daag" like dagger: draw it to challenge someone
+elleboog|elbow
+schouder,schouders|shoulder
+rechtop|right up
+concentreren,zich concentreren|concentrate
+verslaafd|a slave to it
+tegelijk|"gelijk" is alike: at a like moment
+smaak te pakken hebben|"smaak" is taste, a smack of the lips
+gevoelige snaar raken|🎻 a string inside you is plucked
+jezelf voor schut zetten|you want to be shut away from the shame
+op het spel staan|"spel" is a game: it can be lost
+van kinds af aan|"kind" like kindergarten: from when you were a child
+huisdier,huisdieren|house + "dier", like deer: an animal in the house
+poes|puss
+miauwen|meow
+wild|=
+voorouder,voorouders|"voor" is before + elder
+gedrag|he's a drag: bad behaviour
+uiterlijk|your outer look
+vacht|🦊 a fox has a soft one
+geur|🧀 Gruyère has a strong one
+ongedierte|"on" is un + "dier" is animal: un-animals 🐀
+voorraad,voorraden|"voor" is before: got ready before you need it
+schuur,schuren|store your things there
+landbouw|land + build
+boerderij|a boor was once a farmer
+eigenaar,eigenaren|"eigen" is own
+verzorgen|"zorg" is care: take away the sorrow
+vrijwilliger|free + willing
+schattig|"schat" is treasure: a little treasure
+schuw|shy: "shoo!" and it's gone
+gevoelig|"voelen" is to feel: feels a lot
+aaien|"aye, aye," says the happy cat
+krabben|🦀 a crab scratches
+grommen|a grumbling dog
+kwispelen|🐕 the tail whispers "I'm happy"
+schamen,zich schamen|shame
+gezelschap|"gezellig" + -ship: nice company
+verwaarloosd|"loos" is -less: careless owner
+wennen aan|when you do it often, you're used to it
+kopjes geven|🐱 "kop" is head: it gives you little heads
+op jezelf leven|"zelf" is self: only yourself
+in je eentje|"een" is one: just one
+iets meteen doorhebben|"door" is through: you see through it
+sneeuwvlok,sneeuwvlokken|snowflake
+ijskristal,ijskristallen|ice + crystal
+waterdamp|water + damp
+bevriezen|freeze
+druppel,druppels|a droplet
+hoek,hoeken|a hook has a corner
+kleven|cleave to: stick to
+ontstaan|"staan" is to stand: it starts to stand
+stoofpeer,stoofperen|🍐 a pear on the stove
+kaneel|🥧 a cannelloni-shaped stick
+uitdelen|deal out, like cards
+armen|only their arms, nothing in them
+medemens|"mede" is with, like mate: a mate human
+samenleving|"samen" is same place + living: living together
+inzetten voor,zich inzetten voor|set yourself in it
+steunen|a stone wall supports the house
+bijdrage|"dragen" is to drag, carry: carry your bit
+waardering|"waard" is worth
+pleeggezin,pleeggezinnen|a family that pledges to care for you
+daklozenopvang|"dak" is roof + "loos" is -less: catches the roofless
+verzinnen|"zin" is a sentence: you make one up
+kunstmatig|"kunst" is art: made by art, not nature
+rijmen|rhyme
+expres|you express what you want
+verpesten|a pest ruins it
+pronken|🦚 prance about like a peacock
+voorschieten|"voor" is before: shoot the money ahead
+jeuken|yuck, it itches
+met de gebakken peren zitten|🍐 everyone left, you sit with the baked pears
+'m peren|🍐 disap-pear
+voor iemand opnemen|"opnemen" is take up: take up the fight
+in eerste instantie|in the first instance
+stoppen zijn doorgeslagen|⚡ the power stops
 `);

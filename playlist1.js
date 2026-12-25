@@ -225,6 +225,113 @@ een zachte g|the soft southern g|idiom|Guus Meeuwis – Het Is Een Nacht
 hoe werkt dat eigenlijk?|how does that actually work?|idiom|Het Klokhuis
 
 
+## 2026-12-24-klokhuis|📺 Klokhuis: Handboogschieten
+# klokhuis:VPWON_1365734
+het handboogschieten|archery|word|Het Klokhuis – Handboogschieten
+de boog (bogen)|bow; arch, curve|word|Het Klokhuis – Handboogschieten
+de pijl (pijlen)|arrow|word|Het Klokhuis – Handboogschieten
+schieten|to shoot|word|Het Klokhuis – Handboogschieten
+de pees (pezen)|bowstring; tendon|word|Het Klokhuis – Handboogschieten
+de snaar (snaren)|string (of an instrument)|word|Het Klokhuis – Handboogschieten
+richten|to aim|word|Het Klokhuis – Handboogschieten
+het doel (doelen)|target, goal|word|Het Klokhuis – Handboogschieten
+de jacht|hunt, hunting|word|Het Klokhuis – Handboogschieten
+jagen|to hunt|word|Het Klokhuis – Handboogschieten
+de prooi|prey|word|Het Klokhuis – Handboogschieten
+de vijand|enemy|word|Het Klokhuis – Handboogschieten
+het wapen|weapon|word|Het Klokhuis – Handboogschieten
+het gevecht|fight, battle|word|Het Klokhuis – Handboogschieten
+het leger (legers)|army|word|Het Klokhuis – Handboogschieten
+de ruiter (ruiters)|horse rider|word|Het Klokhuis – Handboogschieten
+de deelnemer (deelnemers)|participant|word|Het Klokhuis – Handboogschieten
+de winnaar|winner|word|Het Klokhuis – Handboogschieten
+de wedstrijd (wedstrijden)|match, competition|word|Het Klokhuis – Handboogschieten
+de vereniging|club, association|word|Het Klokhuis – Handboogschieten
+het hulpmiddel (hulpmiddelen)|aid, tool|word|Het Klokhuis – Handboogschieten
+de uitdaging|challenge|word|Het Klokhuis – Handboogschieten
+de elleboog|elbow|word|Het Klokhuis – Handboogschieten
+de schouder (schouders)|shoulder|word|Het Klokhuis – Handboogschieten
+rechtop|upright|word|Het Klokhuis – Handboogschieten
+zich concentreren|to concentrate|word|Het Klokhuis – Handboogschieten
+verslaafd (aan)|addicted (to)|word|Het Klokhuis – Handboogschieten
+tegelijk|at the same time|word|Het Klokhuis – Handboogschieten
+de smaak te pakken hebben|to have got a taste for it|idiom|Het Klokhuis – Handboogschieten
+een gevoelige snaar raken|to touch a sensitive chord, to move someone|idiom|Het Klokhuis – Handboogschieten
+jezelf voor schut zetten|to make a fool of yourself|idiom|Het Klokhuis – Handboogschieten
+op het spel staan|to be at stake|idiom|Het Klokhuis – Handboogschieten
+van kinds af aan|since childhood|idiom|Het Klokhuis – Handboogschieten
+
+## 2026-12-22-klokhuis|📺 Klokhuis: Katten
+# klokhuis:VPWON_1369832
+het huisdier (huisdieren)|pet|word|Het Klokhuis – Katten
+de poes|cat, pussycat|word|Het Klokhuis – Katten
+miauwen|to meow|word|Het Klokhuis – Katten
+wild|wild|word|Het Klokhuis – Katten
+de voorouder (voorouders)|ancestor|word|Het Klokhuis – Katten
+het gedrag|behaviour|word|Het Klokhuis – Katten
+het uiterlijk|appearance, looks|word|Het Klokhuis – Katten
+de vacht|fur, coat (of an animal)|word|Het Klokhuis – Katten
+de geur|smell, scent|word|Het Klokhuis – Katten
+het ongedierte|vermin, pests|word|Het Klokhuis – Katten
+de voorraad (voorraden)|stock, supply|word|Het Klokhuis – Katten
+de schuur (schuren)|barn, shed|word|Het Klokhuis – Katten
+de landbouw|agriculture, farming|word|Het Klokhuis – Katten
+de boerderij|farm|word|Het Klokhuis – Katten
+de eigenaar (eigenaren)|owner|word|Het Klokhuis – Katten
+verzorgen|to look after, to care for|word|Het Klokhuis – Katten
+de vrijwilliger|volunteer|word|Het Klokhuis – Katten
+schattig|cute, sweet|word|Het Klokhuis – Katten
+schuw|shy, easily frightened|word|Het Klokhuis – Katten
+gevoelig|sensitive|word|Het Klokhuis – Katten
+aaien|to stroke, to pet|word|Het Klokhuis – Katten
+krabben|to scratch|word|Het Klokhuis – Katten
+grommen|to growl|word|Het Klokhuis – Katten
+kwispelen|to wag (the tail)|word|Het Klokhuis – Katten
+zich schamen|to be ashamed|word|Het Klokhuis – Katten
+het gezelschap|company|word|Het Klokhuis – Katten
+verwaarloosd|neglected|word|Het Klokhuis – Katten
+wennen aan|to get used to|word|Het Klokhuis – Katten
+kopjes geven|to rub its head against you (of a cat)|idiom|Het Klokhuis – Katten
+op jezelf leven|to keep to yourself, to live on your own|idiom|Het Klokhuis – Katten
+in je eentje|on your own|idiom|Het Klokhuis – Katten
+iets meteen doorhebben|to catch on right away|idiom|Het Klokhuis – Katten
+
+## 2026-12-21-klokhuis|📺 Klokhuis: Kerst en sneeuw
+# klokhuis:VPWON_1369819
+de sneeuwvlok (sneeuwvlokken)|snowflake|word|Het Klokhuis – Kerst en sneeuw
+het ijskristal (ijskristallen)|ice crystal|word|Het Klokhuis – Kerst en sneeuw
+de waterdamp|water vapour|word|Het Klokhuis – Kerst en sneeuw
+bevriezen|to freeze|word|Het Klokhuis – Kerst en sneeuw
+de druppel (druppels)|drop (of liquid)|word|Het Klokhuis – Kerst en sneeuw
+de hoek (hoeken)|corner, angle|word|Het Klokhuis – Kerst en sneeuw
+kleven|to stick|word|Het Klokhuis – Kerst en sneeuw
+ontstaan|to come into being, to arise|word|Het Klokhuis – Kerst en sneeuw
+de stoofpeer (stoofperen)|stewing pear|word|Het Klokhuis – Kerst en sneeuw
+de kaneel|cinnamon|word|Het Klokhuis – Kerst en sneeuw
+uitdelen|to hand out|word|Het Klokhuis – Kerst en sneeuw
+de armen|poor people, the poor|word|Het Klokhuis – Kerst en sneeuw
+de medemens|fellow human being|word|Het Klokhuis – Kerst en sneeuw
+de samenleving|society|word|Het Klokhuis – Kerst en sneeuw
+zich inzetten voor|to work hard for, to commit to|word|Het Klokhuis – Kerst en sneeuw
+steunen|to support|word|Het Klokhuis – Kerst en sneeuw
+de bijdrage|contribution|word|Het Klokhuis – Kerst en sneeuw
+de waardering|appreciation|word|Het Klokhuis – Kerst en sneeuw
+het pleeggezin (pleeggezinnen)|foster family|word|Het Klokhuis – Kerst en sneeuw
+de daklozenopvang|homeless shelter|word|Het Klokhuis – Kerst en sneeuw
+verzinnen|to make up, to invent|word|Het Klokhuis – Kerst en sneeuw
+kunstmatig|artificial|word|Het Klokhuis – Kerst en sneeuw
+rijmen (op)|to rhyme (with)|word|Het Klokhuis – Kerst en sneeuw
+expres|on purpose|word|Het Klokhuis – Kerst en sneeuw
+verpesten|to ruin, to spoil|word|Het Klokhuis – Kerst en sneeuw
+pronken (met)|to show off|word|Het Klokhuis – Kerst en sneeuw
+voorschieten|to lend, to advance (money)|word|Het Klokhuis – Kerst en sneeuw
+jeuken|to itch|word|Het Klokhuis – Kerst en sneeuw
+met de gebakken peren zitten|to be left holding the baby, stuck with the problem|idiom|Het Klokhuis – Kerst en sneeuw
+'m peren|to clear off, to run away (informal)|idiom|Het Klokhuis – Kerst en sneeuw
+het voor iemand opnemen|to stand up for someone|idiom|Het Klokhuis – Kerst en sneeuw
+in eerste instantie|at first, initially|idiom|Het Klokhuis – Kerst en sneeuw
+de stoppen zijn doorgeslagen|the fuses have blown|idiom|Het Klokhuis – Kerst en sneeuw
+
 ## 2026-12-23-klokhuis|📺 Klokhuis: Schilders
 # klokhuis:VPWON_1362705
 de schilder|painter|word|Het Klokhuis – Schilders
