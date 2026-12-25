@@ -227,7 +227,7 @@ kapot|kaput: broken
 kassa|cash is paid here
 keelpijn|"keel" is گلو, throat + pine needles (pain)
 keer|a corner you turn, one more time
-kennen,kennis|"do you ken?": know
+kennen,kennis|🧑 Ken is a person I know
 kijken,kijk|peek, with a k
 kind,kinderen|the kindergarten is full of them
 klaar|all clear: ready
@@ -439,7 +439,7 @@ touwtjes|tow with a rope: strings
 traag|you drag along: slow
 trakteer|a treat, on me
 trap|trip on the stairs
-trekken|trek: pull
+trekken|on a trek you pull your suitcase
 triest|tristesse: sad
 trouwens|"true, once": by the way
 tuin|a town garden
@@ -520,7 +520,7 @@ wasmachine|=
 weer,weertje|weather, or "we're" here again
 weersverwachting|weather + waiting: forecast
 wees|=
-weet,weten|wit: know
+weet,weten|"Wait, I know this!"
 welk,welke|which
 wind|=
 winkel|in a wink you've spent it: shop

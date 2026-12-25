@@ -111,6 +111,12 @@ h1,h2{font-family:Newsreader,Georgia,serif;font-weight:600;margin:0}
 .vt .g{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;line-height:1.35}
 .vt .g span{color:var(--muted)}
 #vSearch{width:100%;min-height:48px;border-radius:12px;border:1.5px solid #B9BDC8;padding:0 14px;font:inherit;font-size:16px;margin:14px 0 10px;background:#fff}
+.vnote{font-size:14px;line-height:1.4;margin:6px 0 10px}
+.vnote .vn{display:flex;gap:8px;margin-top:5px}
+.vnote .lb{color:var(--muted)}
+.vnote .vx{margin:8px 0 0;font-size:15px}
+.vnote .vx b{color:var(--primary-d)}
+.vnote .tl{font-size:12px;color:var(--muted);white-space:nowrap}
 .vitem{background:var(--card);border-radius:14px;padding:4px 14px;margin-bottom:8px}
 .vitem summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;color:var(--muted)}
 .vitem summary b{font-family:Newsreader,serif;font-size:20px;color:var(--ink)}
@@ -695,7 +701,7 @@ body.notabs .tabbar{display:none}
   <div class="hgroup">
     <button class="hrow" id="btnGrammar"><span class="tico gram"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h6M4 12h10M4 18h6"/><path d="M14 6h6M18 18h2"/></svg></span><span class="tw"><b>How Dutch works</b><span>Why Dutch is built this way: word order, pronouns, er, passive, little words</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="libTenses"><span class="tico verbs"><svg class="icon" viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8"/></svg></span><span class="tw"><b>Tenses &amp; passive</b><span>Cheat sheet: every tense on one screen, and when to use zijn or hebben</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-    <button class="hrow" id="btnVerbs"><span class="tico verbs"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h16"/><path d="M17 10l3 2-3 2"/></svg></span><span class="tw"><b>Verbs</b><span>Look up or drill 250 verbs in present, past and perfect</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="hrow" id="btnVerbs"><span class="tico verbs"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h16"/><path d="M17 10l3 2-3 2"/></svg></span><span class="tw"><b>Verbs</b><span>Look up or drill 300 verbs in present, past and perfect</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <h2 class="hsect">You</h2>
   <p class="grule" style="margin:-2px 2px 8px">Your saved items, review and settings.</p>
@@ -769,6 +775,7 @@ body.notabs .tabbar{display:none}
       <div id="vGram" hidden></div>
       <div id="vFeedback" role="status"></div>
       <div id="vTip" hidden></div>
+      <div id="vNotes"></div>
       <div id="vTable"></div>
       </div>
       <div id="vDone" hidden>
@@ -1472,6 +1479,7 @@ if ('speechSynthesis' in window) speechSynthesis.addEventListener?.('voiceschang
 renderHome();
 </script>
 <script src="verbs.js"></script>
+<script src="verbs-notes.js"></script>
 <script src="phrases1.js"></script>
 <script src="phrases2.js"></script>
 <script src="phrases3.js"></script>

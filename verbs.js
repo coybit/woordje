@@ -1,7 +1,8 @@
 'use strict';
 /* Common Dutch verbs. Fields: infinitive | English | ik (present) | imperfect sg | imperfect pl (blank = sg+n)
    | past participle (- = none) | auxiliary (h = hebben, z = zijn; 2nd letter = also accepted)
-   | optional present override "ik/jij/hij/wij". Separable verbs are left out on purpose. */
+   | optional present override "ik/jij/hij/wij". Separable verbs
+   give the split forms ("sta op|stond op|stonden op|opgestaan"). Every verb also needs a line in verbs-notes.js. */
 const VERB_DATA = `
 zijn|to be|ben|was|waren|geweest|z|ben/bent/is/zijn
 hebben|to have|heb|had|hadden|gehad|h|heb/hebt/heeft/hebben
@@ -64,7 +65,7 @@ kosten|to cost|kost|kostte||gekost|h
 winnen|to win|win|won|wonnen|gewonnen|h
 verliezen|to lose|verlies|verloor|verloren|verloren|h
 vallen|to fall|val|viel|vielen|gevallen|z
-stoppen|to stop|stop|stopte||gestopt|h
+stoppen|to stop|stop|stopte||gestopt|zh
 wachten|to wait|wacht|wachtte||gewacht|h
 proberen|to try|probeer|probeerde||geprobeerd|h
 helpen|to help|help|hielp|hielpen|geholpen|h
@@ -80,7 +81,7 @@ hangen|to hang|hang|hing|hingen|gehangen|h
 ontmoeten|to meet|ontmoet|ontmoette||ontmoet|h
 kennen|to know (a person)|ken|kende||gekend|h
 herkennen|to recognise|herken|herkende||herkend|h
-vergeten|to forget|vergeet|vergat|vergaten|vergeten|h
+vergeten|to forget|vergeet|vergat|vergaten|vergeten|zh
 onthouden|to remember (keep in mind)|onthoud|onthield|onthielden|onthouden|h
 herinneren|to remind, to remember|herinner|herinnerde||herinnerd|h
 geloven|to believe|geloof|geloofde||geloofd|h
@@ -253,11 +254,64 @@ treffen|to meet, to hit|tref|trof|troffen|getroffen|h
 knijpen|to pinch, to squeeze|knijp|kneep|knepen|geknepen|h
 ontwerpen|to design|ontwerp|ontwierp|ontwierpen|ontworpen|h
 bedenken|to think up, to devise|bedenk|bedacht|bedachten|bedacht|h
+noemen|to name, to mention|noem|noemde||genoemd|h
+hoeven|to need to (mostly with niet)|hoef|hoefde||gehoeven|h
+melden|to report|meld|meldde||gemeld|h
+tonen|to show|toon|toonde||getoond|h
+bepalen|to decide, to determine|bepaal|bepaalde||bepaald|h
+regelen|to arrange|regel|regelde||geregeld|h
+leveren|to deliver, to supply|lever|leverde||geleverd|h
+ontwikkelen|to develop|ontwikkel|ontwikkelde||ontwikkeld|h
+roken|to smoke|rook|rookte||gerookt|h
+vullen|to fill|vul|vulde||gevuld|h
+herhalen|to repeat|herhaal|herhaalde||herhaald|h
+vertalen|to translate|vertaal|vertaalde||vertaald|h
+verwijderen|to remove|verwijder|verwijderde||verwijderd|h
+bedanken|to thank (someone)|bedank|bedankte||bedankt|h
+opstaan|to get up|sta op|stond op|stonden op|opgestaan|z
+aankomen|to arrive|kom aan|kwam aan|kwamen aan|aangekomen|z
+aannemen|to accept, to assume|neem aan|nam aan|namen aan|aangenomen|h
+aanbieden|to offer|bied aan|bood aan|boden aan|aangeboden|h
+aangeven|to indicate, to hand|geef aan|gaf aan|gaven aan|aangegeven|h
+aanpassen|to adapt, to adjust|pas aan|paste aan|pasten aan|aangepast|h
+aanzetten|to turn on|zet aan|zette aan|zetten aan|aangezet|h
+opnemen|to pick up (the phone), to record|neem op|nam op|namen op|opgenomen|h
+uitvoeren|to carry out|voer uit|voerde uit|voerden uit|uitgevoerd|h
+afsluiten|to lock, to close off|sluit af|sloot af|sloten af|afgesloten|h
+toevoegen|to add|voeg toe|voegde toe|voegden toe|toegevoegd|h
+toestaan|to allow|sta toe|stond toe|stonden toe|toegestaan|h
+vaststellen|to establish, to determine|stel vast|stelde vast|stelden vast|vastgesteld|h
+voorstellen|to propose, to introduce|stel voor|stelde voor|stelden voor|voorgesteld|h
+oplossen|to solve|los op|loste op|losten op|opgelost|h
+uitgeven|to spend, to publish|geef uit|gaf uit|gaven uit|uitgegeven|h
+opgeven|to give up|geef op|gaf op|gaven op|opgegeven|h
+meemaken|to experience, to go through|maak mee|maakte mee|maakten mee|meegemaakt|h
+meenemen|to take along|neem mee|nam mee|namen mee|meegenomen|h
+meedoen|to join in|doe mee|deed mee|deden mee|meegedaan|h
+uitnodigen|to invite|nodig uit|nodigde uit|nodigden uit|uitgenodigd|h
+uitspreken|to pronounce|spreek uit|sprak uit|spraken uit|uitgesproken|h
+afspreken|to agree, to arrange to meet|spreek af|sprak af|spraken af|afgesproken|h
+uitleggen|to explain|leg uit|legde uit|legden uit|uitgelegd|h
+nadenken|to think (it over)|denk na|dacht na|dachten na|nagedacht|h
+ophalen|to pick up, to collect|haal op|haalde op|haalden op|opgehaald|h
+toenemen|to increase|neem toe|nam toe|namen toe|toegenomen|z
+invullen|to fill in|vul in|vulde in|vulden in|ingevuld|h
+terugkomen|to come back|kom terug|kwam terug|kwamen terug|teruggekomen|z
+weggaan|to go away, to leave|ga weg|ging weg|gingen weg|weggegaan|z
+doorgaan|to go on, to continue|ga door|ging door|gingen door|doorgegaan|z
+ophouden|to stop, to quit|houd op|hield op|hielden op|opgehouden|z
+uitmaken|to matter, to break up|maak uit|maakte uit|maakten uit|uitgemaakt|h
+schoonmaken|to clean|maak schoon|maakte schoon|maakten schoon|schoongemaakt|h
+opruimen|to tidy up|ruim op|ruimde op|ruimden op|opgeruimd|h
+opvallen|to stand out, to be noticed|val op|viel op|vielen op|opgevallen|z
 `;
 
 const VERBS = VERB_DATA.trim().split('\n').map((l) => {
   const f = l.split('|');
-  return { inf: f[0], en: f[1], ik: f[2], sg: f[3], pl: f[4] || f[3] + 'n', pp: f[5] === '-' ? '' : f[5], aux: f[6], ov: f[7] || '' };
+  const v = { inf: f[0], en: f[1], ik: f[2], sg: f[3], pl: f[4] || f[3] + 'n', pp: f[5] === '-' ? '' : f[5], aux: f[6], ov: f[7] || '' };
+  // separable verb: keep the prefix, and the plain verb underneath (opstaan = op + staan)
+  if (v.ik.includes(' ')) { const w = (x) => x.split(' ')[0]; v.pre = v.ik.split(' ')[1]; v.base = { inf: v.inf.slice(v.pre.length), ik: w(v.ik), sg: w(v.sg), pl: w(v.pl), pp: v.pp.slice(v.pre.length), aux: v.aux, ov: '', part: true }; }
+  return v;
 });
 
 const SUBJ = ['ik', 'jij', 'hij', 'wij'];
@@ -266,6 +320,7 @@ const TENSES = [{ id: 'present', label: 'Present' }, { id: 'imperfect', label: '
 const T_LABEL = Object.fromEntries(TENSES.map(t => [t.id, t.label]));
 
 function accepted(v, t, i) {
+  if (v.pre && (t === 'present' || t === 'imperfect')) return accepted(v.base, t, i).map(a => a + ' ' + v.pre);
   if (t === 'present') { if (v.ov) return [v.ov.split('/')[i]]; const j = v.ik.endsWith('t') ? v.ik : v.inf.endsWith('aan') ? v.ik + 'at' : v.ik + 't'; return [[v.ik, j, j, v.inf][i]]; }
   if (t === 'imperfect') return [i === 3 ? v.pl : v.sg];
   return v.aux.split('').map(a => AUXF[a][t][i] + ' ' + v.pp);
@@ -314,9 +369,9 @@ function pickQuestion() {
 function vStat() { $('#vStat').textContent = vState.total ? vState.right + ' of ' + vState.total + ' correct this session' + (vState.skipped ? ' · ' + vState.skipped + ' skipped' : '') : VERBS.length + ' verbs · type the form and press Check'; }
 /* ---------- grammar help and tips ---------- */
 const GRAM = {
-  present: ['<b>Present tense</b>', 'ik = the stem (the infinitive without -en).', 'jij and hij = stem + t. If the stem already ends in -t, nothing is added.', 'wij = the infinitive.', 'With inversion, jij drops the -t: <i>Werk jij?</i>'],
+  present: ['<b>Present tense</b>', 'ik = the stem (the infinitive without -en).', 'jij and hij = stem + t. If the stem already ends in -t, nothing is added.', 'wij = the infinitive.', 'With inversion, jij drops the -t: <i>Werk jij?</i>', 'Separable verbs: the first part goes to the end (<i>opstaan: ik sta op</i>).'],
   imperfect: ['<b>Imperfect (simple past)</b>', 'Regular verbs: stem + -te or -de (plural -ten / -den). Use -te when the stem ends in t, k, f, s, ch or p (<i>\'t kofschip</i>), otherwise -de.', 'Strong verbs change their vowel instead (<i>zitten: zat, zaten</i>), and the plural can differ from the singular.', 'ik, jij and hij always share the same form.'],
-  perfect: ['<b>Perfect (present perfect)</b>', 'hebben or zijn in the present + the past participle at the end: <i>Ik heb gewerkt.</i>', 'Most verbs take hebben. Verbs of movement to a place or change of state take zijn (<i>gaan, komen, worden, blijven</i>).', 'Regular participle: ge- + stem + t/d. Verbs starting with be-, ge-, ver-, ont-, her- or er- get no extra ge-.'],
+  perfect: ['<b>Perfect (present perfect)</b>', 'hebben or zijn in the present + the past participle at the end: <i>Ik heb gewerkt.</i>', 'Most verbs take hebben. Verbs of movement to a place or change of state take zijn (<i>gaan, komen, worden, blijven</i>).', 'Regular participle: ge- + stem + t/d. Verbs starting with be-, ge-, ver-, ont-, her- or er- get no extra ge-.', 'Separable verbs put ge- in the middle: <i>opstaan, opgestaan</i>.'],
   pastperfect: ['<b>Past perfect</b>', 'had or was (imperfect of hebben / zijn) + the past participle at the end.', 'Use it for something that happened before another moment in the past: <i>Ik had gegeten toen hij kwam.</i>', 'Same participle and same hebben/zijn choice as in the perfect.']
 };
 const NOTES = {
@@ -337,15 +392,23 @@ const NOTES = {
   blijven: 'Blijven always takes zijn: ben gebleven.',
   gebeuren: 'Gebeuren takes zijn and has no ge-: is gebeurd.'
 };
+const BOTH = {
+  vergeten: 'Usually zijn when it slipped your mind (ik ben je naam vergeten). Hebben also occurs, mainly when you neglected to do something.',
+  stoppen: 'Zijn when you quit or come to a stop (ik ben gestopt), hebben when you stop something (ik heb de auto gestopt).'
+};
 const infStem = (v) => /en$/.test(v.inf) ? v.inf.slice(0, -2) : v.inf.slice(0, -1);
 const kofschip = (stem) => /(t|k|f|s|ch|p|x|c)$/.test(stem);
 const isRegular = (v) => /(te|de)$/.test(v.sg) && v.pl === v.sg + 'n';
 function gramTip(q) {
-  const v = q.v, out = [], st = infStem(v);
-  if (NOTES[v.inf]) out.push(NOTES[v.inf]);
+  if (q.v.pre) {
+    const v = q.v, split = q.t === 'present' || q.t === 'imperfect';
+    return ['Separable verb: ' + v.pre + ' + ' + v.base.inf + '. ' + (split ? 'The part ' + v.pre + ' goes to the end: ' + accepted(v, q.t, q.i)[0] + '.' : 'ge- goes in the middle: ' + v.pp + '.')].concat(gramTip({ v: v.base, t: q.t, i: q.i }));
+  }
+  const v = q.v, out = [], st = infStem(v), noted = !v.part && NOTES[v.inf];
+  if (noted) out.push(NOTES[v.inf]);
   if (q.t === 'present') {
-    if (/aan$/.test(v.inf) && !NOTES[v.inf]) out.push('Short irregular verb: ' + v.ik + ', ' + v.ik + 'at. The long vowel is doubled again before -t.');
-    if (!v.ov && !/aan$/.test(v.inf) && !NOTES[v.inf]) {
+    if (/aan$/.test(v.inf) && !noted) out.push('Short irregular verb: ' + v.ik + ', ' + v.ik + 'at. The long vowel is doubled again before -t.');
+    if (!v.ov && !/aan$/.test(v.inf) && !noted) {
       if (q.i === 3) out.push('wij always uses the infinitive: ' + v.inf + '.');
       else if (q.i === 0) out.push('ik is the bare stem: ' + v.inf + ' → ' + v.ik + '.');
       else out.push(v.ik.endsWith('t') ? 'The stem already ends in -t, so jij and hij add nothing: ' + v.ik + '.' : 'jij and hij add -t to the stem: ' + v.ik + 't.');
@@ -370,9 +433,10 @@ function gramTip(q) {
       if (/[td]$/.test(st)) out.push('The stem already ends in ' + st.slice(-1) + ', so no extra letter is added.');
     } else out.push('Strong (irregular) participle: ' + v.pp + (/en$/.test(v.pp) ? ', ending in -en. Learn it with the imperfect.' : '.'));
     if (!hasGe) out.push('No ge- here: verbs with an unstressed prefix (be-, ge-, ver-, ont-, her-, er-) skip it.');
-    if (v.aux.length > 1) out.push('Both helper verbs occur: hebben for the activity (ik heb gelopen), zijn when you travel to a destination (ik ben naar huis gelopen).');
-    else if (v.aux === 'z' && !NOTES[v.inf]) out.push('This verb takes zijn: it expresses movement to a place or a change of state.');
-    else if (v.aux === 'h' && !NOTES[v.inf]) out.push('This verb takes hebben, like most verbs.');
+    if (BOTH[v.inf]) out.push(BOTH[v.inf]);
+    else if (v.aux.length > 1) out.push('Both helper verbs occur: hebben for the activity (ik heb gelopen), zijn when you travel to a destination (ik ben naar huis gelopen).');
+    else if (v.aux === 'z' && !noted) out.push('This verb takes zijn: it expresses movement to a place or a change of state.');
+    else if (v.aux === 'h' && !noted) out.push('This verb takes hebben, like most verbs.');
     if (q.t === 'pastperfect') out.push('Past perfect = ' + (v.aux[0] === 'h' ? 'had' : 'was') + ' + participle, used for something that happened before another past moment.');
   }
   return out;
@@ -382,6 +446,7 @@ function showTip(q) { const tips = gramTip(q); const box = $('#vTip'); box.hidde
 
 /* ---------- hints ---------- */
 function hintClue(q) {
+  if (q.v.pre) return 'Separable: ' + (q.t === 'present' || q.t === 'imperfect' ? q.v.pre + ' goes to the end. ' : 'ge- goes in the middle. ') + (q.t === 'present' && q.i === 3 ? '' : hintClue({ v: q.v.base, t: q.t, i: q.i }));
   const v = q.v, regular = /(te|de)$/.test(v.sg) && v.pl === v.sg + 'n';
   if (q.t === 'present') return v.ov ? 'Irregular present tense.' : q.i === 3 ? 'Same as the infinitive.' : q.i === 0 ? 'The stem: drop -en (mind the spelling).' : 'The stem + t.';
   if (q.t === 'imperfect') return (regular ? 'Regular: stem + te/de' : 'Irregular: the vowel changes') + (q.i === 3 ? ', plural ends in -en.' : '.');
@@ -414,7 +479,7 @@ function nextQuestion(keepFocus) {
   const q = pickQuestion(); vState.q = q; vState.answered = false; vState.hint = 0;
   $('#vTip').hidden = true; $('#vGram').hidden = true; $('#vGramBtn').textContent = 'Grammar'; $('#vGramBtn').setAttribute('aria-expanded', 'false');
   $('#vHintText').textContent = ''; $('#vHint').textContent = 'Hint'; $('#vHint').disabled = false; $('.hintline').hidden = false;
-  $('#vFeedback').textContent = ''; $('#vFeedback').className = ''; $('#vTable').textContent = '';
+  $('#vFeedback').textContent = ''; $('#vFeedback').className = ''; $('#vNotes').textContent = ''; $('#vTable').textContent = '';
   const inp = $('#vInput'); inp.value = ''; inp.disabled = false; inp.className = '';
   if (!q) { $('#vEn').textContent = ''; $('#vInf').textContent = 'Pick at least one tense'; $('#vPrompt').textContent = ''; $('#vBtn').disabled = true; return; }
   $('#vBtn').disabled = false; $('#vBtn').textContent = 'Check';
@@ -436,6 +501,7 @@ function checkAnswer() {
   vState.answered = true; $('#vInput').className = ok ? 'ok' : 'bad';
   const fb = $('#vFeedback'); fb.className = ok ? 'ok' : 'bad';
   fb.textContent = ok ? (hinted ? 'Correct, with a hint. It will come back soon. ' : 'Correct! ') + SUBJ[q.i] + ' ' + acc[0] : 'Not quite. ' + SUBJ[q.i] + ' ' + acc.join(' / ');
+  $('#vNotes').textContent = ''; const n = verbNotes(q.v); if (n) $('#vNotes').appendChild(n);
   $('#vTable').textContent = ''; $('#vTable').appendChild(verbTable(q.v));
   $('#vBtn').textContent = vState.rn >= ROUND ? 'Finish' : 'Next'; vStat();
 }
@@ -448,7 +514,7 @@ function renderBrowse() {
   for (const v of items) {
     const d = document.createElement('details'); d.className = 'vitem';
     const s = document.createElement('summary'); const b = document.createElement('b'); b.textContent = v.inf; s.append(b, ' ' + v.en); d.appendChild(s);
-    d.addEventListener('toggle', () => { if (d.open && !d.querySelector('.vt')) d.appendChild(verbTable(v)); });
+    d.addEventListener('toggle', () => { if (d.open && !d.querySelector('.vt')) d.append(...[verbNotes(v), verbTable(v)].filter(Boolean)); });
     list.appendChild(d);
   }
 }

@@ -287,7 +287,7 @@ function coursePaths() {
   G.push({ name: 'Passive', items: PV_STEPS.map(s => ({ k: 'g:v:' + s.id, t: 'Step ' + s.n + ': ' + s.name, lv: s.lv, sub: s.gist, ref: 'v:' + s.id, quiz: 'pv:' + s.id })) });
   G.push({ name: 'Linking words', items: LINK.map((c, i) => ({ k: 'g:k:' + i, t: c.t, lv: c.lv, ref: 'k:' + i, quiz: 'link' })) });
   G.push({ name: 'Little words', items: LITTLE.map((c, i) => ({ k: 'g:l:' + i, t: c.t, lv: c.lv, ref: 'l:' + i, quiz: 'little' })) });
-  G.push({ name: 'Verbs and tenses', items: [{ k: 'g:t', t: 'Tenses and the passive', ref: 't' }, { k: 'g:vb', t: 'Verb forms: 250 verbs', sub: 'Present, past and perfect', learn: () => $('#btnVerbs').onclick() }] });
+  G.push({ name: 'Verbs and tenses', items: [{ k: 'g:t', t: 'Tenses and the passive', ref: 't' }, { k: 'g:vb', t: 'Verb forms: 300 verbs', sub: 'Present, past and perfect', learn: () => $('#btnVerbs').onclick() }] });
   cPaths = { w: W, g: G }; return cPaths;
 }
 function wordQs(pool) {
@@ -427,7 +427,7 @@ function renderCatMore(p) {
     group('Drills', [
       hubRow('5-minute mix', '10 quick questions at ' + userLevel() + ': er, word order, little words' + (LEVELS.indexOf(userLevel()) ? ', passive' : ''), () => navOpen(startMix), '<svg class="icon" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>', 'mt'),
       wl ? hubRow('Weak spots', wl + (wl === 1 ? ' question' : ' questions') + ' you missed before', () => navOpen(startWeak), null) : null,
-      hubRow('Verb forms', 'Present, past and perfect of 250 verbs', () => navOpen(() => $('#btnVerbs').onclick()), I.rv, 'verbs')
+      hubRow('Verb forms', 'Present, past and perfect of 300 verbs', () => navOpen(() => $('#btnVerbs').onclick()), I.rv, 'verbs')
     ]);
     const more = mtEl('details', 'lnmore'); more.append(mtEl('summary', null, 'Quiz one topic'));
     const gr = mtEl('div', 'hgroup');
