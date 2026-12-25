@@ -333,12 +333,30 @@ let vScore = lsGet('woordje.verbs', {});   // inf -> tense -> [right, wrong]
 const vGet = (inf, t) => (vScore[inf] && vScore[inf][t]) || [0, 0];
 function vRecord(inf, t, ok) { const a = vGet(inf, t).slice(); a[ok ? 0 : 1]++; (vScore[inf] = vScore[inf] || {})[t] = a; lsSet('woordje.verbs', vScore); }
 
+/* ---------- irregular verbs ---------- */
+// the tenses a verb does not form by the regular rules, e.g. drinken: imperfect + perfect, bakken: perfect only
+function irregular(verb) {
+  const v = verb.base || verb, out = [];
+  if (v.ov) out.push('present');
+  if (!isRegular(v)) out.push('imperfect');
+  if (v.pp && !(isRegular(v) && /[td]$/.test(v.pp)) && !['ge', ''].some(g => [g + v.ik + 'd', g + v.ik + 't'].includes(v.pp))) out.push('perfect');
+  return out;
+}
+// what to learn by heart: "dronk, dronken, heb gedronken"
+function irregularForms(v) {
+  const irr = irregular(v), out = [];
+  if (irr.includes('present')) out.push([...new Set([0, 1, 2, 3].map(i => accepted(v, 'present', i)[0]))].join(', '));
+  if (irr.includes('imperfect')) out.push([...new Set([v.sg, v.pl])].join(', '));
+  if (irr.includes('perfect')) out.push(accepted(v, 'perfect', 0)[0]);
+  return out.join(' · ');
+}
+
 /* ---------- table ---------- */
 function verbTable(v) {
-  const box = document.createElement('div'); box.className = 'vt';
+  const box = document.createElement('div'); box.className = 'vt'; const irr = irregular(v);
   for (const t of TENSES) {
     if (!hasTense(v, t.id)) continue;
-    const h = document.createElement('div'); h.className = 'tn'; h.textContent = t.label; box.appendChild(h);
+    const h = document.createElement('div'); h.className = 'tn'; h.textContent = t.label + (irr.includes(t.id === 'pastperfect' ? 'perfect' : t.id) ? ' ⚠️' : ''); box.appendChild(h);
     const g = document.createElement('div'); g.className = 'g';
     for (let i = 0; i < 4; i++) { const c = document.createElement('div'); const b = document.createElement('span'); b.textContent = SUBJ[i] + ' '; c.append(b, accepted(v, t.id, i)[0]); g.appendChild(c); }
     box.appendChild(g);
@@ -511,10 +529,16 @@ function renderBrowse() {
   const term = normA($('#vSearch').value), list = $('#vList'); list.textContent = '';
   const items = VERBS.filter(v => !term || normA(v.inf).includes(term) || normA(v.en).includes(term));
   if (!items.length) { list.innerHTML = '<div class="empty">No verbs match.</div>'; return; }
+  const key = document.createElement('p'); key.className = 'vkey'; key.textContent = '⚠️ = irregular verb'; list.appendChild(key);
   for (const v of items) {
     const d = document.createElement('details'); d.className = 'vitem';
     const s = document.createElement('summary'); const b = document.createElement('b'); b.textContent = v.inf; s.append(b, ' ' + v.en); d.appendChild(s);
-    d.addEventListener('toggle', () => { if (d.open && !d.querySelector('.vt')) d.append(...[verbNotes(v), verbTable(v)].filter(Boolean)); });
+    const irr = irregular(v).length > 0;
+    if (irr) { const w = document.createElement('span'); w.className = 'virr'; w.textContent = '⚠️'; w.setAttribute('role', 'img'); w.setAttribute('aria-label', 'irregular'); w.title = 'Irregular verb'; s.appendChild(w); }
+    d.addEventListener('toggle', () => { if (!d.open || d.querySelector('.vt')) return;
+      if (irr) { const p = document.createElement('p'); p.className = 'virrf'; const f = document.createElement('b'); f.lang = 'nl'; f.textContent = irregularForms(v); p.append('⚠️ Irregular: ', f); d.appendChild(p); }
+      d.append(...[verbNotes(v), verbTable(v)].filter(Boolean));
+    });
     list.appendChild(d);
   }
 }
