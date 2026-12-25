@@ -1,470 +1,473 @@
 /* Memory hooks (keyword method) for Playlist words. One short clue per word: it sounds like the Dutch
    and leads to the meaning. Line format: word,other form|clue. Leave out de/het. A clue of "=" means
-   the word is (almost) the same in English. Phrases use the clue of the hardest word in them. */
+   the word is (almost) the same in English. Phrases use the clue of the hardest word in them.
+   What makes a good clue: a concrete thing that sounds like the Dutch word (its first sound above all), doing something
+   to the meaning in one odd, moving scene, under 80 characters. Easy look-alikes (vis, fish) stay plain on purpose, so
+   the odd ones stand out. */
 window.HOOK_PARTS = window.HOOK_PARTS || [];
 window.HOOK_PARTS.push(`
 duur|دور, the price is out of reach
 wachten,wacht|وقت, waiting takes time
-pijn|🌲 pine needles hurt
-vraag,vragen|🐸 a frog asks "whaaat?"
+pijn|🌲 a pine tree falls on your toe: pain
+vraag,vragen|🐸 a frog puts its hand up in class: "vraaag!"
 mengen|mingle, people mixing at a party
-koor|chorus, a choir sings it
-fles|flask, a kind of bottle
-troosten|trust, you comfort someone who trusts you
-roof|the robber came in through the roof
-handhaven|"hand" + "have", police have the rules in hand
-dakloos|"dak" is roof + "loos" is -less: roofless
-baan|the job you've been bound to
-staatsbezoek|state + "be-seek": a head of state comes to seek you out
-lekker|lick, so tasty you lick your lips
-elkaar,voor elkaar|each other's car: we share
+koor|the choir sings to the apple's core, until only pips are left
+fles|a flask with a message in it: a bottle
+troosten|you hand a crying friend warm toast: comfort
+roof|the robber drops in through the roof and is gone
+handhaven|a policeman's hand grabs you: "I have you!"
+dakloos|"dak" is roof, "loos" is less: it rains into your bed
+baan|the boss ties you to the desk: bound to your job
+staatsbezoek|the king comes "be-seeking" you with 40 cars: state visit
+lekker|so tasty you lick the plate, then the table
+elkaar,voor elkaar|we push each other's car out of the mud
 kerstdiner|Christ + dinner
 cadeau|کادو, the same word in Farsi
-verlanglijstje|longing + list: a list of what you long for
-feestdagen|feast + days
-kerncentrale|kernel + central: the power is in the kernel of the atom
-eenzaamheid,eenzaam|"een" is one: being just one
+verlanglijstje|a list so long it rolls out of the door: all you long for
+feestdagen|days of one long feast: your belt pops open
+kerncentrale|crack a corn kernel and a whole city lights up
+eenzaamheid,eenzaam|"een" is one: one chair, one plate, one candle
 roze|🌹 a rose is pink
-sluiten,mijn ogen sluiten,sluit,gesloten|a sluice gate closes
-lijp|a crazy person leaps about
-antwoord|answer + word: the word you give back
-raden,raadt|a riddle, you have to guess
-overleden|over: the life is over
-nieuwslezer|news + "lezer" (reader)
-afscheid,afscheid nemen|"scheid" is like skate: you skate away, waving goodbye
-reclame|an advert proclaims "buy me!"
-gezellig|a cosy cellar with candles and friends
-kamer|chamber: a room, or a house of parliament
-links / rechts|"rechts" is right, so "links" is what's left
-meerderheid|"meer" is more: the side with more
-verdachte|"dacht" is thought: the one they thought did it
-rechtszaak|"recht" is right: a court decides who is right
-beveiliger|"veilig" is safe: the one who keeps you safe
+sluiten,mijn ogen sluiten,sluit,gesloten|the sluice gate slams shut
+lijp|he leaps on the table and barks: crazy
+antwoord|an ant whispers the word you need: the answer
+raden,raadt|a masked man asks a riddle: guess or die
+overleden|the doctor lets go of the hand: "it's over"
+nieuwslezer|a man in a tie reads the news to a laser beam
+afscheid,afscheid nemen|she skates off, waving, smaller and smaller: goodbye
+reclame|a man on a box screams "I proclaim: buy it!"
+gezellig|خ! even clearing your throat sounds cosy in this candle-lit cellar
+kamer|parliament argues in your bedchamber
+links / rechts|the right hand grabs everything, "links" gets what's left
+meerderheid|"meer" is more: the side of the boat with more people tips it
+verdachte|"dacht" is thought: everyone turns and thinks "it was him"
+rechtszaak|the judge pulls who is right out of a sack
+beveiliger|a giant in a veil blocks the door: security
 bubbels|=
-moet dat nou?,moet|must, "must that now?"
-feestje,feest|feast, a party with food
-kerststal|Christ + stall: the stable where he was born
-herder|he herds the sheep
-verteller|the one who tells
-stemmen,stemt|"stem" is voice: voting gives you a voice
-stem|a flower's stem holds it up, your voice holds up the song
+moet dat nou?,moet|mum at your door: "MUST you, NOW?"
+feestje,feest|a feast, and someone is dancing on the table
+kerststal|Christ in a stall, a cow licking his feet
+herder|he has herded so many sheep that he bleats
+verteller|the teller tells, and nobody blinks
+stemmen,stemt|your voice ("stem") falls into the ballot box: vote
+stem|a flower's stem opens its mouth and sings: voice
 lijst|=
-liedje|a lead singer sings it
-vuurwerkverbod|fire + work + forbid
-jaarwisseling|year + whistle: whistling fireworks as the year changes
-grens|a guard growls "grrr" at the border
-afsteken|"steken" is to stick: stick a match to it and off it goes
-toch|tough, I'm doing it anyway
-belasting|the tax that lasts and lasts
-spaargeld|spare + gold: gold you can spare
+liedje|the lead singer forgets the words, the crowd sings the song
+vuurwerkverbod|"vuurwerk" is fire-work: a cop sits on the rocket, forbidden
+jaarwisseling|the old year gets a whistle: off the pitch, new year on!
+grens|the guard dog says "grrr" at the border
+afsteken|stick a match to it and run!
+toch|they said no, but you're tough and go anyway
+belasting|the tax man sits on your back, and he lasts and lasts
+spaargeld|spare gold hidden in a sock
 Eerste Kamer|first + chamber
-avond|evening, say it as "avening"
-samen|same, together in the same place
-thuis|"t' house": at the house
+avond|the sun sinks into the oven: evening
+samen|two people in the same jumper: together
+thuis|t'house: shoes off, you're home
 winnen,wint|=
-uitkering|"uit" is out + caring: money paid out to care for you
-verzorgingshuis|"zorg" is care + house
-oma|👵 "Oh ma!", your ma's ma
-meezingen|"mee" is with me: sing with me
-uitleveren|out + deliver: deliver him out of the country
-ruil,ruilen|a royal swap: my crown for your hat
-druk|a truck presses down on you
-kinderopvang|kinder(garten): it catches ("vang") the children
-toeslag|"toe" is to: a slab of money added to yours
-terugbetalen|"terug" is back + "betalen" is pay
-er zijn voor iemand|"there" for someone
-schuld|you should pay it back
-afbetalen|pay it off
-wijk|a noisy neighbour wakes the whole wijk
+uitkering|a caring hand comes out of the wall with money
+verzorgingshuis|"zorg" is care: a house where Grandma gets breakfast in bed
+oma|"Oh ma!" says Mum when her own ma arrives
+meezingen|sing with me, even the dog joins in
+uitleveren|he is delivered abroad in a box, with a stamp on: extradited
+ruil,ruilen|a royal swap: my crown for your burger
+druk|a truck parks on your chest: pressure
+kinderopvang|"vang" is catch: children jump, you catch them all day
+toeslag|the state slaps extra money on your table
+terugbetalen|tug the money out of my pocket: pay back
+er zijn voor iemand|3 a.m., it's raining, and you're there at the door
+schuld|you should have paid: a man stands at the door
+afbetalen|pay a little off, and one chain falls off
+wijk|a rooster wakes the whole wijk
 Glazen Huis|=
-goede doel|"doel" is goal: a good goal
-brandwond,brandwonden|branding iron + wound
+goede doel|a goal, and the whole stadium throws money for charity
+brandwond,brandwonden|a branding iron on your arm: a burn wound
 pech,pech hebben,pech onderweg|پخ! bad luck jumps out and scares you
-asiel|asylum for animals
-overkomen|it comes over you
-ministerraad|ministers + "raad", they read the plans together
-begroting|"groot" is great: how great can the spending be?
-kroegquiz,kroeg|a crew hugs and drinks in the pub
-samenvatten|"samen" is together: put it all together in one vat
-jaaroverzicht|year + over + sight: looking over the year
-zij|she, with a z
-geloven in,geloof,heilig geloven in|"love" is inside: believe in what you love
+asiel|a dog at the counter asks for asylum
+overkomen|a piano comes over your head: it happens to you
+ministerraad|ministers in a circle, all told to read
+begroting|the pile of bills has grown too "groot" (big): the budget
+kroegquiz,kroeg|the crew argues over question 7 in the pub
+samenvatten|a whole book squeezed into the same small vat
+jaaroverzicht|from a balloon you see over the whole year
+zij|"She? Zay is late again"
+geloven in,geloof,heilig geloven in|"love" is inside it: you believe the one you love
 mij|=
-cabaretier|he performs in a cabaret
-optreden|"treden" is to tread: tread up onto the stage
-zenuwachtig|your sinews (nerves) are aching
-een plaatje aanvragen|"plaatje" is a little plate: a vinyl record
-kip zonder kop|a chicken without its cap (head)
-put,uit de put|a pit, you're stuck in it
-stroomstoring|the stream of power is stopped by a storm
+cabaretier|he falls off the cabaret stage, on purpose
+optreden|treading up the stairs, knees shaking: showtime
+zenuwachtig|"zenuw" is nerve: every nerve is aching
+een plaatje aanvragen|a small plate spins on the record player: your song
+kip zonder kop|🐔 it runs round the yard, its cap (and head) gone
+put,uit de put|you sit at the bottom of the pit
+stroomstoring|a storm cuts the stream of power: dark!
 premier|=
 landen|=
-liefdesverdriet|love + "verdriet": love you regret
-uitmaken|"uit" is out: you're out, it's over
-opgesloten|"slot" is lock: locked up
-tussenstand|"tussen" is between: the standing in between
-prijzenoorlog|price + "oorlog": an ugly price war
-boodschappen|"schappen" are shop shelves: shopping
-boodschap|it bodes something: a message
-concurrentie|two shops running concurrently, side by side
+liefdesverdriet|love you now regret, with a tub of ice cream
+uitmaken|"We're out!" Your bags land on the street
+opgesloten|the key falls through the slot, and you're inside
+tussenstand|they tussle halfway, and the score still stands open
+prijzenoorlog|"oorlog" is war: shops throw price tags like bombs
+boodschappen|your chaps carry home your shopping
+boodschap|a chap shouts "boo!": message delivered
+concurrentie|two bakers run concurrently, elbows out
 ik|I, with a k
-jij|ye, the old English "you"
-niet|"nee" with a t: not
-voorstelling|a story told before (voor) an audience
-boormachine|it bores holes
-noodpakket|need + packet
-we zijn los!|loose, we're let loose!
-spotgoedkoop|"goedkoop" is a good coupon: dirt cheap
-op een rijtje zetten,rijtje|set it in a row
-gewoon|"as is my wont": the usual, ordinary way
+jij|I shout "Yay, you!"
+niet|you say "nee" and stamp it with a "t"
+voorstelling|the show is only for Stella: one girl, 500 empty seats
+boormachine|the neighbour bores holes in your wall, Sunday, 7 a.m.
+noodpakket|a packet for when you need it: torch, water, chocolate
+we zijn los!|the ropes come loose: we're off!
+spotgoedkoop|you spot a good coupon: a sofa for one euro
+op een rijtje zetten,rijtje|you set all your ducks in a row
+gewoon|"I won!" "No, sit down, act normal"
 ja, leuk|look! Oh great...
-leuk|good-looking and fun: "look!"
-staken|workers hold up stakes and signs on strike
-pakket,pakketje|packet
-gemeente|the common people's office, "common" = "gemeen"
-kerstmarkt|Christ + market
-kraampje|crammed little stall
+leuk|"Look! LOOK!" says a child at the zoo
+staken|workers hold stakes with signs: strike!
+pakket,pakketje|a packet lands on your foot
+gemeente|you wait in the main hall of the town: "ge-main-te", number 812
+kerstmarkt|Christ + market: your glühwein freezes to your glove
+kraampje|you're crammed in a tiny stall between the cheeses
 asbest|=
-slachtoffer,slachtoffers maken|slaughter + offer
-verboden,verbod|forbidden
-verhaal|a tale you haul home to tell
-waargebeurd|"waar" is true: aware it really happened
-dagboek|day + book
-dorp|-thorpe, as in village names like Scunthorpe
-vroeger|"vroeg" is early: in earlier days
+slachtoffer,slachtoffers maken|slaughtered and offered: the victim
+verboden,verbod|a red sign: "forbidden!", so you want it
+verhaal|Grandpa hauls the same story out again
+waargebeurd|"waar" is true: "Where?" "Here, look at the scar!"
+dagboek|your brother reads your day-book aloud at dinner
+dorp|the only dope in the village waves at every car
+vroeger|a frog was a prince in the past
 huis|=
-geest|ghost
-gierig|گیر, the money is stuck in his hand
-armoede|"arm" is poor: only your bare arms left
-het werk neerleggen|lay the work near your legs, on the floor
-is het het geld waard?,waard|is it worth the gold?
-zich ergens aan houden,zich houden aan,houden|hold on to the rule
-vroeger was alles beter|"vroeger" is earlier: earlier, all was better
-echt waar?,echt|not an act: the real thing
+geest|a ghost sits among the guests
+gierig|گیر, the coin is stuck in his fist, and he won't let go
+armoede|"arm" is poor: he sold his coat, only bare arms left
+het werk neerleggen|you drop your tools near your legs: strike
+is het het geld waard?,waard|you bite the gold: is it worth it?
+zich ergens aan houden,zich houden aan,houden|hold on tight, the rule is a rope over a cliff
+vroeger was alles beter|says the frog who was once a prince
+echt waar?,echt|you bite the coin: is it echt, or an act?
 koekje|cookie
-dikke|🐘 thick: "my thick (fat) one", said to a mate
-zeker|secure: you're sure
-inspreken|speak in(to) the microphone
-filmpje|a little film
-oplichter|he lightens your wallet
-ontmaskeren|un-mask
-verslaggever|the one who gives ("gever") the story
+dikke|🐘 "Hey, thicky!" shouts your best mate
+zeker|locked in, belt on: secure, so you're sure
+inspreken|you speak in to the cat, it's shaped like a microphone
+filmpje|a little film: the cat falls off the sofa, again
+oplichter|he shakes your hand and your wallet gets lighter
+ontmaskeren|off comes the mask: it's your neighbour!
+verslaggever|he gives you the news from the storm, holding his hat
 gamen|=
-kijker|he keeks (peeks) at the screen
+kijker|he keeks (peeks) at the screen through his fingers
 stream|=
-even|a moment before evening: just a short one
-volkszanger|folk singer
+even|"Just a moment," he said. Now it's evening
+volkszanger|the folk singer cries, the whole pub cries along
 land|=
-trots|a proud horse trots with its head high
-buurt|neighbour lives in the buurt
-bellen|🔔 ring the bell
-verliefd|"lief" is love: loved-up
+trots|a horse trots past with its nose in the air: proud
+buurt|a neighbour burps, and the whole buurt hears it
+bellen|🔔 a cow bell rings in your pocket: call
+verliefd|you float: love makes you leave the ground
 telefoon|تلفن, the same word in Farsi
 vis|fish
 zwemmen|swim
 blub|🐠 the sound bubbles make
-biggetje|a little pig that wants to be big
+biggetje|a tiny pig on tiptoe: "I'm big!"
 wolf|=
-blazen|a blast of wind blows
+blazen|you blow, and the candles blaze up
 wil je een koekje, dikke?|cookie, thick one?
-krijg je lekker toch niet!|"lekker" is lick: lick your lips, you won't get it
-hoe is het nu met…?|"how is it now?"
-aanspreken,iemand aanspreken|speak on (to) someone
-heb je even?|have you even a minute?
+krijg je lekker toch niet!|he licks the last cookie and looks at you
+hoe is het nu met…?|you find your old pop star behind the cheese counter: how is it now?
+aanspreken,iemand aanspreken|you tap a stranger on the shoulder and speak
+heb je even?|"a moment?" and it takes until evening
 als een vis in het water|🐟 a fish in water
 partij|=
-overstappen,overstappen naar|step over to the other one
-kamerlid|"lid" is member: the lid on the chamber
+overstappen,overstappen naar|you step over the gap to the other train
+kamerlid|parliament is a pot, and you're the lid: member
 vriendschap|friendship
-mooiste,mooi,mooie,het mooiste cadeau|موی, beautiful hair
+mooiste,mooi,mooie,het mooiste cadeau|موی, long beautiful hair blows in the wind
 naam|نام, the same word in Farsi
-op zijn,waren de andere namen op?|"op" is up: it's used up
+op zijn,waren de andere namen op?|you hold the milk up: used up, not one drop
 lanceren|launch
 sabotage|=
-dreigen|a dragon threatens you
-terugblikken,terugblikken op|"blik" is a look: blink back at the past
+dreigen|🐉 a dragon breathes on your neck: threat
+terugblikken,terugblikken op|you look back, blink, and ten years are gone
 werkt,hoe werkt het?|=
-fabriek|a factory that makes fabric
-uitleggen,uitleg|lay it out so you understand
-nacht|night
-levensecht|"leven" is live: like the living thing
+fabriek|fabric races out of the factory, 100 metres a minute
+uitleggen,uitleg|you lay all the parts out on the floor to explain
+nacht|"Knock, knock" in the middle of the night
+levensecht|the statue is so alive that it winks at you
 film|=
-eerlijk|"eer" is honour: honourably
-buitengewoon|"buiten" is outside the "gewoon", the ordinary
-een zachte g,zachte|"zacht" is soft, like a sock
-eigenlijk,hoe werkt dat eigenlijk?|"eigen" is own: in its own true way
-schilder,schilderen|he paints a shield
-verf|a fur coat of paint
-kwast|a quest for the right paintbrush
-laag|layer
-grondverf|ground + paint: the first layer
-schuren|scour it smooth
-plamuren|plaster the holes
-aflakken|lacquer it off, the last coat
-kozijn|a cousin leans in the window frame
-houtrot|"hout" is wood + rot
-verrot|rotten
-ondergrond|the ground under it
-dakgoot|"dak" is roof + gutter
-behangen|you hang it on the wall
-bescherming,beschermen|"scherm" is a screen: a screen protects you
-vak|a school subject is full of facts
-vakwerk|"vak" is a trade + work
-klus|a job with no clues: do it yourself
-vaardigheid|"vaardig" is ready for the fare: skilled
-beoordelen|"oordeel" is an ordeal: you're being judged
-slordig|a slob is sloppy
-strak|a straight, tight string (stretched)
-opknappen|knock it up into shape
-pand|a building you put in pawn
-fooi|"phooey, is that all the tip?"
-overhoren,iemand overhoren|hear it over: say your homework aloud
-een likje verf,likje|a lick
-het moment van de waarheid|"waar" is true: the moment of truth
-aan elkaar gewaagd zijn|we wage a bet and both win
-je het apelazarus schrikken,schrikken|you shriek with fright
-het zit in je genen,genen|it sits in your genes
-huid|hide, an animal's skin
-wond|wound
-genezen|genesis: your skin begins anew
-litteken|a little token of the wound
-ernstig|earnest: serious
-beschadigd|scathed: damaged
-herstellen|here, still: lie still and recover
-behandelen|you're in the doctor's hands
+eerlijk|he hands back a wallet full of money, early: honest
+buitengewoon|"buiten" is outside the "gewoon": a cow on a bike
+een zachte g,zachte|you bury your face in a warm, soft sock
+eigenlijk,hoe werkt dat eigenlijk?|"eigen" is own: open the clock, see how it really works
+schilder,schilderen|he paints a lion on the knight's shield
+verf|the paint falls in the dog's fur
+kwast|a knight on a quest, with a paintbrush for a sword
+laag|he's so slow, his coat of paint is one layer behind: "lag"
+grondverf|you paint the ground first, and get stuck in the corner
+schuren|you scour the table until your arms fall off
+plamuren|🟣 you plug the hole in the wall with a plum
+aflakken|the last coat of lacquer: you see your own face in it
+kozijn|your cousin gets stuck in the window frame
+houtrot|"hout" is wood: you lean on it and fall through, rot
+verrot|a rat won't even eat it: rotten
+ondergrond|look under the paint: what is the ground made of?
+dakgoot|a goat stands on the roof, drinking from the gutter
+behangen|you hang wallpaper, and it hangs on you
+bescherming,beschermen|a screen drops down just before the tomato hits you
+vak|a plumber's bag full of facts: his trade
+vakwerk|a chair made by a man of facts, no nail to be seen
+klus|clueless with a hammer: a job at home
+vaardigheid|he juggles knives, and people pay the fare to see it
+beoordelen|three judges stare in silence: an ordeal
+slordig|a lord with egg on his tie: sloppy
+strak|jeans so tight that they go "crack" when you sit
+opknappen|the old house takes a nap and wakes up like new
+pand|🐼 a panda rents the whole building
+fooi|"Phooey!" says the waiter: ten cents tip
+overhoren,iemand overhoren|Mum wants to hear it over, and over, and over
+een likje verf,likje|you lick the brush by accident: blue tongue
+het moment van de waarheid|"Where were you last night?" The truth!
+aan elkaar gewaagd zijn|two arm wrestlers, all wagers off: nobody wins
+je het apelazarus schrikken,schrikken|you shriek and your coffee hits the ceiling
+het zit in je genen,genen|you laugh like Grandpa: it sits in your genes
+huid|you hide inside your skin
+wond|you wound a bandage round the wound
+genezen|the plaster comes off: "a new skin!" says Genesis
+litteken|a little token of the day you fell off your bike
+ernstig|the doctor stops smiling and looks earnest: serious
+beschadigd|even its shadow has a dent: damaged
+herstellen|a stern nurse: "Stay here, still!" until you recover
+behandelen|the doctor's cold hands on your belly
 operatie|=
 cel|=
-kweken|quicken: make it grow quickly
-pijnstilling|pain + still: the pain goes still
-lauw|lukewarm, just "luke"
-afspoelen|spool the dirt off with water
-brandbaar|brand (fire) + able
-levensgevaarlijk|"leven" is life + "gevaar" is danger
-oppervlakkig|flat (vlak) on the upper side
-gevaar|a far place full of danger
-pesten,pest|a pest keeps bothering you
-opmerking|a remark, a mark you put on it
-benieuwd|"nieuw" is new: you want the news
-vanzelf|from itself
-voor jezelf opkomen|come up for yourself
-als het ware|as it were
-voorkomen is beter dan genezen,voorkomen|"voor" is before: come before it happens
-ergens terechtkomen,terechtkomen|you come right there in the end
-nou eenmaal,eenmaal|"now, once and for all": so it is
-steur|sturgeon
-trekvis|a fish on a trek
-paling|a pale, slippery eel
-bodem|the bottom
-voedsel|food
-volwassen,volwassene|"vol" is full + "wassen" is to wax (grow): full-grown
-zich voortplanten|plant yourself forth
-bedreigd,bedreiging|a dragon (dreig) is a threat
-zeldzaam|seldom seen
-fokken|raise a flock
-kweekprogramma|quicken (grow) + programme
-loslaten|let loose
+kweken|quick! the plant is growing out of the window
+pijnstilling|you swallow the pill and the pain sits still
+lauw|low flame, forgotten tea: lukewarm
+afspoelen|water unwinds the dirt off you like thread off a spool
+brandbaar|the bar's brandy catches fire
+levensgevaarlijk|"leven" is life, "gevaar" is danger: you cross the motorway on foot
+oppervlakkig|he only skates on the upper flake of ice: superficial
+gevaar|a sign on the cliff: "Go far, far back!"
+pesten,pest|a pest puts gum in your hair, every day
+opmerking|he puts a red mark on you: "nice shirt... not"
+benieuwd|"nieuw" is new: your ear is stuck to the door for news
+vanzelf|the van drives off by itself, no driver
+voor jezelf opkomen|the smallest one comes up out of his chair: "No!"
+als het ware|as if it were
+voorkomen is beter dan genezen,voorkomen|you come before the glass falls, and catch it
+ergens terechtkomen,terechtkomen|you slip, fly and come down right in the cake
+nou eenmaal,eenmaal|Mum shrugs: "Now, once and for all, it's just so"
+steur|a sturgeon so big that it steers the boat
+trekvis|🎒 a fish with a backpack on a trek
+paling|an eel, pale as a ghost, slips through your fingers
+bodem|you dive until your body hits the bottom
+voedsel|food sells: a queue round the block for one loaf
+volwassen,volwassene|full-grown: you "wax" until your old shoes explode
+zich voortplanten|you plant one of you, and ten come up
+bedreigd,bedreiging|a dragon sits on the last nest: endangered
+zeldzaam|you see one so seldom that you forget to breathe
+fokken|two sheep in a small flock, a year later forty
+kweekprogramma|"kweek" is quick: baby fish on a school timetable
+loslaten|let the string go loose: there goes the balloon
 de dam en de dijk|=
-sluis|sluice
-vervuiling|foul: water made foul
-overbevissing|over + be + fishing
-schubben|scrub off the fish's scales
-overleven|over + live: still alive when it's over
-een fikse boete,boete|the police take their booty from you
-zielig|"ziel" is soul: poor soul
-zomaar|"so, maar": just so
-onmiddellijk|no middle: nothing between, at once
-in de gaten houden,gaten|watch through the gate's hole
-iemand de das omdoen|a tie (das) pulled tight round the neck
-om het leven komen|"leven" is life: it comes to its end
-eilandengroep|islands + group
-specerijen|spices
-nootmuskaat|nut + musk
-handel|goods go from hand to hand
-veroveren|come over and take over
-geweld|a wild fight
-gevangene|"vangen" is to catch, with fangs: the one caught
-tot slaaf maken|make someone a slave
-onafhankelijk|"on" is un: not hanging on anyone
+sluis|the boat waits in the sluice like in a lift
+vervuiling|a foul smell, a green river, a dead fish
+overbevissing|boats queue over an empty sea for the last fish
+schubben|you scrub the fish and scales stick to your face
+overleven|the crash is over, and one arm waves: still living
+een fikse boete,boete|🚓 the police run off with your booty: fine
+zielig|"ziel" is soul: a wet kitten looks into your soul
+zomaar|"Why flowers?" "So... no reason!"
+onmiddellijk|no middle: you press the button and boom, at once
+in de gaten houden,gaten|two eyes stare through holes in the newspaper
+iemand de das omdoen|they do up your tie, tighter... and tighter
+om het leven komen|the candle of life goes out
+eilandengroep|islands in a group photo
+specerijen|a species of pepper that makes you cry
+nootmuskaat|a nut that smells of a musk ox
+handel|a goat for a rug: hand to hand
+veroveren|the army comes over, over and over the wall: conquered
+geweld|a wild fist comes through the door
+gevangene|he sits in the fangs of a giant trap
+tot slaaf maken|chains click shut: slave
+onafhankelijk|you cut the rope you hang from, and fly
 militair|=
-tijdelijk|"tijd" is time: only for a time
-vluchten|flight: take flight
-opvangen|"vang" is a fang that catches: catch people who fall
+tijdelijk|"tijd" is time: a tent with an egg timer on it
+vluchten|with one bag you run for the last flight
+opvangen|"vang" is catch: arms wide, you catch those who fall
 generatie|=
-gemeenschap|"gemeen" is common: what we have in common
-verdriet,verdrietig|you regret it with tears
-heimwee|"heim" is home + woe
-gastvrijheid|guest + freedom: guests feel free
-verleden|"leden" led up to today: the past
-verantwoordelijkheid|"antwoord" is answer: you must answer for it
-oprichten|raise it upright
-in overvloed|it overflows
-ervan uitgaan dat|you go out from the idea that...
-alles uit de kast halen,kast|haul everything out of the case (cupboard)
+gemeenschap|the whole main street eats from one pan: "ge-main-schap"
+verdriet,verdrietig|tears drip, drip, on an old letter: "ver-drip-t"
+heimwee|"heim" is home: you smell Mum's soup and weep, "wee"
+gastvrijheid|the guest is free to open your fridge
+verleden|a lead ball on your ankle: the past comes along
+verantwoordelijkheid|the vase breaks, all look at you: "antwoord", answer!
+oprichten|ten people pull the pole upright: our club is born
+in overvloed|chocolate floods over the edge of the pan
+ervan uitgaan dat|you go out without a coat, sure that it won't rain
+alles uit de kast halen,kast|🧳 the whole case explodes: every coat comes out
 schip|=
-varen|you pay the ferry fare and sail
-zeil|sail
-vleugel|you flew with it
-brandstof|stuff that burns
-uitstoot|soot comes out
-broeikaseffect|a glass case where warm air broods
-waterstof|water + stuff: the stuff in water
-zuinig|he'd sue you over one cent
-romp|kids romp about inside the hull
-vervoeren|"voer" is a far-going ferry: carry it far
-voornamelijk|"voor" is before: named first, so mainly
-behoorlijk|"hoor!": loud enough to hear, quite
-gunstig|a good gust of wind behind you
-uitvinding|you find it out
-ombouwen|build it round ("om") into something else
+varen|you pay the ferry fare and off you sail
+zeil|a sheet from your bed is now the sail
+vleugel|a chicken with one wing flew in circles
+brandstof|the stuff that makes your car's belly burn
+uitstoot|black soot shoots out and covers the white cat
+broeikaseffect|the earth brews in a glass case like tea
+waterstof|the stuff in water that goes bang
+zuinig|he sues his own mum over one cent
+romp|kids romp in the belly of the ship
+vervoeren|"voer" is far: ferry it far, a piano on a bike
+voornamelijk|your name stands before all others, in big letters
+behoorlijk|"hoor" is hear: even your deaf uncle hears it, quite loud!
+gunstig|a gust of wind pushes your bike uphill
+uitvinding|in the attic you find out that the thing works!
+ombouwen|"bouwen" is build: a bus becomes a house, bath and all
 graan|grain
-vee|the vet looks after the livestock
-uitgebreid|broad: spread out broadly
-puinhoop|a heap of ruin
-eeuwenlang|"eeuw" is an era: eras long
-afhankelijk van|it hangs off something
-ten opzichte van|"zicht" is sight: seen next to
-onder de loep nemen,loep|🔍 a loupe is a magnifier
-met z'n tweeën|"twee" is two: the two of us
-duikplank|duck down off the plank
-duiken|a duck dives
-plons|plunge
-bommetje|a little bomb
-buikklapper|"buik" is belly: your belly claps the water
-luchtbel|"lucht" is air you lift: an air bell
-zwembroek|swim + breeches
-poging|keep poking at it until it works
-dapper|a dapper knight is brave
-wraak|I'll wreck you in revenge
-beroemd|everyone roams to see the famous one
-jaloezie|jealousy
-bepalen|choose which pal comes: you decide
-betekenis|a token has a meaning
-vooruitgang|"voor" is forward + go
-verslechteren|"slecht" is slack, bad: it gets worse
-ontsnappen|snap the rope and escape
-deeltje|a little deal: a small part
-stof|stuff
-vloeibaar|it can flow
-roeren|a rower's oar stirs the water
-verdampen|it goes off as damp steam
-buitenkant|"buiten": say "bye-ten", you're outside
-overeind|over on its end: standing up
-per ongeluk|"geluk" is luck: by un-luck
-ergens verstand van hebben,verstand|you understand it
-bekijk het positief,bekijk|peek at the positive side
-energierekening|energy + reckoning: the bill
-onduidelijk|"on" is un + deduce: you can't deduce it
-last hebben van,ergens last hebben van,last|a last (load) weighs on you
-met pensioen gaan|go with your pension
-vuurwerk|fire + work
-inhoud|what it holds in
-belanden|you land there
-oplossen,dat lossen we wel op|loosen the knot: solved
+vee|the vet stands in V-shaped boots among the cows
+uitgebreid|the menu is so broad it covers three tables
+puinhoop|you live in a heap of ruin: your teenager's room
+eeuwenlang|the queue is one "eeuw" (century) long, the first man has a sword
+afhankelijk van|you hang off your rope, and he holds it
+ten opzichte van|you stand beside a giant: suddenly small, in his sight
+onder de loep nemen,loep|🔍 an eye as big as a plate behind the loupe
+met z'n tweeën|two people under one umbrella
+duikplank|you duck at the end of the plank... and fall in
+duiken|🦆 a duck: tail up, head under
+plons|he plunges in and the whole pool gets out
+bommetje|a little bomb with arms and legs hits the pool
+buikklapper|your belly claps the water, everybody says "ow"
+luchtbel|a bell made of air floats up and pops
+zwembroek|you dive in, your swimming breeches stay behind
+poging|you poke the sleeping lion, and poke again
+dapper|a dapper little knight walks up to the dragon
+wraak|he ate your cake, you wreck his bike
+beroemd|he can't roam the street: fans everywhere
+jaloezie|you peek at her through the jaloezieën (blinds): jealousy
+bepalen|you ram a pole in the ground: "Here!" You decide
+betekenis|a strange token: what does it mean?
+vooruitgang|from a cave to a rocket: the gang goes forward
+verslechteren|a rope gets slack... slacker... worse
+ontsnappen|snap! goes the chain, and off he runs
+deeltje|deal a card, cut it in a thousand: a particle
+stof|the stuff in the bottle smokes
+vloeibaar|the bar melts and flows out of the door
+roeren|you row in a giant soup pot: stir
+verdampen|the soup goes up as damp and the pan is empty
+buitenkant|you stand outside waving "bye-bye, ten!"
+overeind|a cat always lands over its end, on its feet
+per ongeluk|"geluk" is luck: by un-luck you sit on the hat
+ergens verstand van hebben,verstand|he stands under the car and understands it all
+bekijk het positief,bekijk|half a glass: you peek at the full half
+energierekening|you open the bill, reckon, and put on a second jumper
+onduidelijk|a doctor's handwriting: impossible to deduce
+last hebben van,ergens last hebben van,last|you carry the last sofa up the stairs, alone: a burden
+met pensioen gaan|you throw your alarm clock out of the window
+vuurwerk|fire at work: the sky explodes
+inhoud|you hold the box to your ear: what's in it?
+belanden|you fall asleep on the bus and land in Belgium
+oplossen,dat lossen we wel op|one pull and the whole knot comes loose: solved
 vriendin,vriend,vrienden|friend
 probleem|=
-vrede,ik heb er vrede mee|freed from war: peace
+vrede,ik heb er vrede mee|the soldiers are freed, they play football together: peace
 wereld|=
-zaal|سالن, a big hall
-terugkeren|"keren" is to turn a corner: turn back
-ik wens u het allerbeste|"I wish you the all-best"
-je aan de regels houden,regel,regels|a rule
-hoge ogen gooien|"ogen" are the eyes on the dice: high ones
-handboogschieten|a hand bow + shooting
-boog,bogen|a bow
-pijl,pijlen|🏹 a pile of arrows
+zaal|زال, white-haired Zal walks in and the whole hall is silent
+terugkeren|a hand tugs you round at the corner: go back
+ik wens u het allerbeste|a wish with all the best on top, like a cake with 9 cherries
+je aan de regels houden,regel,regels|a regal king reads the rule aloud
+hoge ogen gooien|🎲 the dice land, two sixes look at you like eyes
+handboogschieten|you bend a bow by hand and shoot the apple
+boog,bogen|he bows so deep that he becomes a bow
+pijl,pijlen|🏹 the arrow hits the pail, water squirts out
 schieten|shoot
-pees,pezen|the piece of string you pull
-snaar,snaren|the strings under a snare drum
-richten|aim it right
-doel,doelen|win the duel: hit the target
-jacht|a yacht was first a fast ship for hunting pirates
-jagen|🐆 a jaguar hunts
+pees,pezen|a tight string shoots peas across the room
+snaar,snaren|a snare on the guitar catches your finger
+richten|one eye closed: a bit left... right... there! aim
+doel,doelen|a duel: ten steps, turn, hit the target
+jacht|⛵ pirates run, a fast yacht hunts them: that's where "yacht" comes from
+jagen|🐆 a jaguar in the grass, one breath, hunt!
 prooi|prey
-vijand|a fiend
+vijand|a fiend stands at your gate and grins
 wapen|weapon
-gevecht|"vecht" is fight: they fought
-leger,legers|a legion
+gevecht|"vecht" is fight: two men fought over the last cookie
+leger,legers|a legion marches, the ground shakes, 10,000 legs
 ruiter,ruiters|rider
-deelnemer,deelnemers|"deel" + "nemen": one who takes part
+deelnemer,deelnemers|he takes ("neemt") a card when they deal: he's in!
 winnaar|=
-wedstrijd,wedstrijden|you bet (wed) on who wins the strife
-vereniging|"een" is one: many become one
-hulpmiddel,hulpmiddelen|help + middle: the means that helps
-uitdaging|"daag" like dagger: draw it to challenge someone
+wedstrijd,wedstrijden|two brides strive for one man: who gets to wed?
+vereniging|"een" is one: ten loners make one club
+hulpmiddel,hulpmiddelen|help sits in the middle of the box: a hammer
+uitdaging|a dagger lands on your table: "Fight me!"
 elleboog|elbow
 schouder,schouders|shoulder
-rechtop|right up
-concentreren,zich concentreren|concentrate
-verslaafd|a slave to it
-tegelijk|"gelijk" is alike: at a like moment
-smaak te pakken hebben|"smaak" is taste, a smack of the lips
-gevoelige snaar raken|🎻 a string inside you is plucked
-jezelf voor schut zetten|you want to be shut away from the shame
-op het spel staan|"spel" is a game: it can be lost
-van kinds af aan|"kind" like kindergarten: from when you were a child
-huisdier,huisdieren|house + "dier", like deer: an animal in the house
+rechtop|soldier! back right up!
+concentreren,zich concentreren|he threads a needle at a concert
+verslaafd|your phone snaps its fingers, you're its slave
+tegelijk|twins sneeze, alike, at the same second
+smaak te pakken hebben|one crisp, you smack your lips, the bag is empty
+gevoelige snaar raken|🎻 one note is a snare: it catches the big man, and he cries
+jezelf voor schut zetten|the shutter opens, and you're on stage in pyjamas
+op het spel staan|your house is the chip on the poker table
+van kinds af aan|a photo from kindergarten: already a drummer
+huisdier,huisdieren|a deer sleeps on your sofa: a pet
 poes|puss
 miauwen|meow
 wild|=
-voorouder,voorouders|"voor" is before + elder
-gedrag|he's a drag: bad behaviour
-uiterlijk|your outer look
-vacht|🦊 a fox has a soft one
-geur|🧀 Gruyère has a strong one
-ongedierte|"on" is un + "dier" is animal: un-animals 🐀
-voorraad,voorraden|"voor" is before: got ready before you need it
-schuur,schuren|store your things there
-landbouw|land + build
-boerderij|a boor was once a farmer
-eigenaar,eigenaren|"eigen" is own
-verzorgen|"zorg" is care: take away the sorrow
-vrijwilliger|free + willing
-schattig|"schat" is treasure: a little treasure
-schuw|shy: "shoo!" and it's gone
-gevoelig|"voelen" is to feel: feels a lot
-aaien|"aye, aye," says the happy cat
-krabben|🦀 a crab scratches
-grommen|a grumbling dog
-kwispelen|🐕 the tail whispers "I'm happy"
-schamen,zich schamen|shame
-gezelschap|"gezellig" + -ship: nice company
-verwaarloosd|"loos" is -less: careless owner
-wennen aan|when you do it often, you're used to it
-kopjes geven|🐱 "kop" is head: it gives you little heads
-op jezelf leven|"zelf" is self: only yourself
-in je eentje|"een" is one: just one
-iets meteen doorhebben|"door" is through: you see through it
-sneeuwvlok,sneeuwvlokken|snowflake
-ijskristal,ijskristallen|ice + crystal
-waterdamp|water + damp
-bevriezen|freeze
-druppel,druppels|a droplet
-hoek,hoeken|a hook has a corner
-kleven|cleave to: stick to
-ontstaan|"staan" is to stand: it starts to stand
-stoofpeer,stoofperen|🍐 a pear on the stove
-kaneel|🥧 a cannelloni-shaped stick
-uitdelen|deal out, like cards
-armen|only their arms, nothing in them
-medemens|"mede" is with, like mate: a mate human
-samenleving|"samen" is same place + living: living together
-inzetten voor,zich inzetten voor|set yourself in it
-steunen|a stone wall supports the house
-bijdrage|"dragen" is to drag, carry: carry your bit
-waardering|"waard" is worth
-pleeggezin,pleeggezinnen|a family that pledges to care for you
-daklozenopvang|"dak" is roof + "loos" is -less: catches the roofless
-verzinnen|"zin" is a sentence: you make one up
-kunstmatig|"kunst" is art: made by art, not nature
-rijmen|rhyme
-expres|you express what you want
-verpesten|a pest ruins it
-pronken|🦚 prance about like a peacock
-voorschieten|"voor" is before: shoot the money ahead
-jeuken|yuck, it itches
-met de gebakken peren zitten|🍐 everyone left, you sit with the baked pears
-'m peren|🍐 disap-pear
-voor iemand opnemen|"opnemen" is take up: take up the fight
-in eerste instantie|in the first instance
-stoppen zijn doorgeslagen|⚡ the power stops
+voorouder,voorouders|older and older, a line of faces before you, down to an ape
+gedrag|they drag him out of class: his behaviour!
+uiterlijk|you see only the outer lick of icing, not the cake
+vacht|🦊 you stroke a coat, it bites: still on the fox
+geur|🧀 open the Gruyère, and the room is empty
+ongedierte|"on" is un: un-animals, a rat in your bread 🐀
+voorraad,voorraden|the cellar is full of beans before the war starts
+schuur,schuren|the barn is se-cure: three locks, one old bike
+landbouw|he builds food out of land: a farmer with mud to his knees
+boerderij|بور, a blond farmer on his farm
+eigenaar,eigenaren|"eigen" is own: the dog barks "he's my own!"
+verzorgen|you take the sorrow away with soup and a blanket
+vrijwilliger|free and willing: he paints your fence for a cookie
+schattig|"schat" is treasure: a chest opens, and out peeps a kitten
+schuw|you only breathe, and shoo, the deer is gone
+gevoelig|"voel" is feel: he cries at a cat food advert
+aaien|"Aye, aye... more..." says the cat, eyes closed
+krabben|🦀 a crab scratches your back, just there... ow!
+grommen|the dog grumbles over its bone: hands off
+kwispelen|🐕 the tail whispers so hard that the vase falls
+schamen,zich schamen|your trousers fall down in church: shame
+gezelschap|a "gezellig" ship: nobody eats alone on board
+verwaarloosd|"loos" is less: a careless owner, a bony dog
+wennen aan|when... when... when? By day ten you don't notice the train
+kopjes geven|🐱 "kop" is head: bump! the cat gives you its head
+op jezelf leven|a hermit on a shelf, curtains closed
+in je eentje|one spoon, one whole cake
+iets meteen doorhebben|you look through the magician's sleeve: the card!
+sneeuwvlok,sneeuwvlokken|❄️ a flake lands on your tongue
+ijskristal,ijskristallen|a crystal of ice grows on your window overnight
+waterdamp|the bathroom mirror is damp, you draw a face in it
+bevriezen|your wet hair freezes and snaps off
+druppel,druppels|a drop hangs from your nose... drop!
+hoek,hoeken|you hang the dunce on a hook in the corner
+kleven|gum cleaves to your shoe, and to the cat
+ontstaan|it stands on its new legs, a wet foal: it came to be
+stoofpeer,stoofperen|🍐 a pear sits on the stove and slowly turns red
+kaneel|🥧 a camel kneels for your apple pie: cinnamon
+uitdelen|soup is dealt out like cards
+armen|"arm" is poor: only arms, held out, empty
+medemens|a man you never met is your mate: he pulls you from the water
+samenleving|all of us living in the same boat: society
+inzetten voor,zich inzetten voor|you set all your chips on it: everything!
+steunen|a stone holds up the leaning tower
+bijdrage|everyone drags in one brick, and there stands a school
+waardering|they give you an award, and you blush
+pleeggezin,pleeggezinnen|a family pledges at the door: "You're ours now"
+daklozenopvang|"dak" is roof, "loos" is less: a net catches the roofless
+verzinnen|"The dog ate it, sir": what a sin, you made that up
+kunstmatig|"kunst" is art: a plastic flower, and a bee flies into it
+rijmen|the poet looks a year for a rhyme with "orange"
+expres|the express train misses you, on purpose
+verpesten|one wasp, and the whole picnic is ruined: a pest
+pronken|🦚 he prances past in his new coat, three times
+voorschieten|you shoot the money ahead, and hope it flies back
+jeuken|yuck! a jumper of nettles: it itches
+met de gebakken peren zitten|🍐 all guests are gone, you and forty baked pears
+'m peren|🍐 poof, he disap-pears over the wall
+voor iemand opnemen|you take up the sword for the small one
+in eerste instantie|in the first instant you say yes, then you read it
+stoppen zijn doorgeslagen|⚡ kettle on, everything stops: dark
 `);
