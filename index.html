@@ -124,6 +124,13 @@ h1,h2{font-family:Newsreader,Georgia,serif;font-weight:600;margin:0}
 .vitem .vt{margin-bottom:10px}
 .vitem .virr{margin-left:auto;font-size:16px;flex:none}
 .virrf{margin:4px 0 8px;padding:8px 10px;border-radius:10px;background:#FFF3D6;font-size:14px;line-height:1.4}
+#aaSearch{width:100%;min-height:48px;border-radius:12px;border:1.5px solid #B9BDC8;padding:0 14px;font:inherit;font-size:16px;background:#fff;margin:6px 0 10px}
+.aabar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.aaforms{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+.aaforms span{display:block;font-size:12px;color:var(--muted)}
+.aakind{font-size:13px;color:var(--muted)}
+#adjadv .vnote .tl{display:block;font-size:14px;white-space:normal}
+#aaList.testing .vitem:not([open]) .aaen{visibility:hidden}
 .vkey{margin:0 0 8px;font-size:13px;color:var(--muted)}
 .vrow{display:flex;gap:10px}
 .vrow #vInput{flex:1;min-width:0}
@@ -706,6 +713,8 @@ body.notabs .tabbar{display:none}
     <button class="hrow" id="btnGrammar"><span class="tico gram"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h6M4 12h10M4 18h6"/><path d="M14 6h6M18 18h2"/></svg></span><span class="tw"><b>How Dutch works</b><span>Why Dutch is built this way: word order, pronouns, er, passive, little words</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="libTenses"><span class="tico verbs"><svg class="icon" viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8"/></svg></span><span class="tw"><b>Tenses &amp; passive</b><span>Cheat sheet: every tense on one screen, and when to use zijn or hebben</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="btnVerbs"><span class="tico verbs"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h16"/><path d="M17 10l3 2-3 2"/></svg></span><span class="tw"><b>Verbs</b><span>Look up or drill 300 verbs in present, past and perfect</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="hrow" id="btnAdj"><span class="tico verbs"><svg class="icon" viewBox="0 0 24 24"><path d="M5 19l5-14 5 14M7 14h6"/><path d="M19 5v6M16 8h6"/></svg></span><span class="tw"><b>Adjectives</b><span>The top 50: mooi, mooie, mooier, with opposites and memory clues</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="hrow" id="btnAdv"><span class="tico verbs"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4M12 12l4 2M12 12l-4 2"/></svg></span><span class="tw"><b>Adverbs</b><span>The top 50: when, where, how often and how much</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <h2 class="hsect">You</h2>
   <p class="grule" style="margin:-2px 2px 8px">Your saved items, review and settings.</p>
@@ -796,6 +805,19 @@ body.notabs .tabbar{display:none}
     <div id="vList"></div>
   </div>
   <div id="vTenses" hidden></div>
+</main>
+
+<main class="view hashead" id="adjadv" hidden>
+  <div class="vhead">
+  <div class="rtop" style="margin-bottom:8px">
+    <button class="iconbtn" id="aaBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 style="font-size:30px" id="aaTitle">Adjectives</h2>
+  </div>
+  <input id="aaSearch" type="search" placeholder="Search Dutch or English" aria-label="Search words" autocomplete="off">
+  </div>
+  <p class="grule" id="aaRule"></p>
+  <div class="phbar"><span id="aaCount"></span><span class="phtools"><button class="chip" id="aaTest" aria-pressed="false">Test myself</button></span></div>
+  <div id="aaList"></div>
 </main>
 
 <main class="view hashead" id="phrases" hidden>
@@ -1484,6 +1506,7 @@ renderHome();
 </script>
 <script src="verbs.js"></script>
 <script src="verbs-notes.js"></script>
+<script src="adjadv.js"></script>
 <script src="phrases1.js"></script>
 <script src="phrases2.js"></script>
 <script src="phrases3.js"></script>

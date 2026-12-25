@@ -459,8 +459,9 @@ function libIndex() {
   if (typeof EW_SECS !== 'undefined') for (const s of EW_SECS) gr.push({ t: 'Earworms: ' + s.name, c: 'Earworms · ' + s.topic, r: 'ew:' + s.id, k: 'earworms pattern rhythm ' + s.name + ' ' + s.g + ' ' + s.pats.map(p => p.nl + ' ' + p.en + ' ' + p.fills.map(f => f.w.join(' ') + ' ' + f.gl.join(' ')).join(' ')).join(' ') });
   MT.forEach((L, i) => ls.push({ t: L.t, c: unitOf(i).n + ' · ' + unitOf(i).name, i, k: L.t + ' ' + L.pieces.map(p => p.join(' ')).join(' ') }));
   for (const v of VERBS) vb.push({ t: v.inf, c: v.en, k: v.inf + ' ' + v.en + ' ' + v.sg + ' ' + v.pl + ' ' + v.pp });
-  for (const a of [ph, gr, ls, vb]) for (const x of a) x.n = normA((x.nl || '') + ' ' + (x.en || '') + ' ' + (x.k || ''));
-  return (libIdx = { ph, gr, ls, vb });
+  const aa = Object.keys(AA).flatMap(set => AA[set].words.map(w => ({ t: w.nl, c: w.en, set, k: [w.nl, w.en, w.e, w.more, w.most].join(' ') })));
+  for (const a of [ph, gr, ls, vb, aa]) for (const x of a) x.n = normA((x.nl || '') + ' ' + (x.en || '') + ' ' + (x.k || ''));
+  return (libIdx = { ph, gr, ls, vb, aa });
 }
 function saveToggle(x, btn) {
   if (x.reg === 'Earworm') { const on = ewStar(x.nl, x.en); if (btn) btn.setAttribute('aria-pressed', on); return; }
@@ -485,7 +486,7 @@ function libSearch() {
   $('#libMain').hidden = !!q; res.hidden = !q; reg.hidden = !q;
   if (!q) return;
   const X = libIndex(), m = (a) => a.filter(x => x.n.includes(q));
-  const ph = m(X.ph), gr = m(X.gr), ls = m(X.ls), vb = m(X.vb);
+  const ph = m(X.ph), gr = m(X.gr), ls = m(X.ls), vb = m(X.vb), aa = m(X.aa);
   reg.textContent = '';
   for (const r of ['All', 'Everyday', 'Natural', 'Slang']) {
     const n = r === 'All' ? ph.length : ph.filter(x => x.reg === r).length;
@@ -493,7 +494,7 @@ function libSearch() {
     b.onclick = () => { libReg = r; libLimit = 40; libSearch(); }; reg.append(b);
   }
   res.textContent = '';
-  if (!ph.length && !gr.length && !ls.length && !vb.length) { res.append(mtEl('div', 'empty', 'Nothing found. Try a shorter word, in Dutch or English.')); return; }
+  if (!ph.length && !gr.length && !ls.length && !vb.length && !aa.length) { res.append(mtEl('div', 'empty', 'Nothing found. Try a shorter word, in Dutch or English.')); return; }
   if (gr.length) { res.append(mtEl('div', 'libgrp', 'Grammar · ' + gr.length)); const g = mtEl('div', 'ulist'); for (const x of gr.slice(0, 8)) g.append(uLink(x.t, x.c, () => navOpen(() => openRef(x.r)))); res.append(g); }
   if (ls.length) { res.append(mtEl('div', 'libgrp', 'Lessons · ' + ls.length)); const g = mtEl('div', 'ulist'); for (const x of ls.slice(0, 6)) g.append(uLink(x.t, x.c, () => navOpen(() => openLesson(x.i)))); res.append(g); }
   const phF = libReg === 'All' ? ph : ph.filter(x => x.reg === libReg);
@@ -505,6 +506,11 @@ function libSearch() {
   if (vb.length) {
     res.append(mtEl('div', 'libgrp', 'Verbs · ' + vb.length)); const g = mtEl('div', 'ulist');
     for (const x of vb.slice(0, 6)) g.append(uLink(x.t, x.c, () => navOpen(() => { show('verbs'); renderChips(); $('#vTabs button[data-vt=browse]').click(); $('#vSearch').value = x.t; renderBrowse(); })));
+    res.append(g);
+  }
+  if (aa.length) {
+    res.append(mtEl('div', 'libgrp', 'Adjectives and adverbs · ' + aa.length)); const g = mtEl('div', 'ulist');
+    for (const x of aa.slice(0, 6)) g.append(uLink(x.t, x.c, () => navOpen(() => aaOpen(x.set, x.t))));
     res.append(g);
   }
 }

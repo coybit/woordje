@@ -312,6 +312,10 @@ const VN_TENSE = { P: 'present', I: 'imperfect', F: 'perfect', Q: 'past perfect'
 
 function verbNotes(v) {
   const n = VNOTE.get(v.inf); if (!n) return null;
+  return noteBox(v.inf, { ...n, ex: n.ex.map(x => [x.slice(2), VN_TENSE[x[0]]]) });
+}
+/* The notes under a word (also used by adjadv.js). n.ex: [sentence with the word in *stars*, tense or translation] */
+function noteBox(word, n) {
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
   const box = el('div', 'vnote');
   const row = (icon, label, text) => {
@@ -320,17 +324,17 @@ function verbNotes(v) {
     const i = el('span', '', icon); i.setAttribute('aria-hidden', 'true');
     const t = el('div'); t.append(el('span', 'lb', label), ' ' + text); d.append(i, t); box.appendChild(d);
   };
-  row('💡', 'Clue:', hkText(n.clue)); row('👂', 'Sounds similar:', n.sound); row('🔗', 'Close in meaning:', n.mean);
+  row('💡', 'Clue:', hkText(n.clue)); row('👂', 'Sounds similar:', n.sound); row('↔️', 'Opposite:', n.opp); row('🔗', 'Close in meaning:', n.mean);
   if (n.diff) {   // the difference, with the verbs being compared in bold
-    const names = [v.inf, ...n.mean.split(/,(?![^(]*\))/).map(x => x.replace(/\(.*/, '').trim())];
+    const names = [word, ...n.mean.split(/,(?![^(]*\))/).map(x => x.replace(/\(.*/, '').trim())].sort((a, b) => b.length - a.length);
     const d = el('div', 'vdiff'); d.dir = 'ltr';
     n.diff.split(new RegExp('(?<![a-z])(' + names.join('|') + ')(?![a-z])')).forEach((s, i) => { if (s) d.append(i % 2 ? el('b', '', s) : s); });
     box.appendChild(d);
   }
-  for (const x of n.ex) {
+  for (const [sentence, tag] of n.ex) {
     const p = el('p', 'vx'), nl = el('span'); nl.lang = 'nl';
-    x.slice(2).split('*').forEach((s, i) => { if (s) nl.append(i % 2 ? el('b', '', s) : s); });
-    p.append(nl, ' ', el('span', 'tl', VN_TENSE[x[0]])); box.appendChild(p);
+    sentence.split('*').forEach((s, i) => { if (s) nl.append(i % 2 ? el('b', '', s) : s); });
+    p.append(nl, ' ', el('span', 'tl', tag)); box.appendChild(p);
   }
   return box;
 }
