@@ -326,7 +326,7 @@ function noteBox(word, n) {
   };
   row('💡', 'Clue:', hkText(n.clue)); row('👂', 'Sounds similar:', n.sound); row('↔️', 'Opposite:', n.opp); row('🔗', 'Close in meaning:', n.mean);
   if (n.diff) {   // the difference, with the verbs being compared in bold
-    const names = [word, ...n.mean.split(/,(?![^(]*\))/).map(x => x.replace(/\(.*/, '').trim())].sort((a, b) => b.length - a.length);
+    const names = [word, ...n.mean.split(/,(?![^(]*\))/).map(x => x.replace(/\(.*/, '').trim())].filter(Boolean).sort((a, b) => b.length - a.length);
     const d = el('div', 'vdiff'); d.dir = 'ltr';
     n.diff.split(new RegExp('(?<![a-z])(' + names.join('|') + ')(?![a-z])')).forEach((s, i) => { if (s) d.append(i % 2 ? el('b', '', s) : s); });
     box.appendChild(d);

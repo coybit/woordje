@@ -524,23 +524,53 @@ function checkAnswer() {
   $('#vBtn').textContent = vState.rn >= ROUND ? 'Finish' : 'Next'; vStat();
 }
 
+/* ---------- words marked as known (Verbs, Adjectives, Adverbs) ---------- */
+const wkSaved = lsGet('woordje.wordsKnown', {});
+const wkKnown = Object.fromEntries(['verbs', 'adj', 'adv'].map(k => [k, new Set(wkSaved[k] || [])]));
+function wkButton(set, word, redraw) {
+  const known = wkKnown[set], on = known.has(word), b = document.createElement('button');
+  b.type = 'button'; b.className = 'phbtn know'; b.setAttribute('aria-pressed', on);
+  b.setAttribute('aria-label', on ? 'Mark as not known yet: ' + word : 'I know this: ' + word);
+  b.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>';
+  b.onclick = (e) => {
+    e.preventDefault(); e.stopPropagation();   // it sits in a <summary>: do not open the card
+    if (!known.delete(word)) known.add(word);
+    lsSet('woordje.wordsKnown', Object.fromEntries(Object.entries(wkKnown).map(([k, s]) => [k, [...s]])));
+    const y = window.scrollY; redraw(); window.scrollTo(0, y);
+  };
+  return b;
+}
+const wkCount = (items, isKnown, noun) => { const k = items.filter(isKnown).length; return items.length + ' ' + noun + (items.length === 1 ? '' : 's') + (k ? ' · ' + k + ' known' : ''); };
+/* Known words go to the bottom under a divider, or disappear with "Hide known" (like the phrasebook). */
+function wkList(list, items, isKnown, hide, make) {
+  const known = items.filter(isKnown), rest = items.filter(x => !isKnown(x));
+  for (const x of rest) list.append(make(x));
+  if (hide) { if (!rest.length) list.innerHTML = '<div class="empty">You know all of these. Tap "Hide known" to see them again.</div>'; return; }
+  if (known.length && rest.length) { const d = document.createElement('div'); d.className = 'phdiv'; d.textContent = 'Known (' + known.length + ')'; list.append(d); }
+  for (const x of known) { const el = make(x); el.classList.add('known'); list.append(el); }
+}
+
 /* ---------- browse ---------- */
+let vHideKnown = false;
 function renderBrowse() {
   const term = normA($('#vSearch').value), list = $('#vList'); list.textContent = '';
   const items = VERBS.filter(v => !term || normA(v.inf).includes(term) || normA(v.en).includes(term));
+  const isKnown = v => wkKnown.verbs.has(v.inf);
+  $('#vCount').textContent = wkCount(items, isKnown, 'verb'); $('#vHide').setAttribute('aria-pressed', vHideKnown);
   if (!items.length) { list.innerHTML = '<div class="empty">No verbs match.</div>'; return; }
   const key = document.createElement('p'); key.className = 'vkey'; key.textContent = '⚠️ = irregular verb'; list.appendChild(key);
-  for (const v of items) {
+  wkList(list, items, isKnown, vHideKnown, (v) => {
     const d = document.createElement('details'); d.className = 'vitem';
     const s = document.createElement('summary'); const b = document.createElement('b'); b.textContent = v.inf; s.append(b, ' ' + v.en); d.appendChild(s);
     const irr = irregular(v).length > 0;
     if (irr) { const w = document.createElement('span'); w.className = 'virr'; w.textContent = '⚠️'; w.setAttribute('role', 'img'); w.setAttribute('aria-label', 'irregular'); w.title = 'Irregular verb'; s.appendChild(w); }
+    s.appendChild(wkButton('verbs', v.inf, renderBrowse));
     d.addEventListener('toggle', () => { if (!d.open || d.querySelector('.vt')) return;
       if (irr) { const p = document.createElement('p'); p.className = 'virrf'; const f = document.createElement('b'); f.lang = 'nl'; f.textContent = irregularForms(v); p.append('⚠️ Irregular: ', f); d.appendChild(p); }
       d.append(...[verbNotes(v), verbTable(v)].filter(Boolean));
     });
-    list.appendChild(d);
-  }
+    return d;
+  });
 }
 
 /* ---------- wiring ---------- */
@@ -565,6 +595,7 @@ $('#vTabs').onclick = (e) => {
   if (b.dataset.vt === 'tenses') { renderTenses(); window.scrollTo(0, 0); }
 };
 $('#vSearch').oninput = renderBrowse;
+$('#vHide').onclick = () => { vHideKnown = !vHideKnown; renderBrowse(); };
 for (const id of ['#vBtn', '#vHint', '#vSkip', '#vGramBtn']) $(id).addEventListener('pointerdown', (e) => e.preventDefault());
 $('#vHint').onclick = showHint;
 $('#vGramBtn').onclick = () => { const g = $('#vGram'), open = g.hidden; if (open && vState.q) paragraphs(g, GRAM[vState.q.t], true); g.hidden = !open; $('#vGramBtn').textContent = open ? 'Hide' : 'Grammar'; $('#vGramBtn').setAttribute('aria-expanded', open); };
