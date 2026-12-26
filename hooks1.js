@@ -470,4 +470,36 @@ met de gebakken peren zitten|🍐 all guests are gone, you and forty baked pears
 voor iemand opnemen|you take up the sword for the small one
 in eerste instantie|in the first instant you say yes, then you read it
 stoppen zijn doorgeslagen|⚡ kettle on, everything stops: dark
+prikkel,prikkels|you prick a finger, and a signal races up to your brain
+overprikkeld|"over" + prick: a thousand pins of noise and light at once
+zintuig,zintuigen|you sink into a bath: warm, soapy, bubbly, every sense wakes up
+hersenen|her hair is thinking so hard that it smokes: the brain is under it
+verwerken|tiny men work overtime in your head, sorting the day's post
+ervaren|the ferry rocks, wind in your face: you live every second of it
+waarnemen|a guard is always aware: he sees even the mouse yawn
+indruk,indrukken|you press your face in wet cement: it leaves an impression
+evenwicht|"even" weight on both ends of the pole: the tightrope walker stays up
+beweging|a baby waggles everything it has: movement
+kalmerend|a calm hand strokes the wild horse
+nerveus|=
+stilte|the whole class stands still on stilts: not a sound
+kabaal|a cab full of bells crashes down the stairs
+dempen|you throw a damp towel over the screaming alarm clock
+tegenhouden|a tiny man holds the door against a whole crowd
+smakken|smack, smack: grandpa eats soup, the windows shake
+kauwen|🐄 a cow chews all day, also during your speech
+kauwgom|🐄 a cow blows a huge pink bubble of gum
+wiebelen|the pudding wobbles on a chair with three legs
+friemelen|a free mole in your pocket: your fingers can't leave it alone
+koptelefoon|"kop" is head: a telephone on each side of your head
+capuchon|a cappuccino is poured into your hood, and you put it on
+ruzie|two roosters fight over one rose: feathers everywhere
+overval|masked men fall over the counter: "Hands up!"
+bibberen|a wet beaver without its coat: b-b-brrr
+wagenziek|a sick man hangs out of the wagon, green in the face
+ergens tegen kunnen|a man leans against the storm with a cup of tea: he can take it
+ergens van uitgaan|you go out in shorts, sure of the sun: it snows
+er weer tegenaan kunnen|one nap, and you push against the piano again
+rekening houden met|you reckon with the giant behind you, and take off your hat
+iets een plekje geven|the sad memory gets its own little place on the shelf
 `);

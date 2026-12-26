@@ -225,6 +225,41 @@ een zachte g|the soft southern g|idiom|Guus Meeuwis – Het Is Een Nacht
 hoe werkt dat eigenlijk?|how does that actually work?|idiom|Het Klokhuis
 
 
+## 2026-12-25-klokhuis|📺 Klokhuis: Prikkels
+# klokhuis:VPWON_1365762
+de prikkel (prikkels)|stimulus, sensation (sound, smell, touch...)|word|Het Klokhuis – Prikkels
+overprikkeld|overstimulated|word|Het Klokhuis – Prikkels
+het zintuig (zintuigen)|sense (sight, smell, touch...)|word|Het Klokhuis – Prikkels
+de hersenen|brain|word|Het Klokhuis – Prikkels
+verwerken|to process|word|Het Klokhuis – Prikkels
+ervaren|to experience|word|Het Klokhuis – Prikkels
+waarnemen|to perceive, to notice|word|Het Klokhuis – Prikkels
+de indruk (indrukken)|impression|word|Het Klokhuis – Prikkels
+het evenwicht|balance|word|Het Klokhuis – Prikkels
+de beweging|movement|word|Het Klokhuis – Prikkels
+kalmerend|calming|word|Het Klokhuis – Prikkels
+nerveus|nervous|word|Het Klokhuis – Prikkels
+de stilte|silence|word|Het Klokhuis – Prikkels
+het kabaal|racket, loud noise|word|Het Klokhuis – Prikkels
+dempen|to muffle, to dampen|word|Het Klokhuis – Prikkels
+tegenhouden|to hold back, to stop|word|Het Klokhuis – Prikkels
+smakken|to smack your lips, to eat noisily|word|Het Klokhuis – Prikkels
+kauwen|to chew|word|Het Klokhuis – Prikkels
+de kauwgom|chewing gum|word|Het Klokhuis – Prikkels
+wiebelen|to wobble, to fidget|word|Het Klokhuis – Prikkels
+friemelen|to fiddle, to fidget|word|Het Klokhuis – Prikkels
+de koptelefoon|headphones|word|Het Klokhuis – Prikkels
+de capuchon|hood|word|Het Klokhuis – Prikkels
+de ruzie|quarrel, argument|word|Het Klokhuis – Prikkels
+de overval|robbery, hold-up|word|Het Klokhuis – Prikkels
+bibberen|to shiver|word|Het Klokhuis – Prikkels
+wagenziek|carsick|word|Het Klokhuis – Prikkels
+ergens tegen kunnen|to be able to stand something|idiom|Het Klokhuis – Prikkels
+ergens van uitgaan|to assume something|idiom|Het Klokhuis – Prikkels
+er weer tegenaan kunnen|to be ready to get going again|idiom|Het Klokhuis – Prikkels
+rekening houden met|to take into account, to be considerate of|idiom|Het Klokhuis – Prikkels
+iets een plekje geven|to come to terms with something|idiom|Het Klokhuis – Prikkels
+
 ## 2026-12-24-klokhuis|📺 Klokhuis: Handboogschieten
 # klokhuis:VPWON_1365734
 het handboogschieten|archery|word|Het Klokhuis – Handboogschieten
