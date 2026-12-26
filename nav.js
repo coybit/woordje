@@ -561,7 +561,7 @@ $('#svBack').onclick = () => show('home');
    Each item: make it in your head (then say whether you knew it), or build it from word tiles (checked).
    Anything missed goes on the "Couldn't answer" list until you get it right. ==== */
 const PR_META = {
-  w: { t: 'Words', sub: 'Grow your vocabulary: your playlist words first, then the phrasebook.' },
+  w: { t: 'Words', sub: 'Grow your vocabulary: your playlist words mixed with the top adjectives and adverbs, then the phrasebook.' },
   s: { t: 'Sentences', sub: 'Whole sentences from the 120 speaking lessons, in course order.' },
   g: { t: 'Grammar', sub: 'Example sentences for er, the passive, linking words and little words, A1 to B2.' }
 };
@@ -571,8 +571,16 @@ let prItems = null, prMap = null;
 function prCourses() {
   if (prItems) return prItems;
   const uniq = (arr) => { const seen = new Set(); return arr.filter(x => x.nl && x.en && !seen.has(x.k) && seen.add(x.k)); };
-  const W = uniq(PLW.map(x => ({ k: 'w:' + x.nl, en: x.en, nl: x.nl, src: 'Playlist' }))
+  let W = uniq(PLW.map(x => ({ k: 'w:' + x.nl, en: x.en, nl: x.nl, src: 'Playlist' }))
     .concat(PHRASES.map(x => ({ k: 'w:' + x.nl, en: x.en, nl: x.nl, src: x.cat }))));
+  // Adjectives and adverbs, taking turns. A word that is also in the playlist or phrasebook is asked once, here, and keeps its progress (same key).
+  const dup = new Map(W.map(x => [x.nl.toLowerCase(), x.k])), A = [];
+  AA.adj.words.forEach((_, i) => { for (const set of ['adj', 'adv']) {
+    const w = AA[set].words[i]; if (!w) continue;
+    A.push({ k: dup.get(w.nl) || 'w:' + set + ':' + w.nl, en: w.en, nl: w.nl, src: set === 'adj' ? 'Adjective' : 'Adverb', set, note: w.note });
+    dup.delete(w.nl);
+  } });
+  const taken = new Set(A.map(x => x.nl)); W = W.filter(x => !taken.has(x.nl.toLowerCase())).concat(A);
   const S = [];
   MT.forEach((L, li) => L.steps.forEach(([en, nl, note], j) => S.push({ k: 's:' + li + ':' + j, en, nl: mtAlts(nl)[0], alts: mtAlts(nl), why: note, src: 'Lesson ' + (li + 1) })));
   const lvIx = (l) => Math.max(0, LEVELS.indexOf(l || 'A2'));
@@ -589,18 +597,27 @@ function prCourses() {
   prMap = new Map(); for (const k in prItems) for (const it of prItems[k]) prMap.set(it.k, it);
   return prItems;
 }
+// Words marked as known in Adjectives or Adverbs are left out; checked every time, because you can mark them between sessions.
+const prKnown = (it) => !!it.set && wkKnown[it.set].has(it.nl);
+const prPool = (k) => prCourses()[k].filter(x => !prKnown(x));
+const prFlagged = () => { prCourses(); return Object.keys(prFlags).map(k => prMap.get(k)).filter(it => it && !prKnown(it)).sort((a, b) => prFlags[b.k] - prFlags[a.k]); };
+// The next new items. In Words, adjectives and adverbs take every other turn.
+function prNext(k) {
+  const fresh = prPool(k).filter(x => !PR_SEEN[x.k]), a = fresh.filter(x => x.set), b = fresh.filter(x => !x.set), out = [];
+  while (out.length < 10 && (a.length || b.length)) { if (b.length) out.push(b.shift()); if (a.length && out.length < 10) out.push(a.shift()); }
+  return out;
+}
 function renderPracticeHome() {
   const box = $('#prCourses'); box.textContent = '';
-  const C = prCourses();
   for (const k of ['w', 's', 'g']) {
-    const list = C[k], done = list.filter(x => PR_SEEN[x.k]).length;
+    const list = prPool(k), done = list.filter(x => PR_SEEN[x.k]).length;
     const c = mtEl('section', 'prc');
     c.append(mtEl('h2', null, PR_META[k].t), mtEl('p', null, PR_META[k].sub), progBar(done, list.length, done.toLocaleString('en') + ' / ' + list.length.toLocaleString('en')));
     const main = k === lsGet('woordje.prLast', 'w');
     const b = mtEl('button', main ? 'btn primary' : 'btn', done ? 'Continue · next 10' : 'Start · first 10'); b.onclick = () => { lsSet('woordje.prLast', k); navOpen(() => prStart(k)); };
     const bt = mtEl('div', 'btns'); bt.append(b); c.append(bt); box.append(c);
   }
-  const nf = Object.keys(prFlags).filter(k => prMap.has(k)).length;
+  const nf = prFlagged().length;
   const f = mtEl('section', 'prc');
   f.append(mtEl('h2', null, "Couldn't answer"), mtEl('p', null, nf ? nf + (nf === 1 ? ' item' : ' items') + ' to come back to. Get one right and it leaves the list.' : 'Empty for now. Anything you miss lands here.'));
   if (nf) { const b = mtEl('button', 'btn', 'Open the list (' + nf + ')'); b.onclick = () => navOpen(prList); const bt = mtEl('div', 'btns'); bt.append(b); f.append(bt); }
@@ -608,9 +625,8 @@ function renderPracticeHome() {
 }
 const pr = { list: [], i: 0, right: 0, missed: 0, course: 'w' };
 function prStart(k) {
-  const C = prCourses()[k];
-  let list = C.filter(x => !PR_SEEN[x.k]).slice(0, 10);
-  if (!list.length) list = lkShuf(C.slice()).slice(0, 10);
+  let list = prNext(k);
+  if (!list.length) list = lkShuf(prPool(k)).slice(0, 10);
   prRun(k, list, PR_META[k].t);
 }
 function prRun(k, list, title) { Object.assign(pr, { course: k, list, i: 0, right: 0, missed: 0 }); show('drill'); $('#drTitle').textContent = title; prStep(); }
@@ -641,7 +657,7 @@ function prReveal(card, it, good) {
   const r = mtEl('div', 'gtop'); r.append(mtEl('div', 'mtnl', it.nl), mtSpk(it.nl)); r.firstChild.style.flex = '1'; fb.append(r);
   if (it.alts && it.alts.length > 1) fb.append(mtEl('div', 'gen', 'Also right: ' + it.alts.slice(1).join(' · ')));
   if (it.why) fb.append(mtEl('p', 'gtip', it.why));
-  const hk = it.k.startsWith('w:') && hookEl(it.nl); if (hk) fb.append(hk);
+  const hk = it.note ? noteBox(it.nl, it.note) : it.k.startsWith('w:') && hookEl(it.nl); if (hk) fb.append(hk);
   const row = mtEl('div', 'vrow mtbtns');
   if (good == null) {
     const no = mtEl('button', 'btn', "✗ Didn't know"), yes = mtEl('button', 'btn primary', '✓ I knew it');
@@ -665,9 +681,9 @@ function prDone() {
   c.append(again, back); box.append(c); if (pr.right === pr.list.length) cheer(c);
 }
 function prList() {
-  prCourses(); show('drill'); $('#drTitle').textContent = "Couldn't answer";
+  show('drill'); $('#drTitle').textContent = "Couldn't answer";
   const box = $('#drBody'); box.textContent = ''; window.scrollTo(0, 0);
-  const items = Object.keys(prFlags).sort((a, b) => prFlags[b] - prFlags[a]).map(k => prMap.get(k)).filter(Boolean);
+  const items = prFlagged();
   if (!items.length) { box.append(mtEl('div', 'empty', 'Nothing here. Anything you miss lands on this list.')); return; }
   const go = mtEl('button', 'btn primary', 'Practise these (' + Math.min(items.length, 10) + ')');
   go.onclick = () => prRun('f', lkShuf(items.slice()).slice(0, 10), "Couldn't answer");
