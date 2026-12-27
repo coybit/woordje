@@ -440,7 +440,7 @@ function renderCatMore(p) {
 }
 
 /* ---- Library: one search across everything ---- */
-let libIdx = null, libReg = 'All', libLimit = 40, libT = 0;
+let libIdx = null, libReg = 'All', libLimit = 40, libDict = 4, libT = 0;
 function libIndex() {
   if (libIdx) return libIdx;
   const ph = [], gr = [], ls = [], vb = [];
@@ -487,6 +487,8 @@ function libSearch() {
   if (!q) return;
   const X = libIndex(), m = (a) => a.filter(x => x.n.includes(q));
   const ph = m(X.ph), gr = m(X.gr), ls = m(X.ls), vb = m(X.vb), aa = m(X.aa);
+  if (!dictData) dictLoad().then(d => { if (d) libSearch(); });
+  const di = dictData ? dictSearch(q) : [];
   reg.textContent = '';
   for (const r of ['All', 'Everyday', 'Natural', 'Slang']) {
     const n = r === 'All' ? ph.length : ph.filter(x => x.reg === r).length;
@@ -494,7 +496,15 @@ function libSearch() {
     b.onclick = () => { libReg = r; libLimit = 40; libSearch(); }; reg.append(b);
   }
   res.textContent = '';
-  if (!ph.length && !gr.length && !ls.length && !vb.length && !aa.length) { res.append(mtEl('div', 'empty', 'Nothing found. Try a shorter word, in Dutch or English.')); return; }
+  if (!dictData && dictWait && !ph.length && !gr.length && !ls.length && !vb.length && !aa.length) { res.append(mtEl('div', 'empty', 'Looking in the dictionary…')); return; }
+  if (!di.length && !ph.length && !gr.length && !ls.length && !vb.length && !aa.length) { res.append(mtEl('div', 'empty', 'Nothing found. Try a shorter word, in Dutch or English.')); return; }
+  if (di.length) {
+    res.append(mtEl('div', 'libgrp', 'Dictionary · ' + di.length)); const g = mtEl('div', 'ulist');
+    for (const x of di.slice(0, libDict)) g.append(uLink(dictTitle(x.e), (x.f ? q + ': ' + dictForm(x) + '. ' : '') + x.e.s.slice(0, 2).join('; '), () => openSheet(x.e.w.toLowerCase())));
+    res.append(g);
+    if (di.length > libDict) { const more = mtEl('button', 'btn', 'More from the dictionary'); more.style.marginTop = '8px'; more.onclick = () => { libDict += 20; libSearch(); }; res.append(more); }
+    const src = mtEl('p', 'grule', 'Meanings from Wiktionary, CC BY-SA.'); src.style.margin = '8px 2px 0'; res.append(src);
+  }
   if (gr.length) { res.append(mtEl('div', 'libgrp', 'Grammar · ' + gr.length)); const g = mtEl('div', 'ulist'); for (const x of gr.slice(0, 8)) g.append(uLink(x.t, x.c, () => navOpen(() => openRef(x.r)))); res.append(g); }
   if (ls.length) { res.append(mtEl('div', 'libgrp', 'Lessons · ' + ls.length)); const g = mtEl('div', 'ulist'); for (const x of ls.slice(0, 6)) g.append(uLink(x.t, x.c, () => navOpen(() => openLesson(x.i)))); res.append(g); }
   const phF = libReg === 'All' ? ph : ph.filter(x => x.reg === libReg);
@@ -514,7 +524,7 @@ function libSearch() {
     res.append(g);
   }
 }
-$('#libQ').oninput = () => { clearTimeout(libT); libLimit = 40; libT = setTimeout(libSearch, 120); };
+$('#libQ').oninput = () => { clearTimeout(libT); libLimit = 40; libDict = 4; libT = setTimeout(libSearch, 120); };
 $('#libTenses').onclick = () => navOpen(() => openRef('t'));
 $('#libEw').onclick = () => navOpen(() => openEw());
 

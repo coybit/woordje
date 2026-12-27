@@ -693,7 +693,7 @@ body.notabs .tabbar{display:none}
 
 <main class="view hub" id="explore" hidden>
   <div class="hubhead"><h1>Explore</h1></div>
-  <input id="libQ" class="libq" type="search" placeholder="Search everything: lekker, er, zou, fiets…" aria-label="Search the whole app" autocomplete="off">
+  <input id="libQ" class="libq" type="search" placeholder="Look up a word: fiets, gelopen, kitchen…" aria-label="Search the whole app" autocomplete="off">
   <div class="chips" id="libReg" hidden></div>
   <div id="libRes" hidden></div>
   <div id="libMain">
@@ -1036,7 +1036,7 @@ body.notabs .tabbar{display:none}
   <div style="font-size:15px;line-height:1.6;display:flex;flex-direction:column;gap:14px">
     <p style="margin:0"><b>Your photos stay on your device.</b> Text is read inside your browser. Photos are never uploaded.</p>
     <p style="margin:0"><b>Your words stay on your device.</b> Scans and saved words are stored in your browser. Clearing your browser data deletes them. There is no account and no sync.</p>
-    <p style="margin:0"><b>What leaves your device.</b> When you tap a word, that single word (not your photo or sentence) is sent to Wiktionary, and to the MyMemory translation service if Wiktionary has no entry. The first scan also downloads the Dutch language data and the page loads fonts from Google Fonts, so those services can see your IP address.</p>
+    <p style="margin:0"><b>What leaves your device.</b> Words are looked up in a dictionary on your device. If a word you tap isn't in it, that single word (not your photo or sentence) is sent to Wiktionary, and to the MyMemory translation service if Wiktionary has no entry. The first scan also downloads the Dutch language data and the page loads fonts from Google Fonts, so those services can see your IP address.</p>
     <p style="margin:0"><b>Natural voice.</b> If you turn it on, the voice and its speech engine are downloaded once from Hugging Face and jsDelivr. Speech is then made on your device; the sentences themselves are never sent anywhere.</p>
     <p style="margin:0"><b>No tracking.</b> No analytics, no ads, no cookies of our own, and nothing is sold or shared.</p>
   </div>
@@ -1155,9 +1155,10 @@ function setStatus(k, st, scanTitle) {
   lsSet(LS_WORDS, saved);
 }
 
-/* ---------- dictionary (Wiktionary: English definitions of Dutch words) ---------- */
+/* ---------- dictionary (the offline one in dict.js first, then Wiktionary online) ---------- */
 const strip = (h) => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent.replace(/\s+/g, ' ').trim(); };
 async function lookup(k) {
+  const off = await dictLookup(k); if (off) return (dict[k] = off);
   if (dict[k] && !dict[k].none) return dict[k];
   let result = null, network = true;
   for (const w of [k, k.charAt(0).toUpperCase() + k.slice(1)]) {
@@ -1332,7 +1333,7 @@ async function openSheet(k, ctx, scanTitle) {
   const d = await lookup(k);
   if (sheet.k !== k) return;
   const m = $('#sMeaning'); m.textContent = '';
-  if (d === undefined) { m.textContent = 'You seem to be offline. Meanings need a connection.'; return; }
+  if (d === undefined) { m.textContent = 'This word is not in the offline dictionary. Connect to the internet to look it up.'; return; }
   if (!d) {
     m.append('No definition found for this form. ');
     const a = document.createElement('a'); a.href = 'https://translate.google.com/?sl=nl&tl=en&text=' + encodeURIComponent(k); a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Try a translator'; a.style.color = '#2457C5'; m.appendChild(a); return;
@@ -1512,6 +1513,7 @@ renderHome();
 <script src="verbs.js"></script>
 <script src="verbs-notes.js"></script>
 <script src="adjadv.js"></script>
+<script src="dict.js"></script>
 <script src="phrases1.js"></script>
 <script src="phrases2.js"></script>
 <script src="phrases3.js"></script>
