@@ -225,6 +225,41 @@ een zachte g|the soft southern g|idiom|Guus Meeuwis – Het Is Een Nacht
 hoe werkt dat eigenlijk?|how does that actually work?|idiom|Het Klokhuis
 
 
+## 2026-12-28-klokhuis|📺 Klokhuis: Pizza en struisvogels
+# klokhuis:VPWON_1369820
+de struisvogel (struisvogels)|ostrich|word|Het Klokhuis – Pizza en struisvogels
+het zand|sand|word|Het Klokhuis – Pizza en struisvogels
+de uitdrukking (uitdrukkingen)|expression, saying|word|Het Klokhuis – Pizza en struisvogels
+de werkelijkheid|reality|word|Het Klokhuis – Pizza en struisvogels
+de korst (korsten)|crust|word|Het Klokhuis – Pizza en struisvogels
+het deeg|dough|word|Het Klokhuis – Pizza en struisvogels
+kneden|to knead|word|Het Klokhuis – Pizza en struisvogels
+luchtig|light, airy|word|Het Klokhuis – Pizza en struisvogels
+beleggen|to put toppings on (pizza, bread)|word|Het Klokhuis – Pizza en struisvogels
+de bestelling (bestellingen)|order (for food, goods)|word|Het Klokhuis – Pizza en struisvogels
+de waardebon (waardebonnen)|voucher|word|Het Klokhuis – Pizza en struisvogels
+het prijskaartje (prijskaartjes)|price tag|word|Het Klokhuis – Pizza en struisvogels
+kosteloos|free of charge|word|Het Klokhuis – Pizza en struisvogels
+de winst|profit|word|Het Klokhuis – Pizza en struisvogels
+de voedselbank|food bank|word|Het Klokhuis – Pizza en struisvogels
+de oplichterij|scam, swindle|word|Het Klokhuis – Pizza en struisvogels
+beledigd|offended, insulted|word|Het Klokhuis – Pizza en struisvogels
+gehecht aan|attached to|word|Het Klokhuis – Pizza en struisvogels
+liegen (loog, gelogen)|to lie, to tell lies|word|Het Klokhuis – Pizza en struisvogels
+het schilderij (schilderijen)|painting|word|Het Klokhuis – Pizza en struisvogels
+het portret (portretten)|portrait|word|Het Klokhuis – Pizza en struisvogels
+de stijl (stijlen)|style|word|Het Klokhuis – Pizza en struisvogels
+de spiegel (spiegels)|mirror|word|Het Klokhuis – Pizza en struisvogels
+de ziel (zielen)|soul|word|Het Klokhuis – Pizza en struisvogels
+bewonderen|to admire|word|Het Klokhuis – Pizza en struisvogels
+uitzonderlijk|exceptional|word|Het Klokhuis – Pizza en struisvogels
+de omstandigheden|circumstances|word|Het Klokhuis – Pizza en struisvogels
+je kop in het zand steken|to bury your head in the sand, to ignore a problem|idiom|Het Klokhuis – Pizza en struisvogels
+jezelf voor de gek houden|to fool yourself|idiom|Het Klokhuis – Pizza en struisvogels
+van jongs af aan|from a young age|idiom|Het Klokhuis – Pizza en struisvogels
+ergens niet tegen kunnen|to be unable to stand something|idiom|Het Klokhuis – Pizza en struisvogels
+de gevonden voorwerpen|lost property (office)|idiom|Het Klokhuis – Pizza en struisvogels
+
 ## 2026-12-25-klokhuis|📺 Klokhuis: Prikkels
 # klokhuis:VPWON_1365762
 de prikkel (prikkels)|stimulus, sensation (sound, smell, touch...)|word|Het Klokhuis – Prikkels

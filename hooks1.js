@@ -502,4 +502,36 @@ ergens van uitgaan|you go out in shorts, sure of the sun: it snows
 er weer tegenaan kunnen|one nap, and you push against the piano again
 rekening houden met|you reckon with the giant behind you, and take off your hat
 iets een plekje geven|the sad memory gets its own little place on the shelf
+struisvogel,struisvogels|an ostrich struts past in high heels, its beak in the air
+zand|=
+uitdrukking,uitdrukkingen|you squeeze a toothpaste tube and a saying is pressed "uit"
+werkelijkheid|your alarm shouts "Work!": the dream is over, this is reality
+korst,korsten|a pizza crust so hard that you curse and lose a tooth
+deeg|you dig in the dough with a spade, looking for your ring
+kneden,gekneed|you knead the dough with your knees
+luchtig|the dough is so full of "lucht" (air) that it floats off the table
+beleggen|a pizza with legs runs off before you can lay the cheese on
+bestelling,bestellingen|you ring the bell and yell your order: ten pizzas!
+waardebon,waardebonnen|you pay for dinner with a bonbon that is worth ten euros
+prijskaartje,prijskaartjes|the price hangs on a little card, and you faint when you read it
+kosteloos|"kost" is cost, "loos" is less: you walk out with a free sofa
+winst|the shopkeeper wins every day and dances on a pile of coins
+voedselbank|a bank with bread in the safe instead of money
+oplichterij|he lifts you up by the ankles until your wallet falls out: a scam
+beledigd|the lady did hear what you said about her hat: offended
+gehecht aan,gehecht|you hug your old coat so long that it grows onto you
+liegen|he lies so much that his nose is a league long
+schilderij,schilderijen|a knight paints flowers on his shield and hangs it on the wall
+portret,portretten|=
+stijl,stijlen|=
+spiegel,spiegels|a seagull speaks to itself in the mirror: "Hello, handsome"
+ziel,zielen|a seal closes its eyes and sings with all its soul
+bewonderen|you stand full of wonder before the painting, mouth open
+uitzonderlijk|one sheep in sunglasses stands outside the flock: exceptional
+omstandigheden,omstandigheid|you are standing in mud, rain and wind: what circumstances!
+je kop in het zand steken|a cop sticks his head in the sand while the robber waves
+jezelf voor de gek houden|a gecko in the mirror tells you that you are a lion
+van jongs af aan|"jong" is young: a baby already paints, brush in its fist
+ergens niet tegen kunnen|one drop of rain, and the man falls over: he can't take it
+de gevonden voorwerpen,gevonden voorwerpen|lost and found: a shelf with 40 umbrellas and one false leg
 `);
