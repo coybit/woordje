@@ -225,6 +225,38 @@ een zachte g|the soft southern g|idiom|Guus Meeuwis – Het Is Een Nacht
 hoe werkt dat eigenlijk?|how does that actually work?|idiom|Het Klokhuis
 
 
+## 2026-12-29-klokhuis|📺 Klokhuis: Lopen op twee benen
+# klokhuis:VPWON_1369895
+de tweevoeter (tweevoeters)|two-legged animal, biped|word|Het Klokhuis – Lopen op twee benen
+de viervoeter (viervoeters)|four-legged animal|word|Het Klokhuis – Lopen op twee benen
+de poot (poten)|leg, paw (of an animal)|word|Het Klokhuis – Lopen op twee benen
+het roofdier (roofdieren)|predator|word|Het Klokhuis – Lopen op twee benen
+het knaagdier (knaagdieren)|rodent|word|Het Klokhuis – Lopen op twee benen
+de staart (staarten)|tail|word|Het Klokhuis – Lopen op twee benen
+het gewicht (gewichten)|weight|word|Het Klokhuis – Lopen op twee benen
+de spier (spieren)|muscle|word|Het Klokhuis – Lopen op twee benen
+gespierd|muscular|word|Het Klokhuis – Lopen op twee benen
+het skelet (skeletten)|skeleton|word|Het Klokhuis – Lopen op twee benen
+het gereedschap (gereedschappen)|tools|word|Het Klokhuis – Lopen op twee benen
+de uitzondering (uitzonderingen)|exception|word|Het Klokhuis – Lopen op twee benen
+het voordeel (voordelen)|advantage|word|Het Klokhuis – Lopen op twee benen
+de voortplanting|reproduction|word|Het Klokhuis – Lopen op twee benen
+de evolutie|evolution|word|Het Klokhuis – Lopen op twee benen
+zich verplaatsen|to move (from one place to another)|word|Het Klokhuis – Lopen op twee benen
+verzamelen|to collect, to gather|word|Het Klokhuis – Lopen op twee benen
+vervuilen|to pollute|word|Het Klokhuis – Lopen op twee benen
+slingeren|to swing|word|Het Klokhuis – Lopen op twee benen
+balanceren|to balance|word|Het Klokhuis – Lopen op twee benen
+geschikt voor|suitable for|word|Het Klokhuis – Lopen op twee benen
+scheef|crooked, tilted|word|Het Klokhuis – Lopen op twee benen
+merkwaardig|strange, remarkable|word|Het Klokhuis – Lopen op twee benen
+goor|filthy, disgusting|word|Het Klokhuis – Lopen op twee benen
+achter slot en grendel|behind bars, under lock and key|idiom|Het Klokhuis – Lopen op twee benen
+met vallen en opstaan|by trial and error (falling and getting up)|idiom|Het Klokhuis – Lopen op twee benen
+een graag geziene gast|a welcome guest|idiom|Het Klokhuis – Lopen op twee benen
+op eigen poten staan|to stand on your own two feet|idiom|Het Klokhuis – Lopen op twee benen
+binnen de kortste keren|in no time|idiom|Het Klokhuis – Lopen op twee benen
+
 ## 2026-12-28-klokhuis|📺 Klokhuis: Pizza en struisvogels
 # klokhuis:VPWON_1369820
 de struisvogel (struisvogels)|ostrich|word|Het Klokhuis – Pizza en struisvogels

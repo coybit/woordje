@@ -534,4 +534,33 @@ jezelf voor de gek houden|a gecko in the mirror tells you that you are a lion
 van jongs af aan|"jong" is young: a baby already paints, brush in its fist
 ergens niet tegen kunnen|one drop of rain, and the man falls over: he can't take it
 de gevonden voorwerpen,gevonden voorwerpen|lost and found: a shelf with 40 umbrellas and one false leg
+tweevoeter,tweevoeters|two feet in boots walk past, with no animal on top
+viervoeter,viervoeters|a dog buys four shoes and falls over the laces
+poot,poten|the dog puts its muddy paw in the cooking pot
+roofdier,roofdieren|a tiger jumps from the roof onto its dinner
+knaagdier,knaagdieren|a giant hamster gnaws through the leg of your chair
+staart,staarten|you pull the donkey's tail and it starts like an engine
+gewicht,gewichten|the scale cries out when the elephant shows its weight
+spier,spieren|he throws a spear with arms like balloons: muscles
+gespierd|a row of spears bends and breaks on his chest: so muscular
+skelet,skeletten|=
+gereedschap,gereedschappen|a gorilla in a repair shop keeps every tool "gereed" (ready)
+uitzondering,uitzonderingen|all sheep are white, one stands outside "zonder" (without) wool
+voordeel,voordelen|a deal before all the others: you get the best seat
+voortplanting|you plant one rabbit in the garden, next week there are fifty
+evolutie|=
+zich verplaatsen|a snail packs its house: off to another place
+verzamelen|Sam and Ellen gather every nut in the forest, the squirrels protest
+vervuilen|a foul black cloud comes out of the factory, the fish cough
+slingeren|a monkey with its arm in a sling still swings from tree to tree
+balanceren|=
+geschikt voor|the ship is kicked off the lake: suitable only for the bath
+scheef|the chef's tall hat leans over, and so does his cake
+merkwaardig|a cow with a question mark on its back: worth a second look
+goor|gore, slime and old cheese in one lunch box: yuck
+achter slot en grendel|Grendel the monster sits behind a door with ninety slots
+met vallen en opstaan|a baby falls, stands up, falls, and then runs off with your keys
+een graag geziene gast|everyone is glad to have seen this guest: he brought cake
+op eigen poten staan|the chick leaves the egg, stands on its own legs and pays rent
+binnen de kortste keren|you blink, and the rabbit has already eaten the shortest carrot
 `);
