@@ -129,12 +129,17 @@ h1,h2{font-family:Newsreader,Georgia,serif;font-weight:600;margin:0}
 .aaforms{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
 .aaforms span{display:block;font-size:12px;color:var(--muted)}
 .aakind{font-size:13px;color:var(--muted)}
-#adjadv .vnote .tl,#drBody .vnote .tl{display:block;font-size:14px;white-space:normal}
+#adjadv .vnote .tl,#sprong .vnote .tl,#drBody .vnote .tl{display:block;font-size:14px;white-space:normal}
 #aaList.testing .vitem:not([open]) .aaen{visibility:hidden}
 .vitem summary .know{margin-left:auto;margin-right:-10px}
 .vitem summary .virr + .know{margin-left:0}
 .vitem.known:not([open]){opacity:.6}
-#adjadv .phtools .chip{white-space:nowrap}
+.vitem.spr summary{padding:6px 0}
+.sprtx{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.sprtier{font-size:11px;font-weight:600;border-radius:6px;padding:1px 6px;margin-top:2px;background:#DDF0DF;color:#1E5B2A}
+.sprtier.m{background:#FFE3A8;color:#7A5200}
+.sprtier.r{background:#E6E3F5;color:#453A86}
+#adjadv .phtools .chip,#sprong .phtools .chip{white-space:nowrap}
 .vkey{margin:0 0 8px;font-size:13px;color:var(--muted)}
 .vrow{display:flex;gap:10px}
 .vrow #vInput{flex:1;min-width:0}
@@ -703,7 +708,7 @@ body.notabs .tabbar{display:none}
     <button class="hrow" id="btnPhrases"><span class="tico phr"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="M9 14h2M13 14h2M9 17h2"/></svg></span><span class="tw"><b>Everyday phrases</b><span><span id="phCountHome">1,000+</span> ready-made phrases by situation: café, doctor, work, shops</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="btnNative"><span class="tico nat"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg></span><span class="tw"><b>Sound natural</b><span>How locals really talk: reactions, little words like hoor and even, slang</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="btnPlaylist"><span class="tico plw"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h11M4 11h11M4 16h7"/><path d="M18 18V6l3 1.5"/><circle cx="16" cy="18" r="2"/></svg></span><span class="tw"><b>Playlist words</b><span><span id="plwCountHome">0</span> new words from your daily Dutch playlist, newest day first</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-    <button class="hrow" id="btnSprong"><span class="tico plw"><svg class="icon" viewBox="0 0 24 24"><path d="M12 6v14M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/></svg></span><span class="tw"><b>De sprong</b><span><span id="sprCountHome">0</span> words from the textbook, by its 8 themes</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="hrow" id="btnSprong"><span class="tico plw"><svg class="icon" viewBox="0 0 24 24"><path d="M12 6v14M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/></svg></span><span class="tw"><b>De sprong</b><span><span id="sprCountHome">0</span> words, idioms and slang from the textbook, by theme, with examples</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <h2 class="hsect">Sentences</h2>
   <p class="grule" style="margin:-2px 2px 8px">Earworms trains your ear by repeating a pattern. Audio drills are hands-free tracks for walks. Sentence builder makes you put sentences together yourself.</p>
@@ -861,7 +866,7 @@ body.notabs .tabbar{display:none}
   <input id="sprSearch" type="search" placeholder="Search: buurt, kunst, milieu…" aria-label="Search De sprong words" autocomplete="off">
   <div class="chips-scroll" id="sprChips"></div>
   </div>
-  <div class="phbar"><span id="sprCount"></span></div>
+  <div class="phbar"><span id="sprCount"></span><span class="phtools"><button class="chip" id="sprHide" aria-pressed="false">Hide learned</button></span></div>
   <div id="sprList"></div>
 </main>
 

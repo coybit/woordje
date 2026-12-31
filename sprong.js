@@ -1,13 +1,17 @@
 'use strict';
-/* De sprong words screen: words from the A2-B1 textbook, by its 8 themes. Each word shows its theme and its type.
-   Data comes from sprong1.js as "Dutch|English|type" lines under "## number|Dutch theme|English theme". */
+/* De sprong words screen: words, idioms and slang from the A2-B1 textbook, by its 8 themes and then by type (data in sprong1.js).
+   A card shows the meaning and how common the word is; open it for the memory clue and the examples. Learned words use the same store as Verbs and Adjectives. */
 const SPR = [], SPR_THEMES = [];
 for (const line of (window.SPRONG_DATA || '').trim().split('\n')) {
   const f = line.replace(/^## /, '').split('|');
   if (line.startsWith('## ')) SPR_THEMES.push({ id: f[0], nl: f[1], en: f[2], n: 0 });
-  else if (f.length === 3) { const th = SPR_THEMES[SPR_THEMES.length - 1]; th.n++; SPR.push({ nl: f[0], en: f[1], type: f[2], th }); }
+  else { const th = SPR_THEMES[SPR_THEMES.length - 1]; th.n++; SPR.push({ nl: f[0], en: f[1], type: f[2], tier: f[3], clue: f[4], ex: f.slice(5).map(x => x.split(' = ')), th }); }
 }
-const sprState = { theme: '1', term: '' };
+const SPR_TYPES = [['idiom', 'Idioms and expressions'], ['slang', 'Slang and informal'], ['word', 'Words']];
+const SPR_TIERS = { c: 'Common', m: 'Fairly common', r: 'Rare' };
+const sprState = { theme: '1', term: '', hide: false };
+wkKnown.sprong = new Set(wkSaved.sprong || []);
+const sprKnown = (w) => wkKnown.sprong.has(w.nl);
 
 function sprChips() {
   const box = $('#sprChips'); box.textContent = '';
@@ -21,28 +25,37 @@ function sprChips() {
   add('all', 'All', SPR.length);
   const on = box.querySelector('[aria-pressed=true]'); if (on) box.scrollLeft = Math.max(0, on.offsetLeft - 20);
 }
+function sprItem(w, withType) {
+  const d = document.createElement('details'); d.className = 'vitem spr' + (sprKnown(w) ? ' known' : '');
+  const s = document.createElement('summary'), tx = document.createElement('span'), b = document.createElement('b'), en = document.createElement('span'), tag = document.createElement('span');
+  tx.className = 'sprtx'; b.lang = 'nl'; b.textContent = w.nl; en.textContent = w.en;
+  tag.className = 'sprtier ' + w.tier; tag.textContent = SPR_TIERS[w.tier] + (withType ? ' · ' + w.type + ' · theme ' + w.th.id : '');
+  tx.append(b, en, tag); s.append(tx, wkButton('sprong', w.nl, sprRender)); d.append(s);
+  d.addEventListener('toggle', () => {
+    if (!d.open || d.querySelector('.vnote')) return;
+    const bar = document.createElement('div'), sp = document.createElement('button'); bar.className = 'aabar'; sp.className = 'phbtn'; sp.setAttribute('aria-label', 'Hear ' + w.nl);
+    sp.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>'; sp.onclick = () => speakNl(w.nl);
+    const th = document.createElement('div'); th.className = 'aakind'; th.textContent = 'Theme ' + w.th.id + ': ' + w.th.nl;
+    bar.append(th, sp); d.append(bar, noteBox(w.nl, { clue: w.clue, ex: w.ex }));
+  });
+  return d;
+}
 function sprRender() {
   sprChips();
-  const list = $('#sprList'), t = normA(sprState.term); list.textContent = '';
+  const list = $('#sprList'), t = normA(sprState.term), flat = !!t || sprState.theme === 'all'; list.textContent = '';
   const items = SPR.filter(w => t ? normA(w.nl + ' ' + w.en).includes(t) : sprState.theme === 'all' || w.th.id === sprState.theme);
-  const th = SPR_THEMES.find(x => x.id === sprState.theme);
-  $('#sprCount').textContent = t ? items.length + ' results' : (th ? th.en : 'All themes') + ' · ' + items.length;
-  if (!items.length) { list.innerHTML = '<div class="empty">Nothing matches.</div>'; return; }
-  for (const w of items) {
-    const c = document.createElement('div'); c.className = 'phcard stcard';
-    const tx = document.createElement('div'); tx.className = 'phtx';
-    const nl = document.createElement('div'); nl.className = 'phnl'; nl.lang = 'nl'; nl.textContent = w.nl;
-    const ty = document.createElement('span'); ty.className = 'plwtag'; ty.textContent = w.type; nl.append(' ', ty);
-    const en = document.createElement('div'); en.className = 'phen'; en.textContent = w.en;
-    const src = document.createElement('div'); src.className = 'nvsrc'; src.textContent = 'Theme ' + w.th.id + ' · ' + w.th.nl;
-    tx.append(nl, en, src);
-    const sp = document.createElement('button'); sp.className = 'phbtn'; sp.setAttribute('aria-label', 'Hear ' + w.nl);
-    sp.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>'; sp.onclick = () => speakNl(w.nl);
-    const btns = document.createElement('div'); btns.className = 'stbtns'; btns.append(sp);
-    c.append(tx, btns); list.append(c);
+  const th = SPR_THEMES.find(x => x.id === sprState.theme), k = items.filter(sprKnown).length;
+  $('#sprHide').setAttribute('aria-pressed', sprState.hide);
+  $('#sprCount').textContent = (t ? items.length + ' results' : (th ? th.en : 'All themes') + ' · ' + items.length) + (k ? ' · ' + k + ' learned' : '');
+  for (const [type, title] of SPR_TYPES) {
+    const g = items.filter(w => w.type === type && !(sprState.hide && sprKnown(w))); if (!g.length) continue;
+    const h = document.createElement('h2'); h.className = 'hsect'; h.textContent = title + ' · ' + g.length; list.append(h);
+    for (const w of g.filter(x => !sprKnown(x)).concat(g.filter(sprKnown))) list.append(sprItem(w, flat));   // learned ones sink to the end of their group
   }
+  if (!list.children.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = items.length ? 'You have learned all of these. Tap "Hide learned" to see them again.' : 'Nothing matches.'; list.append(e); }
 }
 $('#sprCountHome').textContent = SPR.length;
 $('#btnSprong').onclick = () => { show('sprong'); sprRender(); };
 $('#sprBack').onclick = () => show('home');
 $('#sprSearch').oninput = (e) => { sprState.term = e.target.value; sprRender(); };
+$('#sprHide').onclick = () => { sprState.hide = !sprState.hide; sprRender(); };

@@ -1,419 +1,425 @@
-/* De sprong words: useful words and expressions from the audio of the A2-B1 textbook, by its 8 themes.
-   Only words that were new to Woordje. The selection and translations are our own; no text from the book belongs here.
-   Line format: Dutch|English|type. "## number|Dutch theme|English theme" starts a theme. */
+/* De sprong words: useful words, idioms and slang from the audio of the A2-B1 textbook, by its 8 themes.
+   Only items that were new to Woordje. The selection, translations, examples and clues are our own; no text from the book belongs here.
+   Line format: Dutch|English|word, idiom or slang|how common (c, m or r)|memory clue|example|example
+   How common comes from Dutch word frequencies (c = common, m = fairly common, r = rare), adjusted by hand for phrases, compounds and split verbs.
+   Examples are "Dutch with the word in *stars* = English". Leave the clue empty when the word is easy. "## number|Dutch theme|English theme" starts a theme. */
 window.SPRONG_DATA = `
 ## 1|Studie en beroep|Study and work
-afkomstig uit|from, originally from|adjective
-opgroeien|to grow up|verb
-de middelbare school|secondary school|noun
-de exacte vakken|science subjects (maths, physics, chemistry)|noun
-de natuurkunde|physics|noun
-de scheikunde|chemistry|noun
-de wiskunde|maths|noun
-het tussenjaar|gap year|noun
-vooruitgaan|to improve, to make progress|verb
-onzeker|insecure, unsure|adjective
-het vrijwilligerswerk|volunteer work|noun
-lesgeven|to teach|verb
-de leerling|pupil|noun
-de docent|teacher|noun
-het salaris|salary|noun
-de opleiding|training, degree programme|noun
-de bovenbouw|upper years of secondary school|noun
-bevoegd|qualified|adjective
-de stage|internship|noun
-mondig|outspoken, assertive|adjective
-soepel|flexible, easy-going|adjective
-de voorzitter|chairperson|noun
-de voorbereiding|preparation|noun
-het klimaat|climate|noun
-de vrijheid|freedom|noun
-de makelaar|estate agent|noun
-de verhuur|renting out, rental|noun
-de bruiloft|wedding|noun
-de toekomst|future|noun
-het basisonderwijs|primary education|noun
-de pabo|teacher training college for primary school|noun
-de leerkracht|teacher|noun
-de open dag|open day|noun
-de keuzestress|stress from having too many choices|noun
-de verplichting|obligation|noun
-ongerust|worried|adjective
-wanhopig|desperate|adjective
-aankondigen|to announce|verb
-je best doen|to do your best|expression
-behoefte hebben aan|to need, to feel the need for|expression
-goed van pas komen|to come in handy|expression
-stage lopen|to do an internship|expression
-een grap maken|to make a joke|expression
-je droom waarmaken|to make your dream come true|expression
-in de war zijn|to be confused, to be out of sync|expression
-je baan opzeggen|to quit your job|expression
-tot jezelf komen|to find peace again, to collect yourself|expression
-erop achteruitgaan|to be worse off|expression
-carrière maken|to build a career|expression
-uitkijken naar|to look forward to|expression
-er zin in hebben|to look forward to it, to feel like it|expression
-van plan zijn|to be planning to|expression
-erachter komen|to find out|expression
+afkomstig uit|from, originally from|word|c|your suitcase tag tells where you "come" from|Mijn buurvrouw is *afkomstig uit* Peru. = My neighbour is from Peru.|Deze kaas is *afkomstig uit* Friesland. = This cheese comes from Friesland.
+opgroeien|to grow up|word|c||Ik ben *opgegroeid* in een klein dorp. = I grew up in a small village.|Hun kinderen *groeien* tweetalig *op*. = Their children are growing up bilingual.
+de middelbare school|secondary school|word|c||Mijn dochter gaat na de zomer naar *de middelbare school*. = My daughter starts secondary school after the summer.|We kennen elkaar van *de middelbare school*. = We know each other from secondary school.
+de exacte vakken|science subjects (maths, physics, chemistry)|word|m||Ze is goed in *de exacte vakken*. = She's good at science subjects.|Voor deze studie heb je *exacte vakken* nodig. = You need science subjects for this degree.
+de natuurkunde|physics|word|c|Mother Nature drops an apple on Newton's head: physics|Bij *natuurkunde* leren we over licht en geluid. = In physics we learn about light and sound.|Hij heeft een onvoldoende voor *natuurkunde*. = He failed physics.
+de scheikunde|chemistry|word|c|a shaky hand mixes the test tubes. BANG: chemistry|Bij *scheikunde* doen we vaak proefjes. = In chemistry we often do experiments.|Ik vond *scheikunde* het moeilijkste vak. = I found chemistry the hardest subject.
+de wiskunde|maths|word|c|a wise owl counts on its feathers: maths|Kun je me helpen met *wiskunde*? = Can you help me with maths?|Zij geeft *wiskunde* op een school in Breda. = She teaches maths at a school in Breda.
+het tussenjaar|gap year|word|m|"tussen" is between: a year squeezed between two books|In mijn *tussenjaar* heb ik in een hotel gewerkt. = In my gap year I worked in a hotel.|Veel jongeren nemen na school een *tussenjaar*. = Many young people take a gap year after school.
+vooruitgaan|to improve, to make progress|word|m||Je Nederlands *gaat* snel *vooruit*. = Your Dutch is improving quickly.|De patiënt *gaat* elke dag een beetje *vooruit*. = The patient gets a little better every day.
+onzeker|insecure, unsure|word|c|a seeker with no map: unsure|Ik voel me *onzeker* als ik moet bellen. = I feel insecure when I have to make a phone call.|Hij is nog wat *onzeker* over zijn uitspraak. = He's still a bit unsure about his pronunciation.
+het vrijwilligerswerk|volunteer work|word|m||Ze doet *vrijwilligerswerk* bij de voedselbank. = She does volunteer work at the food bank.|Door *vrijwilligerswerk* leer je nieuwe mensen kennen. = You meet new people through volunteer work.
+lesgeven|to teach|word|c||Mijn zus *geeft les* aan volwassenen. = My sister teaches adults.|Hij wil graag op een basisschool *lesgeven*. = He would like to teach at a primary school.
+de leerling|pupil|word|c|a duckling with a schoolbag, learning to read: pupil|Er zitten dertig *leerlingen* in de klas. = There are thirty pupils in the class.|Een *leerling* stak zijn hand op. = A pupil put his hand up.
+de docent|teacher|word|c|a decent person with chalk all over the sleeves: teacher|Onze *docent* legt alles rustig uit. = Our teacher explains everything calmly.|Vraag het even aan je *docent*. = Just ask your teacher.
+het salaris|salary|word|c||*Het salaris* wordt aan het eind van de maand betaald. = The salary is paid at the end of the month.|Ze kreeg een nieuwe baan met een hoger *salaris*. = She got a new job with a higher salary.
+de opleiding|training, degree programme|word|c|someone leads you up the stairs to your diploma: training|Hij volgt een *opleiding* tot kok. = He's training to be a chef.|Welke *opleiding* heb je gedaan? = What did you study?
+de bovenbouw|upper years of secondary school|word|r||In *de bovenbouw* krijg je meer huiswerk. = In the upper years you get more homework.|Zij geeft Engels in *de bovenbouw*. = She teaches English in the upper years.
+bevoegd|qualified|word|m|"Be the foot doctor? Only with this diploma!": qualified|Zij is *bevoegd* om Frans te geven. = She's qualified to teach French.|De school zoekt een *bevoegde* leraar. = The school is looking for a qualified teacher.
+de stage|internship|word|c|pushed on stage on day one, and all you do is make coffee: internship|Mijn *stage* duurt vijf maanden. = My internship lasts five months.|Na *de stage* mocht ze blijven. = After the internship she was allowed to stay.
+mondig|outspoken, assertive|word|r|"mond" is mouth: one so big it always answers back|De kinderen van nu zijn erg *mondig*. = Children today are very outspoken.|*Mondige* patiënten stellen veel vragen. = Assertive patients ask a lot of questions.
+soepel|flexible, easy-going|word|m|soup bends round every corner: flexible|Mijn baas is *soepel* met werktijden. = My boss is flexible about working hours.|Je moet daar iets *soepeler* mee omgaan. = You should be a bit more easy-going about that.
+de voorzitter|chairperson|word|c|she sits in front with a little hammer: chairperson|*De voorzitter* opende de vergadering. = The chairperson opened the meeting.|Zij is *voorzitter* van de tennisclub. = She's the chair of the tennis club.
+de voorbereiding|preparation|word|c|bags packed, ready before anyone wakes: preparation|Een goede *voorbereiding* is het halve werk. = Good preparation is half the work.|We zijn druk met *de voorbereiding* van het feest. = We're busy preparing the party.
+het klimaat|climate|word|c||Spanje heeft een warm *klimaat*. = Spain has a warm climate.|Ik moet wennen aan *het* Nederlandse *klimaat*. = I have to get used to the Dutch climate.
+de vrijheid|freedom|word|c||Met een eigen auto heb je veel *vrijheid*. = With your own car you have a lot of freedom.|Ze wil haar *vrijheid* niet opgeven. = She doesn't want to give up her freedom.
+de makelaar|estate agent|word|m|a deal-maker with a key ring as big as a chandelier: estate agent|*De makelaar* liet ons het huis zien. = The estate agent showed us the house.|We hebben de flat via een *makelaar* gekocht. = We bought the flat through an estate agent.
+de verhuur|renting out, rental|word|m|you pay for the bike by the hour: renting out|Zij regelt *de verhuur* van de vakantiehuisjes. = She handles the rental of the holiday homes.|*De verhuur* van fietsen begint in april. = Bike rental starts in April.
+de bruiloft|wedding|word|c|the bride dances in the loft until the floor cracks: wedding|Er waren honderd gasten op *de bruiloft*. = There were a hundred guests at the wedding.|Wat trek jij aan naar *de bruiloft*? = What are you wearing to the wedding?
+de toekomst|future|word|c|everything still to come: the future|Wat wil je in *de toekomst* doen? = What do you want to do in the future?|Niemand kent *de toekomst*. = Nobody knows the future.
+het basisonderwijs|primary education|word|m||Er zijn te weinig leraren in *het basisonderwijs*. = There are too few teachers in primary education.|Hij werkt al tien jaar in *het basisonderwijs*. = He has worked in primary education for ten years.
+de pabo|teacher training college for primary school|word|m|Papa Bo sits on a tiny chair, learning to teach infants|Na *de pabo* ging ze werken op een school in Zwolle. = After teacher training she went to work at a school in Zwolle.|*De pabo* duurt meestal vier jaar. = Primary teacher training usually takes four years.
+de leerkracht|teacher|word|c|the chalk cracks, the class goes quiet: teacher|*De leerkracht* van groep 4 is ziek. = The year 4 teacher is ill.|We zoeken een nieuwe *leerkracht*. = We're looking for a new teacher.
+de open dag|open day|word|m||Zaterdag is er een *open dag* op de universiteit. = There's an open day at the university on Saturday.|Op *de open dag* kun je de lokalen bekijken. = At the open day you can look at the classrooms.
+de keuzestress|stress from having too many choices|word|r||Bij zo'n lange menukaart krijg ik *keuzestress*. = A menu that long gives me choice stress.|Er zijn zoveel studies dat jongeren *keuzestress* hebben. = There are so many degrees that young people are stressed about choosing.
+de verplichting|obligation|word|m|you pledged it, hand on heart, so now you must: obligation|Je mag kijken, zonder *verplichting*. = You can have a look, with no obligation.|Een huisdier brengt *verplichtingen* met zich mee. = A pet comes with obligations.
+ongerust|worried|word|m|no rest: Mum walks up and down by the phone: worried|Mijn moeder is snel *ongerust*. = My mother gets worried easily.|Bel even, anders word ik *ongerust*. = Give me a call, or I'll get worried.
+wanhopig|desperate|word|m|one hope left, and it just flew out of the window: desperate|Ze zoekt *wanhopig* naar een kamer. = She's desperately looking for a room.|Ik word *wanhopig* van al die formulieren. = All those forms are driving me to despair.
+aankondigen|to announce|word|m|the conductor shouts it through the whole train: announce|De directeur *kondigde* zijn vertrek *aan*. = The director announced his departure.|Ze hebben een nieuwe cursus *aangekondigd*. = They have announced a new course.
+je best doen|to do your best|idiom|c||Ik *doe mijn best*, maar het is moeilijk. = I'm doing my best, but it's difficult.|Als je *je best doet*, lukt het wel. = If you do your best, it'll work out.
+behoefte hebben aan|to need, to feel the need for|idiom|c||Ik *heb behoefte aan* rust. = I need some peace and quiet.|Veel ouderen *hebben behoefte aan* contact. = Many older people need company.
+goed van pas komen|to come in handy|idiom|m|you pass a locked door, and the old key in your pocket fits|Die paraplu *kwam goed van pas*. = That umbrella came in handy.|Je talenkennis *komt* hier *goed van pas*. = Your language skills come in handy here.
+stage lopen|to do an internship|idiom|c||Ze *loopt stage* bij een krant. = She's doing an internship at a newspaper.|Waar heb jij *stage gelopen*? = Where did you do your internship?
+een grap maken|to make a joke|idiom|c||Ik *maakte* maar *een grapje*. = I was only making a joke.|Hij *maakt* altijd *grappen* tijdens de les. = He always makes jokes in class.
+je droom waarmaken|to make your dream come true|idiom|m||Ze *maakte haar droom waar* en opende een café. = She made her dream come true and opened a café.|Met hard werken kun je *je droom waarmaken*. = With hard work you can make your dream come true.
+in de war zijn|to be confused, to be out of sync|idiom|c|there's a war going on inside your head: confused|Ik *ben* helemaal *in de war* door het tijdverschil. = The time difference has completely confused me.|Oma *is* soms een beetje *in de war*. = Grandma is a little confused sometimes.
+je baan opzeggen|to quit your job|idiom|c||Hij heeft *zijn baan opgezegd*. = He has quit his job.|*Zeg je baan* niet *op* voordat je iets nieuws hebt. = Don't quit your job before you have something new.
+tot jezelf komen|to find peace again, to collect yourself|idiom|m||In de natuur kan ik echt *tot mezelf komen*. = In nature I can really find peace.|Na die drukke maand moest ze even *tot zichzelf komen*. = After that busy month she needed time to collect herself.
+erop achteruitgaan|to be worse off|idiom|m|one step up, two steps back, and your wallet is empty|Met deze baan *ga* ik *erop achteruit*. = I'll be worse off with this job.|Veel gezinnen zijn *erop achteruitgegaan*. = Many families are worse off.
+carrière maken|to build a career|idiom|m||Ze wil *carrière maken* in de mode. = She wants to build a career in fashion.|Hij heeft snel *carrière gemaakt*. = He rose quickly in his career.
+uitkijken naar|to look forward to|idiom|c|you peek out of the window ten times: is it here yet?|Ik *kijk uit naar* de vakantie. = I'm looking forward to the holiday.|We *kijken uit naar* je bezoek. = We're looking forward to your visit.
+er zin in hebben|to look forward to it, to feel like it|idiom|c||Morgen naar het strand. Ik *heb er zin in*! = Off to the beach tomorrow. I'm looking forward to it!|Ga jij maar, ik *heb er* geen *zin in*. = You go, I don't feel like it.
+van plan zijn|to be planning to|idiom|c||Wat *ben* je *van plan*? = What are you planning to do?|We *zijn van plan* om te verhuizen. = We're planning to move.
+erachter komen|to find out|idiom|c|you look behind the curtain, and now you know|Ik *kwam erachter* dat de winkel dicht was. = I found out that the shop was closed.|Hoe ben je *erachter gekomen*? = How did you find out?
+flierefluiten|to laze about, to do nothing useful|slang|r|a fly plays the flute on a leaf all day: lazing about|Hij zit de hele dag te *flierefluiten*. = He lazes about all day.|Deze zomer ga ik lekker *flierefluiten*. = This summer I'm going to do nothing at all.
 ## 2|Woonomgeving|Your neighbourhood
-de wijkbeheerder|neighbourhood manager|noun
-de bewoner|resident|noun
-de bezoeker|visitor|noun
-de ondernemer|entrepreneur, business owner|noun
-de overheid|government, the authorities|noun
-de veiligheid|safety|noun
-de overlast|nuisance|noun
-het zwerfafval|litter|noun
-het verkeer|traffic|noun
-de klacht|complaint|noun
-aanpakken|to tackle, to deal with|verb
-versterken|to strengthen|verb
-tegengaan|to counter, to prevent|verb
-herkenbaar|recognisable|adjective
-gewenst|desired|adjective
-de overtreder|offender|noun
-de oplossing|solution|noun
-gewild|sought after, in demand|adjective
-de woning|home, house or flat|noun
-beperkt|limited|adjective
-bespreekbaar|open to discussion|adjective
-rondhangen|to hang around|verb
-zich gedragen|to behave|verb
-de sfeer|atmosphere|noun
-de bekeuring|fine, ticket|noun
-foutparkeren|to park illegally|verb
-de ontmoetingsplek|meeting place|noun
-waardevol|valuable|adjective
-behouden|to keep|verb
-verlengen|to extend|verb
-de burenruzie|quarrel between neighbours|noun
-de tak|branch|noun
-het hek|fence, gate|noun
-de woordvoerder|spokesperson|noun
-de burger|citizen|noun
-de melding|report, notification|noun
-de geluidsoverlast|noise nuisance|noun
-sussen|to calm down, to hush up|verb
-de verdubbeling|doubling|noun
-de toename|increase|noun
-veroorzaken|to cause|verb
-vastbinden|to tie up|verb
-te maken hebben met|to deal with, to have to do with|expression
-geboren en getogen|born and bred|expression
-tot een oplossing komen|to reach a solution|expression
-dat is niet de bedoeling|that is not what should happen|expression
-op pad gaan|to set out, to head out|expression
-zich storen aan|to be annoyed by|expression
-er is sprake van|there is, it is a case of|expression
-stilstaan bij|to stop and think about|expression
-daar zit wat in|you have a point|expression
-wat is er aan de hand?|what's going on?|expression
-al gauw|before long, quickly|expression
+de wijkbeheerder|neighbourhood manager|word|r||*De wijkbeheerder* loopt elke dag een ronde. = The neighbourhood manager does a round every day.|Bel *de wijkbeheerder* als de lamp kapot is. = Call the neighbourhood manager if the light is broken.
+de bewoner|resident|word|c|he won the flat in a raffle and never left: resident|*De bewoners* van de flat kennen elkaar goed. = The residents of the flats know each other well.|De vorige *bewoner* heeft de tuin aangelegd. = The previous resident laid out the garden.
+de bezoeker|visitor|word|c|she seeks your doorbell, cake in hand: visitor|*Bezoekers* kunnen hier gratis parkeren. = Visitors can park here for free.|De markt trekt veel *bezoekers*. = The market attracts many visitors.
+de ondernemer|entrepreneur, business owner|word|c|he undertakes ten shops and no holidays: business owner|Mijn oom is *ondernemer* en heeft twee winkels. = My uncle is an entrepreneur and has two shops.|*De ondernemers* in de straat werken samen. = The business owners in the street work together.
+de overheid|government, the authorities|word|c|one giant head watching over everyone: the government|*De overheid* wil meer huizen bouwen. = The government wants to build more homes.|Hij krijgt hulp van *de overheid*. = He gets help from the government.
+de veiligheid|safety|word|c|a file locked in a safe, in another safe: safety|Voor je eigen *veiligheid*: draag een helm. = For your own safety, wear a helmet.|De gemeente doet veel voor *de veiligheid* op straat. = The city does a lot for safety on the streets.
+de overlast|nuisance|word|m|the party over your head lasts till five: nuisance|We hebben *overlast* van de bouw. = We're bothered by the building work.|Het café zorgt 's nachts voor *overlast*. = The café causes a nuisance at night.
+het zwerfafval|litter|word|r|a cola can surfs down the street on the wind: litter|De kinderen ruimen *zwerfafval* op. = The children are clearing up litter.|Er ligt veel *zwerfafval* in het park. = There's a lot of litter in the park.
+het verkeer|traffic|word|c|cars veer left, cars veer right, all of them hoot: traffic|Door *het verkeer* kwam ik te laat. = I was late because of the traffic.|Pas op met *het verkeer* in de stad. = Watch out for the traffic in the city.
+de klacht|complaint|word|c|you clack your cup on the counter: "This is cold!": complaint|Ik heb een *klacht* over de service. = I have a complaint about the service.|Er kwamen veel *klachten* binnen. = A lot of complaints came in.
+aanpakken|to tackle, to deal with|word|c|you grab the problem and pack it in a box: tackled|We moeten dit probleem snel *aanpakken*. = We have to tackle this problem quickly.|Hoe zou jij dat *aanpakken*? = How would you deal with that?
+versterken|to strengthen|word|c|a stork lifts weights: it gets stronger|Samen koken *versterkt* het contact. = Cooking together strengthens the bond.|Ze willen de dijk *versterken*. = They want to reinforce the dyke.
+tegengaan|to counter, to prevent|word|m|arms wide, you go against the whole crowd: counter|Camera's moeten diefstal *tegengaan*. = Cameras are meant to prevent theft.|De school wil pesten *tegengaan*. = The school wants to counter bullying.
+herkenbaar|recognisable|word|c|her can of hairspray, her pink tower of hair: you know it's her|De agent was *herkenbaar* aan zijn uniform. = The police officer was recognisable by his uniform.|Dat is een heel *herkenbaar* probleem. = That's a very familiar problem.
+gewenst|desired|word|c||Het had niet het *gewenste* resultaat. = It didn't have the desired result.|Ervaring is *gewenst*, maar niet verplicht. = Experience is desired but not required.
+de overtreder|offender|word|r|he treads over the line and the alarm goes off: offender|*Overtreders* krijgen een boete. = Offenders get a fine.|De politie sprak *de overtreder* aan. = The police spoke to the offender.
+de oplossing|solution|word|c|you pull one string and the whole knot comes loose: solution|We zoeken samen naar een *oplossing*. = We're looking for a solution together.|Dat lijkt me een goede *oplossing*. = That seems like a good solution to me.
+gewild|sought after, in demand|word|m|people go wild for it and queue round the block: in demand|Huizen met een tuin zijn erg *gewild*. = Houses with a garden are in great demand.|Dit is een *gewilde* wijk bij gezinnen. = This area is popular with families.
+de woning|home, house or flat|word|c|you spin the wheel and you've won: a home|Ze zoeken een grotere *woning*. = They're looking for a bigger home.|In deze straat staan twintig *woningen*. = There are twenty homes in this street.
+beperkt|limited|word|c|only one car can be parked here: limited|Het aantal plaatsen is *beperkt*. = The number of places is limited.|We hebben maar *beperkt* de tijd. = We only have limited time.
+bespreekbaar|open to discussion|word|r|in this bar you can speak about anything|De prijs is *bespreekbaar*. = The price is open to discussion.|Ze wil het onderwerp *bespreekbaar* maken. = She wants to get people talking about the subject.
+rondhangen|to hang around|word|m||Jongeren *hangen rond* bij het station. = Young people hang around at the station.|We hebben de hele middag in de stad *rondgehangen*. = We hung around in town all afternoon.
+zich gedragen|to behave|word|c|the dragon eats with a knife and fork: he behaves|De kinderen *gedroegen zich* goed. = The children behaved well.|*Gedraag je* een beetje! = Behave yourself!
+de sfeer|atmosphere|word|c|a glass sphere full of candlelight: atmosphere|Er was een gezellige *sfeer* op het plein. = There was a pleasant atmosphere on the square.|*De sfeer* op mijn werk is goed. = The atmosphere at my work is good.
+de bekeuring|fine, ticket|word|m|you stand there cursing at the note on your windscreen: a fine|Ik kreeg een *bekeuring* omdat ik geen licht had. = I got a fine because I had no lights.|Een *bekeuring* voor door rood rijden is duur. = A fine for running a red light is expensive.
+foutparkeren|to park illegally|word|m|a car in the fountain: a fault in your parking|Voor *foutparkeren* krijg je een boete. = You get a fine for illegal parking.|Hij heeft weer *foutgeparkeerd*. = He has parked illegally again.
+de ontmoetingsplek|meeting place|word|r||Het café is een *ontmoetingsplek* voor buren. = The café is a meeting place for neighbours.|De bibliotheek werd een echte *ontmoetingsplek*. = The library became a real meeting place.
+waardevol|valuable|word|m||Dat was een *waardevolle* les. = That was a valuable lesson.|Laat geen *waardevolle* spullen in de auto liggen. = Don't leave valuables in the car.
+behouden|to keep|word|c|you hold on to it with both hands and your teeth: keep|Ze wil haar baan graag *behouden*. = She would like to keep her job.|We willen het oude gebouw *behouden*. = We want to keep the old building.
+verlengen|to extend|word|c|you pull it like chewing gum, longer and longer: extend|Kan ik mijn abonnement *verlengen*? = Can I extend my subscription?|Zijn contract is met een jaar *verlengd*. = His contract has been extended by a year.
+de burenruzie|quarrel between neighbours|word|r|his face goes rouge over the hedge: "Your tree!": neighbours' quarrel|*De burenruzie* begon om een boom. = The quarrel between the neighbours started over a tree.|Een *burenruzie* kan jaren duren. = A quarrel between neighbours can last for years.
+de tak|branch|word|c|🐦 the woodpecker goes tak-tak-tak on the branch|Er viel een grote *tak* op het dak. = A big branch fell on the roof.|De vogel zit op een *tak*. = The bird is sitting on a branch.
+het hek|fence, gate|word|c|"What the heck, who put a fence here?"|Doe *het hek* achter je dicht. = Close the gate behind you.|Er staat een hoog *hek* om de tuin. = There's a high fence around the garden.
+de woordvoerder|spokesperson|word|m|fed with words, he spits them into ten microphones: spokesperson|Een *woordvoerder* van de NS gaf uitleg. = A spokesperson for the railways gave an explanation.|Volgens *de woordvoerder* is er niets aan de hand. = According to the spokesperson, nothing is wrong.
+de burger|citizen|word|c|every citizen gets a free burger from the mayor|*Burgers* kunnen hier gratis advies krijgen. = Citizens can get free advice here.|De gemeente luistert naar haar *burgers*. = The city listens to its citizens.
+de melding|report, notification|word|c|"The ice cream factory is melting!" you phone in: a report|De politie kreeg een *melding* van een inbraak. = The police received a report of a burglary.|Je kunt online een *melding* doen. = You can file a report online.
+de geluidsoverlast|noise nuisance|word|m||We klagen over *geluidsoverlast* van de buren. = We're complaining about noise from the neighbours.|Het vliegveld zorgt voor *geluidsoverlast*. = The airport causes noise nuisance.
+sussen|to calm down, to hush up|word|r|"Ssss, sssss": the angry baby calms down|Ze probeerde de ruzie te *sussen*. = She tried to calm the quarrel.|De agent *suste* de ruzie op straat. = The police officer calmed down the row in the street.
+de verdubbeling|doubling|word|r||Dat is een *verdubbeling* van de prijs. = That's a doubling of the price.|We zien een *verdubbeling* van het aantal klanten. = We're seeing the number of customers double.
+de toename|increase|word|c|your toe swells, bigger every day: increase|Er is een *toename* van het aantal fietsers. = There's an increase in the number of cyclists.|*De toename* van het verkeer is een probleem. = The increase in traffic is a problem.
+veroorzaken|to cause|word|c|an oar hits a sack of flour: it causes a white cloud|De storm *veroorzaakte* veel schade. = The storm caused a lot of damage.|Wat heeft de brand *veroorzaakt*? = What caused the fire?
+vastbinden|to tie up|word|m||Hij *bond* de hond *vast* aan een paal. = He tied the dog to a post.|De doos zit *vastgebonden* op mijn fiets. = The box is tied onto my bike.
+te maken hebben met|to deal with, to have to do with|idiom|c||Dat *heeft* niets *te maken met* geld. = That has nothing to do with money.|In mijn werk *heb* ik *te maken met* boze klanten. = In my work I deal with angry customers.
+geboren en getogen|born and bred|idiom|m||Ik ben *geboren en getogen* in Rotterdam. = I was born and bred in Rotterdam.|Hij is een *geboren en getogen* Groninger. = He's Groningen born and bred.
+tot een oplossing komen|to reach a solution|idiom|m||Na een lang gesprek *kwamen* we *tot een oplossing*. = After a long talk we reached a solution.|Zo *komen* we nooit *tot een oplossing*. = We'll never reach a solution this way.
+dat is niet de bedoeling|that is not what should happen|idiom|c||Fietsen op de stoep? *Dat is niet de bedoeling*. = Cycling on the pavement? You're not supposed to do that.|Sorry dat je moest wachten, *dat was niet de bedoeling*. = Sorry you had to wait, that wasn't meant to happen.
+op pad gaan|to set out, to head out|idiom|m|the path starts at your door and your boots start walking|We *gaan* morgen vroeg *op pad*. = We're setting out early tomorrow.|Ze *ging op pad* met een kaart en een appel. = She headed out with a map and an apple.
+zich storen aan|to be annoyed by|idiom|m|a stork clatters on your roof all night: so annoying|Ik *stoor me aan* dat geluid. = That noise annoys me.|Hij *stoort zich aan* mensen die te laat komen. = He gets annoyed by people who arrive late.
+er is sprake van|there is, it is a case of|idiom|c||*Er is sprake van* een misverstand. = There's a misunderstanding.|*Er is* geen *sprake van* gevaar. = There is no danger.
+stilstaan bij|to stop and think about|idiom|m||Daar heb ik nooit *bij stilgestaan*. = I never stopped to think about that.|*Sta* eens *stil bij* wat je hebt. = Stop and think about what you have.
+daar zit wat in|you have a point|idiom|m|you shake the box: something is in there. Good point!|Eerst eten, dan werken? Ja, *daar zit wat in*. = Eat first, then work? Yes, you have a point.|*Daar zit wat in*, zo had ik het niet bekeken. = Good point, I hadn't looked at it that way.
+wat is er aan de hand?|what's going on?|idiom|c||Je kijkt zo boos. *Wat is er aan de hand?* = You look so angry. What's going on?|Ik hoorde een klap. *Wat is er aan de hand?* = I heard a bang. What's going on?
+al gauw|before long, quickly|idiom|m||We werden *al gauw* vrienden. = We soon became friends.|Dat kost *al gauw* vijftig euro. = That easily costs fifty euros.
+het rotbeest|damn animal, horrible beast|slang|r|a beast as nasty as rotten fish|Die mug, wat een *rotbeest*! = That mosquito, what a horrible beast!|Dat *rotbeest* heeft mijn schoen opgegeten. = That damn animal ate my shoe.
+pissen|to piss|slang|m||Er staat een man tegen de muur te *pissen*. = There's a man pissing against the wall.|De kat heeft op mijn jas *gepist*. = The cat pissed on my coat.
+poepen|to poo|slang|m||De hond *poept* altijd in het gras. = The dog always poos on the grass.|De baby heeft *gepoept*. = The baby has done a poo.
 ## 3|Weer en geografie|Weather and geography
-de wateroverlast|flooding, water problems|noun
-de overstroming|flood|noun
-de regenval|rainfall|noun
-de neerslag|precipitation|noun
-de bui|shower|noun
-de stortbui|downpour|noun
-hevig|heavy, intense|adjective
-gemiddeld|average, on average|adjective
-bestrijden|to fight, to combat|verb
-instorten|to collapse|verb
-evacueren|to evacuate|verb
-de burgemeester|mayor|noun
-de ramptoerist|disaster tourist|noun
-de klimaatverandering|climate change|noun
-de wetenschapper|scientist|noun
-de droogte|drought|noun
-het weerbericht|weather forecast|noun
-de graad|degree|noun
-zwaarbewolkt|very cloudy, overcast|adjective
-de bewolking|clouds|noun
-matig|moderate|adjective
-de windkracht|wind force|noun
-redelijk|reasonable, fairly|adjective
-wisselend|changeable|adjective
-volop|plenty of, fully|adverb
-onder water staan|to be flooded|expression
-als gevolg van|as a result of|expression
-dat is te gek voor woorden|that is too crazy for words|expression
-een rol spelen|to play a part|expression
-op rij|in a row|expression
-in verband brengen met|to link to|expression
-nu en dan|now and then|expression
-van tijd tot tijd|from time to time|expression
-tot slot|finally, lastly|expression
-elkaar afwisselen|to alternate|expression
+de wateroverlast|flooding, water problems|word|m||Door de regen is er *wateroverlast* in de kelder. = Because of the rain there's flooding in the cellar.|De stad doet veel tegen *wateroverlast*. = The city does a lot to prevent flooding.
+de overstroming|flood|word|m|the stream streams right over your sofa: flood|Na *de overstroming* was alles nat. = After the flood everything was wet.|Dijken beschermen ons tegen *overstromingen*. = Dykes protect us from floods.
+de regenval|rainfall|word|m||Er wordt veel *regenval* verwacht. = Heavy rainfall is expected.|Door *de regenval* ging het festival niet door. = The festival was cancelled because of the rainfall.
+de neerslag|precipitation|word|m|rain, hail and snow all slap down near your feet|Vannacht valt er *neerslag* in het oosten. = There will be precipitation in the east tonight.|De meeste *neerslag* valt in de herfst. = Most precipitation falls in autumn.
+de bui|shower|word|c|a buoy floats down your street: what a shower|Wacht even tot *de bui* over is. = Wait a moment until the shower is over.|Er komt een flinke *bui* aan. = There's a heavy shower on the way.
+de stortbui|downpour|word|r|someone up there tips over a whole storm in a bucket|We kwamen in een *stortbui* terecht. = We got caught in a downpour.|Na *de stortbui* stond de tuin blank. = After the downpour the garden was flooded.
+hevig|heavy, intense|word|m|a storm so heavy that it bends the lamp posts|Het heeft *hevig* gesneeuwd. = It snowed heavily.|Er was een *hevige* storm op zee. = There was a violent storm at sea.
+gemiddeld|average, on average|word|c|a giant, a dwarf, and you in the middle: average|Ik slaap *gemiddeld* zeven uur. = I sleep seven hours on average.|De *gemiddelde* temperatuur is tien graden. = The average temperature is ten degrees.
+bestrijden|to fight, to combat|word|c|she strides into the flames with a hose: she fights them|De brandweer *bestrijdt* het vuur. = The fire brigade is fighting the fire.|Hoe kun je mieren *bestrijden*? = How can you get rid of ants?
+instorten|to collapse|word|m|one storey drops into the next like a cake: collapse|Het oude dak is *ingestort*. = The old roof has collapsed.|De muur kan elk moment *instorten*. = The wall could collapse at any moment.
+evacueren|to evacuate|word|m||Het hotel werd *geëvacueerd*. = The hotel was evacuated.|Ze moesten honderd mensen *evacueren*. = They had to evacuate a hundred people.
+de burgemeester|mayor|word|c|the burger master, with a gold chain and ketchup: mayor|*De burgemeester* opende de nieuwe brug. = The mayor opened the new bridge.|Zij is *burgemeester* van een kleine gemeente. = She's the mayor of a small municipality.
+de ramptoerist|disaster tourist|word|r||*Ramptoeristen* maakten foto's van de brand. = Disaster tourists took photos of the fire.|Ga weg, je bent geen *ramptoerist*! = Go away, you're not a disaster tourist!
+de klimaatverandering|climate change|word|m||Door *klimaatverandering* stijgt de zee. = The sea is rising because of climate change.|Op school leren ze over *klimaatverandering*. = At school they learn about climate change.
+de wetenschapper|scientist|word|c|a wet chap runs from the bath shouting "Eureka!": scientist|*Wetenschappers* onderzoeken het ijs. = Scientists are studying the ice.|Ze wil later *wetenschapper* worden. = She wants to be a scientist when she grows up.
+de droogte|drought|word|m||Door *de droogte* groeit het gras niet. = The grass isn't growing because of the drought.|Boeren hebben last van *de droogte*. = Farmers are suffering from the drought.
+het weerbericht|weather forecast|word|m||Heb je *het weerbericht* gezien? = Have you seen the weather forecast?|Volgens *het weerbericht* wordt het morgen droog. = According to the forecast it'll be dry tomorrow.
+de graad|degree|word|m||Het is vandaag twintig *graden*. = It's twenty degrees today.|Het is één *graad* boven nul. = It's one degree above zero.
+zwaarbewolkt|very cloudy, overcast|word|r|a swarm of woolly sheep covers the sun: overcast|Het blijft de hele dag *zwaarbewolkt*. = It'll stay overcast all day.|Het was *zwaarbewolkt*, maar droog. = It was overcast but dry.
+de bewolking|clouds|word|m|wolves made of wool walk across the sky: clouds|In de middag neemt *de bewolking* toe. = Clouds increase in the afternoon.|Door *de bewolking* zagen we geen sterren. = We saw no stars because of the clouds.
+matig|moderate|word|m|flat as a mat: not high, not low, just moderate|Er staat een *matige* wind. = There's a moderate wind.|Drink *matig*, zegt de dokter. = Drink in moderation, says the doctor.
+de windkracht|wind force|word|m||Bij *windkracht* 9 blijven de boten binnen. = At wind force 9 the boats stay in.|Er wordt *windkracht* 7 verwacht. = Wind force 7 is expected.
+redelijk|reasonable, fairly|word|c|the cake is only ready-ish: fairly good|Het weer was *redelijk* goed. = The weather was fairly good.|Dat is een *redelijke* prijs. = That's a reasonable price.
+wisselend|changeable|word|m|the weatherman whistles for sun, then whistles for rain|Het weer is de hele week *wisselend*. = The weather is changeable all week.|De reacties waren *wisselend*. = Reactions were mixed.
+volop|plenty of, fully|word|c|cup, plate and pockets are full up: plenty|Er is *volop* zon vandaag. = There's plenty of sun today.|We hebben *volop* genoten. = We enjoyed ourselves to the full.
+onder water staan|to be flooded|idiom|m||De kelder *staat onder water*. = The cellar is flooded.|Na de regen *stond* het hele veld *onder water*. = After the rain the whole field was flooded.
+als gevolg van|as a result of|idiom|c||De trein rijdt niet *als gevolg van* een storing. = The train isn't running as a result of a fault.|*Als gevolg van* de storm viel de stroom uit. = As a result of the storm the power went out.
+dat is te gek voor woorden|that is too crazy for words|idiom|m||Tien euro voor een koffie? *Dat is te gek voor woorden*. = Ten euros for a coffee? That's absolutely crazy.|Hij moest zijn eigen stoel meenemen. *Dat is* toch *te gek voor woorden*? = He had to bring his own chair. That's just ridiculous, isn't it?
+een rol spelen|to play a part|idiom|c||Geld *speelt* hier geen *rol*. = Money plays no part here.|Het weer *speelt een* grote *rol* bij de oogst. = The weather plays a big part in the harvest.
+op rij|in a row|idiom|c||Ze won drie keer *op rij*. = She won three times in a row.|Het regent al vijf dagen *op rij*. = It has been raining for five days in a row.
+in verband brengen met|to link to|idiom|m||Artsen *brengen* roken *in verband met* veel ziektes. = Doctors link smoking to many diseases.|Ik *bracht* die twee dingen niet *met* elkaar *in verband*. = I didn't connect those two things.
+nu en dan|now and then|idiom|m||*Nu en dan* eet ik vlees. = I eat meat now and then.|We zien elkaar nog *nu en dan*. = We still see each other now and then.
+van tijd tot tijd|from time to time|idiom|r||*Van tijd tot tijd* belt ze me op. = She calls me from time to time.|Je moet het filter *van tijd tot tijd* schoonmaken. = You need to clean the filter from time to time.
+tot slot|finally, lastly|idiom|c|you slot in the last piece of the puzzle: finally|*Tot slot* wil ik iedereen bedanken. = Finally, I'd like to thank everyone.|En *tot slot* het weer. = And finally, the weather.
+elkaar afwisselen|to alternate|idiom|m|you whistle, I whistle, you whistle: taking turns|Zon en regen *wisselen elkaar af*. = Sun and rain alternate.|We *wisselen elkaar af* met koken. = We take turns cooking.
 ## 4|Communicatie en media|Communication and media
-bereikbaar|reachable|adjective
-het gebruik|use|noun
-staren|to stare|verb
-het onderzoek|research, study|noun
-de afname|decrease|noun
-de afleiding|distraction|noun
-dwangmatig|compulsive|adjective
-beïnvloeden|to influence|verb
-het tegenovergestelde|the opposite|noun
-aanhoudend|persistent, continuous|adjective
-vermoeid|tired|adjective
-wazig|blurry|adjective
-het verlies|loss|noun
-de aandacht|attention|noun
-de omgeving|surroundings|noun
-het begrip|concept|noun
-de leerstof|material to be learned|noun
-betrouwbaar|reliable|adjective
-opletten|to pay attention|verb
-terugspoelen|to rewind|verb
-vaag|vague|adjective
-inhalen|to catch up on|verb
-de diepgang|depth|noun
-de kijkcijfers|viewing figures|noun
-de pakketbezorger|parcel deliverer|noun
-bezorgen|to deliver|verb
-de koeriersdienst|courier service|noun
-de instelling|institution|noun
-de bestelbus|delivery van|noun
-de onderaannemer|subcontractor|noun
-inhuren|to hire|verb
-uitbuiten|to exploit|verb
-de arbeidsovereenkomst|employment contract|noun
-de opdrachtgever|client|noun
-het tarief|rate, fee|noun
-tillen|to lift|verb
-het magazijn|warehouse|noun
-het ongemak|inconvenience|noun
-afslaan|to turn down (an offer)|verb
-het aanbod|offer|noun
-noem het maar op|you name it|expression
-grip hebben op|to have control over|expression
-je tijd verdoen|to waste your time|expression
-dat is zonde|that's a waste, that's a shame|expression
-een gesprek voeren|to have a conversation|expression
-een uitkomst zijn|to be a godsend|expression
-ten huwelijk vragen|to propose to|expression
-voor de deur staan|to be just around the corner|expression
-in dienst zijn|to be employed|expression
-onder druk zetten|to put under pressure|expression
-nou en of!|you bet!|expression
-erbij inschieten|to fall by the wayside|expression
-van alles|all sorts of things|expression
-hou vol!|hang in there!|expression
+bereikbaar|reachable|word|c|even in the bath your phone is within reach|Ben je morgen *bereikbaar*? = Can I reach you tomorrow?|De dokter is alleen telefonisch *bereikbaar*. = The doctor can only be reached by phone.
+het gebruik|use|word|c||*Het gebruik* van telefoons is hier verboden. = The use of phones is not allowed here.|Lees dit voor *gebruik*. = Read this before use.
+staren|to stare|word|m||Hij zat uit het raam te *staren*. = He sat staring out of the window.|*Staar* niet zo naar die man! = Don't stare at that man like that!
+het onderzoek|research, study|word|c|a professor seeks under every stone: research|Uit *onderzoek* blijkt dat sporten helpt. = Research shows that exercise helps.|Ze doet *onderzoek* naar slaap. = She does research on sleep.
+de afname|decrease|word|m|the numbers fall off the wall, one by one: decrease|Er is een *afname* van het aantal ongelukken. = There's a decrease in the number of accidents.|*De afname* van het aantal vogels is zorgelijk. = The decline in bird numbers is worrying.
+de afleiding|distraction|word|m|a butterfly leads you off the path: distraction|Muziek geeft me te veel *afleiding*. = Music distracts me too much.|Ze zocht *afleiding* na het slechte nieuws. = She looked for some distraction after the bad news.
+dwangmatig|compulsive|word|r|twang, twang, twang: he can't stop plucking the string|Hij kijkt *dwangmatig* op zijn telefoon. = He checks his phone compulsively.|Ze heeft een *dwangmatige* behoefte om op te ruimen. = She has a compulsive need to tidy up.
+beïnvloeden|to influence|word|m|a flood of other people's opinions pours into your head: influence|Slecht slapen *beïnvloedt* je humeur. = Sleeping badly affects your mood.|Laat je niet *beïnvloeden* door reclame. = Don't let advertising influence you.
+het tegenovergestelde|the opposite|word|m||Hij doet altijd *het tegenovergestelde*. = He always does the opposite.|Ik bedoelde juist *het tegenovergestelde*. = I meant exactly the opposite.
+aanhoudend|persistent, continuous|word|r|the rain holds on to your roof and won't let go: persistent|Door de *aanhoudende* regen is de weg dicht. = The road is closed because of the persistent rain.|Ze heeft *aanhoudende* hoofdpijn. = She has a persistent headache.
+vermoeid|tired|word|m|a cow says half a "moo" and falls asleep: tired|Je ziet er *vermoeid* uit. = You look tired.|Hij kwam *vermoeid* thuis van zijn werk. = He came home from work tired.
+wazig|blurry|word|m|you wash your glasses with butter: blurry|Zonder bril zie ik alles *wazig*. = Without glasses everything looks blurry.|De foto is een beetje *wazig*. = The photo is a bit blurry.
+het verlies|loss|word|c|an empty leash, and no dog: loss|Het bedrijf maakt al jaren *verlies*. = The company has been making a loss for years.|*Het verlies* van zijn baan was zwaar. = Losing his job was hard.
+de aandacht|attention|word|c|a dachshund jumps on the desk: everyone looks|Mag ik even jullie *aandacht*? = May I have your attention?|Het kind vraagt veel *aandacht*. = The child demands a lot of attention.
+de omgeving|surroundings|word|c||Ik let niet altijd op mijn *omgeving*. = I don't always notice my surroundings.|We wonen in een groene *omgeving*. = We live in green surroundings.
+het begrip|concept|word|c|you finally get a grip on the idea: concept|Dit *begrip* staat in hoofdstuk twee. = This concept is in chapter two.|Leer eerst de belangrijkste *begrippen*. = Learn the most important concepts first.
+de leerstof|material to be learned|word|r|all the stuff you have to learn, stacked up to the ceiling|Er is veel *leerstof* voor deze toets. = There's a lot to learn for this test.|De docent herhaalt *de leerstof*. = The teacher goes over the material again.
+betrouwbaar|reliable|word|c|a bar where every word is true: reliable|Is deze website *betrouwbaar*? = Is this website reliable?|Zij is een *betrouwbare* collega. = She's a reliable colleague.
+opletten|to pay attention|word|c|a lettuce falls from the sky: watch out, look up!|Je moet beter *opletten* in de les. = You need to pay more attention in class.|*Let op*, het is hier glad! = Watch out, it's slippery here!
+terugspoelen|to rewind|word|r|the spool spins and everyone in the film walks backwards|Kun je de film even *terugspoelen*? = Can you rewind the film a bit?|Ik *spoelde* het filmpje *terug* omdat ik iets miste. = I rewound the video because I'd missed something.
+vaag|vague|word|m||Zijn uitleg was nogal *vaag*. = His explanation was rather vague.|Ik heb een *vaag* idee waar het is. = I have a vague idea where it is.
+inhalen|to catch up on|word|m|you inhale three missed chapters in one breath: catch up|Ik moet twee lessen *inhalen*. = I have two lessons to catch up on.|Ze heeft de gemiste toets *ingehaald*. = She has made up the test she missed.
+de diepgang|depth|word|m|a gang of divers goes deeper and deeper: depth|Het gesprek had weinig *diepgang*. = The conversation had little depth.|Ik zoek een boek met meer *diepgang*. = I'm looking for a book with more depth.
+de kijkcijfers|viewing figures|word|m||*De kijkcijfers* van het programma dalen. = The programme's viewing figures are falling.|De finale haalde hoge *kijkcijfers*. = The final got high viewing figures.
+de pakketbezorger|parcel deliverer|word|m||*De pakketbezorger* belde bij de buren aan. = The parcel deliverer rang the neighbours' bell.|Hij werkt als *pakketbezorger*. = He works as a parcel deliverer.
+bezorgen|to deliver|word|c|he's sore from carrying 200 boxes to 200 doors: deliver|We *bezorgen* uw bestelling morgen. = We'll deliver your order tomorrow.|De krant is vandaag niet *bezorgd*. = The paper wasn't delivered today.
+de koeriersdienst|courier service|word|r||We sturen de papieren met een *koeriersdienst*. = We're sending the papers by courier service.|Zij rijdt voor een *koeriersdienst*. = She drives for a courier service.
+de instelling|institution|word|c||Het is een *instelling* voor ouderen. = It's an institution for older people.|Scholen en andere *instellingen* krijgen subsidie. = Schools and other institutions receive funding.
+de bestelbus|delivery van|word|m|"bestel" is order: the bus with everything you ordered|Hij huurde een *bestelbus* voor de verhuizing. = He rented a van for the move.|*De bestelbus* staat midden op straat. = The delivery van is parked in the middle of the street.
+de onderaannemer|subcontractor|word|r||De bouwer werkt met *onderaannemers*. = The builder works with subcontractors.|*De onderaannemer* legt de vloer. = The subcontractor is laying the floor.
+inhuren|to hire|word|m||We *huren* een fotograaf *in* voor het feest. = We're hiring a photographer for the party.|Het bedrijf heeft extra mensen *ingehuurd*. = The company has hired extra people.
+uitbuiten|to exploit|word|m|he shakes you by the feet until all the booty falls out: exploit|Sommige bazen *buiten* hun personeel *uit*. = Some bosses exploit their staff.|De arbeiders werden *uitgebuit*. = The workers were exploited.
+de arbeidsovereenkomst|employment contract|word|r||Lees *de arbeidsovereenkomst* goed door. = Read the employment contract carefully.|Ze tekende een *arbeidsovereenkomst* voor een jaar. = She signed an employment contract for a year.
+de opdrachtgever|client|word|c|he drags a mountain of work onto your desk: client|*De opdrachtgever* betaalt binnen dertig dagen. = The client pays within thirty days.|Als freelancer heb ik drie *opdrachtgevers*. = As a freelancer I have three clients.
+het tarief|rate, fee|word|m||Wat is je *tarief* per uur? = What's your hourly rate?|*De tarieven* gaan in januari omhoog. = The rates go up in January.
+tillen|to lift|word|m|you lift the whole till, with the coins still in it|Kun je me helpen deze kast te *tillen*? = Can you help me lift this cupboard?|Je mag niet zwaar *tillen* met die rug. = You shouldn't lift heavy things with that back.
+het magazijn|warehouse|word|m|a warehouse stacked to the roof with old magazines|Ik kijk even in *het magazijn*. = I'll just check in the stockroom.|Hij werkt 's nachts in een *magazijn*. = He works nights in a warehouse.
+het ongemak|inconvenience|word|m|your mac won't zip up, and it's pouring: inconvenience|De verbouwing geeft wat *ongemak*. = The renovation causes some inconvenience.|Kamperen heeft ook zijn *ongemakken*. = Camping has its discomforts too.
+afslaan|to turn down (an offer)|word|m|you slap the offer off the table: no thanks|Hij heeft de baan *afgeslagen*. = He turned down the job.|Zo'n aanbod *sla* je niet *af*. = You don't turn down an offer like that.
+het aanbod|offer|word|c|a little bot rolls up and offers you a biscuit|Dank je voor *het aanbod*. = Thank you for the offer.|Ze kreeg een goed *aanbod* van een ander bedrijf. = She got a good offer from another company.
+noem het maar op|you name it|idiom|m||Tomaten, paprika's, bonen, *noem het maar op*. = Tomatoes, peppers, beans, you name it.|Hij kan alles repareren: fietsen, lampen, *noem maar op*. = He can fix anything: bikes, lamps, you name it.
+grip hebben op|to have control over|idiom|m||Ze *heeft* weer *grip op* haar leven. = She has control over her life again.|We *hebben* geen *grip op* de kosten. = We have no control over the costs.
+je tijd verdoen|to waste your time|idiom|r||Je zit hier *je tijd* te *verdoen*. = You're wasting your time here.|Ik wil *mijn tijd* niet *verdoen* met vergaderen. = I don't want to waste my time in meetings.
+dat is zonde|that's a waste, that's a shame|idiom|c|"zonde" is also a sin: a sin to throw it away|Gooi je dat brood weg? *Dat is zonde*! = Are you throwing that bread away? What a waste!|*Dat is zonde* van je geld. = That's a waste of your money.
+een gesprek voeren|to have a conversation|idiom|c||We hebben *een* goed *gesprek gevoerd*. = We had a good conversation.|Het is te druk om hier *een gesprek* te *voeren*. = It's too noisy to have a conversation here.
+een uitkomst zijn|to be a godsend|idiom|r||Een oppas in de straat *is een uitkomst*. = A babysitter in the street is a godsend.|Met dit weer *is* de tram *een uitkomst*. = In this weather the tram is a godsend.
+ten huwelijk vragen|to propose to|idiom|m|"You will like me!" he says, down on one knee: he proposes|Hij *vroeg* haar *ten huwelijk* op het strand. = He proposed to her on the beach.|Zij heeft hem *ten huwelijk gevraagd*. = She proposed to him.
+voor de deur staan|to be just around the corner|idiom|m|it's nearly here: it's already at your door, ringing the bell|De examens *staan voor de deur*. = The exams are just around the corner.|De winter *staat voor de deur*. = Winter is just around the corner.
+in dienst zijn|to be employed|idiom|c||Ze *is* tien jaar *in dienst* bij de bank. = She has been employed by the bank for ten years.|*Ben* je *in dienst* of werk je freelance? = Are you employed or do you freelance?
+onder druk zetten|to put under pressure|idiom|c|a truck pushes you against the wall: pressure|Laat je niet *onder druk zetten*. = Don't let anyone pressure you.|De baas *zet* hem *onder druk* om over te werken. = The boss is pressuring him to work overtime.
+nou en of!|you bet!|slang|m||Heb je honger? *Nou en of!* = Are you hungry? You bet!|Was het leuk? *Nou en of!* = Was it fun? It sure was!
+erbij inschieten|to fall by the wayside|idiom|r|your lunch break is shot right out of the diary|Door de drukte *schoot* sporten *erbij in*. = I was so busy that exercise fell by the wayside.|Mijn lunch is er vandaag *bij ingeschoten*. = I didn't get round to lunch today.
+van alles|all sorts of things|idiom|c||Ze verkopen hier *van alles*. = They sell all sorts of things here.|Er kan nog *van alles* gebeuren. = All sorts of things could still happen.
+hou vol!|hang in there!|idiom|c||Nog één kilometer, *hou vol!* = One more kilometre, hang in there!|*Hou vol*, het is bijna vakantie. = Hang in there, it's nearly the holidays.
 ## 5|De samenleving|Society
-de servicebalie|service desk|noun
-het pak melk|carton of milk|noun
-houdbaar tot|best before|expression
-de houdbaarheidsdatum|best-before date|noun
-de kassabon|receipt|noun
-doorgeven|to pass on|verb
-garanderen|to guarantee|verb
-de medewerker|employee|noun
-de aanvraag|application, request|noun
-de bevestiging|confirmation|noun
-de verbinding|connection|noun
-de monteur|mechanic, engineer|noun
-de mantelzorg|unpaid care for a relative or friend|noun
-de mantelzorger|informal carer|noun
-bejaard|elderly|adjective
-dementerend|suffering from dementia|adjective
-de thuiszorg|home care|noun
-de verzorging|care|noun
-verlichten|to ease, to lighten|verb
-pijnlijk|painful|adjective
-omgaan met|to deal with, to handle|verb
-de zingeving|sense of purpose|noun
-vrijblijvend|without obligation|adjective
-vergeetachtig|forgetful|adjective
-onderhouden|to maintain|verb
-trouw|loyal|adjective
-belangeloos|unselfish, without wanting anything back|adjective
-aanraden|to recommend|verb
-de verrijking|enrichment|noun
-divers|various|adjective
-over de datum|past its date|expression
-het zou tijd worden!|about time!|expression
-onze excuses voor het ongemak|we apologise for the inconvenience|expression
-aan de lijn blijven|to stay on the line|expression
-van dienst zijn|to be of service|expression
-het zit zo|it's like this|expression
-ergens van balen|to be annoyed about something|expression
-het zit me tot hier|I've had it up to here|expression
-als het niet anders kan|if there's no other way|expression
-het eens zijn|to agree|expression
-van gezicht kennen|to know by sight|expression
-van tevoren|beforehand|expression
-gebruikmaken van|to make use of|expression
-de gang van zaken|the way things are done|expression
+de servicebalie|service desk|word|r||U kunt het ruilen bij *de servicebalie*. = You can exchange it at the service desk.|Bij *de servicebalie* stond een lange rij. = There was a long queue at the service desk.
+het pak melk|carton of milk|word|c||Neem je een *pak melk* mee? = Will you bring a carton of milk?|Er staat nog een *pak melk* in de koelkast. = There's still a carton of milk in the fridge.
+houdbaar tot|best before|idiom|m||Deze yoghurt is *houdbaar tot* 3 mei. = This yoghurt is best before 3 May.|Op het pak staat '*houdbaar tot* maart'. = It says 'best before March' on the pack.
+de houdbaarheidsdatum|best-before date|word|m||Kijk even naar *de houdbaarheidsdatum*. = Check the best-before date.|*De houdbaarheidsdatum* staat op het deksel. = The best-before date is on the lid.
+de kassabon|receipt|word|m|the cashier hands you a bonbon wrapped in the receipt|Bewaar *de kassabon* goed. = Keep the receipt safe.|Zonder *kassabon* kun je niet ruilen. = You can't exchange it without a receipt.
+doorgeven|to pass on|word|c|you give it on through the hatch: next, please|Ik zal het aan mijn collega *doorgeven*. = I'll pass it on to my colleague.|Kun je je nieuwe adres *doorgeven*? = Can you let us know your new address?
+garanderen|to guarantee|word|c||Ik kan niets *garanderen*. = I can't guarantee anything.|We *garanderen* een antwoord binnen een dag. = We guarantee an answer within a day.
+de medewerker|employee|word|c||Vraag het aan een *medewerker*. = Ask a member of staff.|Het bedrijf heeft vijftig *medewerkers*. = The company has fifty employees.
+de aanvraag|application, request|word|c|🐸 a frog hands in a form, in triplicate: application|Uw *aanvraag* is goedgekeurd. = Your application has been approved.|Ik heb een *aanvraag* voor een paspoort gedaan. = I've applied for a passport.
+de bevestiging|confirmation|word|c|a vest with a huge "YES" on it: confirmation|U krijgt een *bevestiging* per mail. = You'll get a confirmation by email.|Ik wacht nog op *de bevestiging*. = I'm still waiting for the confirmation.
+de verbinding|connection|word|c|a string binds two tin cans: "Hello?": connection|*De verbinding* is slecht, ik hoor je niet. = The connection is bad, I can't hear you.|We hebben geen *verbinding* met internet. = We have no internet connection.
+de monteur|mechanic, engineer|word|m|he mounts the ladder with a spanner in his teeth: mechanic|*De monteur* komt tussen acht en tien. = The engineer is coming between eight and ten.|Een *monteur* heeft de verwarming gemaakt. = A mechanic fixed the heating.
+de mantelzorg|unpaid care for a relative or friend|word|m|you lay your own mantle over Grandma's shoulders: care|Ze geeft *mantelzorg* aan haar vader. = She looks after her father as an unpaid carer.|*Mantelzorg* kost veel tijd en energie. = Caring for a relative takes a lot of time and energy.
+de mantelzorger|informal carer|word|m|soup, pills and slippers under his mantle: informal carer|Als *mantelzorger* heb je weinig vrije tijd. = As an informal carer you have little free time.|Veel *mantelzorgers* hebben ook een baan. = Many informal carers also have a job.
+bejaard|elderly|word|m|a beard that reaches the yard: elderly|Mijn *bejaarde* buurman wandelt elke dag. = My elderly neighbour goes for a walk every day.|Haar ouders zijn al *bejaard*. = Her parents are already elderly.
+dementerend|suffering from dementia|word|r||Ze zorgt voor haar *dementerende* man. = She cares for her husband, who has dementia.|Het huis is speciaal voor *dementerende* ouderen. = The home is specially for older people with dementia.
+de thuiszorg|home care|word|m||*De thuiszorg* komt elke ochtend langs. = Home care comes by every morning.|Na de operatie kreeg hij *thuiszorg*. = After the operation he received home care.
+de verzorging|care|word|m|a sore knee, a plaster and a kiss: care|Oma heeft dagelijks *verzorging* nodig. = Grandma needs daily care.|*De verzorging* in het ziekenhuis was goed. = The care in the hospital was good.
+verlichten|to ease, to lighten|word|m|a friend takes half your rocks, and the bag is light again: ease|Deze zalf *verlicht* de pijn. = This ointment eases the pain.|Een extra collega zou het werk *verlichten*. = An extra colleague would lighten the work.
+pijnlijk|painful|word|c|🌲 a pine needle in your sock: painful|Het was een *pijnlijk* moment. = It was a painful moment.|Mijn knie is nog steeds *pijnlijk*. = My knee is still painful.
+omgaan met|to deal with, to handle|word|c||Ze kan goed *omgaan met* kinderen. = She's good with children.|Hoe *ga* jij *om met* stress? = How do you deal with stress?
+de zingeving|sense of purpose|word|r|you sing, and it gives your life meaning|Veel mensen zoeken *zingeving* in hun werk. = Many people look for a sense of purpose in their work.|Het boek gaat over geluk en *zingeving*. = The book is about happiness and meaning in life.
+vrijblijvend|without obligation|word|m||U kunt *vrijblijvend* een proefles doen. = You can take a trial lesson without obligation.|Het was maar een *vrijblijvend* gesprek. = It was just an informal chat with no strings attached.
+vergeetachtig|forgetful|word|r|he forgot eight umbrellas this week ("acht" is eight): forgetful|Ik word een beetje *vergeetachtig*. = I'm getting a bit forgetful.|Mijn *vergeetachtige* opa zoekt zijn bril. = My forgetful grandpa is looking for his glasses.
+onderhouden|to maintain|word|c|you hold up the old roof from under, hammer in hand: maintain|Wie *onderhoudt* deze tuin? = Who maintains this garden?|Een oud huis *onderhouden* is duur. = Maintaining an old house is expensive.
+trouw|loyal|word|c|true: the dog waits at the station every day: loyal|Hij is een *trouwe* klant van de bakker. = He's a loyal customer of the bakery.|Een hond is een *trouw* dier. = A dog is a loyal animal.
+belangeloos|unselfish, without wanting anything back|word|r|long hours, no pay, big smile: unselfish|Ze helpt haar buren *belangeloos*. = She helps her neighbours without wanting anything back.|De band speelde *belangeloos* voor het goede doel. = The band played for charity without payment.
+aanraden|to recommend|word|c|a man on the radio shouts: "Try the soup!": recommend|Kun je een goed restaurant *aanraden*? = Can you recommend a good restaurant?|Dit boek *raad* ik iedereen *aan*. = I recommend this book to everyone.
+de verrijking|enrichment|word|r||Reizen is een *verrijking* van je leven. = Travel enriches your life.|Die nieuwe collega is een *verrijking* voor het team. = That new colleague is an asset to the team.
+divers|various|word|m|divers in every size and colour: various|We hebben een *divers* aanbod van cursussen. = We have a varied range of courses.|Er zijn *diverse* mogelijkheden. = There are various options.
+over de datum|past its date|idiom|m||De eieren zijn *over de datum*. = The eggs are past their date.|Yoghurt die een dag *over de datum* is, kun je vaak nog eten. = Yoghurt that's a day past its date is often still fine to eat.
+het zou tijd worden!|about time!|idiom|m||Is de bus er? *Het zou tijd worden!* = Is the bus here? About time!|Eindelijk een nieuwe computer. *Het zou tijd worden!* = Finally, a new computer. About time!
+onze excuses voor het ongemak|we apologise for the inconvenience|idiom|m||De lift is kapot. *Onze excuses voor het ongemak*. = The lift is out of order. We apologise for the inconvenience.|De winkel is vandaag dicht, *onze excuses voor het ongemak*. = The shop is closed today, we apologise for the inconvenience.
+aan de lijn blijven|to stay on the line|idiom|m||*Blijf* even *aan de lijn*, ik verbind u door. = Stay on the line, I'll put you through.|Ik *bleef* tien minuten *aan de lijn*. = I stayed on the line for ten minutes.
+van dienst zijn|to be of service|idiom|m||Kan ik u ergens mee *van dienst zijn*? = Can I help you with anything?|Ik *ben* u graag *van dienst*. = I'm happy to help you.
+het zit zo|it's like this|idiom|m||*Het zit zo*: we hebben te weinig stoelen. = It's like this: we don't have enough chairs.|Ik zal uitleggen hoe *het zit*. *Het zit zo*. = I'll explain how it is. Here's the thing.
+ergens van balen|to be annoyed about something|slang|c|a bale of hay lands on your foot: so annoying|Ik *baal ervan* dat het feest niet doorgaat. = I'm gutted that the party is off.|Trein gemist. Daar *baal* ik *van*! = Missed the train. So annoying!
+het zit me tot hier|I've had it up to here|slang|m|hand under your chin: you're full of it up to here|Altijd die herrie, *het zit me tot hier*! = Always that racket, I've had it up to here!|Ik stop ermee, *het zit me tot hier*. = I'm quitting, I've had it up to here.
+als het niet anders kan|if there's no other way|idiom|m||Ik neem de bus wel, *als het niet anders kan*. = I'll take the bus if there's no other way.|*Als het niet anders kan*, kom ik zaterdag werken. = If there's no other option, I'll come in to work on Saturday.
+het eens zijn|to agree|idiom|c||Daar *ben* ik *het* mee *eens*. = I agree with that.|We *zijn het* niet altijd *eens*. = We don't always agree.
+van gezicht kennen|to know by sight|idiom|r||Ik *ken* hem alleen *van gezicht*. = I only know him by sight.|De buren *kennen* elkaar *van gezicht*. = The neighbours know each other by sight.
+van tevoren|beforehand|idiom|c||Je moet *van tevoren* reserveren. = You have to book beforehand.|Zeg het de volgende keer even *van tevoren*. = Tell me in advance next time.
+gebruikmaken van|to make use of|idiom|c||U kunt *gebruikmaken van* de wifi. = You can make use of the wifi.|Veel mensen *maken gebruik van* deze regeling. = Many people make use of this scheme.
+de gang van zaken|the way things are done|idiom|m||Kun je me *de gang van zaken* uitleggen? = Can you explain to me how things work here?|Ze was niet blij met *de gang van zaken*. = She wasn't happy with the way things were done.
 ## 6|Politiek|Politics
-de politiek|politics|noun
-de politicus|politician|noun
-de politicoloog|political scientist|noun
-toepassen|to apply, to put to use|verb
-de ervaring|experience|noun
-afgeleid van|derived from|adjective
-het bestuur|government, board|noun
-de staat|state|noun
-de regering|government (the cabinet)|noun
-de oppositie|opposition|noun
-zich aansluiten bij|to join|verb
-de groepering|group, faction|noun
-de stroming|movement, current|noun
-de aanhanger|supporter, follower|noun
-de verkiezingen|elections|noun
-de gemeenteraad|city council|noun
-de gemeenteraadsverkiezingen|local elections|noun
-de stemwijzer|online voting guide|noun
-het programma|programme, party manifesto|noun
-de kandidaat|candidate|noun
-vertegenwoordigen|to represent|verb
-de Tweede Kamer|House of Representatives|noun
-de afspiegeling|reflection|noun
-de maatschappij|society|noun
-de woonplaats|place of residence|noun
-de enquête|survey|noun
-peilen|to gauge, to poll|verb
-de inwoner|inhabitant|noun
-overhalen|to persuade|verb
-overtuigen|to convince|verb
-het recht|right|noun
-de keuze|choice|noun
-invoeren|to introduce (a rule)|verb
-de oproep|call, appeal|noun
-de bijeenkomst|meeting|noun
-het buurthuis|community centre|noun
-de binnenstad|city centre|noun
-de voetganger|pedestrian|noun
-toegankelijk|accessible|adjective
-aan de ene kant, aan de andere kant|on the one hand, on the other hand|expression
-deel uitmaken van|to be part of|expression
-iets voor elkaar krijgen|to get something done|expression
-zich verkiesbaar stellen|to stand for election|expression
-aan de slag gaan|to get to work|expression
-het is één grote poppenkast|it's all just for show|expression
-invloed uitoefenen op|to have influence on|expression
-serieus nemen|to take seriously|expression
-je stem laten horen|to make your voice heard|expression
-ik zal het kort houden|I'll keep it short|expression
-stel dat|suppose that|expression
+de politiek|politics|word|c||Mijn ouders praten vaak over *politiek*. = My parents often talk about politics.|Ze wil later *de politiek* in. = She wants to go into politics later.
+de politicus|politician|word|c||*De politicus* gaf geen duidelijk antwoord. = The politician didn't give a clear answer.|Veel *politici* zijn actief op sociale media. = Many politicians are active on social media.
+de politicoloog|political scientist|word|r||*De politicoloog* legde de uitslag uit. = The political scientist explained the result.|Ze werkt als *politicoloog* in Leiden. = She works as a political scientist in Leiden.
+toepassen|to apply, to put to use|word|m|you pass your toe through the paint and along the wall: apply it|Je kunt deze regel altijd *toepassen*. = You can always apply this rule.|Ik *pas* op mijn werk *toe* wat ik geleerd heb. = I apply what I've learned at work.
+de ervaring|experience|word|c|faring across the seas, you come home full of stories: experience|Heb je *ervaring* met dit werk? = Do you have experience with this work?|Dat was een bijzondere *ervaring*. = That was a special experience.
+afgeleid van|derived from|word|m|a little stream led off from the big river: derived|Dit woord is *afgeleid van* het Frans. = This word is derived from French.|Zijn bijnaam is *afgeleid van* zijn achternaam. = His nickname is derived from his surname.
+het bestuur|government, board|word|c|the best one steers the ship: the board|*Het bestuur* van de club vergadert vanavond. = The club's board is meeting tonight.|Zij zit in *het bestuur* van de stad. = She's part of the city government.
+de staat|state|word|c||*De staat* betaalt een deel van de kosten. = The state pays part of the costs.|Het bos is eigendom van *de staat*. = The forest belongs to the state.
+de regering|government (the cabinet)|word|c|the reign of a king, but with laptops: government|*De regering* komt met een nieuw plan. = The government is presenting a new plan.|Er is veel kritiek op *de regering*. = There's a lot of criticism of the government.
+de oppositie|opposition|word|m||*De oppositie* is tegen het plan. = The opposition is against the plan.|Die partij zit al jaren in *de oppositie*. = That party has been in opposition for years.
+zich aansluiten bij|to join|word|m|you slide onto the end of the conga line: you join|Ze heeft *zich aangesloten bij* een vakbond. = She has joined a trade union.|Wil je *je bij* ons *aansluiten*? = Would you like to join us?
+de groepering|group, faction|word|m||Een kleine *groepering* organiseerde het protest. = A small group organised the protest.|Er zijn verschillende *groeperingen* binnen de partij. = There are different factions within the party.
+de stroming|movement, current|word|m|a stream of people, all in the same beret: movement|Dit is een nieuwe *stroming* in de muziek. = This is a new movement in music.|Binnen de kerk bestaan verschillende *stromingen*. = There are different currents within the church.
+de aanhanger|supporter, follower|word|m|he hangs on to every word, and to the speaker's coat: supporter|De partij heeft veel jonge *aanhangers*. = The party has many young supporters.|Hij is een *aanhanger* van die theorie. = He's a follower of that theory.
+de verkiezingen|elections|word|c|politicians are kissing babies again: elections|*De verkiezingen* zijn in maart. = The elections are in March.|Wie heeft *de verkiezingen* gewonnen? = Who won the elections?
+de gemeenteraad|city council|word|c|a council of rats votes on who gets the cheese|*De gemeenteraad* stemt vanavond over het plan. = The city council votes on the plan tonight.|Mijn buurman zit in *de gemeenteraad*. = My neighbour is on the city council.
+de gemeenteraadsverkiezingen|local elections|word|m||Ik mag voor het eerst stemmen bij *de gemeenteraadsverkiezingen*. = I can vote in the local elections for the first time.|*De gemeenteraadsverkiezingen* zijn elke vier jaar. = Local elections are held every four years.
+de stemwijzer|online voting guide|word|r|a wiser owl whispers which box to tick: voting guide|Heb jij *de stemwijzer* al ingevuld? = Have you filled in the voting guide yet?|Volgens *de stemwijzer* pas ik bij een andere partij. = According to the voting guide I match a different party.
+het programma|programme, party manifesto|word|c||Welke partij heeft het beste *programma*? = Which party has the best manifesto?|In hun *programma* staat veel over wonen. = Their manifesto says a lot about housing.
+de kandidaat|candidate|word|c||Er zijn drie *kandidaten* voor de functie. = There are three candidates for the position.|Welke *kandidaat* vind jij goed? = Which candidate do you like?
+vertegenwoordigen|to represent|word|m|she carries the words of a thousand people in one suitcase|Zij *vertegenwoordigt* de studenten. = She represents the students.|Hij *vertegenwoordigde* Nederland op de Spelen. = He represented the Netherlands at the Games.
+de Tweede Kamer|House of Representatives|word|c||*De Tweede Kamer* heeft 150 leden. = The House of Representatives has 150 members.|Het debat in *de Tweede Kamer* duurde lang. = The debate in the House of Representatives took a long time.
+de afspiegeling|reflection|word|r|you peek in the mirror and see your whole street: reflection|De klas is een *afspiegeling* van de buurt. = The class is a reflection of the neighbourhood.|Het team is geen goede *afspiegeling* van onze klanten. = The team doesn't reflect our customers well.
+de maatschappij|society|word|c|we're all mates on one ship: society|*De maatschappij* verandert snel. = Society is changing fast.|Iedereen moet mee kunnen doen in *de maatschappij*. = Everyone should be able to take part in society.
+de woonplaats|place of residence|word|c||Vul hier je naam en *woonplaats* in. = Fill in your name and place of residence here.|Mijn werk is ver van mijn *woonplaats*. = My work is far from where I live.
+de enquête|survey|word|m|a man with a clipboard: "Ketchup: yes or no?": survey|Wilt u meedoen aan een korte *enquête*? = Would you like to take part in a short survey?|Uit *de enquête* blijkt dat klanten tevreden zijn. = The survey shows that customers are satisfied.
+peilen|to gauge, to poll|word|m|you stick a pole in the water to see how deep it is: gauge|Ik wil even *peilen* wat jullie ervan vinden. = I'd like to gauge what you all think of it.|Ze *peilde* de stemming in de groep. = She gauged the mood in the group.
+de inwoner|inhabitant|word|c|he won a house in the town and got a key: inhabitant|De stad heeft 200.000 *inwoners*. = The city has 200,000 inhabitants.|Elke *inwoner* krijgt een brief. = Every inhabitant gets a letter.
+overhalen|to persuade|word|m|they haul you over the fence: "Come on!": persuade|Ze *haalde* me *over* om mee te gaan. = She persuaded me to come along.|Ik laat me niet *overhalen*. = I won't be persuaded.
+overtuigen|to convince|word|c|you tug him over to your side of the rope: convince|Je hebt me *overtuigd*. = You've convinced me.|Hij probeert zijn baas te *overtuigen*. = He's trying to convince his boss.
+het recht|right|word|c||Je hebt *het recht* om nee te zeggen. = You have the right to say no.|Iedereen heeft *recht* op onderwijs. = Everyone has the right to education.
+de keuze|choice|word|c|two cruise ships, one ticket: choice|Het was een moeilijke *keuze*. = It was a difficult choice.|Je hebt *de keuze* uit drie kleuren. = You have a choice of three colours.
+invoeren|to introduce (a rule)|word|m|you feed the new rule into the machine: introduce it|De school *voert* een nieuwe regel *in*. = The school is introducing a new rule.|In 2002 werd de euro *ingevoerd*. = The euro was introduced in 2002.
+de oproep|call, appeal|word|c|a man on the roof calls for help: appeal|De politie deed een *oproep* aan getuigen. = The police made an appeal to witnesses.|Op haar *oproep* reageerden veel mensen. = Many people responded to her appeal.
+de bijeenkomst|meeting|word|c|"Come by at one!" and the whole street comes: meeting|*De bijeenkomst* begint om acht uur. = The meeting starts at eight.|Er waren veertig mensen op *de bijeenkomst*. = There were forty people at the meeting.
+het buurthuis|community centre|word|m||In *het buurthuis* kun je Nederlands oefenen. = You can practise Dutch at the community centre.|Er is vanavond bingo in *het buurthuis*. = There's bingo at the community centre tonight.
+de binnenstad|city centre|word|c||*De binnenstad* is op zaterdag erg druk. = The city centre is very busy on Saturdays.|We wonen vlak bij *de binnenstad*. = We live close to the city centre.
+de voetganger|pedestrian|word|m|a gang of feet crosses the road: pedestrian|*Voetgangers* hebben hier voorrang. = Pedestrians have right of way here.|Een fietser botste tegen een *voetganger*. = A cyclist bumped into a pedestrian.
+toegankelijk|accessible|word|c|even a giant's ankle fits through this door: accessible|Het museum is *toegankelijk* voor rolstoelen. = The museum is wheelchair accessible.|Het strand is *toegankelijk* voor iedereen. = The beach is open to everyone.
+aan de ene kant, aan de andere kant|on the one hand, on the other hand|idiom|c||*Aan de ene kant* wil ik verhuizen, *aan de andere kant* zit ik hier goed. = On the one hand I want to move, on the other I'm happy here.|*Aan de ene kant* is het duur, *aan de andere kant* gaat het lang mee. = On the one hand it's expensive, on the other it lasts a long time.
+deel uitmaken van|to be part of|idiom|c||Zij *maakt deel uit van* het team. = She's part of the team.|Het eiland *maakt deel uit van* Griekenland. = The island is part of Greece.
+iets voor elkaar krijgen|to get something done|idiom|m||Hoe heb je dat *voor elkaar gekregen*? = How did you manage that?|Ze *krijgt* altijd alles *voor elkaar*. = She always gets everything done.
+zich verkiesbaar stellen|to stand for election|idiom|m|he kisses every baby in the street: "Vote for me!"|Mijn buurvrouw *stelt zich verkiesbaar*. = My neighbour is standing for election.|Hij wil *zich* niet opnieuw *verkiesbaar stellen*. = He doesn't want to stand for election again.
+aan de slag gaan|to get to work|idiom|c|slap your hands together: work starts now|Kom, we *gaan aan de slag*! = Come on, let's get to work!|Ze is meteen *aan de slag gegaan*. = She got to work straight away.
+het is één grote poppenkast|it's all just for show|idiom|r|grown men with puppets on their hands: all just for show|Die vergadering *is één grote poppenkast*. = That meeting is all just for show.|Vergeet die show, *het is één grote poppenkast*. = Forget that show, it's one big charade.
+invloed uitoefenen op|to have influence on|idiom|m||Ouders *oefenen invloed uit op* hun kinderen. = Parents have an influence on their children.|Hij probeerde *invloed uit* te *oefenen op* het besluit. = He tried to influence the decision.
+serieus nemen|to take seriously|idiom|c||Niemand *neemt* mij *serieus*! = Nobody takes me seriously!|We *nemen* uw klacht *serieus*. = We take your complaint seriously.
+je stem laten horen|to make your voice heard|idiom|m||*Laat je stem horen* en doe mee! = Make your voice heard and join in!|De bewoners *lieten hun stem horen*. = The residents made their voices heard.
+ik zal het kort houden|I'll keep it short|idiom|m||Jullie willen naar huis, dus *ik zal het kort houden*. = You want to go home, so I'll keep it short.|*Ik zal het kort houden*: we hebben gewonnen. = I'll keep it short: we won.
+stel dat|suppose that|idiom|c||*Stel dat* je de loterij wint, wat doe je dan? = Suppose you win the lottery, what would you do?|*Stel dat* het regent, gaan we dan toch? = Suppose it rains, do we still go?
 ## 7|Kunst|Art
-de kunst|art|noun
-de kunstenaar|artist|noun
-het kunstwerk|work of art|noun
-de muurschildering|mural|noun
-de schilderkunst|(the art of) painting|noun
-de tentoonstelling|exhibition|noun
-de spuitbus|spray can|noun
-de handtekening|signature|noun
-het sjabloon|stencil, template|noun
-plakken|to stick, to glue|verb
-opvallend|striking, eye-catching|adjective
-kleurrijk|colourful|adjective
-indrukwekkend|impressive|adjective
-braaf|well-behaved|adjective
-geheimzinnig|mysterious|adjective
-opduiken|to turn up, to pop up|verb
-de schade|damage|noun
-de eeuw|century|noun
-de slavernij|slavery|noun
-de rijkdom|wealth|noun
-de bloei|heyday, flourishing|noun
-het kenmerk|characteristic|noun
-de oprichting|founding|noun
-de wetenschap|science|noun
-beheersen|to master|verb
-het stilleven|still life|noun
-het landschap|landscape|noun
-alledaags|everyday|adjective
-het tafereel|scene|noun
-de schedel|skull|noun
-de ijdelheid|vanity|noun
-de waarschuwing|warning|noun
-het hoogtepunt|highlight|noun
-de toegangsprijs|admission price|noun
-de zanger|singer|noun
-de tournee|tour|noun
-ontroeren|to move (emotionally)|verb
-vermaken|to entertain|verb
-de uitvaart|funeral|noun
-de liefhebber|fan, enthusiast|noun
-de herinnering|memory|noun
-de blijdschap|joy|noun
-beleven|to experience|verb
-bemachtigen|to get hold of|verb
-daar is geen kunst aan|there's nothing to it, anyone can do that|expression
-ergens de kriebels van krijgen|to get the jitters from something|expression
-in aanraking komen met|to come into contact with|expression
-voor de hand liggend|obvious|expression
-in alle soorten en maten|in all shapes and sizes|expression
-van dichtbij|from close up|expression
-het draait om|it's all about|expression
-een zwarte bladzijde|a dark chapter (in history)|expression
-zich schuldig maken aan|to be guilty of|expression
-op de kaart zetten|to put on the map|expression
-aan alles komt een eind|everything comes to an end|expression
-in herhaling vallen|to repeat yourself|expression
-de rode draad|the common thread|expression
-op zijn best|at its best|expression
-van start gaan|to start, to kick off|expression
+de kunst|art|word|c|he can't draw a cat, yet it sells for millions: art|Ze houdt van moderne *kunst*. = She loves modern art.|In dit gebouw hangt veel *kunst*. = There's a lot of art in this building.
+de kunstenaar|artist|word|c||*De kunstenaar* werkt met oud hout. = The artist works with old wood.|Mijn tante is *kunstenaar*. = My aunt is an artist.
+het kunstwerk|work of art|word|c||Er staat een *kunstwerk* op het plein. = There's a work of art on the square.|Dit *kunstwerk* is van glas. = This work of art is made of glass.
+de muurschildering|mural|word|r||Op de school is een *muurschildering* gemaakt. = A mural has been painted on the school.|*De muurschildering* is tien meter hoog. = The mural is ten metres high.
+de schilderkunst|(the art of) painting|word|m||Ze weet veel van *de* Italiaanse *schilderkunst*. = She knows a lot about Italian painting.|Het boek gaat over moderne *schilderkunst*. = The book is about modern painting.
+de tentoonstelling|exhibition|word|c|a circus tent, but full of paintings: exhibition|*De tentoonstelling* duurt tot juni. = The exhibition runs until June.|We gingen naar een *tentoonstelling* over mode. = We went to an exhibition about fashion.
+de spuitbus|spray can|word|r|a can that spits paint: spray can|Hij verfde zijn fiets met een *spuitbus*. = He painted his bike with a spray can.|Schud *de spuitbus* voor gebruik. = Shake the spray can before use.
+de handtekening|signature|word|c|your hand takes the pen: signature|Zet hier uw *handtekening*. = Put your signature here.|Er staat geen *handtekening* onder de brief. = There's no signature on the letter.
+het sjabloon|stencil, template|word|r|you spray round a paper balloon: stencil|Met een *sjabloon* teken je makkelijk letters. = It's easy to draw letters with a stencil.|Ik gebruik een *sjabloon* voor mijn brieven. = I use a template for my letters.
+plakken|to stick, to glue|word|c|a brass plaque, stuck on with chewing gum: stick|*Plak* een postzegel op de envelop. = Stick a stamp on the envelope.|Ze heeft foto's op de muur *geplakt*. = She has stuck photos on the wall.
+opvallend|striking, eye-catching|word|c|he falls off the stage in a gold suit: hard to miss|Hij draagt altijd *opvallende* sokken. = He always wears striking socks.|Het was *opvallend* stil op straat. = It was strikingly quiet in the street.
+kleurrijk|colourful|word|m||De markt is heel *kleurrijk*. = The market is very colourful.|Ze draagt graag *kleurrijke* jurken. = She likes wearing colourful dresses.
+indrukwekkend|impressive|word|c|a golden truck wakes up the whole street: impressive|Het uitzicht was *indrukwekkend*. = The view was impressive.|Dat is een *indrukwekkend* gebouw. = That's an impressive building.
+braaf|well-behaved|word|m|a brave little dog sits still for the vet: good boy!|Wat een *brave* hond! = What a good dog!|De kinderen zaten *braaf* te wachten. = The children were waiting nicely.
+geheimzinnig|mysterious|word|r|he hides at home in a cape, curtains shut: mysterious|Hij doet zo *geheimzinnig* over zijn plannen. = He's being so mysterious about his plans.|We hoorden een *geheimzinnig* geluid. = We heard a mysterious sound.
+opduiken|to turn up, to pop up|word|m|🦆 a duck pops up in your bath: turn up|Mijn sleutels *doken* ineens weer *op*. = My keys suddenly turned up again.|Hij *duikt* overal *op*. = He pops up everywhere.
+de schade|damage|word|c|a shadow falls over your car, then the tree: damage|*De schade* aan de auto valt mee. = The damage to the car isn't too bad.|Wie betaalt *de schade*? = Who pays for the damage?
+de eeuw|century|word|c|eew! A sandwich that's a hundred years old: century|Deze kerk is zes *eeuwen* oud. = This church is six centuries old.|We leven in de eenentwintigste *eeuw*. = We live in the twenty-first century.
+de slavernij|slavery|word|m||*De slavernij* werd in 1863 afgeschaft in Suriname. = Slavery was abolished in Suriname in 1863.|Het museum vertelt over *de slavernij*. = The museum tells the story of slavery.
+de rijkdom|wealth|word|m|a kingdom where even the ducks are rich: wealth|Zijn *rijkdom* maakte hem niet gelukkig. = His wealth didn't make him happy.|De stad liet haar *rijkdom* zien met mooie gebouwen. = The city showed off its wealth with beautiful buildings.
+de bloei|heyday, flourishing|word|m|the whole city is in bloom: its best years|De stad kende een tijd van *bloei*. = The city had a period of prosperity.|*De bloei* van de handel bracht veel werk. = The flourishing of trade brought a lot of work.
+het kenmerk|characteristic|word|m|you can tell it by the mark on its nose: characteristic|Wat zijn *de kenmerken* van deze stijl? = What are the characteristics of this style?|Een belangrijk *kenmerk* is de blauwe kleur. = An important characteristic is the blue colour.
+de oprichting|founding|word|m|the flag goes right up: the club is born: founding|Sinds *de oprichting* is de club flink gegroeid. = The club has grown a lot since it was founded.|Hij was betrokken bij *de oprichting* van het bedrijf. = He was involved in founding the company.
+de wetenschap|science|word|c|Archimedes gets wet: "Eureka!": science|*De wetenschap* heeft daar nog geen antwoord op. = Science has no answer to that yet.|Ze werkt in *de wetenschap*. = She works in science.
+beheersen|to master|word|m|"Be here!" you say, and the lion sits: you master it|Zij *beheerst* vier talen. = She has mastered four languages.|Hij *beheerst* zijn vak. = He knows his trade.
+het stilleven|still life|word|r||Hij schilderde een *stilleven* met fruit. = He painted a still life with fruit.|Op *het stilleven* zie je brood en kaas. = In the still life you can see bread and cheese.
+het landschap|landscape|word|c||*Het* Nederlandse *landschap* is vlak. = The Dutch landscape is flat.|Ze schildert graag *landschappen*. = She likes painting landscapes.
+alledaags|everyday|word|r|all days the same: bread, bus, bed: everyday|Hij fotografeert *alledaagse* dingen. = He photographs everyday things.|Het was een heel *alledaags* gesprek. = It was a very ordinary conversation.
+het tafereel|scene|word|m|a film reel stops at one little scene|Het was een vrolijk *tafereel* op het ijs. = It was a cheerful scene on the ice.|Op de foto zie je een *tafereel* uit het dorpsleven. = The photo shows a scene from village life.
+de schedel|skull|word|m|a skull in the shed, next to the lawnmower|Bij het graven vonden ze een *schedel*. = They found a skull while digging.|Een helm beschermt je *schedel*. = A helmet protects your skull.
+de ijdelheid|vanity|word|r|an idle head, in front of the mirror all day: vanity|Uit *ijdelheid* draagt hij geen bril. = He doesn't wear glasses, out of vanity.|Een beetje *ijdelheid* is niet erg. = There's no harm in a little vanity.
+de waarschuwing|warning|word|c|"Wear shoes! Broken glass!": warning|Hij kreeg een *waarschuwing* van de politie. = He got a warning from the police.|Er staat een *waarschuwing* op de verpakking. = There's a warning on the packaging.
+het hoogtepunt|highlight|word|c|the highest point, with a flag on it: highlight|*Het hoogtepunt* van de reis was de boottocht. = The highlight of the trip was the boat ride.|Het concert was *het hoogtepunt* van de avond. = The concert was the highlight of the evening.
+de toegangsprijs|admission price|word|m||*De toegangsprijs* is twaalf euro. = Admission is twelve euros.|Kinderen betalen de halve *toegangsprijs*. = Children pay half price for admission.
+de zanger|singer|word|c||*De zanger* heeft een mooie stem. = The singer has a beautiful voice.|Wie is *de zanger* van dit liedje? = Who's the singer of this song?
+de tournee|tour|word|m||De band gaat op *tournee* door Europa. = The band is going on tour through Europe.|Na *de tournee* neemt ze rust. = After the tour she's taking a break.
+ontroeren|to move (emotionally)|word|r|a true story, and your tears roll: moved|Haar verhaal *ontroerde* me. = Her story moved me.|De film heeft veel mensen *ontroerd*. = The film moved a lot of people.
+vermaken|to entertain|word|m|he makes faces until the whole train laughs: entertain|De clown *vermaakte* de kinderen. = The clown entertained the children.|We hebben ons goed *vermaakt*. = We had a good time.
+de uitvaart|funeral|word|m|the boat fares out to sea for the last time: funeral|*De uitvaart* is vrijdag om elf uur. = The funeral is on Friday at eleven.|Er waren veel bloemen bij *de uitvaart*. = There were many flowers at the funeral.
+de liefhebber|fan, enthusiast|word|m|"lief" and "heb": loves it, has 900 of them: a fan|Hij is een groot *liefhebber* van jazz. = He's a great jazz fan.|Voor *liefhebbers* van kaas is deze winkel ideaal. = This shop is ideal for cheese lovers.
+de herinnering|memory|word|c|inside her inner ring is a tiny old photo: memory|Ik heb mooie *herinneringen* aan die zomer. = I have fond memories of that summer.|Deze foto is een *herinnering* aan mijn oma. = This photo is a memory of my grandma.
+de blijdschap|joy|word|m|a blithe chap skips down the street: joy|Ze huilde van *blijdschap*. = She cried with joy.|Er was grote *blijdschap* na de winst. = There was great joy after the win.
+beleven|to experience|word|c|be alive! Jump in the lake: experience it|We hebben een leuke dag *beleefd*. = We had a great day.|In deze stad *beleef* je altijd iets. = There's always something to experience in this city.
+bemachtigen|to get hold of|word|m|with all your might you grab the last ticket|Ik heb twee kaartjes *bemachtigd*! = I managed to get hold of two tickets!|Het is lastig om een kamer te *bemachtigen*. = It's hard to get hold of a room.
+daar is geen kunst aan|there's nothing to it, anyone can do that|idiom|r|no art to it: even the cat can do it|Een ei koken? *Daar is geen kunst aan*. = Boiling an egg? There's nothing to it.|Winnen van een kind, *daar is geen kunst aan*. = Beating a child, anyone can do that.
+ergens de kriebels van krijgen|to get the jitters from something|idiom|m|crabs crawl up your back: the jitters|Van spinnen *krijg* ik *de kriebels*. = Spiders give me the creeps.|Ik *krijg de kriebels van* dat lege huis. = That empty house gives me the jitters.
+in aanraking komen met|to come into contact with|idiom|m||Op school *kwam* ze *in aanraking met* muziek. = At school she came into contact with music.|Laat het niet *in aanraking komen met* water. = Don't let it come into contact with water.
+voor de hand liggend|obvious|idiom|m|it's lying right there by your hand: obvious|Dat is een *voor de hand liggende* keuze. = That's an obvious choice.|Het antwoord is niet zo *voor de hand liggend*. = The answer isn't that obvious.
+in alle soorten en maten|in all shapes and sizes|idiom|m||Fietsen zijn er *in alle soorten en maten*. = Bikes come in all shapes and sizes.|We verkopen tassen *in alle soorten en maten*. = We sell bags in all shapes and sizes.
+van dichtbij|from close up|idiom|c||Ik wil het schilderij *van dichtbij* zien. = I want to see the painting from close up.|*Van dichtbij* is de toren nog hoger. = From close up the tower is even taller.
+het draait om|it's all about|idiom|c||In dit spel *draait het om* snelheid. = This game is all about speed.|*Het draait* niet alleen *om* geld. = It's not all about money.
+een zwarte bladzijde|a dark chapter (in history)|idiom|r||De oorlog is *een zwarte bladzijde* in onze geschiedenis. = The war is a dark chapter in our history.|Dat ongeluk was *een zwarte bladzijde* voor de club. = That accident was a dark chapter for the club.
+zich schuldig maken aan|to be guilty of|idiom|m|a dog who should not dig, mud on his nose: guilty|Hij heeft *zich schuldig gemaakt aan* diefstal. = He is guilty of theft.|Het bedrijf *maakte zich schuldig aan* fraude. = The company was guilty of fraud.
+op de kaart zetten|to put on the map|idiom|m||Het festival heeft het dorp *op de kaart gezet*. = The festival has put the village on the map.|Zij *zette* de Nederlandse mode *op de kaart*. = She put Dutch fashion on the map.
+aan alles komt een eind|everything comes to an end|idiom|r||*Aan alles komt een eind*, ook aan deze vakantie. = Everything comes to an end, even this holiday.|Het was een mooie tijd, maar *aan alles komt een eind*. = It was a lovely time, but everything comes to an end.
+in herhaling vallen|to repeat yourself|idiom|m||Sorry, ik *val in herhaling*. = Sorry, I'm repeating myself.|De schrijver *valt* soms *in herhaling*. = The writer repeats himself sometimes.
+de rode draad|the common thread|idiom|m|one red thread, sewn through every page of the book|Vriendschap is *de rode draad* in het boek. = Friendship is the common thread in the book.|Muziek loopt als een *rode draad* door zijn leven. = Music runs through his life like a common thread.
+op zijn best|at its best|idiom|m||In de lente is de tuin *op zijn best*. = The garden is at its best in spring.|Hij is *op zijn best* als het spannend wordt. = He's at his best when it gets exciting.
+van start gaan|to start, to kick off|idiom|c||De cursus *gaat* maandag *van start*. = The course starts on Monday.|Het seizoen is *van start gegaan*. = The season has kicked off.
 ## 8|Energie|Energy
-het excuus|excuse|noun
-het jaargetijde|season|noun
-de richtlijn|guideline|noun
-voorschrijven|to prescribe|verb
-de conditie|fitness|noun
-de voldoening|satisfaction|noun
-het zelfvertrouwen|self-confidence|noun
-slechts|only, merely|adverb
-de wandeling|walk|noun
-de actieradius|range (of a car)|noun
-de accu|(car) battery|noun
-opladen|to charge|verb
-de laadplek|charging spot|noun
-het stopcontact|socket|noun
-het afstudeerproject|graduation project|noun
-het vooroordeel|prejudice|noun
-de afstand|distance|noun
-de snelheid|speed|noun
-de vestiging|branch (of a company)|noun
-de bijnaam|nickname|noun
-de onzekerheid|uncertainty|noun
-de bevolking|population|noun
-aanvankelijk|initially|adverb
-de kernenergie|nuclear energy|noun
-milieuvriendelijk|environmentally friendly|adjective
-het milieu|environment|noun
-nadelig|harmful, disadvantageous|adjective
-schadelijk|harmful|adjective
-de afvalstof|waste product|noun
-uitstoten|to emit|verb
-de kolen|coal|noun
-het ongeval|accident|noun
-onschuldig|innocent|adjective
-de ramp|disaster|noun
-de aardbeving|earthquake|noun
-zorgvuldig|careful|adjective
-de hoeveelheid|amount|noun
-de levensduur|lifespan|noun
-de windmolen|wind turbine, windmill|noun
-het zonnepaneel|solar panel|noun
-vergezocht|far-fetched|adjective
-doorberekenen|to pass on (costs)|verb
-de slimme meter|smart meter|noun
-de energieleverancier|energy supplier|noun
-de fossiele brandstof|fossil fuel|noun
-vervangen|to replace|verb
-opgebrand|burnt out|adjective
-in de eerste plaats|first of all|expression
-je energie kwijt kunnen|to be able to burn off energy|expression
-afstand afleggen|to cover a distance|expression
-terugkijken op|to look back on|expression
-maar liefst|no less than, as many as|expression
-je brood verdienen met|to earn a living with|expression
-de meningen zijn verdeeld|opinions are divided|expression
-op lange termijn|in the long term|expression
-niet te overzien|impossible to foresee the extent of|expression
-ergens terechtkunnen|to be able to go somewhere (for help or a place to stay)|expression
-nog lang niet|not by a long way|expression
+het excuus|excuse|word|c||Hij heeft altijd een *excuus*. = He always has an excuse.|Dat is geen goed *excuus* om niet te komen. = That's not a good excuse for not coming.
+het jaargetijde|season|word|r|the tide of the year turns: a new season|De herfst is mijn favoriete *jaargetijde*. = Autumn is my favourite season.|Elk *jaargetijde* heeft zijn eigen kleuren. = Every season has its own colours.
+de richtlijn|guideline|word|m|a chalk line on the floor, the right one to follow: guideline|Volg *de richtlijnen* van de dokter. = Follow the doctor's guidelines.|Er is een nieuwe *richtlijn* voor gezond eten. = There's a new guideline for healthy eating.
+voorschrijven|to prescribe|word|m|the doctor scribbles something for you that nobody can read: prescribe|De arts *schreef* rust *voor*. = The doctor prescribed rest.|Dit medicijn is door de huisarts *voorgeschreven*. = This medicine was prescribed by the GP.
+de conditie|fitness|word|m|air conditioning won't help: one flight of stairs and you're puffing|Ik heb een slechte *conditie*. = I'm in bad shape.|Fietsen is goed voor je *conditie*. = Cycling is good for your fitness.
+de voldoening|satisfaction|word|m|you're done, fully done: a deep, happy sigh|Koken voor anderen geeft me *voldoening*. = Cooking for others gives me satisfaction.|Ze keek met *voldoening* naar het resultaat. = She looked at the result with satisfaction.
+het zelfvertrouwen|self-confidence|word|c||Door de cursus kreeg ze meer *zelfvertrouwen*. = The course gave her more self-confidence.|Hij heeft weinig *zelfvertrouwen*. = He has little self-confidence.
+slechts|only, merely|word|c|a big sleigh with only one dog|Er waren *slechts* drie mensen. = There were only three people.|Het duurt *slechts* vijf minuten. = It only takes five minutes.
+de wandeling|walk|word|c|you wander off with a stick and a sandwich: a walk|We maakten een lange *wandeling* langs zee. = We went for a long walk by the sea.|*De wandeling* duurt twee uur. = The walk takes two hours.
+de actieradius|range (of a car)|word|r||*De actieradius* van deze auto is 400 kilometer. = This car has a range of 400 kilometres.|In de winter is *de actieradius* kleiner. = The range is shorter in winter.
+de accu|(car) battery|word|m|the cuckoo gets stuck halfway out of the clock: flat battery|*De accu* van mijn fiets is leeg. = My bike's battery is empty.|Een nieuwe *accu* is best duur. = A new battery is quite expensive.
+opladen|to charge|word|c|you load your phone up with power, spoon by spoon: charge|Ik moet mijn telefoon *opladen*. = I need to charge my phone.|Heb je de fiets *opgeladen*? = Have you charged the bike?
+de laadplek|charging spot|word|r||Is er een *laadplek* in de buurt? = Is there a charging spot nearby?|Alle *laadplekken* zijn bezet. = All the charging spots are taken.
+het stopcontact|socket|word|m|"Stop! No contact with wet hands!": socket|Zit er een *stopcontact* naast het bed? = Is there a socket next to the bed?|Doe de stekker in *het stopcontact*. = Put the plug in the socket.
+het afstudeerproject|graduation project|word|r||Voor haar *afstudeerproject* maakt ze een film. = She's making a film for her graduation project.|Hoe gaat het met je *afstudeerproject*? = How is your graduation project going?
+het vooroordeel|prejudice|word|m|the deal is done before you've said a word: prejudice|Er bestaan veel *vooroordelen* over jongeren. = There are many prejudices about young people.|Dat is een *vooroordeel*, het klopt niet. = That's a prejudice, it isn't true.
+de afstand|distance|word|c|"Stand off! Two metres!": distance|*De afstand* tussen de steden is klein. = The distance between the cities is small.|Houd *afstand* van het vuur. = Keep your distance from the fire.
+de snelheid|speed|word|c|🐌 the snail with a rocket breaks the record: speed|Hij reed met hoge *snelheid* door het dorp. = He drove through the village at high speed.|*De* maximale *snelheid* is hier 30. = The speed limit here is 30.
+de vestiging|branch (of a company)|word|m|the same orange vest in every town: another branch|De winkel opent een nieuwe *vestiging* in Utrecht. = The shop is opening a new branch in Utrecht.|Bij welke *vestiging* werk je? = Which branch do you work at?
+de bijnaam|nickname|word|m|the name that stands by your name: nickname|Zijn *bijnaam* is 'de Reus'. = His nickname is 'the Giant'.|Hoe kom je aan die *bijnaam*? = How did you get that nickname?
+de onzekerheid|uncertainty|word|m|the seeker turns the map upside down: uncertainty|*De onzekerheid* over zijn baan maakt hem moe. = The uncertainty about his job is wearing him out.|We leven al maanden in *onzekerheid*. = We've been living in uncertainty for months.
+de bevolking|population|word|c|all the folk of the country in one photo: population|*De bevolking* van het land groeit. = The country's population is growing.|Een groot deel van *de bevolking* woont in de stad. = A large part of the population lives in the city.
+aanvankelijk|initially|word|m|at first the van wouldn't start: initially|*Aanvankelijk* vond ik het niks. = Initially I didn't like it at all.|Het plan leek *aanvankelijk* goed te werken. = At first the plan seemed to work well.
+de kernenergie|nuclear energy|word|m|crack one corn kernel and the whole city lights up|Frankrijk gebruikt veel *kernenergie*. = France uses a lot of nuclear energy.|Ben je voor of tegen *kernenergie*? = Are you for or against nuclear energy?
+milieuvriendelijk|environmentally friendly|word|m||De trein is *milieuvriendelijker* dan het vliegtuig. = The train is more environmentally friendly than the plane.|Ze gebruikt *milieuvriendelijke* zeep. = She uses environmentally friendly soap.
+het milieu|environment|word|c|a mill in a green meadow: the environment|Plastic is slecht voor *het milieu*. = Plastic is bad for the environment.|We moeten zuinig zijn op *het milieu*. = We need to take care of the environment.
+nadelig|harmful, disadvantageous|word|m|"Nah, a deal like that is bad for you"|Roken heeft *nadelige* gevolgen. = Smoking has harmful effects.|De nieuwe regel is *nadelig* voor kleine winkels. = The new rule is bad for small shops.
+schadelijk|harmful|word|m|a shadow creeps over the plants, and they droop: harmful|Te veel zon is *schadelijk* voor je huid. = Too much sun is harmful to your skin.|Er zitten geen *schadelijke* stoffen in. = It contains no harmful substances.
+de afvalstof|waste product|word|r|the stuff that falls off when you make something: waste|Gooi chemische *afvalstoffen* niet in de wc. = Don't put chemical waste down the toilet.|Je nieren halen *afvalstoffen* uit je bloed. = Your kidneys remove waste products from your blood.
+uitstoten|to emit|word|r|a stoat coughs black smoke out of the exhaust: emit|Oude auto's *stoten* meer CO2 *uit*. = Old cars emit more CO2.|De fabriek mag minder gas *uitstoten*. = The factory is allowed to emit less gas.
+de kolen|coal|word|m||Vroeger verwarmden mensen hun huis met *kolen*. = People used to heat their homes with coal.|De centrale verbrandt geen *kolen* meer. = The power station no longer burns coal.
+het ongeval|accident|word|c|a fall nobody planned: accident|Er is een *ongeval* gebeurd op de A2. = There has been an accident on the A2.|Bij *het ongeval* raakte niemand gewond. = Nobody was hurt in the accident.
+onschuldig|innocent|word|c|"I should dig? Me?" says the dog, paws clean: innocent|De man bleek *onschuldig* te zijn. = The man turned out to be innocent.|Het was maar een *onschuldig* grapje. = It was just an innocent joke.
+de ramp|disaster|word|c|the ferry leaves, and ten cars roll off the ramp: disaster|Na *de ramp* kwam er hulp uit het hele land. = After the disaster, help came from all over the country.|Het is geen *ramp* als je iets later komt. = It's no disaster if you're a bit late.
+de aardbeving|earthquake|word|m|a giant beaver shakes the earth: earthquake|Door *de aardbeving* zijn huizen beschadigd. = Houses were damaged by the earthquake.|We voelden een lichte *aardbeving*. = We felt a slight earthquake.
+zorgvuldig|careful|word|m|she folds every sock with a ruler: careful|Lees de tekst *zorgvuldig*. = Read the text carefully.|Ze koos haar woorden *zorgvuldig*. = She chose her words carefully.
+de hoeveelheid|amount|word|c|"How full is the bucket?": amount|Doe er een kleine *hoeveelheid* zout bij. = Add a small amount of salt.|*De hoeveelheid* werk is te groot. = The amount of work is too much.
+de levensduur|lifespan|word|m|how long its life endures|*De levensduur* van deze lamp is tien jaar. = This lamp has a lifespan of ten years.|Goed onderhoud verlengt *de levensduur*. = Good maintenance extends the lifespan.
+de windmolen|wind turbine, windmill|word|m||In zee staan honderden *windmolens*. = There are hundreds of wind turbines in the sea.|Hij wil geen *windmolen* achter zijn huis. = He doesn't want a wind turbine behind his house.
+het zonnepaneel|solar panel|word|m||We hebben acht *zonnepanelen* op het dak. = We have eight solar panels on the roof.|Een *zonnepaneel* werkt ook als het bewolkt is. = A solar panel also works when it's cloudy.
+vergezocht|far-fetched|word|r|he sought his excuse on the moon: far-fetched|Dat excuus is wel erg *vergezocht*. = That excuse is very far-fetched.|Het verhaal klinkt *vergezocht*, maar het is waar. = The story sounds far-fetched, but it's true.
+doorberekenen|to pass on (costs)|word|r|the reckoning goes straight through to you: they pass on the cost|De winkel *berekent* de kosten *door* aan de klant. = The shop passes the costs on to the customer.|De hogere huur wordt *doorberekend* in de prijs. = The higher rent is passed on in the price.
+de slimme meter|smart meter|word|m||*De slimme meter* laat zien hoeveel stroom je gebruikt. = The smart meter shows how much electricity you use.|Morgen krijgen we een *slimme meter*. = We're getting a smart meter tomorrow.
+de energieleverancier|energy supplier|word|m||We zijn overgestapt naar een andere *energieleverancier*. = We've switched to a different energy supplier.|*De energieleverancier* stuurt elke maand een rekening. = The energy supplier sends a bill every month.
+de fossiele brandstof|fossil fuel|word|m|"brandstof" is stuff that burns: here, very old dinosaurs|Olie en gas zijn *fossiele brandstoffen*. = Oil and gas are fossil fuels.|We willen stoppen met *fossiele brandstoffen*. = We want to stop using fossil fuels.
+vervangen|to replace|word|c|the old van dies, a new van drives up: replace|We moeten de lamp *vervangen*. = We need to replace the lamp.|Wie *vervangt* jou als je ziek bent? = Who fills in for you when you're ill?
+opgebrand|burnt out|word|r|a candle burnt right down to the plate: burnt out|Na dat zware jaar was ze *opgebrand*. = After that tough year she was burnt out.|Hij voelt zich *opgebrand* en blijft thuis. = He feels burnt out and is staying at home.
+in de eerste plaats|first of all|idiom|c||*In de eerste plaats* wil ik je bedanken. = First of all, I want to thank you.|Sporten doe ik *in de eerste plaats* voor mijn gezondheid. = I exercise first and foremost for my health.
+je energie kwijt kunnen|to be able to burn off energy|idiom|r||Op het voetbalveld *kan* hij *zijn energie kwijt*. = He can burn off his energy on the football pitch.|Kinderen moeten ergens *hun energie kwijt kunnen*. = Children need somewhere to burn off their energy.
+afstand afleggen|to cover a distance|idiom|m||We hebben een grote *afstand afgelegd*. = We have covered a long distance.|Deze vogels *leggen* enorme *afstanden af*. = These birds cover enormous distances.
+terugkijken op|to look back on|idiom|m||Ik *kijk* met plezier *terug op* die tijd. = I look back on that time with pleasure.|We *kijken terug op* een geslaagd feest. = We look back on a successful party.
+maar liefst|no less than, as many as|idiom|c||Er kwamen *maar liefst* duizend mensen. = No fewer than a thousand people came.|Hij heeft *maar liefst* zes fietsen. = He has as many as six bikes.
+je brood verdienen met|to earn a living with|idiom|m|every loaf on your table has to be earned|Zij *verdient haar brood met* schrijven. = She earns her living by writing.|Kun je daar *je brood mee verdienen*? = Can you make a living from that?
+de meningen zijn verdeeld|opinions are divided|idiom|m||Is het een mooi gebouw? *De meningen zijn verdeeld*. = Is it a beautiful building? Opinions are divided.|Over het nieuwe plein *zijn de meningen verdeeld*. = Opinions are divided about the new square.
+op lange termijn|in the long term|idiom|m||*Op lange termijn* is dit goedkoper. = In the long term this is cheaper.|Wat zijn je plannen *op lange termijn*? = What are your long-term plans?
+niet te overzien|impossible to foresee the extent of|idiom|m|the heap is so high that you can't see over it|De gevolgen zijn nog *niet te overzien*. = It's impossible to foresee the consequences yet.|De schade was *niet te overzien*. = The damage was immeasurable.
+ergens terechtkunnen|to be able to go somewhere (for help or a place to stay)|idiom|m||Met vragen *kun* je altijd bij mij *terecht*. = You can always come to me with questions.|Je *kunt* hier *terecht* voor een goede lunch. = This is the place to go for a good lunch.
+nog lang niet|not by a long way|idiom|c||Ik ben *nog lang niet* klaar. = I'm nowhere near finished.|Het is *nog lang niet* zomer. = Summer is still a long way off.
 `;
