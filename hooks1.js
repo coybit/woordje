@@ -563,4 +563,35 @@ met vallen en opstaan|a baby falls, stands up, falls, and then runs off with you
 een graag geziene gast|everyone is glad to have seen this guest: he brought cake
 op eigen poten staan|the chick leaves the egg, stands on its own legs and pays rent
 binnen de kortste keren|you blink, and the rabbit has already eaten the shortest carrot
+vuurpijl,vuurpijlen|a burning pile of rockets: one shoots up with your hat
+lont,lonten|a long, long fuse: you light it and run
+knal,knallen|a canal boat explodes: BANG, and the ducks are gone
+keihard|you shout so hard that your key snaps in the lock
+ontploffen|the cake goes "plof!" and the cream is on the ceiling
+verbranding|the brand name burns off your shirt: only smoke is left
+zuurstof|a diver stuffs sour lemons in his tank instead of oxygen
+benzine|بنزین, the same word in Farsi
+vonk,vonken|a funky dancer's shoes shoot sparks across the floor
+wrijving|two bears rub backs so fast that they smoke: friction
+botsing,botsingen|two boats sing, don't look, and crash
+mengsel,mengsels|men sell a mixture from a bucket: soup, paint and beer
+poeder,poeders|a poodle shakes itself in a cloud of powder
+eigenschap,eigenschappen|every egg in the shop has its own character: one sings
+aansteken|you light the candles with a burning steak
+uitpakken|out of the pack comes a whole circus: they went all out
+vrijkomen|the prison door opens and the gas comes out free, dancing
+toevoegen|a chef adds his toe to the soup: "now it's perfect"
+opbouwen|up goes the stage, built by ants in helmets
+veroorzaken|an orc sneezes and causes an avalanche
+handschoen,handschoenen|a shoe on each hand: cold-weather gloves
+veiligheidsbril,veiligheidsbrillen|a fish called brill wears goggles to weld
+fel|the lamp was so bright that I fell off my chair
+voldoende|the suitcase is so full that it folds: that's enough
+verstandig|the wise owl understands, and stands under the umbrella
+in de fik vliegen|a fig flies past in flames: it caught fire
+alle kanten op|a can of beans bursts: beans in all directions
+dat valt reuze mee|the giant ("reus") falls on me, and he's made of foam: not bad!
+het laat me koud|a snowman watches a sad film and shrugs: it leaves him cold
+mazzel hebben|the muzzle slips off the dog, but it only licks you: lucky!
+tekeergaan|a teacup in a car race: it roars, spins and goes wild
 `);

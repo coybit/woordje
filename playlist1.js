@@ -225,6 +225,40 @@ een zachte g|the soft southern g|idiom|Guus Meeuwis – Het Is Een Nacht
 hoe werkt dat eigenlijk?|how does that actually work?|idiom|Het Klokhuis
 
 
+## 2026-12-31-klokhuis|📺 Klokhuis: Vuurwerk
+# klokhuis:VPWON_1377462
+de vuurpijl (vuurpijlen)|rocket (firework)|word|Het Klokhuis – Vuurwerk
+de lont (lonten)|fuse|word|Het Klokhuis – Vuurwerk
+de knal (knallen)|bang|word|Het Klokhuis – Vuurwerk
+keihard|extremely loud, extremely hard|word|Het Klokhuis – Vuurwerk
+ontploffen|to explode|word|Het Klokhuis – Vuurwerk
+de verbranding|combustion, burning|word|Het Klokhuis – Vuurwerk
+de zuurstof|oxygen|word|Het Klokhuis – Vuurwerk
+de benzine|petrol, gasoline|word|Het Klokhuis – Vuurwerk
+de vonk (vonken)|spark|word|Het Klokhuis – Vuurwerk
+de wrijving|friction|word|Het Klokhuis – Vuurwerk
+de botsing (botsingen)|collision|word|Het Klokhuis – Vuurwerk
+het mengsel (mengsels)|mixture|word|Het Klokhuis – Vuurwerk
+het poeder (poeders)|powder|word|Het Klokhuis – Vuurwerk
+de eigenschap (eigenschappen)|property, characteristic|word|Het Klokhuis – Vuurwerk
+aansteken|to light, to set fire to|word|Het Klokhuis – Vuurwerk
+uitpakken|to unpack; to go all out|word|Het Klokhuis – Vuurwerk
+vrijkomen|to be released|word|Het Klokhuis – Vuurwerk
+toevoegen|to add|word|Het Klokhuis – Vuurwerk
+opbouwen|to build up, to set up|word|Het Klokhuis – Vuurwerk
+veroorzaken|to cause|word|Het Klokhuis – Vuurwerk
+de handschoen (handschoenen)|glove|word|Het Klokhuis – Vuurwerk
+de veiligheidsbril (veiligheidsbrillen)|safety goggles|word|Het Klokhuis – Vuurwerk
+fel|bright, fierce|word|Het Klokhuis – Vuurwerk
+voldoende|enough, sufficient|word|Het Klokhuis – Vuurwerk
+verstandig|sensible, wise|word|Het Klokhuis – Vuurwerk
+in de fik vliegen|to catch fire|idiom|Het Klokhuis – Vuurwerk
+alle kanten op|in all directions|idiom|Het Klokhuis – Vuurwerk
+dat valt reuze mee|that's not nearly as bad as expected|idiom|Het Klokhuis – Vuurwerk
+het laat me koud|it leaves me cold, I don't care|idiom|Het Klokhuis – Vuurwerk
+mazzel hebben|to be lucky|idiom|Het Klokhuis – Vuurwerk
+tekeergaan|to rage, to go wild|idiom|Het Klokhuis – Vuurwerk
+
 ## 2026-12-29-klokhuis|📺 Klokhuis: Lopen op twee benen
 # klokhuis:VPWON_1369895
 de tweevoeter (tweevoeters)|two-legged animal, biped|word|Het Klokhuis – Lopen op twee benen
