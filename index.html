@@ -579,6 +579,14 @@ body.notabs .tabbar{display:none}
 .mestat{background:var(--card);border-radius:16px;padding:12px;text-align:center}
 .mestat b{display:block;font-family:Newsreader,Georgia,serif;font-size:28px;line-height:1.1}
 .mestat span{font-size:12px;color:var(--muted)}
+.sxcal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;justify-items:center}
+.sxcal>small{font-size:12px;color:var(--muted)}
+.sxday{width:36px;height:36px;border-radius:50%;background:var(--seg);color:var(--muted);font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.sxday.on{background:var(--known);color:#fff;font-weight:600}.sxday i{font-style:normal;font-size:10px}
+.sxday.now{outline:2px solid var(--ink);outline-offset:1px}.sxday.next{background:transparent}
+.sxrow{padding:10px 0;border-top:1px solid #EFEADB}.sxrow small{display:block;margin-top:4px;font-size:13px;color:var(--muted)}
+.sxtop{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px;font-size:15px}.sxtop span{color:var(--muted);white-space:nowrap}
+.sxlist{display:grid;grid-template-columns:1fr auto;margin:0;font-size:15px}.sxlist dt,.sxlist dd{margin:0;padding:9px 0;border-top:1px solid #EFEADB}.sxlist dd{font-weight:600;text-align:right}
 
 /* Audio drills */
 .adrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:var(--card);border-radius:16px;padding:12px;margin-bottom:6px;color:var(--ink);font:inherit}
@@ -727,8 +735,9 @@ body.notabs .tabbar{display:none}
     <button class="hrow" id="btnAdv"><span class="tico verbs"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4M12 12l4 2M12 12l-4 2"/></svg></span><span class="tw"><b>Adverbs</b><span>The top 200: when, where, how often and how much</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <h2 class="hsect">You</h2>
-  <p class="grule" style="margin:-2px 2px 8px">Your saved items, review and settings.</p>
+  <p class="grule" style="margin:-2px 2px 8px">Your progress, saved items, review and settings.</p>
   <div class="hgroup">
+    <button class="hrow" id="btnStats"><span class="tico rv"><svg class="icon" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-4M12 16V6M17 16v-7"/></svg></span><span class="tw"><b>Stats</b><span>Your streak, what you have practised and what you know</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="meSaved"><span class="tico rv"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8z"/></svg></span><span class="tw"><b>Saved</b><span id="meSavedN">Everything you starred</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="btnVoice"><span class="tico phr"><svg class="icon" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></span><span class="tw"><b>Voice settings</b><span id="voiceHome">Try the natural Dutch voice</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="toPrivacy"><span class="tico gram"><svg class="icon" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="tw"><b>Privacy</b><span>What stays on your device</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -763,6 +772,11 @@ body.notabs .tabbar{display:none}
     <button class="hrow" id="meReview"><span class="tico phr"><svg class="icon" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></span><span class="tw"><b>Review settings</b><span>New phrases per day, direction, typing, topics</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <button id="toVoice" hidden></button>
+</main>
+
+<main class="view hashead" id="stats" hidden>
+  <div class="vhead"><div class="rtop" style="margin-bottom:8px"><button class="iconbtn" id="sxBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 style="font-size:30px">Stats</h2></div></div>
+  <div id="sxBody"></div>
 </main>
 
 <main class="view hashead" id="saved" hidden>
@@ -1570,6 +1584,7 @@ renderHome();
 <script src="drills-data.js"></script>
 <script src="drills-audio.js"></script>
 <script src="drills.js"></script>
+<script src="stats.js"></script>
 <script src="offline.js"></script>
 </body>
 </html>

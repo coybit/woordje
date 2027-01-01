@@ -126,7 +126,7 @@ adA.ontimeupdate = adTick;
 adA.onplay = adIcon;
 adA.onpause = () => { adIcon(); adSave(); };
 adA.onended = () => {
-  if (!ad.t) return; const d = adDone(); d[ad.t.id] = Date.now(); lsSet('woordje.drills', d); adSave();
+  if (!ad.t) return; const d = adDone(); d[ad.t.id] = Date.now(); lsSet('woordje.drills', d); adSave(); dayMark();
   ad.st.textContent = 'Track finished. Nice walk!'; adIcon();
   const n = DRILLS.indexOf(ad.t) + 1;
   if (DRILLS[n] && DRILL_AUDIO[DRILLS[n].id]) { const nx = adEl('button', 'btn primary', 'Next: ' + DRILLS[n].name); nx.style.marginTop = '12px'; nx.onclick = () => { adOpen(DRILLS[n].id); adToggle(); }; $('#adBody .adctl').after(nx); }
