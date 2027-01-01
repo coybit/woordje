@@ -1,6 +1,6 @@
 'use strict';
 /* How common a practice item is: c = common, m = less common, r = rare. Used by the Words course for its 80 / 15 / 5 mix.
-   Worked out from the word lists in dict/freq1.js, so new playlist words get a level by themselves:
+   Worked out from the word lists in data/freq1.js, so new playlist words get a level by themselves:
    - a word takes its own level; a group of words takes the level of its rarest word
    - an everyday phrase from the phrasebook counts one level more common (written sources underrate spoken Dutch)
    - an idiom or saying is never common because its words are; only the ones listed below are
