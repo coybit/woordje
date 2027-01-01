@@ -571,7 +571,7 @@ $('#svBack').onclick = () => show('home');
    Each item: make it in your head (then say whether you knew it), or build it from word tiles (checked).
    Anything missed goes on the "Couldn't answer" list until you get it right. ==== */
 const PR_META = {
-  w: { t: 'Words', sub: 'Grow your vocabulary: your playlist words mixed with the top adjectives and adverbs, then the phrasebook.' },
+  w: { t: 'Words', sub: 'Playlist words, top adjectives and adverbs, and phrases: 80% common, 15% less common, 5% rare.' },
   s: { t: 'Sentences', sub: 'Whole sentences from the 120 speaking lessons, in course order.' },
   g: { t: 'Grammar', sub: 'Example sentences for er, the passive, linking words and little words, A1 to B2.' }
 };
@@ -581,13 +581,13 @@ let prItems = null, prMap = null;
 function prCourses() {
   if (prItems) return prItems;
   const uniq = (arr) => { const seen = new Set(); return arr.filter(x => x.nl && x.en && !seen.has(x.k) && seen.add(x.k)); };
-  let W = uniq(PLW.map(x => ({ k: 'w:' + x.nl, en: x.en, nl: x.nl, src: 'Playlist' }))
-    .concat(PHRASES.map(x => ({ k: 'w:' + x.nl, en: x.en, nl: x.nl, src: x.cat }))));
+  let W = uniq(PLW.map(x => ({ k: 'w:' + x.nl, en: x.en, nl: x.nl, src: 'Playlist', tier: freqTier(x.nl, x.idiom ? 'idiom' : 'word') }))
+    .concat(PHRASES.map(x => ({ k: 'w:' + x.nl, en: x.en, nl: x.nl, src: x.cat, tier: freqTier(x.nl, x.cat === 'Dutch idioms and sayings' ? 'idiom' : 'phrase') }))));
   // Adjectives and adverbs, taking turns. A word that is also in the playlist or phrasebook is asked once, here, and keeps its progress (same key).
   const dup = new Map(W.map(x => [x.nl.toLowerCase(), x.k])), A = [];
   AA.adj.words.forEach((_, i) => { for (const set of ['adj', 'adv']) {
     const w = AA[set].words[i]; if (!w) continue;
-    A.push({ k: dup.get(w.nl) || 'w:' + set + ':' + w.nl, en: w.en, nl: w.nl, src: set === 'adj' ? 'Adjective' : 'Adverb', set, note: w.note });
+    A.push({ k: dup.get(w.nl) || 'w:' + set + ':' + w.nl, en: w.en, nl: w.nl, src: set === 'adj' ? 'Adjective' : 'Adverb', set, note: w.note, tier: freqTier(w.nl, 'word') });
     dup.delete(w.nl);
   } });
   const taken = new Set(A.map(x => x.nl)); W = W.filter(x => !taken.has(x.nl.toLowerCase())).concat(A);
@@ -611,10 +611,26 @@ function prCourses() {
 const prKnown = (it) => !!it.set && wkKnown[it.set].has(it.nl);
 const prPool = (k) => prCourses()[k].filter(x => !prKnown(x));
 const prFlagged = () => { prCourses(); return Object.keys(prFlags).map(k => prMap.get(k)).filter(it => it && !prKnown(it)).sort((a, b) => prFlags[b.k] - prFlags[a.k]); };
-// The next new items. In Words, adjectives and adverbs take every other turn.
+// Words keeps a fixed mix of 16 common, 3 less common and 1 rare in every 20 (80 / 15 / 5), so any 10 in a row hold 8 common ones.
+// prMixN counts the Words answers, so a session that stops halfway picks the pattern up where it was.
+const PR_MIX = 'ccmccccmccccrccccmcc';
+let prMixN = lsGet('woordje.prMixN', 0);
+// The next items: new ones first. In Words, adjectives and adverbs take every other turn within each level.
 function prNext(k) {
-  const fresh = prPool(k).filter(x => !PR_SEEN[x.k]), a = fresh.filter(x => x.set), b = fresh.filter(x => !x.set), out = [];
-  while (out.length < 10 && (a.length || b.length)) { if (b.length) out.push(b.shift()); if (a.length && out.length < 10) out.push(a.shift()); }
+  const pool = prPool(k), fresh = pool.filter(x => !PR_SEEN[x.k]);
+  if (k !== 'w') return fresh.slice(0, 10);
+  const q = {}, out = [];
+  for (const t of 'cmr') {
+    const f = fresh.filter(x => x.tier === t), a = f.filter(x => x.set), b = f.filter(x => !x.set); q[t] = [];
+    while (a.length || b.length) { if (b.length) q[t].push(b.shift()); if (a.length) q[t].push(a.shift()); }
+    // When a level has no new words left, ones you had before come back, so the mix stays the same.
+    q[t].push(...lkShuf(pool.filter(x => x.tier === t && PR_SEEN[x.k])));
+  }
+  for (let i = 0; i < 10; i++) {
+    const want = PR_MIX[(prMixN + i) % PR_MIX.length], t = [want, 'm', 'c', 'r'].find(x => q[x].length);
+    if (!t) break;
+    out.push(q[t].shift());
+  }
   return out;
 }
 function renderPracticeHome() {
@@ -647,7 +663,7 @@ function prStep() {
   const it = pr.list[pr.i];
   box.append(progBar(pr.i, pr.list.length));
   const card = mtEl('div', 'vcard mtcard');
-  card.append(mtEl('div', 'eyebrow', 'Say it in Dutch · ' + it.src), mtEl('div', 'mten', it.en));
+  card.append(mtEl('div', 'eyebrow', 'Say it in Dutch · ' + it.src + (it.tier ? ' · ' + FREQ_LABEL[it.tier] : '')), mtEl('div', 'mten', it.en));
   const area = mtEl('div'); area.style.cssText = 'display:flex;flex-direction:column;gap:10px';
   const row = mtEl('div', 'vrow mtbtns');
   const head = mtEl('button', 'btn', 'In my head'); head.onclick = () => { row.remove(); hint.remove(); prReveal(card, it, null); };
@@ -678,6 +694,7 @@ function prReveal(card, it, good) {
 }
 function prMark(it, good) {
   PR_SEEN[it.k] = 1;
+  if (pr.course === 'w') lsSet('woordje.prMixN', prMixN = (prMixN + 1) % PR_MIX.length);
   if (good) { pr.right++; delete prFlags[it.k]; } else { pr.missed++; prFlags[it.k] = Date.now(); }
   prSave(); dayMark(); pr.i++; prStep();
 }
