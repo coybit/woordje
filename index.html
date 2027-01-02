@@ -222,6 +222,10 @@ details.lnmore{margin-top:10px}details.lnmore>summary{list-style:none;cursor:poi
 .chips-scroll .chip{flex:none;white-space:nowrap}
 .chip small{font-weight:500;opacity:.75}
 .phbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px;font-size:13px;font-weight:600;color:var(--muted)}
+.phtags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.phtags button{display:flex;align-items:center;gap:7px;min-height:44px;border:0;border-radius:12px;background:var(--card);padding:0 13px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.phtags button:active{background:var(--primary-t)}
+#phrases .phbar[hidden]{display:none}#phrases .phtools .chip{white-space:nowrap}#phList>.hsect:first-child{margin-top:4px}
 .phcard{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:14px;padding:10px 6px 10px 14px;margin-bottom:8px}
 .phtx{flex:1;min-width:0}
 .phnl{font-family:Newsreader,Georgia,serif;font-size:20px;font-weight:600;line-height:1.25}
@@ -859,10 +863,9 @@ body.notabs .tabbar{display:none}
   <div class="vhead">
   <div class="rtop" style="margin-bottom:8px">
     <button class="iconbtn" id="phBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <h2 style="font-size:30px">Everyday phrases</h2>
+    <h2 id="phTitle" style="font-size:30px">Everyday phrases</h2>
   </div>
   <input id="phSearch" type="search" placeholder="Search Dutch or English" aria-label="Search phrases" autocomplete="off">
-  <div class="chips-scroll" id="phChips"></div>
   </div>
   <div class="phbar"><span id="phCount"></span><span class="phtools"><button class="chip" id="phHide" aria-pressed="false">Hide known</button><button class="chip" id="phTest" aria-pressed="false">Test myself</button></span></div>
   <div id="phList"></div>

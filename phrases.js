@@ -1,5 +1,5 @@
 'use strict';
-/* Phrases screen: browse by category, search, listen, save favourites, and test yourself. */
+/* Phrases screen: start from a situation or a word, search, listen, save favourites, and test yourself. */
 const PHRASES = [];
 const PH_CATS = [];
 (() => {
@@ -14,7 +14,7 @@ const PH_CATS = [];
 
 let phSaved = new Set(lsGet('woordje.phrases', []));
 let phKnown = new Set(lsGet('woordje.phrasesKnown', []));
-const phState = { hideKnown: false, cat: PH_CATS.length ? PH_CATS[0].name : 'all', term: '', test: false };
+const phState = { hideKnown: false, cat: '', term: '', test: false, fromMenu: false } // cat '' = the situation menu;
 const PH_LIMIT = 300;
 
 function phSave() { lsSet('woordje.phrases', [...phSaved]); lsSet('woordje.phrasesKnown', [...phKnown]); }
@@ -33,29 +33,72 @@ async function speakNl(text) {
   speechSynthesis.cancel(); speechSynthesis.speak(u);
 }
 
-function phChips() {
-  const box = $('#phChips'); box.textContent = '';
-  const add = (id, label, n) => {
-    const b = document.createElement('button'); b.className = 'chip'; b.setAttribute('aria-pressed', phState.cat === id && !phState.term);
-    b.textContent = label + ' '; const s = document.createElement('small'); s.textContent = n; b.appendChild(s);
-    if (PH_LV[id]) b.append(lvlTag(PH_LV[id]));
-    b.onclick = () => { phState.cat = id; phState.term = ''; $('#phSearch').value = ''; phChips(); phList(); };
-    box.appendChild(b);
-  };
-  add('saved', 'Saved', phSaved.size);
-  for (const c of PH_CATS) add(c.name, c.name, c.n);
-  add('all', 'All', PHRASES.length);
-  const on = box.querySelector('[aria-pressed=true]'); if (on) box.scrollLeft = Math.max(0, on.offsetLeft - 20);
+/* The situation menu. Rows: [category, emoji, label, extra words that find it when typing]. */
+const PH_SIT = [
+  ['I am at…', [
+    ['Restaurants and cafés', '🍽️', 'A café', 'restaurant food eat drink coffee dinner lunch bill eten koffie'],
+    ['Shopping and prices', '🛍️', 'A shop', 'store supermarket market buy pay winkel kopen'],
+    ['Directions and transport', '🚋', 'A station', 'train bus tram bike car ticket street way lost trein fiets'],
+    ['Work and office', '💼', 'Work', 'job meeting colleague boss email werk kantoor'],
+    ['Home and daily life', '🏠', 'Home', 'house kitchen cooking cleaning neighbour huis thuis'],
+    ['Hotel and accommodation', '🛏️', 'A hotel', 'room booking reservation key stay kamer']]],
+  ['I need…', [
+    ['Getting help and understanding', '🆘', 'Help', 'understand repeat slower english hulp'],
+    ['Health and emergencies', '🩺', 'A doctor', 'doctor ill sick pain pharmacy hospital dentist police dokter ziek'],
+    ['Money, bank and post', '💶', 'Money or post', 'bank cash card parcel letter stamp geld pakket'],
+    ['Phone and internet', '📱', 'Phone or internet', 'call wifi online app computer bellen']]],
+  ['I want to…', [
+    ['Greetings and goodbyes', '👋', 'Say hello', 'hello hi bye goodbye morning evening hallo doei'],
+    ['Introductions and small talk', '💬', 'Make small talk', 'chat name meet introduce where from praten'],
+    ['Politeness and courtesy', '🙏', 'Be polite', 'please thanks thank sorry excuse bedankt'],
+    ['Feelings and opinions', '💭', 'Say how I feel', 'happy sad angry tired like think opinion agree gevoel'],
+    ['Family and friends', '👪', 'Talk about family', 'friends children parents partner kids familie vrienden'],
+    ['Time, dates and weather', '🌦️', 'Talk time and weather', 'clock day month rain sun today tomorrow weer tijd'],
+    ['Celebrations and wishes', '🎉', 'Congratulate', 'birthday party christmas wedding luck verjaardag feest'],
+    ['Travel and sightseeing', '🗺️', 'Go sightseeing', 'museum tourist holiday trip visit vakantie']]],
+  ['Just curious', [
+    ['Dutch idioms and sayings', '🧀', 'Idioms', 'sayings proverbs expressions spreekwoord'],
+    ['Everyday expressions and slang', '🤙', 'Expressions', 'slang casual informal'],
+    ['Dutch life and culture', '🇳🇱', 'Dutch life', 'culture netherlands king bike cheese cultuur'],
+    ['Learning Dutch', '📖', 'Learning Dutch', 'language course study grammar leren taal']]]
+];
+/* A category added to the phrase files later still shows up, under More. */
+(() => { const known = new Set(PH_SIT.flatMap(g => g[1].map(x => x[0]))); const rest = PH_CATS.filter(c => !known.has(c.name)); if (rest.length) PH_SIT.push(['More', rest.map(c => [c.name, '•', c.name, ''])]); })();
+const phGo = (cat) => { phState.cat = cat; phState.term = ''; phState.fromMenu = !!cat; $('#phSearch').value = ''; phHead(); phList(); window.scrollTo(0, 0); };
+function phTags(rows) {
+  const box = document.createElement('div'); box.className = 'phtags';
+  for (const [cat, icon, label] of rows) {
+    const b = document.createElement('button'); const i = document.createElement('span'); i.textContent = icon; i.setAttribute('aria-hidden', 'true');
+    b.append(i, label); b.onclick = () => phGo(cat); box.append(b);
+  }
+  return box;
+}
+function phMenu(list) {
+  for (const [title, rows] of PH_SIT) { const h = document.createElement('h3'); h.className = 'hsect'; h.textContent = title; list.append(h, phTags(rows)); }
+  const h = document.createElement('h3'); h.className = 'hsect'; h.textContent = 'Or'; list.append(h, phTags([['saved', '⭐', 'Saved (' + phSaved.size + ')'], ['all', '📚', 'All phrases (' + PHRASES.length.toLocaleString('en') + ')']]));
+}
+/* Title, level and search hint for the menu, a category or a search. */
+function phHead() {
+  const t = $('#phTitle'), c = phState.term ? '' : phState.cat;
+  t.textContent = !c ? 'Everyday phrases' : c === 'saved' ? 'Saved phrases' : c === 'all' ? 'All phrases' : c;
+  t.style.fontSize = t.textContent.length > 18 ? '23px' : '30px';
+  if (PH_LV[c]) t.append(' ', lvlTag(PH_LV[c]));
+  $('#phSearch').placeholder = phState.cat ? 'Search Dutch or English' : 'Where are you? What do you need?';
 }
 
 function phList() {
   const list = $('#phList'); list.textContent = '';
-  const t = normA(phState.term);
+  const t = normA(phState.term.trim());
+  $('#phrases .phbar').hidden = !t && !phState.cat;
+  if (!t && !phState.cat) return phMenu(list);
+  const sit = t.length < 3 ? [] : PH_SIT.flatMap(g => g[1]).filter(x => normA(x[0] + ' ' + x[2] + ' ' + x[3]).split(/[^a-z]+/).some(w => w.startsWith(t)));
   let items = PHRASES.filter(p => t ? (normA(p.nl).includes(t) || normA(p.en).includes(t)) : phState.cat === 'all' ? true : phState.cat === 'saved' ? phSaved.has(p.nl) : p.cat === phState.cat);
   const unknown = items.filter(p => !phKnown.has(p.nl)), known = items.filter(p => phKnown.has(p.nl));
   items = phState.hideKnown ? unknown : unknown.concat(known);
   const total = items.length;
-  $('#phCount').textContent = t ? total + ' results' : (phState.cat === 'saved' ? 'Saved phrases' : phState.cat === 'all' ? 'All phrases' : phState.cat) + ' · ' + total + (known.length ? ' · ' + known.length + ' known' : '');
+  $('#phCount').textContent = t ? total + (total === 1 ? ' result' : ' results') : total + (total === 1 ? ' phrase' : ' phrases') + (known.length ? ' · ' + known.length + ' known' : '');
+  if (sit.length) list.append(phTags(sit));
+  if (!total && sit.length) return;
   if (!total) { list.innerHTML = '<div class="empty">' + (phState.cat === 'saved' && !t ? 'Tap the star on a phrase to save it here.' : 'No phrases match.') + '</div>'; return; }
   items = items.slice(0, PH_LIMIT);
   const frag = document.createDocumentFragment();
@@ -75,11 +118,11 @@ function phList() {
     const st = document.createElement('button'); st.className = 'phbtn star'; const on = phSaved.has(p.nl);
     st.setAttribute('aria-pressed', on); st.setAttribute('aria-label', on ? 'Remove from saved' : 'Save phrase');
     st.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8z"/></svg>';
-    st.onclick = () => { if (phSaved.has(p.nl)) phSaved.delete(p.nl); else phSaved.add(p.nl); phSave(); const now = phSaved.has(p.nl); st.setAttribute('aria-pressed', now); st.setAttribute('aria-label', now ? 'Remove from saved' : 'Save phrase'); if (phState.cat === 'saved' && !phState.term && !now) c.remove(); phChips(); };
+    st.onclick = () => { if (phSaved.has(p.nl)) phSaved.delete(p.nl); else phSaved.add(p.nl); phSave(); const now = phSaved.has(p.nl); st.setAttribute('aria-pressed', now); st.setAttribute('aria-label', now ? 'Remove from saved' : 'Save phrase'); if (phState.cat === 'saved' && !phState.term && !now) c.remove(); phHead(); };
     const kn = document.createElement('button'); kn.className = 'phbtn know'; kn.setAttribute('aria-pressed', isKnown);
     kn.setAttribute('aria-label', isKnown ? 'Mark as not known yet: ' + p.nl : 'I know this: ' + p.nl);
     kn.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>';
-    kn.onclick = () => { if (phKnown.has(p.nl)) phKnown.delete(p.nl); else phKnown.add(p.nl); phSave(); const y = window.scrollY; phChips(); phList(); window.scrollTo(0, y); };
+    kn.onclick = () => { if (phKnown.has(p.nl)) phKnown.delete(p.nl); else phKnown.add(p.nl); phSave(); const y = window.scrollY; phHead(); phList(); window.scrollTo(0, y); };
     c.append(tx, sp, st, kn); frag.appendChild(c);
   }
   list.appendChild(frag);
@@ -87,9 +130,9 @@ function phList() {
 }
 
 $('#phCountHome').textContent = PHRASES.length.toLocaleString('en');
-$('#btnPhrases').onclick = () => { show('phrases'); phChips(); phList(); };
-$('#phBack').onclick = () => show('home');
-$('#phSearch').oninput = (e) => { phState.term = e.target.value; phChips(); phList(); };
+$('#btnPhrases').onclick = () => { show('phrases'); phGo(''); };
+$('#phBack').onclick = () => { if (phState.term || (phState.cat && phState.fromMenu)) phGo(''); else show('home'); };
+$('#phSearch').oninput = (e) => { phState.term = e.target.value; phHead(); phList(); };
 $('#phHide').onclick = () => { phState.hideKnown = !phState.hideKnown; $('#phHide').setAttribute('aria-pressed', phState.hideKnown); phList(); };
 $('#phTest').onclick = () => { phState.test = !phState.test; $('#phTest').setAttribute('aria-pressed', phState.test); phList(); };
 

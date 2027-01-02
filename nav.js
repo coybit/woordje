@@ -130,7 +130,7 @@ function openRef(r) {
   else if (k === 'v') { openGrammar('pv'); renderPv(a); }
   else if (k === 'k' || k === 'l') { lkSub = k === 'k' ? 'link' : 'little'; openGrammar('link'); renderLink(); scrollToTitle('#gLink', (k === 'k' ? LINK : LITTLE)[+a].t); }
   else if (k === 't') { show('verbs'); renderChips(); $('#vTabs button[data-vt=tenses]').click(); }
-  else if (k === 'ph') { phState.cat = a; phState.term = ''; const q = $('#phSearch'); if (q) q.value = ''; show('phrases'); phChips(); phList(); }
+  else if (k === 'ph') { phState.cat = a; phState.term = ''; phState.fromMenu = false; const q = $('#phSearch'); if (q) q.value = ''; show('phrases'); phHead(); phList(); }
   else if (k === 'nv') { $('#btnNative').onclick(); $('#nvQ').value = ''; nvTab('exp'); scrollToTitle('#nvExp', a, true); }
   else if (k === 'ew') openEw(a);
   else if (k === 'st') { stState.cat = a; stState.term = ''; $('#stSearch').value = ''; stOpen(); }
@@ -419,7 +419,7 @@ function renderCatMore(p) {
     ]);
   } else if (p === 'w') {
     group('Drills', [
-      hubRow('Phrase flashcards', 'Hide the English, test yourself', () => navOpen(() => { $('#btnPhrases').click(); if (!phState.test) $('#phTest').click(); }), I.card, 'phr'),
+      hubRow('Phrase flashcards', 'Hide the English, test yourself', () => navOpen(() => { $('#btnPhrases').click(); phGo('all'); if (!phState.test) $('#phTest').click(); }), I.card, 'phr'),
       hubRow('Slang flashcards', 'Hide the meaning, test yourself', () => navOpen(() => { stOpen(); if (!stState.test) $('#stTest').click(); }), I.card, 'st')
     ]);
   } else {
