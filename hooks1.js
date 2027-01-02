@@ -594,4 +594,34 @@ dat valt reuze mee|the giant ("reus") falls on me, and he's made of foam: not ba
 het laat me koud|a snowman watches a sad film and shrugs: it leaves him cold
 mazzel hebben|the muzzle slips off the dog, but it only licks you: lucky!
 tekeergaan|a teacup in a car race: it roars, spins and goes wild
+marron,marrons|a man in maroon runs from the plantation into the jungle, free
+plantage,plantages|a plant as old as "age" itself, in endless rows
+regenwoud,regenwouden|it rains on the wood so hard that the monkeys carry umbrellas
+kolonie,koloniën|a colony of ants plants a tiny flag on your sandwich
+verbouwen|a farmer builds a house of carrots, and it keeps growing
+bevrijden|you open the cage and the parrots fry an egg to celebrate freedom
+mishandelen|the box says "handle with care", and he mishandles it with a hammer
+straffen|the strap of your bag holds you in the corner: punished
+afkomst|"where do you come from?" asks the salmon, swimming back up
+oorsprong|water springs from an old oar: here the river begins
+geboorteland|a baby is born holding a tiny flag of its land
+traditie,tradities|=
+behoud|an old man holds on to a jar of songs so they never spoil
+houtsnijwerk|a beaver in a beret snips flowers out of a log
+kerven|the knife takes every curve in the wood
+versieren|a fussy sea lion hangs lights on its own whiskers
+tentoonstellen|a painting stands in a tent, and the whole town looks in
+inspiratiebron,inspiratiebronnen|a brown well in the garden: every bucket holds an idea
+kledingstuk,kledingstukken|your head is stuck in a piece of clothing, one sleeve waves
+doek,doeken|a duck dries itself with your best cloth
+schrift,schriften|a monk writes a secret script with a feather, in his notebook
+klank,klanken|a spoon falls: "klank!", and the sound rings all night
+tak,takken|you attack a tree, and one branch taps you back
+houding,houdingen|a how-to book on holding your head high, balanced on your head
+ontelbaar|the bar has so many spoons that no one can tell how many
+van kleins af aan|a tiny baby already paints like its granny
+vanaf nul beginnen|the counter says 0, and all you have is one spoon
+een scherp oog hebben voor|an eagle with glasses spots the one fake painting
+een grote rol spelen|a giant bread roll plays the lead in the theatre
+je hand ophouden|a hand is held up like a cup, waiting for coins to rain in
 `);

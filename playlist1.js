@@ -225,6 +225,39 @@ een zachte g|the soft southern g|idiom|Guus Meeuwis – Het Is Een Nacht
 hoe werkt dat eigenlijk?|how does that actually work?|idiom|Het Klokhuis
 
 
+## 2027-01-01-klokhuis|📺 Klokhuis: Suriname en de marrons
+# klokhuis:VPWON_1372903
+de marron (marrons)|Maroon (descendant of people who escaped slavery in Suriname)|word|Het Klokhuis – Suriname en de marrons
+de plantage (plantages)|plantation|word|Het Klokhuis – Suriname en de marrons
+het regenwoud (regenwouden)|rainforest|word|Het Klokhuis – Suriname en de marrons
+de kolonie (koloniën)|colony|word|Het Klokhuis – Suriname en de marrons
+verbouwen|to grow (crops); to renovate|word|Het Klokhuis – Suriname en de marrons
+bevrijden|to free, to liberate|word|Het Klokhuis – Suriname en de marrons
+mishandelen|to mistreat, to abuse|word|Het Klokhuis – Suriname en de marrons
+straffen|to punish|word|Het Klokhuis – Suriname en de marrons
+de afkomst|origin, descent|word|Het Klokhuis – Suriname en de marrons
+de oorsprong|origin, source|word|Het Klokhuis – Suriname en de marrons
+het geboorteland|country of birth|word|Het Klokhuis – Suriname en de marrons
+de traditie (tradities)|tradition|word|Het Klokhuis – Suriname en de marrons
+het behoud|preservation|word|Het Klokhuis – Suriname en de marrons
+het houtsnijwerk|wood carving|word|Het Klokhuis – Suriname en de marrons
+kerven|to carve|word|Het Klokhuis – Suriname en de marrons
+versieren|to decorate|word|Het Klokhuis – Suriname en de marrons
+tentoonstellen|to exhibit|word|Het Klokhuis – Suriname en de marrons
+de inspiratiebron (inspiratiebronnen)|source of inspiration|word|Het Klokhuis – Suriname en de marrons
+het kledingstuk (kledingstukken)|item of clothing|word|Het Klokhuis – Suriname en de marrons
+de doek (doeken)|cloth|word|Het Klokhuis – Suriname en de marrons
+het schrift (schriften)|script, writing; notebook|word|Het Klokhuis – Suriname en de marrons
+de klank (klanken)|sound|word|Het Klokhuis – Suriname en de marrons
+de tak (takken)|branch|word|Het Klokhuis – Suriname en de marrons
+de houding (houdingen)|attitude, posture|word|Het Klokhuis – Suriname en de marrons
+ontelbaar|countless|word|Het Klokhuis – Suriname en de marrons
+van kleins af aan|from a very young age|idiom|Het Klokhuis – Suriname en de marrons
+vanaf nul beginnen|to start from scratch|idiom|Het Klokhuis – Suriname en de marrons
+een scherp oog hebben voor|to have a sharp eye for|idiom|Het Klokhuis – Suriname en de marrons
+een grote rol spelen|to play a big part|idiom|Het Klokhuis – Suriname en de marrons
+je hand ophouden|to ask for handouts|idiom|Het Klokhuis – Suriname en de marrons
+
 ## 2026-12-31-klokhuis|📺 Klokhuis: Vuurwerk
 # klokhuis:VPWON_1377462
 de vuurpijl (vuurpijlen)|rocket (firework)|word|Het Klokhuis – Vuurwerk
