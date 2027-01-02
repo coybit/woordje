@@ -204,7 +204,7 @@ details.lnmore{margin-top:10px}details.lnmore>summary{list-style:none;cursor:poi
 .tico.rv{background:var(--chip)}
 .scanbtns{display:flex;flex-direction:column;align-items:center;gap:2px}
 #nvQ{width:100%;min-height:42px;border-radius:12px;border:1.5px solid #B9BDC8;padding:0 14px;font:inherit;font-size:16px;background:#fff;margin:10px 0 0}
-#nvTabs{gap:2px}#nvTabs button{padding:0 3px;font-size:12.5px}
+#nvTabs{gap:2px;overflow-x:auto;scrollbar-width:none}#nvTabs::-webkit-scrollbar{display:none}#nvTabs button{flex:1 0 auto;padding:0 10px;font-size:13px}
 .hook{font-size:14px;line-height:1.4;color:var(--muted);margin-top:4px}
 .hook[hidden]{display:none}
 .nvsrc{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
@@ -517,6 +517,8 @@ details.nvcard[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
 .nvspk{position:absolute;right:2px;top:50%;margin-top:-9px;color:var(--muted);width:18px;height:18px}
 .nvspk .icon{width:18px;height:18px}
 .nvex{display:block;width:100%;background:none;border:0;border-top:1px solid #EFEADB;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.nvex.nvsub{border-top:0;padding:0 0 11px 12px;margin:0}
+.nvex.nvsub .ernl{font-size:16px;padding:0}
 tr.nttap{cursor:pointer}
 
 /* ---- Navigation: bottom tabs and hubs ---- */
@@ -714,7 +716,7 @@ body.notabs .tabbar{display:none}
   <p class="grule" style="margin:-2px 2px 8px">Vocabulary to look up and listen to.</p>
   <div class="hgroup">
     <button class="hrow" id="btnPhrases"><span class="tico phr"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="M9 14h2M13 14h2M9 17h2"/></svg></span><span class="tw"><b>Everyday phrases</b><span><span id="phCountHome">1,000+</span> ready-made phrases by situation: café, doctor, work, shops</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-    <button class="hrow" id="btnNative"><span class="tico nat"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg></span><span class="tw"><b>Sound natural</b><span>How locals really talk: reactions, little words like hoor and even, slang</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="hrow" id="btnNative"><span class="tico nat"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg></span><span class="tw"><b>Sound natural</b><span>How locals really talk: reactions, fillers, little words like hoor and even, slang</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="btnPlaylist"><span class="tico plw"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h11M4 11h11M4 16h7"/><path d="M18 18V6l3 1.5"/><circle cx="16" cy="18" r="2"/></svg></span><span class="tw"><b>Playlist words</b><span><span id="plwCountHome">0</span> new words from your daily Dutch playlist, newest day first</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="btnSprong"><span class="tico plw"><svg class="icon" viewBox="0 0 24 24"><path d="M12 6v14M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/></svg></span><span class="tw"><b>De sprong</b><span><span id="sprCountHome">0</span> words, idioms and slang from the textbook, by theme, with examples</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
@@ -902,6 +904,7 @@ body.notabs .tabbar{display:none}
     </div>
     <div class="seg" id="nvTabs">
       <button class="learning" data-t="exp" aria-pressed="true">Expressions</button>
+      <button class="learning" data-t="fil" aria-pressed="false">Fillers</button>
       <button class="learning" data-t="slang" aria-pressed="false">Slang</button>
       <button class="learning" data-t="pr" aria-pressed="false">Practice</button>
       <button class="learning" data-t="star" aria-pressed="false" id="nvStarTab">★ Saved</button>
@@ -919,6 +922,7 @@ body.notabs .tabbar{display:none}
     <div id="stList"></div>
   </div>
   <div id="nvExp"></div>
+  <div id="nvFil" hidden></div>
   <div id="nvDim" hidden></div>
   <div id="nvPr" hidden></div>
   <div id="nvStar" hidden></div>
@@ -1569,6 +1573,7 @@ renderHome();
 <script src="tenses.js"></script>
 <script src="er.js"></script>
 <script src="passive.js"></script>
+<script src="fillers.js"></script>
 <script src="native.js"></script>
 <script src="street1.js"></script>
 <script src="street2.js"></script>

@@ -20,7 +20,7 @@ const NATIVE = [
     ex: [['Mijn [familie] woont in Utrecht.', 'My family lives in Utrecht.'], ['Mijn [studie] is leuk.', 'My studies are fun.'], ['Bel de [politie]!', 'Call the police!'], ['Heeft u meer [informatie]?', 'Do you have more information?']] }
 ];
 
-/* Expressions tab. list rows: [Dutch, English, optional note]. Examples use [marked] words. */
+/* Expressions tab. list rows: [Dutch, English, optional note, optional Dutch example, its English]. Examples use [marked] words. */
 const NATIVE_EXP = [
   { t: 'One-word reactions', r: 'Short replies you hear all day. Saying these instead of a full sentence instantly sounds more Dutch.',
     list: [['Lekker!', 'Nice! Great!', 'For food, weather, a holiday, almost anything pleasant.'], ['Gezellig!', 'Cosy, fun, nice company', 'The most Dutch word there is. A good evening, a café, a chat: all gezellig.'], ['Jammer!', 'What a pity!'], ['Klopt.', "That's right."], ['Precies!', 'Exactly!'], ['Echt?', 'Really?'], ['Gaaf!', 'Cool!'], ['Tof!', 'Great! Cool!'], ['Vet!', 'Cool!', 'Young people.'], ['Te gek!', 'Awesome!'], ['Hè hè!', 'Finally!', 'Relief after waiting or hard work.'], ['Jeetje!', 'Gosh! Wow!'], ['Mwah.', 'Meh. So-so.']] },
@@ -107,13 +107,23 @@ const NATIVE_EXP = [
     tip: 'Ie never starts a sentence. It follows the verb or a linking word: Hij komt, but Komt ie? You also see it written as -ie: heeft-ie.' }
 ];
 
+/* One example sentence with its [marked] words highlighted; tap to hear it. */
+function nvEx(src, en) {
+  const row = mtEl('button', 'gex nvex'); const s = mtEl('div', 'ernl');
+  for (const part of src.split(/(\[[^\]]+\])/)) {
+    if (!part) continue;
+    if (part[0] === '[') s.append(mtEl('mark', 'erhl', part.slice(1, -1))); else s.append(document.createTextNode(part));
+  }
+  row.append(s, mtEl('div', 'gen', en)); row.onclick = () => speakNl(src.replace(/[\[\]]/g, ''));
+  return row;
+}
 function nvCards(cards, box) {
   cards.forEach((c, idx) => {
     const card = mtEl('details', 'gcard nvcard');
     const n = (c.list || []).length + (c.table ? c.table.length - 1 : 0) + (c.ex || []).length;
     const sum = mtEl('summary'); const st = mtEl('span', 'nvst');
     const h3 = mtEl('h3', null, c.t); if (c.lv) h3.append(lvlTag(c.lv));
-    st.append(h3, mtEl('span', 'nvcount', n + (n === 1 ? ' phrase' : ' phrases')));
+    st.append(h3, mtEl('span', 'nvcount', n + ' ' + (c.unit || 'phrase') + (n === 1 ? '' : 's')));
     sum.append(st); card.append(sum);
     const body = mtEl('div', 'nvbody'); body.append(mtEl('p', 'grule', c.r));
     if (c.table) {
@@ -128,16 +138,11 @@ function nvCards(cards, box) {
       }
       wrap.append(tbl); body.append(wrap);
     }
-    for (const [nl, en, note] of (c.list || [])) body.append(nvRow({ nl, en, note }));
-    for (const [src, en] of (c.ex || [])) {
-      const row = mtEl('button', 'gex nvex'); const s = mtEl('div', 'ernl');
-      for (const part of src.split(/(\[[^\]]+\])/)) {
-        if (!part) continue;
-        if (part[0] === '[') s.append(mtEl('mark', 'erhl', part.slice(1, -1))); else s.append(document.createTextNode(part));
-      }
-      row.append(s, mtEl('div', 'gen', en)); row.onclick = () => speakNl(src.replace(/[\[\]]/g, ''));
-      body.append(row);
+    for (const [nl, en, note, exNl, exEn] of (c.list || [])) {
+      body.append(nvRow({ nl, en, note }));
+      if (exNl) { const x = nvEx(exNl, exEn); x.classList.add('nvsub'); body.append(x); }
     }
+    for (const [src, en] of (c.ex || [])) body.append(nvEx(src, en));
     if (c.tip) body.append(mtEl('p', 'gtip', c.tip));
     card.append(body);
     card.addEventListener('toggle', () => {
@@ -150,12 +155,14 @@ function nvCards(cards, box) {
 }
 function nvRender() {
   const intro = (t) => { const p = mtEl('p', 'grule', t); p.style.margin = '0 2px 12px'; return p; };
-  const d = $('#nvDim'), e = $('#nvExp'); d.textContent = ''; e.textContent = '';
+  const d = $('#nvDim'), e = $('#nvExp'), f = $('#nvFil'); d.textContent = ''; e.textContent = ''; f.textContent = '';
   d.append(intro('Small words, warm words: the -je and -ie endings locals use all day. Tap a phrase to hear it.'));
   nvCards(NATIVE, d);
   e.append(intro('Ready-made reactions locals use. Open a topic and tap a phrase to hear it.'));
   $('#nvJump').textContent = '';
   nvCards(NATIVE_EXP, e);
+  f.append(intro('The little words between the words. They buy you time and make you sound relaxed. Tap a filler or its example to hear it.'));
+  nvCards(FILLERS, f);
 }
 
 let nvDone = false;
@@ -165,7 +172,7 @@ function nvTab(t) {
   document.querySelectorAll('#nvTabs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.t === t));
   const q = $('#nvQ').value.trim();
   $('#nvFind').hidden = !q;
-  $('#nvDim').hidden = !!q || t !== 'dim'; $('#nvExp').hidden = !!q || t !== 'exp'; $('#nvJump').hidden = true;
+  $('#nvDim').hidden = !!q || t !== 'dim'; $('#nvExp').hidden = !!q || t !== 'exp'; $('#nvFil').hidden = !!q || t !== 'fil'; $('#nvJump').hidden = true;
   $('#nvPr').hidden = !!q || t !== 'pr'; $('#nvStar').hidden = !!q || t !== 'star';
   $('#nvSlang').hidden = !!q || t !== 'slang'; $('#stHead').hidden = t !== 'slang'; $('#nvQ').hidden = t === 'slang';
   if (t === 'slang' && !q) { stChips(); stList(); }
@@ -175,6 +182,7 @@ function nvTab(t) {
 const nvCurTab = () => (document.querySelector('#nvTabs button[aria-pressed="true"]') || {}).dataset?.t || 'exp';
 $('#nvTabs').onclick = (ev) => {
   const b = ev.target.closest('button'); if (!b) return;
+  b.scrollIntoView({ block: 'nearest', inline: 'center' });
   if ($('#nvQ').value) $('#nvQ').value = '';
   nvTab(b.dataset.t); window.scrollTo(0, 0);
 };
@@ -186,8 +194,8 @@ function nvIndex() {
   if (nvIdx) return nvIdx;
   const seen = new Set(); nvIdx = [];
   const add = (nl, en, note, src) => { if (!nl || seen.has(nl)) return; seen.add(nl); nvIdx.push({ nl, en, note, src }); };
-  for (const c of NATIVE_EXP.concat(NATIVE)) {
-    for (const [nl, en, note] of (c.list || [])) add(nl, en, note, c.t);
+  for (const c of NATIVE_EXP.concat(NATIVE, FILLERS)) {
+    for (const [nl, en, note, exNl, exEn] of (c.list || [])) { add(nl, en, note, c.t); if (exNl) add(exNl.replace(/[\[\]]/g, ''), exEn, null, c.t); }
     if (c.table && c.nl) for (const row of c.table.slice(1)) add(row[c.nl[c.nl.length - 1]], row[row.length - 1], null, c.t);
     for (const [src, en] of (c.ex || [])) add(src.replace(/[\[\]]/g, ''), en, null, c.t);
   }
@@ -302,7 +310,16 @@ const NV_DRILL = [
   ['You need a moment to look something up.', 'Even kijken. / Even kijken hoor. / Momentje, even kijken.'],
   ['Ask a colleague if they have a minute.', 'Heb je even? / Heb je even tijd? / Heb je effe?'],
   ['You asked for something, then changed your mind.', 'Laat maar. / Laat maar zitten. / Nee, laat maar.'],
-  ['Someone is in a hurry for you. Tell them to take their time.', 'Doe maar rustig aan. / Rustig aan hoor. / Doe maar rustig aan hoor.']
+  ['Someone is in a hurry for you. Tell them to take their time.', 'Doe maar rustig aan. / Rustig aan hoor. / Doe maar rustig aan hoor.'],
+  // fillers
+  ['Someone asks a hard question. Buy yourself a moment to think.', 'Even denken. / Goeie vraag. / Nou, even denken.'],
+  ['You forgot the Dutch word halfway through a sentence.', 'Hoe zeg je dat? / Hoe heet het? / Hoe zeg je dat ook alweer?'],
+  ['You drifted off topic. Say "anyway" and move on.', 'Maar goed. / Nou ja, maar goed. / Maar goed, in ieder geval.'],
+  ['You suddenly remember something you wanted to ask. "Oh yes, by the way…"', 'Oh ja, trouwens. / Trouwens. / Oh ja.'],
+  ['A plan is fine in itself, but you have doubts.', 'Op zich een goed idee, maar… / Op zich wel, maar… / Op zich leuk, maar…'],
+  ['Someone asks if you can come tomorrow. Probably, but no promises.', 'In principe wel. / In principe wel, ja. / Volgens mij wel.'],
+  ['A friend asks if you liked the film. To be honest, not really.', 'Eerlijk gezegd niet echt. / Niet echt, eerlijk gezegd. / Nou, niet echt.'],
+  ['A friend explains why they were late. Now it makes sense!', 'Oh, vandaar! / Ah, vandaar. / Ah, oké, nu snap ik het.']
 ];
 const nvP = { q: [], i: 0, right: 0, mode: 'sit', again: new Set() };
 const nvShuf = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };

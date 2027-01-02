@@ -74,7 +74,7 @@ function renderStats() {
   const inApp = mtEl('div', 'gcard'), dl = mtEl('dl', 'sxlist'); inApp.append(mtEl('h3', null, 'In the app'), mtEl('p', 'grule', 'Some words are in more than one list.'), dl);
   const mins = tracks.reduce((s, t) => s + DRILL_AUDIO[t.id].dur, 0) / 60;
   for (const [l, v] of [
-    ['Slang and sayings', STREET.length], ['Everyday phrases', PHRASES.length], ['Playlist words', PLW.length], ['De sprong', SPR.length],
+    ['Slang and sayings', STREET.length], ['Fillers', FILLERS.reduce((n, g) => n + g.list.length, 0)], ['Everyday phrases', PHRASES.length], ['Playlist words', PLW.length], ['De sprong', SPR.length],
     ['Verbs, adjectives and adverbs', VERBS.length + AA.adj.words.length + AA.adv.words.length],
     ['Sentence builder sentences', MT.reduce((n, L) => n + L.steps.length, 0)], ['Grammar questions', allQ().length], ['Hours of audio drills', Math.round(mins / 6) / 10]
   ]) dl.append(mtEl('dt', null, l), mtEl('dd', null, sxN(v)));
