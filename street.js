@@ -20,19 +20,16 @@ const stState = { cat: ST_CATS.length ? ST_CATS[0].name : 'all', term: '', test:
 const ST_LIMIT = 300;
 const stSave = () => lsSet('woordje.street', [...stSaved]);
 
+/* Category dropdown. */
 function stChips() {
-  const box = $('#stChips'); box.textContent = '';
-  const add = (id, label, n) => {
-    const b = document.createElement('button'); b.className = 'chip'; b.setAttribute('aria-pressed', stState.cat === id && !stState.term);
-    b.textContent = label + ' '; const s = document.createElement('small'); s.textContent = n; b.appendChild(s);
-    b.onclick = () => { stState.cat = id; stState.term = ''; $('#stSearch').value = ''; stChips(); stList(); window.scrollTo(0, 0); };
-    box.appendChild(b);
-  };
-  add('saved', 'Saved', stSaved.size);
-  for (const c of ST_CATS) add(c.name, c.name, c.n);
+  const sel = $('#stCat'); sel.textContent = '';
+  const add = (id, label, n) => sel.add(new Option(label + ' (' + n.toLocaleString('en') + ')', id));
   add('all', 'All', STREET.length);
-  const on = box.querySelector('[aria-pressed=true]'); if (on) box.scrollLeft = Math.max(0, on.offsetLeft - 20);
+  add('saved', '★ Saved', stSaved.size);
+  for (const c of ST_CATS) add(c.name, c.name, c.n);
+  sel.value = stState.term ? 'all' : stState.cat; // a search looks through every category
 }
+$('#stCat').onchange = (e) => { stState.cat = e.target.value; stState.term = ''; $('#stSearch').value = ''; stList(); window.scrollTo(0, 0); };
 
 function stLine(cls, label, text) {
   const d = document.createElement('div'); d.className = cls;

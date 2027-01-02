@@ -182,7 +182,6 @@ function nvTab(t) {
 const nvCurTab = () => (document.querySelector('#nvTabs button[aria-pressed="true"]') || {}).dataset?.t || 'exp';
 $('#nvTabs').onclick = (ev) => {
   const b = ev.target.closest('button'); if (!b) return;
-  b.scrollIntoView({ block: 'nearest', inline: 'center' });
   if ($('#nvQ').value) $('#nvQ').value = '';
   nvTab(b.dataset.t); window.scrollTo(0, 0);
 };
@@ -205,7 +204,7 @@ function nvIndex() {
 /* ---- Stars ---- */
 let nvStars = new Set(lsGet('woordje.nvStars', []));
 const STAR_SVG = '<svg class="icon" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8z"/></svg>';
-function nvStarCount() { $('#nvStarTab').textContent = '★ Saved' + (nvStars.size ? ' (' + nvStars.size + ')' : ''); }
+function nvStarCount() { $('#nvStarTab').textContent = 'Saved'; $('#nvTabs [data-t=star]').setAttribute('aria-label', 'Saved, ' + nvStars.size); }
 function nvRow(it, showSrc) {
   const row = mtEl('div', 'nvrow'); const tx = mtEl('button', 'nvtx'); tx.onclick = () => speakNl(nvClean(it.nl)); tx.setAttribute('aria-label', 'Hear ' + it.nl + ', ' + it.en);
   if (showSrc && it.src) tx.append(mtEl('span', 'nvsrc', it.src));

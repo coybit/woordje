@@ -97,7 +97,7 @@ o jee|oh dear|[O jee], wat is er gebeurd?|Oh dear, what happened?
 ach|aw, oh|[Ach], wat lief!|Aw, how sweet!
 nee joh|not at all, no way|[Nee joh], dat geeft toch niks.|Not at all, it doesn't matter.
 ja ja|yeah, sure|[Ja ja], dat zal wel.|Yeah, sure, whatever you say.|Usually sceptical.
-## Casual|B1|For friends, family and close colleagues. Leave them out of job interviews and formal emails.|For hoor, even and maar, which do a lot of the same work, see their own cards under Expressions.
+## Casual|B1|For friends, family and close colleagues. Leave them out of job interviews and formal emails.|For hoor, even and maar, which do a lot of the same work, see their own cards under Phrases.
 ofzo|or something|Zullen we pizza halen [ofzo]?|Shall we get pizza or something?|The official spelling is two words: of zo.
 en zo|and stuff|Ze verkopen daar kleren [en zo].|They sell clothes and stuff there.
 of zoiets|or something like that|Hij heet Daan [of zoiets].|He's called Daan or something like that.
