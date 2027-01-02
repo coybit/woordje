@@ -1,5 +1,5 @@
 'use strict';
-/* One way to pick a category, shared by Everyday phrases, Sound natural (with Slang), Playlist words and De sprong.
+/* One way to pick a category, shared by Everyday phrases, Sound natural (with Slang), Easily confused, Playlist words and De sprong.
    Menu: headings with tags, search on top. Inside a category: its name is the page title, Back returns to the menu, and a card at the end leads to the next one.
    o: { items: [{ id, t, lv }] in menu order, cur: '' = the menu, term: the search text, extra: { id: title } for lists without a place in the order, go(id) } */
 function pickTags(rows, go) {

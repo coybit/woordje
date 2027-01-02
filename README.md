@@ -6,9 +6,11 @@ Static site, no build step. Netlify publishes the repo root (see `netlify.toml`)
 
 Slang & sayings (street*.js): slang, swearing, idioms and sayings with literal and real meanings. Data lives in `street1.js` to `street4.js` as `Dutch|literal|meaning|note` lines under `## Category` headings; a note containing "rude", "vulgar" or "offensive" tags the entry for the Hide rude filter.
 
-Picking a category (pick.js): Everyday phrases, Sound natural (with Slang), Playlist words and De sprong all open on the same menu of tags under headings. New categories go in `PH_SIT` (phrases.js), `NV_MENU` (native.js) or `ST_MENU` (street.js); one that is missing there shows up under More. No sideways-scrolling rows or dropdowns.
+Picking a category (pick.js): Everyday phrases, Sound natural (with Slang), Easily confused, Playlist words and De sprong all open on the same menu of tags under headings. New categories go in `PH_SIT` (phrases.js), `NV_MENU` (native.js) or `ST_MENU` (street.js); one that is missing there shows up under More. No sideways-scrolling rows or dropdowns.
 
 Fillers (fillers.js): the Fillers topics of Sound natural. Groups are `## Title|level|intro|tip`; lines are `filler|English|Dutch example with the [filler] marked|English example|optional note`.
+
+Easily confused (confused.js, confused1.js): very common words that are close in meaning, in groups such as even, net, pas, maar, gewoon. The format is explained at the top of `confused1.js`.
 
 Playlist words (playlist*.js): new words and idioms from the Daily Dutch playlist, one block per day. Data lives in `playlist1.js` as `Dutch|English|word or idiom|source` lines under `## YYYY-MM-DD|Title` headings; the daily playlist job appends a new day block at the end. The screen shows the newest day first.
 

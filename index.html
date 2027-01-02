@@ -209,6 +209,14 @@ details.lnmore{margin-top:10px}details.lnmore>summary{list-style:none;cursor:poi
 #phSearch{width:100%;min-height:48px;border-radius:12px;border:1.5px solid #B9BDC8;padding:0 14px;font:inherit;font-size:16px;background:#fff;margin:6px 0 10px}
 .chip small{font-weight:500;opacity:.75}
 .phbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px;font-size:13px;font-weight:600;color:var(--muted)}
+#confused .phtags button{text-align:left;padding-top:8px;padding-bottom:8px;line-height:1.35}
+.cfw .cfuse{margin-bottom:6px}
+.cfkey{margin:0 0 14px;font-size:15px;line-height:1.5}
+.cfw{padding:12px 0 4px;border-top:1px solid #EFEADB}.cfw:first-child{border-top:0}
+.cfw .nvtx{width:100%}.cfuse{margin:4px 0 2px;font-size:14px;line-height:1.45;color:var(--muted)}
+.cfq{font:600 22px/1.3 Newsreader,Georgia,serif;margin-top:6px}
+.cfopts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.cfopts .chip{min-height:44px;font-size:16px}
+.cfopts .chip:disabled{opacity:1;color:var(--muted);border-color:#CFC8B6}.cfopts .chip.ok{border-color:var(--known);background:#E3F2E8;color:var(--ink)}.cfopts .chip.off{text-decoration:line-through}
 .chnext{display:flex;align-items:center;width:100%;border:0;border-radius:16px;background:var(--primary-t);padding:14px 16px;margin:16px 0 0;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
 .chnext span{flex:1}.chnext small{display:block;font-size:13px;color:var(--muted)}.chnext b{font:600 20px Newsreader,Georgia,serif}.chnext i{font-style:normal;font-size:24px;color:var(--primary-d)}
 .phtags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
@@ -386,7 +394,7 @@ details.lnmore .ulist{margin-top:8px;display:flex;flex-direction:column;gap:8px}
 .nvtx small{font-size:12.5px;color:var(--muted);line-height:1.4}
 .tico.nat{background:var(--chip);flex:none}
 .tico.st{background:var(--chip);flex:none}
-#nvQ,#plwSearch,#sprSearch{width:100%;min-height:48px;border-radius:12px;border:1.5px solid #B9BDC8;padding:0 14px;font:inherit;font-size:16px;background:#fff;margin:0 0 8px}
+#nvQ,#plwSearch,#cfSearch,#sprSearch{width:100%;min-height:48px;border-radius:12px;border:1.5px solid #B9BDC8;padding:0 14px;font:inherit;font-size:16px;background:#fff;margin:0 0 8px}
 .stcard{align-items:flex-start}
 #nvSlang .phtools .chip{white-space:nowrap}
 .stbtns{display:flex;flex-direction:column}
@@ -706,6 +714,7 @@ body.notabs .tabbar{display:none}
   <div class="hgroup">
     <button class="hrow" id="btnPhrases"><span class="tico phr"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="M9 14h2M13 14h2M9 17h2"/></svg></span><span class="tw"><b>Everyday phrases</b><span><span id="phCountHome">1,000+</span> ready-made phrases by situation: café, doctor, work, shops</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="btnNative"><span class="tico nat"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg></span><span class="tw"><b>Sound natural</b><span>How locals really talk: reactions, fillers, little words like hoor and even, slang</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="hrow" id="btnConfused"><span class="tico nat"><svg class="icon" viewBox="0 0 24 24"><path d="M4 8h13M13 4l4 4-4 4"/><path d="M20 16H7M11 12l-4 4 4 4"/></svg></span><span class="tw"><b>Easily confused</b><span>Common words that are close in meaning: even, net, pas, maar, gewoon</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="btnPlaylist"><span class="tico plw"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h11M4 11h11M4 16h7"/><path d="M18 18V6l3 1.5"/><circle cx="16" cy="18" r="2"/></svg></span><span class="tw"><b>Playlist words</b><span><span id="plwCountHome">0</span> new words from your daily Dutch playlist, newest day first</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="hrow" id="btnSprong"><span class="tico plw"><svg class="icon" viewBox="0 0 24 24"><path d="M12 6v14M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/></svg></span><span class="tw"><b>De sprong</b><span><span id="sprCountHome">0</span> words, idioms and slang from the textbook, by theme, with examples</span></span><svg class="icon chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
@@ -846,6 +855,17 @@ body.notabs .tabbar{display:none}
   </div>
   <div class="phbar"><span id="phCount"></span><span class="phtools"><button class="chip" id="phHide" aria-pressed="false">Hide known</button><button class="chip" id="phTest" aria-pressed="false">Test myself</button></span></div>
   <div id="phList"></div>
+</main>
+
+<main class="view hashead" id="confused" hidden>
+  <div class="vhead">
+  <div class="rtop" style="margin-bottom:8px">
+    <button class="iconbtn" id="cfBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 id="cfTitle" style="font-size:30px">Easily confused</h2>
+  </div>
+  <input id="cfSearch" type="search" placeholder="Search: pas, toen, just, know…" aria-label="Search easily confused words" autocomplete="off">
+  </div>
+  <div id="cfBody"></div>
 </main>
 
 <main class="view hashead" id="plwords" hidden>
@@ -1558,6 +1578,8 @@ renderHome();
 <script src="sprong.js"></script>
 <script src="data/freq1.js"></script>
 <script src="freq.js"></script>
+<script src="confused1.js"></script>
+<script src="confused.js"></script>
 <script src="nav.js"></script>
 <script src="earworms.js"></script>
 <script src="drills-data.js"></script>

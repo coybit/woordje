@@ -119,6 +119,7 @@ function refInfo(r) {
     case 'nv': return { t: a, c: 'Sound natural' };
     case 'ew': { const s = EW_SECS.find(x => x.id === a); return s ? { t: 'Earworms: ' + s.name, c: 'Earworms · ' + s.topic, lv: s.lv } : { t: 'Earworms', c: 'Practice' }; }
     case 'st': return { t: a, c: 'Slang & sayings' };
+    case 'cf': return { t: cfTitle(CF.find(g => g.id === a)), c: 'Easily confused', lv: CF.find(g => g.id === a).lv };
   }
   return { t: r, c: '' };
 }
@@ -134,6 +135,7 @@ function openRef(r) {
   else if (k === 'nv') { show('native'); nvGo('nv:' + a, true); }
   else if (k === 'ew') openEw(a);
   else if (k === 'st') { show('native'); nvGo('st:' + a, true); }
+  else if (k === 'cf') { show('confused'); cfGo(a, true); }
 }
 
 /* ---- Quizzes inside Practice ---- */
@@ -455,6 +457,7 @@ function libIndex() {
   gr.push({ t: 'Everyday expressions with er', c: 'Er', r: 'e:fixed', k: 'er ' + ER_FIXED.map(x => x[0].replace(/[\[\]]/g, '')).join(' ') });
   LINK.forEach((x, i) => gr.push({ t: x.t, c: 'Linking words', r: 'k:' + i, k: x.t + ' ' + x.r + ' ' + x.w.map(w => w.join(' ')).join(' ') }));
   LITTLE.forEach((x, i) => gr.push({ t: x.t, c: 'Little words', r: 'l:' + i, k: x.t + ' ' + x.r + ' ' + x.w.map(w => w.join(' ')).join(' ') + ' ' + (x.steps || []).map(st => st.rows.map(r => r.join(' ')).join(' ')).join(' ') }));
+  CF.forEach(g => gr.push({ t: cfTitle(g), c: 'Easily confused', r: 'cf:' + g.id, k: g.t + ' ' + g.w.map(w => w.nl + ' ' + w.en).join(' ') }));
   gr.push({ t: 'Tenses and the passive', c: 'Verbs · cheat sheet', r: 't', k: 'tenses tense passive present past perfect future would worden zou zal hebben zijn ' + TENSE_SHEET.map(g => g.t).join(' ') });
   if (typeof EW_SECS !== 'undefined') for (const s of EW_SECS) gr.push({ t: 'Earworms: ' + s.name, c: 'Earworms · ' + s.topic, r: 'ew:' + s.id, k: 'earworms pattern rhythm ' + s.name + ' ' + s.g + ' ' + s.pats.map(p => p.nl + ' ' + p.en + ' ' + p.fills.map(f => f.w.join(' ') + ' ' + f.gl.join(' ')).join(' ')).join(' ') });
   MT.forEach((L, i) => ls.push({ t: L.t, c: unitOf(i).n + ' · ' + unitOf(i).name, i, k: L.t + ' ' + L.pieces.map(p => p.join(' ')).join(' ') }));
@@ -505,7 +508,7 @@ function libSearch() {
     if (di.length > libDict) { const more = mtEl('button', 'btn', 'More from the dictionary'); more.style.marginTop = '8px'; more.onclick = () => { libDict += 20; libSearch(); }; res.append(more); }
     const src = mtEl('p', 'grule', 'Meanings from Wiktionary, CC BY-SA.'); src.style.margin = '8px 2px 0'; res.append(src);
   }
-  if (gr.length) { res.append(mtEl('div', 'libgrp', 'Grammar · ' + gr.length)); const g = mtEl('div', 'ulist'); for (const x of gr.slice(0, 8)) g.append(uLink(x.t, x.c, () => navOpen(() => openRef(x.r)))); res.append(g); }
+  if (gr.length) { res.append(mtEl('div', 'libgrp', 'Grammar and word groups · ' + gr.length)); const g = mtEl('div', 'ulist'); for (const x of gr.slice(0, 8)) g.append(uLink(x.t, x.c, () => navOpen(() => openRef(x.r)))); res.append(g); }
   if (ls.length) { res.append(mtEl('div', 'libgrp', 'Lessons · ' + ls.length)); const g = mtEl('div', 'ulist'); for (const x of ls.slice(0, 6)) g.append(uLink(x.t, x.c, () => navOpen(() => openLesson(x.i)))); res.append(g); }
   const phF = libReg === 'All' ? ph : ph.filter(x => x.reg === libReg);
   if (phF.length) {
