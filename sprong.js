@@ -13,18 +13,12 @@ const sprState = { theme: '1', term: '', hide: false };
 wkKnown.sprong = new Set(wkSaved.sprong || []);
 const sprKnown = (w) => wkKnown.sprong.has(w.nl);
 
-function sprChips() {
-  const box = $('#sprChips'); box.textContent = '';
-  const add = (id, label, n) => {
-    const b = document.createElement('button'); b.className = 'chip'; b.setAttribute('aria-pressed', sprState.theme === id && !sprState.term);
-    const s = document.createElement('small'); s.textContent = n; b.append(label + ' ', s);
-    b.onclick = () => { sprState.theme = id; sprState.term = ''; $('#sprSearch').value = ''; sprRender(); window.scrollTo(0, 0); };
-    box.append(b);
-  };
-  for (const t of SPR_THEMES) add(t.id, t.id + '. ' + t.nl, t.n);
-  add('all', 'All', SPR.length);
-  const on = box.querySelector('[aria-pressed=true]'); if (on) box.scrollLeft = Math.max(0, on.offsetLeft - 20);
-}
+/* Arrows and theme list: chapHead and chapEnd in playlist.js. */
+const sprChap = () => ({
+  items: SPR_THEMES.map(t => ({ id: t.id, t: t.nl, sub: 'Theme ' + t.id + ' of ' + SPR_THEMES.length, n: t.n })),
+  cur: sprState.theme, term: sprState.term, prev: -1, next: 1, all: { t: 'All words', n: SPR.length }, nextLabel: 'Next theme', listTitle: 'All themes',
+  go: (id) => { sprState.theme = id; sprState.term = ''; $('#sprSearch').value = ''; sprRender(); window.scrollTo(0, 0); }
+});
 function sprItem(w, withType) {
   const d = document.createElement('details'); d.className = 'vitem spr' + (sprKnown(w) ? ' known' : '');
   const s = document.createElement('summary'), tx = document.createElement('span'), b = document.createElement('b'), en = document.createElement('span'), tag = document.createElement('span');
@@ -41,7 +35,7 @@ function sprItem(w, withType) {
   return d;
 }
 function sprRender() {
-  sprChips();
+  chapHead($('#sprNav'), sprChap());
   const list = $('#sprList'), t = normA(sprState.term), flat = !!t || sprState.theme === 'all'; list.textContent = '';
   const items = SPR.filter(w => t ? normA(w.nl + ' ' + w.en).includes(t) : sprState.theme === 'all' || w.th.id === sprState.theme);
   const th = SPR_THEMES.find(x => x.id === sprState.theme), k = items.filter(sprKnown).length;
@@ -53,6 +47,7 @@ function sprRender() {
     for (const w of g.filter(x => !sprKnown(x)).concat(g.filter(sprKnown))) list.append(sprItem(w, flat));   // learned ones sink to the end of their group
   }
   if (!list.children.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = items.length ? 'You have learned all of these. Tap "Hide learned" to see them again.' : 'Nothing matches.'; list.append(e); }
+  chapEnd(list, $('#sprNav'), sprChap());
 }
 $('#sprCountHome').textContent = SPR.length;
 $('#btnSprong').onclick = () => { show('sprong'); sprRender(); };

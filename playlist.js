@@ -23,18 +23,46 @@ const PLW_DAYS = [];
 const plwState = { day: PLW_DAYS.length ? PLW_DAYS[0].id : 'all', term: '', test: false };
 const plwLabel = (id) => { const d = new Date(id + 'T12:00:00'); if (isNaN(d)) { const x = PLW_DAYS.find(y => y.id === id); return x ? x.title : id; } return d.toLocaleDateString('nl-NL', { weekday: 'short', day: 'numeric', month: 'short' }); };
 
-function plwChips() {
-  const box = $('#plwChips'); box.textContent = '';
-  const add = (id, label, n) => {
-    const b = document.createElement('button'); b.className = 'chip'; b.setAttribute('aria-pressed', plwState.day === id && !plwState.term);
-    b.textContent = label + ' '; const s = document.createElement('small'); s.textContent = n; b.appendChild(s);
-    b.onclick = () => { plwState.day = id; plwState.term = ''; $('#plwSearch').value = ''; plwChips(); plwList(); window.scrollTo(0, 0); };
-    box.appendChild(b);
+/* ---- Chapters: previous and next arrows at the top, the next one and the full list at the end. Also used by De sprong. ----
+   o: { items: [{ id, t: title, sub, n }], cur, all: { t, n }, prev, next: step in items for the left and right arrow, go(id), term, nextLabel, listTitle } */
+const chapIdx = (o) => o.items.findIndex(x => x.id === o.cur);
+function chapHead(box, o) {
+  box.textContent = ''; box.hidden = !!o.term || !o.items.length; if (box.hidden) return;
+  const i = chapIdx(o), it = o.items[i];
+  const arrow = (step, sign, word) => {
+    const to = it && o.items[i + step], b = document.createElement('button'); b.className = 'charr'; b.textContent = sign; b.disabled = !to;
+    b.setAttribute('aria-label', to ? word + ': ' + to.t : word); if (to) b.onclick = () => o.go(to.id); return b;
   };
-  PLW_DAYS.forEach((d, i) => add(d.id, i === 0 && !isNaN(new Date(d.id + 'T12:00:00')) ? 'Today · ' + plwLabel(d.id) : plwLabel(d.id), d.n));
-  add('all', 'All', PLW.length);
-  const on = box.querySelector('[aria-pressed=true]'); if (on) box.scrollLeft = Math.max(0, on.offsetLeft - 20);
+  const mid = document.createElement('button'); mid.className = 'chmid'; mid.setAttribute('aria-label', (it ? it.t : o.all.t) + '. Show the full list');
+  const b = document.createElement('b'), sm = document.createElement('small'); b.textContent = it ? it.t : o.all.t; sm.textContent = it ? it.sub : 'Tap to pick one'; mid.append(b, sm);
+  mid.onclick = () => { const h = document.querySelector('#' + box.id + 'End'); if (h) window.scrollTo(0, h.getBoundingClientRect().top + scrollY - box.parentElement.offsetHeight - 12); };
+  box.append(arrow(o.prev, '‹', 'Previous'), mid, arrow(o.next, '›', 'Next'));
 }
+function chapEnd(list, box, o) {
+  if (o.term || !o.items.length) return;
+  const i = chapIdx(o), nx = i < 0 ? null : o.items[i + 1];
+  if (nx) {
+    const c = document.createElement('button'), tx = document.createElement('span'), sm = document.createElement('small'), b = document.createElement('b'), ar = document.createElement('i');
+    c.className = 'chnext'; sm.textContent = o.nextLabel; b.textContent = nx.t; ar.textContent = '›'; ar.setAttribute('aria-hidden', 'true'); tx.append(sm, b); c.append(tx, ar); c.onclick = () => o.go(nx.id); list.append(c);
+  }
+  const h = document.createElement('h2'); h.className = 'hsect'; h.id = box.id + 'End'; h.textContent = o.listTitle; list.append(h);
+  const row = (id, t, n) => {
+    const b = document.createElement('button'), a = document.createElement('span'), s = document.createElement('small'); b.className = 'chrow'; a.textContent = t; s.textContent = n.toLocaleString('en');
+    if (id === o.cur) b.setAttribute('aria-current', 'true'); b.append(a, s); b.onclick = () => o.go(id); return b;
+  };
+  list.append(row('all', o.all.t, o.all.n));
+  const MAX = 14, rows = o.items.map(x => row(x.id, x.t, x.n)), cut = rows.length > MAX + 3 ? Math.max(MAX, i + 3) : rows.length;
+  list.append(...rows.slice(0, cut));
+  if (cut < rows.length) { const m = document.createElement('button'); m.className = 'btn'; m.textContent = 'Show ' + (rows.length - cut) + ' older'; m.onclick = () => m.replaceWith(...rows.slice(cut)); list.append(m); }
+}
+
+const plwDate = (id) => !isNaN(new Date(id + 'T12:00:00'));
+const plwChap = () => ({
+  items: PLW_DAYS.map((d, i) => ({ id: d.id, t: plwLabel(d.id).replace('Klokhuis: ', ''), sub: (plwDate(d.id) ? '' : plwLabel(d.id.slice(0, 10)) + ' · ') + (i ? 'List ' + (PLW_DAYS.length - i) + ' of ' + PLW_DAYS.length : 'Newest list'), n: d.n })),
+  cur: plwState.day, term: plwState.term, prev: 1, next: -1, all: { t: 'All words', n: PLW.length }, nextLabel: 'Older list', listTitle: 'All lists',   // newest first, so left goes back in time
+  go: (id) => { plwState.day = id; plwState.term = ''; $('#plwSearch').value = ''; plwHead(); plwList(); window.scrollTo(0, 0); }
+});
+const plwHead = () => chapHead($('#plwNav'), plwChap());
 
 function plwList() {
   const list = $('#plwList'); list.textContent = '';
@@ -42,7 +70,7 @@ function plwList() {
   const items = PLW.filter(p => t ? [p.nl, p.en, p.src].some(x => normA(x).includes(t)) : plwState.day === 'all' || p.day === plwState.day)
     .sort((a, b) => b.day.localeCompare(a.day));
   const day = PLW_DAYS.find(d => d.id === plwState.day);
-  $('#plwCount').textContent = t ? items.length + ' results' : (day ? day.title : 'Every day') + ' · ' + items.length;
+  $('#plwCount').textContent = t ? items.length + ' results' : items.length + ' words';
   if (!items.length) { list.innerHTML = '<div class="empty">' + (PLW.length ? 'Nothing matches.' : 'No words yet. The daily playlist adds new words here every morning.') + '</div>'; return; }
   const frag = document.createDocumentFragment();
   for (const p of items) {
@@ -61,10 +89,11 @@ function plwList() {
     c.append(tx, btns); frag.appendChild(c);
   }
   list.appendChild(frag);
+  chapEnd(list, $('#plwNav'), plwChap());
 }
 
 $('#plwCountHome').textContent = PLW.length.toLocaleString('en');
-$('#btnPlaylist').onclick = () => { if (PLW_DAYS.length && !plwState.term) plwState.day = PLW_DAYS[0].id; show('plwords'); plwChips(); plwList(); };
+$('#btnPlaylist').onclick = () => { if (PLW_DAYS.length && !plwState.term) plwState.day = PLW_DAYS[0].id; show('plwords'); plwHead(); plwList(); };
 $('#plwBack').onclick = () => show('home');
-$('#plwSearch').oninput = (e) => { plwState.term = e.target.value; plwChips(); plwList(); };
+$('#plwSearch').oninput = (e) => { plwState.term = e.target.value; plwHead(); plwList(); };
 $('#plwTest').onclick = () => { plwState.test = !plwState.test; $('#plwTest').setAttribute('aria-pressed', plwState.test); plwList(); };

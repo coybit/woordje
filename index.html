@@ -222,6 +222,14 @@ details.lnmore{margin-top:10px}details.lnmore>summary{list-style:none;cursor:poi
 .chips-scroll .chip{flex:none;white-space:nowrap}
 .chip small{font-weight:500;opacity:.75}
 .phbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px;font-size:13px;font-weight:600;color:var(--muted)}
+.chnav{display:flex;align-items:center;gap:8px;padding:6px 0 8px}.chnav[hidden]{display:none}
+.charr{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--card);color:var(--ink);font-size:24px;line-height:1;padding:0 0 3px;cursor:pointer}.charr:disabled{opacity:.35;cursor:default}
+.chmid{flex:1;min-width:0;min-height:44px;border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer}
+.chmid b{display:block;font:600 19px/1.2 Newsreader,Georgia,serif}.chmid small{font-size:13px;color:var(--muted)}
+.chnext{display:flex;align-items:center;width:100%;border:0;border-radius:16px;background:var(--primary-t);padding:14px 16px;margin:16px 0 0;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.chnext span{flex:1}.chnext small{display:block;font-size:13px;color:var(--muted)}.chnext b{font:600 20px Newsreader,Georgia,serif}.chnext i{font-style:normal;font-size:24px;color:var(--primary-d)}
+.chrow{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:46px;border:0;border-radius:12px;background:var(--card);padding:8px 14px;margin-bottom:6px;text-align:left;color:var(--ink);font:500 15px Inter,system-ui,sans-serif;cursor:pointer}
+.chrow small{color:var(--muted);font-size:13px}.chrow[aria-current]{background:var(--primary-t);box-shadow:inset 0 0 0 1.5px var(--primary)}
 .phtags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .phtags button{display:flex;align-items:center;gap:7px;min-height:44px;border:0;border-radius:12px;background:var(--card);padding:0 13px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer}
 .phtags button:active{background:var(--primary-t)}
@@ -878,7 +886,7 @@ body.notabs .tabbar{display:none}
     <h2 style="font-size:30px">Playlist words</h2>
   </div>
   <input id="plwSearch" type="search" placeholder="Search: pech, kroeg, stemmen…" aria-label="Search playlist words" autocomplete="off">
-  <div class="chips-scroll" id="plwChips"></div>
+  <div class="chnav" id="plwNav"></div>
   </div>
   <div class="phbar"><span id="plwCount"></span><span class="phtools"><button class="chip" id="plwTest" aria-pressed="false">Test myself</button></span></div>
   <div id="plwList"></div>
@@ -891,7 +899,7 @@ body.notabs .tabbar{display:none}
     <h2 style="font-size:30px">De sprong</h2>
   </div>
   <input id="sprSearch" type="search" placeholder="Search: buurt, kunst, milieu…" aria-label="Search De sprong words" autocomplete="off">
-  <div class="chips-scroll" id="sprChips"></div>
+  <div class="chnav" id="sprNav"></div>
   </div>
   <div class="phbar"><span id="sprCount"></span><span class="phtools"><button class="chip" id="sprHide" aria-pressed="false">Hide learned</button></span></div>
   <div id="sprList"></div>
