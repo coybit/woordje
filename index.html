@@ -203,37 +203,18 @@ details.lnmore{margin-top:10px}details.lnmore>summary{list-style:none;cursor:poi
 .today .btn.sm{width:auto;min-width:84px;min-height:46px;font-size:15px;padding:0 14px}
 .tico.rv{background:var(--chip)}
 .scanbtns{display:flex;flex-direction:column;align-items:center;gap:2px}
-#nvQ{width:100%;min-height:42px;border-radius:12px;border:1.5px solid #B9BDC8;padding:0 14px;font:inherit;font-size:16px;background:#fff;margin:10px 0 0}
-/* Sound natural sections: six icons in one row, never scrolls sideways */
-.nvicons{display:flex;gap:2px}
-.nvicons button{flex:1 1 0;min-width:0;min-height:56px;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--muted);cursor:pointer}
-.nvicons span{width:46px;max-width:100%;height:36px;border-radius:13px;background:var(--card);display:grid;place-items:center;font:600 18px/1 Newsreader,Georgia,serif;color:var(--ink)}
-.nvicons em{font:600 11px/1.1 Inter,system-ui,sans-serif;white-space:nowrap}
-.nvicons button[aria-pressed=true]{color:var(--primary-d)}
-.nvicons button[aria-pressed=true] span{background:var(--primary-t);box-shadow:inset 0 0 0 1.5px var(--primary);color:var(--primary-d)}
-#stHead{margin-top:10px}
-#stCat{width:100%;min-height:44px;border-radius:12px;border:1.5px solid #B9BDC8;padding:0 38px 0 14px;font:600 16px Inter,system-ui,sans-serif;color:var(--ink);-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23596078' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/18px}
 .hook{font-size:14px;line-height:1.4;color:var(--muted);margin-top:4px}
 .hook[hidden]{display:none}
 .nvsrc{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 #phSearch{width:100%;min-height:48px;border-radius:12px;border:1.5px solid #B9BDC8;padding:0 14px;font:inherit;font-size:16px;background:#fff;margin:6px 0 10px}
-.chips-scroll{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
-.chips-scroll::-webkit-scrollbar{display:none}
-.chips-scroll .chip{flex:none;white-space:nowrap}
 .chip small{font-weight:500;opacity:.75}
 .phbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px;font-size:13px;font-weight:600;color:var(--muted)}
-.chnav{display:flex;align-items:center;gap:8px;padding:6px 0 8px}.chnav[hidden]{display:none}
-.charr{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--card);color:var(--ink);font-size:24px;line-height:1;padding:0 0 3px;cursor:pointer}.charr:disabled{opacity:.35;cursor:default}
-.chmid{flex:1;min-width:0;min-height:44px;border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer}
-.chmid b{display:block;font:600 19px/1.2 Newsreader,Georgia,serif}.chmid small{font-size:13px;color:var(--muted)}
 .chnext{display:flex;align-items:center;width:100%;border:0;border-radius:16px;background:var(--primary-t);padding:14px 16px;margin:16px 0 0;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
 .chnext span{flex:1}.chnext small{display:block;font-size:13px;color:var(--muted)}.chnext b{font:600 20px Newsreader,Georgia,serif}.chnext i{font-style:normal;font-size:24px;color:var(--primary-d)}
-.chrow{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:46px;border:0;border-radius:12px;background:var(--card);padding:8px 14px;margin-bottom:6px;text-align:left;color:var(--ink);font:500 15px Inter,system-ui,sans-serif;cursor:pointer}
-.chrow small{color:var(--muted);font-size:13px}.chrow[aria-current]{background:var(--primary-t);box-shadow:inset 0 0 0 1.5px var(--primary)}
 .phtags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .phtags button{display:flex;align-items:center;gap:7px;min-height:44px;border:0;border-radius:12px;background:var(--card);padding:0 13px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer}
 .phtags button:active{background:var(--primary-t)}
-#phrases .phbar[hidden]{display:none}#phrases .phtools .chip{white-space:nowrap}#phList>.hsect:first-child{margin-top:4px}
+.phbar[hidden]{display:none}.phtools .chip{white-space:nowrap}.hsect:first-child{margin-top:4px}
 .phcard{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:14px;padding:10px 6px 10px 14px;margin-bottom:8px}
 .phtx{flex:1;min-width:0}
 .phnl{font-family:Newsreader,Georgia,serif;font-size:20px;font-weight:600;line-height:1.25}
@@ -398,9 +379,6 @@ details.lnmore .ulist{margin-top:8px;display:flex;flex-direction:column;gap:8px}
 .vhead{position:sticky;top:0;z-index:6;background:var(--bg);margin:0 -20px 12px;padding:max(14px,env(safe-area-inset-top)) 20px 10px;border-bottom:1px solid #E6E0D0}
 .vhead .rtop{margin-bottom:8px!important}.vhead .seg{margin-bottom:0}.vhead #phSearch{margin:0 0 8px}
 #reader .vhead{margin-bottom:8px}
-.nvhead{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -20px 12px;padding:max(16px,env(safe-area-inset-top)) 20px 10px;border-bottom:1px solid #E6E0D0}
-.nvjump{margin:10px 0 0;padding-bottom:2px}
-.nvjump[hidden]{display:none}
 .nvrow{display:flex;align-items:center;gap:6px;padding:9px 0;border-top:1px solid #EFEADB}
 .nvtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .nvtx b{font-family:Newsreader,Georgia,serif;font-size:19px;font-weight:600}
@@ -408,7 +386,7 @@ details.lnmore .ulist{margin-top:8px;display:flex;flex-direction:column;gap:8px}
 .nvtx small{font-size:12.5px;color:var(--muted);line-height:1.4}
 .tico.nat{background:var(--chip);flex:none}
 .tico.st{background:var(--chip);flex:none}
-#stSearch,#plwSearch,#sprSearch{width:100%;min-height:48px;border-radius:12px;border:1.5px solid #B9BDC8;padding:0 14px;font:inherit;font-size:16px;background:#fff;margin:0 0 8px}
+#nvQ,#plwSearch,#sprSearch{width:100%;min-height:48px;border-radius:12px;border:1.5px solid #B9BDC8;padding:0 14px;font:inherit;font-size:16px;background:#fff;margin:0 0 8px}
 .stcard{align-items:flex-start}
 #nvSlang .phtools .chip{white-space:nowrap}
 .stbtns{display:flex;flex-direction:column}
@@ -524,15 +502,6 @@ details.lnmore .ulist{margin-top:8px;display:flex;flex-direction:column;gap:8px}
 .cheer{position:absolute;left:50%;top:44px;width:0;height:0;pointer-events:none}
 .cheer i{position:absolute;width:8px;height:8px;border-radius:2px;animation:wBurst .95s cubic-bezier(.2,.7,.3,1) forwards}
 /* Sound native: lean, tap-to-hear */
-details.nvcard{padding:0}
-details.nvcard>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer}
-details.nvcard>summary::-webkit-details-marker{display:none}
-details.nvcard>summary::after{content:'';flex:none;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:-4px 4px 0;transition:transform .2s}
-details.nvcard[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
-.nvst{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.nvst h3{margin:0}
-.nvcount{font-size:12.5px;color:var(--muted)}
-.nvbody{padding:0 16px 14px}
 .nvtx{background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit;position:relative;padding-right:26px;cursor:pointer}
 .nvspk{position:absolute;right:2px;top:50%;margin-top:-9px;color:var(--muted);width:18px;height:18px}
 .nvspk .icon{width:18px;height:18px}
@@ -873,7 +842,7 @@ body.notabs .tabbar{display:none}
     <button class="iconbtn" id="phBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <h2 id="phTitle" style="font-size:30px">Everyday phrases</h2>
   </div>
-  <input id="phSearch" type="search" placeholder="Search Dutch or English" aria-label="Search phrases" autocomplete="off">
+  <input id="phSearch" type="search" placeholder="Where are you? What do you need?" aria-label="Search phrases" autocomplete="off">
   </div>
   <div class="phbar"><span id="phCount"></span><span class="phtools"><button class="chip" id="phHide" aria-pressed="false">Hide known</button><button class="chip" id="phTest" aria-pressed="false">Test myself</button></span></div>
   <div id="phList"></div>
@@ -883,10 +852,9 @@ body.notabs .tabbar{display:none}
   <div class="vhead">
   <div class="rtop" style="margin-bottom:8px">
     <button class="iconbtn" id="plwBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <h2 style="font-size:30px">Playlist words</h2>
+    <h2 id="plwTitle" style="font-size:30px">Playlist words</h2>
   </div>
   <input id="plwSearch" type="search" placeholder="Search: pech, kroeg, stemmen…" aria-label="Search playlist words" autocomplete="off">
-  <div class="chnav" id="plwNav"></div>
   </div>
   <div class="phbar"><span id="plwCount"></span><span class="phtools"><button class="chip" id="plwTest" aria-pressed="false">Test myself</button></span></div>
   <div id="plwList"></div>
@@ -896,12 +864,11 @@ body.notabs .tabbar{display:none}
   <div class="vhead">
   <div class="rtop" style="margin-bottom:8px">
     <button class="iconbtn" id="sprBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <h2 style="font-size:30px">De sprong</h2>
+    <h2 id="sprTitle" style="font-size:30px">De sprong</h2>
   </div>
   <input id="sprSearch" type="search" placeholder="Search: buurt, kunst, milieu…" aria-label="Search De sprong words" autocomplete="off">
-  <div class="chnav" id="sprNav"></div>
   </div>
-  <div class="phbar"><span id="sprCount"></span><span class="phtools"><button class="chip" id="sprHide" aria-pressed="false">Hide learned</button></span></div>
+  <div class="phbar"><span id="sprCount"></span><span class="phtools"><button class="chip" id="sprHide" aria-pressed="false">Hide known</button></span></div>
   <div id="sprList"></div>
 </main>
 
@@ -915,34 +882,19 @@ body.notabs .tabbar{display:none}
   <div id="mtBody" class="mtbody"></div>
 </main>
 
-<main class="view" id="native" hidden>
-  <div class="nvhead" id="nvHead">
+<main class="view hashead" id="native" hidden>
+  <div class="vhead">
     <div class="rtop" style="margin-bottom:8px">
       <button class="iconbtn" id="nvBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <h2 style="font-size:26px">Sound natural</h2>
-    </div>
-    <div class="nvicons" id="nvTabs">
-      <button data-t="exp" aria-pressed="true"><span aria-hidden="true">!</span><em>Phrases</em></button>
-      <button data-t="fil" aria-pressed="false"><span aria-hidden="true">eh</span><em>Fillers</em></button>
-      <button data-t="slang" aria-pressed="false"><span aria-hidden="true">#</span><em>Slang</em></button>
-      <button data-t="dim" aria-pressed="false" aria-label="Small, diminutives"><span aria-hidden="true">-je</span><em>Small</em></button>
-      <button data-t="pr" aria-pressed="false"><span aria-hidden="true">?</span><em>Practice</em></button>
-      <button data-t="star" aria-pressed="false"><span aria-hidden="true">★</span><em id="nvStarTab">Saved</em></button>
+      <h2 id="nvTitle" style="font-size:30px">Sound natural</h2>
     </div>
     <input id="nvQ" type="search" placeholder="Search: sorry, uit, thanks…" aria-label="Search expressions" autocomplete="off">
-    <nav class="chips-scroll nvjump" id="nvJump" aria-label="Jump to a topic"></nav>
-    <div id="stHead" hidden>
-      <input id="stSearch" type="search" placeholder="Search: lekker, kat, broke…" aria-label="Search slang and sayings" autocomplete="off">
-      <select id="stCat" aria-label="Category"></select>
-    </div>
   </div>
   <div id="nvSlang" hidden>
     <div class="phbar"><span id="stCount"></span><span class="phtools"><button class="chip" id="stClean" aria-pressed="false">Hide rude</button><button class="chip" id="stTest" aria-pressed="false">Test myself</button></span></div>
     <div id="stList"></div>
   </div>
-  <div id="nvExp"></div>
-  <div id="nvFil" hidden></div>
-  <div id="nvDim" hidden></div>
+  <div id="nvBody"></div>
   <div id="nvPr" hidden></div>
   <div id="nvStar" hidden></div>
   <div id="nvFind" hidden></div>
@@ -1579,6 +1531,7 @@ renderHome();
 <script src="hooks1.js"></script>
 <script src="hooks2.js"></script>
 <script src="hooks.js"></script>
+<script src="pick.js"></script>
 <script src="phrases.js"></script>
 <script src="review.js"></script>
 <script src="grammar.js"></script>

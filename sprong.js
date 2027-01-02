@@ -9,16 +9,13 @@ for (const line of (window.SPRONG_DATA || '').trim().split('\n')) {
 }
 const SPR_TYPES = [['idiom', 'Idioms and expressions'], ['slang', 'Slang and informal'], ['word', 'Words']];
 const SPR_TIERS = { c: 'Common', m: 'Fairly common', r: 'Rare' };
-const sprState = { theme: '1', term: '', hide: false };
+const sprState = { theme: '', term: '', hide: false };
 wkKnown.sprong = new Set(wkSaved.sprong || []);
 const sprKnown = (w) => wkKnown.sprong.has(w.nl);
 
-/* Arrows and theme list: chapHead and chapEnd in playlist.js. */
-const sprChap = () => ({
-  items: SPR_THEMES.map(t => ({ id: t.id, t: t.nl, sub: 'Theme ' + t.id + ' of ' + SPR_THEMES.length, n: t.n })),
-  cur: sprState.theme, term: sprState.term, prev: -1, next: 1, all: { t: 'All words', n: SPR.length }, nextLabel: 'Next theme', listTitle: 'All themes',
-  go: (id) => { sprState.theme = id; sprState.term = ''; $('#sprSearch').value = ''; sprRender(); window.scrollTo(0, 0); }
-});
+const SPR_ICON = { 1: '🎓', 2: '🏘️', 3: '🌦️', 4: '📰', 5: '👥', 6: '🗳️', 7: '🎨', 8: '⚡' };
+const sprGo = (id) => { sprState.theme = id; sprState.term = ''; $('#sprSearch').value = ''; sprRender(); window.scrollTo(0, 0); };
+const sprPick = () => ({ items: SPR_THEMES.map(t => ({ id: t.id, t: t.nl })), cur: sprState.theme, term: sprState.term, extra: { all: 'All words' }, go: sprGo });
 function sprItem(w, withType) {
   const d = document.createElement('details'); d.className = 'vitem spr' + (sprKnown(w) ? ' known' : '');
   const s = document.createElement('summary'), tx = document.createElement('span'), b = document.createElement('b'), en = document.createElement('span'), tag = document.createElement('span');
@@ -35,22 +32,24 @@ function sprItem(w, withType) {
   return d;
 }
 function sprRender() {
-  chapHead($('#sprNav'), sprChap());
+  pickHead($('#sprTitle'), 'De sprong', sprPick());
   const list = $('#sprList'), t = normA(sprState.term), flat = !!t || sprState.theme === 'all'; list.textContent = '';
+  $('#sprong .phbar').hidden = !t && !sprState.theme;
+  if (!t && !sprState.theme) return pickMenu(list, [['Themes', SPR_THEMES.map(x => [x.id, SPR_ICON[x.id] || '•', x.nl])], ['Or', [['all', '📚', 'All words (' + SPR.length + ')']]]], sprGo);
   const items = SPR.filter(w => t ? normA(w.nl + ' ' + w.en).includes(t) : sprState.theme === 'all' || w.th.id === sprState.theme);
-  const th = SPR_THEMES.find(x => x.id === sprState.theme), k = items.filter(sprKnown).length;
+  const k = items.filter(sprKnown).length;
   $('#sprHide').setAttribute('aria-pressed', sprState.hide);
-  $('#sprCount').textContent = (t ? items.length + ' results' : (th ? th.en : 'All themes') + ' · ' + items.length) + (k ? ' · ' + k + ' learned' : '');
+  $('#sprCount').textContent = items.length + (t ? ' results' : ' words' + (sprState.theme === 'all' ? '' : ' · ' + SPR_THEMES.find(x => x.id === sprState.theme).en)) + (k ? ' · ' + k + ' known' : '');
   for (const [type, title] of SPR_TYPES) {
     const g = items.filter(w => w.type === type && !(sprState.hide && sprKnown(w))); if (!g.length) continue;
     const h = document.createElement('h2'); h.className = 'hsect'; h.textContent = title + ' · ' + g.length; list.append(h);
     for (const w of g.filter(x => !sprKnown(x)).concat(g.filter(sprKnown))) list.append(sprItem(w, flat));   // learned ones sink to the end of their group
   }
-  if (!list.children.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = items.length ? 'You have learned all of these. Tap "Hide learned" to see them again.' : 'Nothing matches.'; list.append(e); }
-  chapEnd(list, $('#sprNav'), sprChap());
+  if (!list.children.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = items.length ? 'You know all of these. Tap "Hide known" to see them again.' : 'Nothing matches.'; list.append(e); }
+  pickNext(list, sprPick());
 }
 $('#sprCountHome').textContent = SPR.length;
-$('#btnSprong').onclick = () => { show('sprong'); sprRender(); };
-$('#sprBack').onclick = () => show('home');
+$('#btnSprong').onclick = () => { show('sprong'); sprGo(''); };
+$('#sprBack').onclick = () => { if (sprState.term || sprState.theme) sprGo(''); else show('home'); };
 $('#sprSearch').oninput = (e) => { sprState.term = e.target.value; sprRender(); };
 $('#sprHide').onclick = () => { sprState.hide = !sprState.hide; sprRender(); };

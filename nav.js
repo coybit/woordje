@@ -131,9 +131,9 @@ function openRef(r) {
   else if (k === 'k' || k === 'l') { lkSub = k === 'k' ? 'link' : 'little'; openGrammar('link'); renderLink(); scrollToTitle('#gLink', (k === 'k' ? LINK : LITTLE)[+a].t); }
   else if (k === 't') { show('verbs'); renderChips(); $('#vTabs button[data-vt=tenses]').click(); }
   else if (k === 'ph') { phState.cat = a; phState.term = ''; phState.fromMenu = false; const q = $('#phSearch'); if (q) q.value = ''; show('phrases'); phHead(); phList(); }
-  else if (k === 'nv') { $('#btnNative').onclick(); $('#nvQ').value = ''; nvTab('exp'); scrollToTitle('#nvExp', a, true); }
+  else if (k === 'nv') { show('native'); nvGo('nv:' + a, true); }
   else if (k === 'ew') openEw(a);
-  else if (k === 'st') { stState.cat = a; stState.term = ''; $('#stSearch').value = ''; stOpen(); }
+  else if (k === 'st') { show('native'); nvGo('st:' + a, true); }
 }
 
 /* ---- Quizzes inside Practice ---- */
@@ -415,12 +415,12 @@ function renderCatMore(p) {
       hubRow('Earworms', 'Say a sentence pattern until it sticks', () => navOpen(() => openEw()), EW_ICON, 'ewl'),
       hubRow('Sentence review', doneN ? '15 sentences from lessons you did' : 'Finish a lesson first', () => { if (!doneN) return toast('Finish a lesson first.'); navOpen(() => { show('mt'); mtReview(); mtS.fromNav = true; }); }, I.rv, 'mt'),
       hubRow('Hands-free listening', 'English, pause, Dutch. For walks and commutes', () => navOpen(() => { openLesson(mtNext()); mtListen(); }), I.ear, 'phr'),
-      hubRow('What would you say?', 'Real situations: react like a local', () => navOpen(() => { $('#btnNative').onclick(); $('#nvQ').value = ''; nvTab('pr'); nvPrStart('sit'); }), I.chat, 'nat')
+      hubRow('What would you say?', 'Real situations: react like a local', () => navOpen(() => { show('native'); nvGo('pr', true); nvPrStart('sit'); }), I.chat, 'nat')
     ]);
   } else if (p === 'w') {
     group('Drills', [
       hubRow('Phrase flashcards', 'Hide the English, test yourself', () => navOpen(() => { $('#btnPhrases').click(); phGo('all'); if (!phState.test) $('#phTest').click(); }), I.card, 'phr'),
-      hubRow('Slang flashcards', 'Hide the meaning, test yourself', () => navOpen(() => { stOpen(); if (!stState.test) $('#stTest').click(); }), I.card, 'st')
+      hubRow('Slang flashcards', 'Hide the meaning, test yourself', () => navOpen(() => { show('native'); nvGo('st:all', true); if (!stState.test) $('#stTest').click(); }), I.card, 'st')
     ]);
   } else {
     const wl = weakList().length;
@@ -467,7 +467,7 @@ function saveToggle(x, btn) {
   if (x.reg === 'Earworm') { const on = ewStar(x.nl, x.en); if (btn) btn.setAttribute('aria-pressed', on); return; }
   const set = x.reg === 'Everyday' ? phSaved : x.reg === 'Natural' ? nvStars : stSaved;
   if (set.has(x.nl)) set.delete(x.nl); else { set.add(x.nl); toast('Saved ★ It joins your daily review.'); }
-  if (x.reg === 'Everyday') phSave(); else if (x.reg === 'Natural') { lsSet('woordje.nvStars', [...nvStars]); nvStarCount(); } else stSave();
+  if (x.reg === 'Everyday') phSave(); else if (x.reg === 'Natural') { lsSet('woordje.nvStars', [...nvStars]); } else stSave();
   if (btn) btn.setAttribute('aria-pressed', set.has(x.nl));
   updateDue();
 }

@@ -65,39 +65,21 @@ const PH_SIT = [
 /* A category added to the phrase files later still shows up, under More. */
 (() => { const known = new Set(PH_SIT.flatMap(g => g[1].map(x => x[0]))); const rest = PH_CATS.filter(c => !known.has(c.name)); if (rest.length) PH_SIT.push(['More', rest.map(c => [c.name, '•', c.name, ''])]); })();
 const phGo = (cat) => { phState.cat = cat; phState.term = ''; phState.fromMenu = !!cat; $('#phSearch').value = ''; phHead(); phList(); window.scrollTo(0, 0); };
-function phTags(rows) {
-  const box = document.createElement('div'); box.className = 'phtags';
-  for (const [cat, icon, label] of rows) {
-    const b = document.createElement('button'); const i = document.createElement('span'); i.textContent = icon; i.setAttribute('aria-hidden', 'true');
-    b.append(i, label); b.onclick = () => phGo(cat); box.append(b);
-  }
-  return box;
-}
-function phMenu(list) {
-  for (const [title, rows] of PH_SIT) { const h = document.createElement('h3'); h.className = 'hsect'; h.textContent = title; list.append(h, phTags(rows)); }
-  const h = document.createElement('h3'); h.className = 'hsect'; h.textContent = 'Or'; list.append(h, phTags([['saved', '⭐', 'Saved (' + phSaved.size + ')'], ['all', '📚', 'All phrases (' + PHRASES.length.toLocaleString('en') + ')']]));
-}
-/* Title, level and search hint for the menu, a category or a search. */
-function phHead() {
-  const t = $('#phTitle'), c = phState.term ? '' : phState.cat;
-  t.textContent = !c ? 'Everyday phrases' : c === 'saved' ? 'Saved phrases' : c === 'all' ? 'All phrases' : c;
-  t.style.fontSize = t.textContent.length > 18 ? '23px' : '30px';
-  if (PH_LV[c]) t.append(' ', lvlTag(PH_LV[c]));
-  $('#phSearch').placeholder = phState.cat ? 'Search Dutch or English' : 'Where are you? What do you need?';
-}
+const phPick = () => ({ items: PH_SIT.flatMap(g => g[1]).map(x => ({ id: x[0], t: x[0], lv: PH_LV[x[0]] })), cur: phState.cat, term: phState.term, extra: { saved: 'Saved phrases', all: 'All phrases' }, go: phGo });
+const phHead = () => pickHead($('#phTitle'), 'Everyday phrases', phPick());
 
 function phList() {
   const list = $('#phList'); list.textContent = '';
   const t = normA(phState.term.trim());
   $('#phrases .phbar').hidden = !t && !phState.cat;
-  if (!t && !phState.cat) return phMenu(list);
+  if (!t && !phState.cat) return pickMenu(list, PH_SIT.concat([['Or', [['saved', '⭐', 'Saved (' + phSaved.size + ')'], ['all', '📚', 'All phrases (' + PHRASES.length.toLocaleString('en') + ')']]]]), phGo);
   const sit = t.length < 3 ? [] : PH_SIT.flatMap(g => g[1]).filter(x => normA(x[0] + ' ' + x[2] + ' ' + x[3]).split(/[^a-z]+/).some(w => w.startsWith(t)));
   let items = PHRASES.filter(p => t ? (normA(p.nl).includes(t) || normA(p.en).includes(t)) : phState.cat === 'all' ? true : phState.cat === 'saved' ? phSaved.has(p.nl) : p.cat === phState.cat);
   const unknown = items.filter(p => !phKnown.has(p.nl)), known = items.filter(p => phKnown.has(p.nl));
   items = phState.hideKnown ? unknown : unknown.concat(known);
   const total = items.length;
   $('#phCount').textContent = t ? total + (total === 1 ? ' result' : ' results') : total + (total === 1 ? ' phrase' : ' phrases') + (known.length ? ' · ' + known.length + ' known' : '');
-  if (sit.length) list.append(phTags(sit));
+  if (sit.length) list.append(pickTags(sit, phGo));
   if (!total && sit.length) return;
   if (!total) { list.innerHTML = '<div class="empty">' + (phState.cat === 'saved' && !t ? 'Tap the star on a phrase to save it here.' : 'No phrases match.') + '</div>'; return; }
   items = items.slice(0, PH_LIMIT);
@@ -125,7 +107,7 @@ function phList() {
     kn.onclick = () => { if (phKnown.has(p.nl)) phKnown.delete(p.nl); else phKnown.add(p.nl); phSave(); const y = window.scrollY; phHead(); phList(); window.scrollTo(0, y); };
     c.append(tx, sp, st, kn); frag.appendChild(c);
   }
-  list.appendChild(frag);
+  list.appendChild(frag); pickNext(list, phPick());
   if (total > PH_LIMIT) { const m = document.createElement('div'); m.className = 'empty'; m.textContent = 'Showing the first ' + PH_LIMIT + '. Search or pick a category to narrow down.'; list.appendChild(m); }
 }
 

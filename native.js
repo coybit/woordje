@@ -117,15 +117,10 @@ function nvEx(src, en) {
   row.append(s, mtEl('div', 'gen', en)); row.onclick = () => speakNl(src.replace(/[\[\]]/g, ''));
   return row;
 }
-function nvCards(cards, box) {
-  cards.forEach((c, idx) => {
-    const card = mtEl('details', 'gcard nvcard');
-    const n = (c.list || []).length + (c.table ? c.table.length - 1 : 0) + (c.ex || []).length;
-    const sum = mtEl('summary'); const st = mtEl('span', 'nvst');
-    const h3 = mtEl('h3', null, c.t); if (c.lv) h3.append(lvlTag(c.lv));
-    st.append(h3, mtEl('span', 'nvcount', n + ' ' + (c.unit || 'phrase') + (n === 1 ? '' : 's')));
-    sum.append(st); card.append(sum);
-    const body = mtEl('div', 'nvbody'); body.append(mtEl('p', 'grule', c.r));
+/* One topic as a card: explanation, table, phrases, examples, tip. Its title is in the bar above. */
+function nvCard(c) {
+    const card = mtEl('section', 'gcard');
+    const body = card; body.append(mtEl('p', 'grule', c.r));
     if (c.table) {
       const wrap = mtEl('div', 'ntwrap'); const tbl = mtEl('table', 'nt');
       const hr = tbl.createTHead().insertRow();
@@ -144,47 +139,44 @@ function nvCards(cards, box) {
     }
     for (const [src, en] of (c.ex || [])) body.append(nvEx(src, en));
     if (c.tip) body.append(mtEl('p', 'gtip', c.tip));
-    card.append(body);
-    card.addEventListener('toggle', () => {
-      if (!card.open) return;
-      box.querySelectorAll('details.nvcard[open]').forEach(d => { if (d !== card) d.open = false; });
-      requestAnimationFrame(() => { const top = card.getBoundingClientRect().top - $('#nvHead').offsetHeight - 8; if (top < 0) window.scrollBy({ top, behavior: 'smooth' }); });
-    });
-    box.append(card);
-  });
+    return card;
 }
-function nvRender() {
-  const intro = (t) => { const p = mtEl('p', 'grule', t); p.style.margin = '0 2px 12px'; return p; };
-  const d = $('#nvDim'), e = $('#nvExp'), f = $('#nvFil'); d.textContent = ''; e.textContent = ''; f.textContent = '';
-  d.append(intro('Small words, warm words: the -je and -ie endings locals use all day. Tap a phrase to hear it.'));
-  nvCards(NATIVE, d);
-  e.append(intro('Ready-made reactions locals use. Open a topic and tap a phrase to hear it.'));
-  $('#nvJump').textContent = '';
-  nvCards(NATIVE_EXP, e);
-  f.append(intro('The little words between the words. They buy you time and make you sound relaxed. Tap a filler or its example to hear it.'));
-  nvCards(FILLERS, f);
-}
+/* The menu: [heading, [[topic title, icon, shorter label]]]. Slang categories come from ST_MENU in street.js. */
+const NV_CARDS = new Map(NATIVE_EXP.concat(FILLERS, NATIVE).map(c => [c.t, c]));
+const NV_MENU = [
+  ['React', [['One-word reactions', '⚡'], ['Wat …!', '😮'], ['Praise like a native', '👏', 'Praise'], ['Make it stronger', '💪'], ["No problem, it's fine", '👌', 'No problem'], ['Agreeing and disagreeing', '🤝', 'Agree or disagree'], ['A bit of irony', '🙃', 'Irony'], ['Moaning (a Dutch hobby)', '😩', 'Moaning']]],
+  ['Every day', [['Small talk', '💬'], ['Out and about', '🚶'], ['Café and restaurant', '☕', 'Café'], ['Phone and messages', '📱', 'Phone'], ['Making plans', '📅'], ['At work', '💼'], ['Thanks and sorry', '🙏'], ['Wishing people well', '🍀', 'Good wishes'], ["When you don't understand", '❓', "I don't understand"], ['Everyday sayings', '🧀', 'Sayings']]],
+  ['Fillers', [['Buying time', '⏳'], ['Starting or changing topic', '↪️', 'Change topic'], ['Explaining yourself', '💡'], ['Softening', '🪶'], ['Adding weight', '🏋️'], ['Checking in', '🫱'], ["Showing you're listening", '👂', 'Listening'], ['Casual', '😎']]],
+  ['Little words', [['The little words', '🧩'], ['Maar: go ahead, just, only', '👉', 'Maar'], ['Hoor: friendly, reassuring', '🤗', 'Hoor'], ['Even: just, quickly, a moment', '⏱️', 'Even'], ['Stack them: maar even … hoor', '🥞', 'Stack them'], ['Tags in conversation', '🔖', 'Tags'], ['Short pronouns: je, ze, we, me', '✂️', 'Short pronouns'], ["Spoken short forms: ie, 'm, d'r, 't", '🗣️', 'Spoken short forms']]],
+  ['Diminutives', [['Make it small: -je', '🐣', 'Make it small'], ['Which ending?', '🔤'], ['Not just small', '🍺'], ['The -ie twist', '🌀'], ["Careful: -ie that isn't small", '⚠️', 'Not every -ie']]]
+];
+/* A topic that is missing from the menu still shows up, under More. */
+(() => { const known = new Set(NV_MENU.flatMap(g => g[1].map(x => x[0]))); const rest = [...NV_CARDS.keys()].filter(t => !known.has(t)); if (rest.length) NV_MENU.push(['More', rest.map(t => [t, '•'])]); })();
 
-let nvDone = false;
-$('#btnNative').onclick = () => { show('native'); if (!nvDone) { nvRender(); nvDone = true; } };
-$('#nvBack').onclick = () => show('home');
-function nvTab(t) {
-  document.querySelectorAll('#nvTabs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.t === t));
-  const q = $('#nvQ').value.trim();
-  $('#nvFind').hidden = !q;
-  $('#nvDim').hidden = !!q || t !== 'dim'; $('#nvExp').hidden = !!q || t !== 'exp'; $('#nvFil').hidden = !!q || t !== 'fil'; $('#nvJump').hidden = true;
-  $('#nvPr').hidden = !!q || t !== 'pr'; $('#nvStar').hidden = !!q || t !== 'star';
-  $('#nvSlang').hidden = !!q || t !== 'slang'; $('#stHead').hidden = t !== 'slang'; $('#nvQ').hidden = t === 'slang';
-  if (t === 'slang' && !q) { stChips(); stList(); }
-  if (t === 'star' && !q) nvStarRender();
-  if (t === 'pr' && !q && !nvP.q.length) nvPrHome();
+/* Views: '' = the menu, 'nv:' + topic, 'st:' + slang category, 'pr' = practice, 'star' = saved. */
+let nvView = '', nvFromMenu = false;
+function nvGo(id, direct) { nvView = id; nvFromMenu = !!id && !direct; $('#nvQ').value = ''; nvShow(); window.scrollTo(0, 0); }
+const nvPick = () => ({
+  items: NV_MENU.flatMap(g => g[1]).map(x => ({ id: 'nv:' + x[0], t: x[0], lv: NV_CARDS.get(x[0]).lv })).concat(ST_MENU.flatMap(g => g[1]).map(x => ({ id: 'st:' + x[0], t: x[0] }))),
+  cur: nvView, term: $('#nvQ').value.trim(), extra: { pr: 'Practice', star: 'Saved', 'st:all': 'All slang' }, go: nvGo
+});
+function nvShow() {
+  const o = nvPick(), k = o.term ? 'find' : nvView.slice(0, 2), box = $('#nvBody'); box.textContent = '';
+  pickHead($('#nvTitle'), 'Sound natural', o);
+  $('#nvFind').hidden = k !== 'find'; box.hidden = k !== '' && k !== 'nv'; $('#nvSlang').hidden = k !== 'st' || nvView === 'star'; $('#nvStar').hidden = k === 'find' || nvView !== 'star'; $('#nvPr').hidden = k !== 'pr';
+  if (k === '') {
+    pickMenu(box, [['Say it yourself', [['pr', '🎤', 'What would you say?']]]].concat(
+      NV_MENU.map(([h, rows]) => [h, rows.map(x => ['nv:' + x[0], x[1], x[2] || x[0]])]),
+      ST_MENU.map(([h, rows]) => [h, rows.map(x => ['st:' + x[0], x[1], x[2]])]),
+      [['Or', [['star', '⭐', 'Saved (' + (nvStars.size + stSaved.size) + ')'], ['st:all', '📚', 'All slang (' + STREET.length.toLocaleString('en') + ')']]]]), nvGo);
+  } else if (k === 'nv') { box.append(nvCard(NV_CARDS.get(nvView.slice(3)))); pickNext(box, o); }
+  else if (k === 'find') nvFindRender(o.term);
+  else if (nvView === 'star') nvStarRender();
+  else if (k === 'st') { stState.cat = nvView.slice(3); stList(o); }
+  else if (k === 'pr' && !nvP.q.length) nvPrHome();
 }
-const nvCurTab = () => (document.querySelector('#nvTabs button[aria-pressed="true"]') || {}).dataset?.t || 'exp';
-$('#nvTabs').onclick = (ev) => {
-  const b = ev.target.closest('button'); if (!b) return;
-  if ($('#nvQ').value) $('#nvQ').value = '';
-  nvTab(b.dataset.t); window.scrollTo(0, 0);
-};
+$('#btnNative').onclick = () => { show('native'); nvGo(''); };
+$('#nvBack').onclick = () => { if ($('#nvQ').value || (nvView && nvFromMenu)) nvGo(''); else show('home'); };
 
 /* ---- Every expression, flattened: for search, stars and practice ---- */
 const nvClean = (nl) => nl.replace(/…,?\s*|,?\s*…/g, '').trim();
@@ -204,7 +196,6 @@ function nvIndex() {
 /* ---- Stars ---- */
 let nvStars = new Set(lsGet('woordje.nvStars', []));
 const STAR_SVG = '<svg class="icon" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8z"/></svg>';
-function nvStarCount() { $('#nvStarTab').textContent = 'Saved'; $('#nvTabs [data-t=star]').setAttribute('aria-label', 'Saved, ' + nvStars.size); }
 function nvRow(it, showSrc) {
   const row = mtEl('div', 'nvrow'); const tx = mtEl('button', 'nvtx'); tx.onclick = () => speakNl(nvClean(it.nl)); tx.setAttribute('aria-label', 'Hear ' + it.nl + ', ' + it.en);
   if (showSrc && it.src) tx.append(mtEl('span', 'nvsrc', it.src));
@@ -215,7 +206,7 @@ function nvRow(it, showSrc) {
   sync();
   st.onclick = () => {
     if (nvStars.has(it.nl)) nvStars.delete(it.nl); else { nvStars.add(it.nl); toast('Saved ★'); }
-    lsSet('woordje.nvStars', [...nvStars]); nvStarCount();
+    lsSet('woordje.nvStars', [...nvStars]);
     document.querySelectorAll('#native .phbtn.star').forEach(b => { if (b.dataset.nl === it.nl) { const on = nvStars.has(it.nl); b.setAttribute('aria-pressed', on); } });
     sync();
   };
@@ -226,26 +217,30 @@ function nvRow(it, showSrc) {
 function nvStarRender() {
   const box = $('#nvStar'); box.textContent = '';
   const items = nvIndex().filter(x => nvStars.has(x.nl));
-  if (!items.length) {
+  const slang = STREET.filter(p => stSaved.has(p.nl));
+  if (!items.length && !slang.length) {
     const c = mtEl('section', 'gcard'); c.append(mtEl('h3', null, 'Your own list'), mtEl('p', 'grule', 'Tap the ☆ next to any expression to keep it here. Collect the ones you actually want to use, then practise them out loud.'));
     box.append(c); return;
   }
+  if (items.length) {
   const go = mtEl('button', 'btn primary', 'Practise these ' + items.length + ' out loud');
-  go.onclick = () => { nvTab('pr'); nvPrStart('star'); };
+  go.onclick = () => { nvGo('pr'); nvPrStart('star'); };
   go.style.marginBottom = '12px'; box.append(go);
   const c = mtEl('section', 'gcard'); for (const it of items) c.append(nvRow(it, true)); box.append(c);
+  }
+  if (slang.length) box.append(mtEl('h3', 'hsect', 'Slang'), ...slang.map(p => stCard(p, true)));
 }
 
 /* ---- Search ---- */
-$('#nvQ').oninput = () => {
-  const q = normA($('#nvQ').value.trim()); const box = $('#nvFind'); box.textContent = '';
-  nvTab(nvCurTab());
-  if (!q) return;
-  const hits = nvIndex().filter(x => normA(x.nl + ' ' + x.en + ' ' + (x.note || '')).includes(q));
-  if (!hits.length) { box.append(mtEl('p', 'grule', 'Nothing found for "' + $('#nvQ').value.trim() + '". Try an English word like "sorry", "thanks" or "busy".')); return; }
-  box.append(mtEl('p', 'grule', hits.length + (hits.length === 1 ? ' match' : ' matches')));
-  const c = mtEl('section', 'gcard'); for (const it of hits.slice(0, 80)) c.append(nvRow(it, true)); box.append(c);
-};
+$('#nvQ').oninput = () => nvShow();
+function nvFindRender(term) {
+  const q = normA(term), box = $('#nvFind'); box.textContent = '';
+  const hits = nvIndex().filter(x => normA(x.nl + ' ' + x.en + ' ' + (x.note || '')).includes(q)), slang = stFind(q), n = hits.length + slang.length;
+  if (!n) { box.append(mtEl('p', 'grule', 'Nothing found for "' + term + '". Try an English word like "sorry", "thanks" or "busy".')); return; }
+  box.append(mtEl('p', 'grule', n + (n === 1 ? ' result' : ' results')));
+  if (hits.length) { const c = mtEl('section', 'gcard'); for (const it of hits.slice(0, 80)) c.append(nvRow(it, true)); box.append(c); }
+  if (slang.length) box.append(mtEl('h3', 'hsect', 'Slang · ' + slang.length), ...slang.slice(0, 80).map(p => stCard(p, true)));
+}
 
 /* ---- Practice: "What would you say?" ---- */
 const NV_DRILL = [
@@ -394,26 +389,6 @@ function nvPrDone() {
   if (nvP.right >= first * 0.7) cheer(c);
   nvP.q = [];
 }
-nvStarCount();
-
-/* Keep the chip of the card you are reading highlighted. */
-let nvSpyOff = 0, nvTick = false;
-function nvMark(i) {
-  const chips = $('#nvJump').children; if (!chips.length) return;
-  for (let k = 0; k < chips.length; k++) chips[k].setAttribute('aria-pressed', k === i);
-  const c = chips[i], box = $('#nvJump');
-  if (c.offsetLeft < box.scrollLeft || c.offsetLeft + c.offsetWidth > box.scrollLeft + box.clientWidth) box.scrollTo({ left: c.offsetLeft - 20, behavior: 'smooth' });
-}
-window.addEventListener('scroll', () => {
-  if (nvTick || $('#native').hidden || $('#nvExp').hidden || Date.now() < nvSpyOff) return;
-  nvTick = true;
-  requestAnimationFrame(() => {
-    nvTick = false;
-    const lim = $('#nvHead').offsetHeight + 40; let cur = 0;
-    document.querySelectorAll('#nvExp .gcard').forEach((c, i) => { if (c.getBoundingClientRect().top <= lim) cur = i; });
-    nvMark(cur);
-  });
-}, { passive: true });
 
 /* CEFR levels per topic. */
 ['A1', 'A2', 'A2', 'B1', 'B1'].forEach((l, i) => { if (NATIVE[i]) NATIVE[i].lv = l; });
